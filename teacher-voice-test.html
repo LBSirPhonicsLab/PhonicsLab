@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SCERT UP • शिक्षक व्यक्तिगत ध्वनि एवं वाक्य रिकॉर्डिंग पोर्टल 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="voice-test-engine.js"></script>
+  <style>
+    :root {
+      --bg-dark: #030712;
+      --bg-card: rgba(15, 23, 42, 0.92);
+      --border-cyan: rgba(56, 189, 248, 0.4);
+      --accent-green: #10b981;
+      --accent-cyan: #38bdf8;
+      --accent-rose: #f43f5e;
+      --accent-gold: #f59e0b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(244, 63, 94, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.14), transparent 40%),
+        linear-gradient(160deg, #020617 0%, #091326 50%, #020617 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+
+    /* TOP BAR */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 15, 32, 0.95);
+      backdrop-filter: blur(16px);
+      border-bottom: 1.5px solid rgba(56, 189, 248, 0.3);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .top-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .top-brand-badge {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+    }
+    .top-brand-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill-btn {
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(148, 163, 184, 0.35);
+      background: rgba(30, 41, 59, 0.9);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+    .pill-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-cyan);
+    }
+    .pill-btn.active-tab {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      border-color: #7dd3fc;
+      box-shadow: 0 0 18px rgba(14, 165, 233, 0.45);
+    }
+    .pill-btn.admin-tab.active-tab {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      border-color: #fde68a;
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.45);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+
+    /* HERO BANNER */
+    .hero-card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(9, 16, 34, 0.98));
+      border: 2px solid rgba(56, 189, 248, 0.4);
+      border-radius: 22px;
+      padding: 22px 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .hero-left h1 {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+    .hero-left p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+    .unique-guarantee-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      color: #6ee7b7;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    /* MOBILE LOOKUP BAR */
+    .lookup-bar {
+      background: rgba(15, 23, 42, 0.95);
+      border: 1.5px solid rgba(245, 158, 11, 0.5);
+      border-radius: 18px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .lookup-input-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 280px;
+    }
+    .lookup-input {
+      flex: 1;
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(56, 189, 248, 0.5);
+      background: #020617;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 800;
+      outline: none;
+    }
+    .lookup-btn {
+      height: 44px;
+      padding: 0 22px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 0 #064e3b;
+    }
+
+    /* TEACHER PROFILE HEADER */
+    .profile-banner {
+      background:
+        radial-gradient(circle at 90% 20%, rgba(56, 189, 248, 0.2), transparent 50%),
+        linear-gradient(145deg, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.98));
+      border: 2px solid rgba(16, 185, 129, 0.55);
+      border-radius: 20px;
+      padding: 18px 22px;
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    }
+    .p-item-label {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      font-weight: 700;
+    }
+    .p-item-val {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin-top: 2px;
+    }
+
+    /* SECTION HEADERS */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 22px 0 14px;
+      flex-wrap: wrap;
+    }
+    .sec-head h2 {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* 5 UNIQUE SOUND CARDS GRID */
+    .sounds-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+    .sound-rec-card {
+      background:
+        radial-gradient(circle at 50% 15%, rgba(244, 63, 94, 0.2), transparent 60%),
+        linear-gradient(160deg, rgba(30, 41, 59, 0.96), rgba(9, 15, 32, 0.99));
+      border: 2px solid rgba(244, 63, 94, 0.5);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 0 #020617, 0 16px 35px rgba(0, 0, 0, 0.7);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .sound-rec-card.recorded-done {
+      border-color: #10b981;
+      background:
+        radial-gradient(circle at 50% 15%, rgba(16, 185, 129, 0.22), transparent 60%),
+        linear-gradient(160deg, rgba(15, 35, 42, 0.96), rgba(9, 15, 32, 0.99));
+    }
+    .s-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s-num-badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #7dd3fc;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+    .s-type-badge {
+      font-size: 0.72rem;
+      color: #fda4af;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .s-ipa-giant {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.9rem;
+      font-weight: 900;
+      color: #ffffff;
+      text-align: center;
+      text-shadow: 0 4px 0 #334155, 0 0 24px rgba(244, 63, 94, 0.75);
+      line-height: 1.1;
+    }
+    .s-word-box {
+      text-align: center;
+    }
+    .s-word-eng {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #f8fafc;
+    }
+    .s-word-eng u {
+      color: #fb7185;
+      text-decoration-thickness: 3px;
+    }
+    .s-word-hindi {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #fde68a;
+      margin-top: 2px;
+    }
+    .s-tip-text {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      background: rgba(2, 6, 23, 0.65);
+      padding: 8px 10px;
+      border-radius: 10px;
+      border-left: 3px solid #f59e0b;
+      line-height: 1.4;
+    }
+    .s-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 8px;
+    }
+    .btn-demo-listen {
+      height: 40px;
+      border-radius: 11px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(15, 23, 42, 0.9);
+      color: #7dd3fc;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-rec-sound {
+      height: 40px;
+      border-radius: 11px;
+      border: none;
+      background: linear-gradient(135deg, #f43f5e, #e11d48);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #881337;
+      transition: all 0.16s ease;
+    }
+    .btn-rec-sound.recording-active {
+      background: linear-gradient(135deg, #10b981, #059669);
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.9);
+      animation: pulseRec 0.85s infinite alternate;
+    }
+    @keyframes pulseRec {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.04); }
+    }
+    .s-audio-preview {
+      margin-top: 4px;
+    }
+    .s-audio-preview audio {
+      width: 100%;
+      height: 34px;
+      border-radius: 8px;
+    }
+    .s-rec-status {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #94a3b8;
+      text-align: center;
+    }
+    .s-rec-status.ok {
+      color: #6ee7b7;
+    }
+
+    /* SENTENCE READING CARD */
+    .sentence-rec-card {
+      background:
+        radial-gradient(circle at 80% 30%, rgba(56, 189, 248, 0.2), transparent 55%),
+        linear-gradient(155deg, rgba(15, 23, 42, 0.96), rgba(7, 13, 28, 0.99));
+      border: 2.5px solid rgba(56, 189, 248, 0.65);
+      border-radius: 22px;
+      padding: 22px 24px;
+      box-shadow: 0 12px 0 #020617, 0 20px 45px rgba(0, 0, 0, 0.75);
+      margin-bottom: 24px;
+    }
+    .sentence-rec-card.recorded-done {
+      border-color: #10b981;
+    }
+    .sent-english-text {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.4;
+      margin: 12px 0 8px;
+      padding: 14px 18px;
+      background: rgba(2, 6, 23, 0.75);
+      border-radius: 14px;
+      border-left: 4px solid #38bdf8;
+    }
+    .sent-hindi-text {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fde68a;
+      margin-bottom: 14px;
+    }
+    .sent-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-sent-rec {
+      height: 46px;
+      padding: 0 24px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #f43f5e, #be123c);
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #881337;
+    }
+    .btn-sent-rec.recording-active {
+      background: linear-gradient(135deg, #10b981, #059669);
+      box-shadow: 0 0 25px rgba(16, 185, 129, 0.95);
+    }
+
+    /* SUBMIT BAR */
+    .submit-all-bar {
+      background: linear-gradient(90deg, rgba(6, 78, 59, 0.9), rgba(15, 23, 42, 0.95));
+      border: 2px solid #10b981;
+      border-radius: 20px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.75);
+    }
+    .btn-submit-all {
+      height: 52px;
+      padding: 0 32px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      font-size: 1.08rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #064e3b, 0 0 25px rgba(16, 185, 129, 0.5);
+      transition: all 0.18s ease;
+    }
+    .btn-submit-all:hover {
+      transform: translateY(-2px);
+    }
+
+    /* TRAINER FEEDBACK DISPLAY BOX ON TEACHER VIEW */
+    .trainer-feedback-banner {
+      display: none;
+      background: linear-gradient(135deg, rgba(6, 78, 59, 0.92), rgba(15, 23, 42, 0.96));
+      border: 2px solid #10b981;
+      border-radius: 20px;
+      padding: 20px 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 0 35px rgba(16, 185, 129, 0.35);
+    }
+
+    /* =================================================================
+       ADMIN / TRAINER DASHBOARD VIEW (LINK SHARE, AUDIO PLAYER & REVIEW)
+       ================================================================= */
+    .admin-panel-wrap {
+      display: none;
+    }
+    .admin-stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .stat-box {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1.5px solid rgba(56, 189, 248, 0.35);
+      border-radius: 16px;
+      padding: 14px 18px;
+    }
+    .stat-box .num {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #38bdf8;
+    }
+    .stat-box .lbl {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      font-weight: 700;
+    }
+
+    .teacher-admin-card {
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.96), rgba(9, 14, 28, 0.99));
+      border: 1.5px solid rgba(148, 163, 184, 0.3);
+      border-radius: 20px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+    }
+    .teacher-admin-card.has-submission {
+      border-color: #10b981;
+      box-shadow: 0 0 30px rgba(16, 185, 129, 0.2);
+    }
+    .t-admin-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .t-admin-name {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+    .t-admin-meta {
+      font-size: 0.84rem;
+      color: #93c5fd;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .share-btns-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-wa {
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-sms {
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-copy {
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(30, 41, 59, 0.95);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #e2e8f0;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-reshuffle {
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      color: #fde68a;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .assigned-summary-row {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 14px;
+    }
+    .assigned-box {
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .sound-mini-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(244, 63, 94, 0.16);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      color: #fda4af;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin: 3px 4px 3px 0;
+    }
+    .audio-review-grid {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .audio-clip-box {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .audio-clip-box audio {
+      width: 100%;
+      height: 32px;
+      margin-top: 6px;
+    }
+
+    .feedback-form-row {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .fb-input {
+      flex: 1;
+      min-width: 220px;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: #020617;
+      color: #ffffff;
+      font-size: 0.84rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 9999;
+      background: #064e3b;
+      border: 2px solid #10b981;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: none;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+    }
+
+    @media (max-width: 768px) {
+      .assigned-summary-row { grid-template-columns: 1fr; }
+      .sent-english-text { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="top-bar">
+    <div class="top-brand">
+      <span class="top-brand-badge">SCERT UP • ELTI</span>
+      <span class="top-brand-title">🎙️ शिक्षक व्यक्तिगत ध्वनि एवं वाक्य रिकॉर्डिंग पोर्टल</span>
+    </div>
+    <div class="top-actions">
+      <button type="button" id="tabTeacherBtn" class="pill-btn active-tab" onclick="switchPortalMode('teacher')">
+        🎙️ शिक्षक रिकॉर्डिंग व्यू (Teacher Mic)
+      </button>
+      <button type="button" id="tabAdminBtn" class="pill-btn admin-tab" onclick="switchPortalMode('admin')">
+        🎧 प्रशिक्षक ऑडियो मूल्यांकन व लिंक पैनल (Trainer Hub)
+      </button>
+      <a href="google-form-live.html" class="pill-btn" style="border-color:#a855f7; color:#e9d5ff;">📝 Google Form देखें</a>
+      <a href="diet-registration.html" class="pill-btn">📋 प्रवक्ता पंजीकरण</a>
+      <a href="index.html" class="pill-btn">🏠 मुख्य लैब डैशबोर्ड</a>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- =================================================================
+         VIEW 1: TEACHER PERSONALIZED VOICE RECORDING VIEW
+         ================================================================= -->
+    <div id="teacherRecordingView">
+
+      <div class="hero-card">
+        <div class="hero-left">
+          <h1>🏛️ राज्य शैक्षिक अनुसंधान एवं प्रशिक्षण परिषद (SCERT UP) लखनऊ</h1>
+          <p>प्रत्येक पंजीकृत डायट प्रवक्ता / शिक्षक के मोबाइल नंबर पर <strong>अलग-अलग 5 अंग्रेजी ध्वनियाँ (IPA Sounds)</strong> और <strong>पढ़ने के लिए 1 अलग वाक्य (Reading Sentence)</strong> आवंटित किया गया है। कृपया प्रत्येक ध्वनि व वाक्य को बोलकर रिकॉर्ड करें और सबमिट करें।</p>
+          <span class="unique-guarantee-pill">✨ स्मार्ट रैंडम इंजन: प्रत्येक शिक्षक के मोबाइल पर 100% अलग-अलग ध्वनियाँ व अलग वाक्य!</span>
+        </div>
+      </div>
+
+      <!-- MOBILE NUMBER LOOKUP OR QUICK FILL-UP BAR -->
+      <div class="lookup-bar" style="flex-direction:column; align-items:stretch;">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div style="font-weight:800; color:#fde68a; font-size:0.95rem;">
+            📱 शिक्षक पंजीकरण प्रोफाइल खोलें या नया भरें (Fill Profile &amp; Load Your Unique Sounds):
+          </div>
+          <span style="font-size:0.78rem; color:#6ee7b7; font-weight:700;">💡 मोबाइल नंबर डालते ही आपके 5 अलग साउंड व वाक्य खुल जाएंगे</span>
+        </div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin-top:6px;">
+          <input type="tel" id="mobileLookupInput" class="lookup-input" maxlength="10" placeholder="1. मोबाइल नंबर (10 अंक) *" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+          <input type="text" id="teacherNameInput" class="lookup-input" placeholder="2. अपना नाम (यदि नया पंजीकरण हो)">
+          <input type="text" id="teacherDistrictInput" class="lookup-input" placeholder="3. जनपद / DIET (उदा. प्रयागराज)">
+          <button type="button" class="lookup-btn" onclick="loadProfileByInput()">
+            ✅ प्रोफाइल सेव करें व मेरे साउंड खोलें ➔
+          </button>
+        </div>
+      </div>
+      <!-- Hidden Mobile Native Voice Recorder Fallback for HTTP Wi-Fi Mobile Browsers -->
+      <input type="file" id="mobileNativeAudioInput" accept="audio/*,video/*" capture="microphone" style="display:none;">
+
+      <!-- TRAINER FEEDBACK BANNER (VISIBLE IF REVIEWED) -->
+      <div id="teacherFeedbackBanner" class="trainer-feedback-banner"></div>
+
+      <!-- TEACHER PROFILE SUMMARY -->
+      <div class="profile-banner" id="teacherProfileBanner">
+        <div>
+          <div class="p-item-label">प्रवक्ता / शिक्षक का नाम</div>
+          <div class="p-item-val" id="profName">लोड हो रहा है...</div>
+        </div>
+        <div>
+          <div class="p-item-label">पंजीकृत मोबाइल नंबर</div>
+          <div class="p-item-val" id="profMobile" style="color:#34d399;">-</div>
+        </div>
+        <div>
+          <div class="p-item-label">जनपद / डायट (DIET)</div>
+          <div class="p-item-val" id="profDistrict" style="color:#fde68a;">-</div>
+        </div>
+        <div>
+          <div class="p-item-label">पंजीकरण आईडी व स्थिति</div>
+          <div class="p-item-val" id="profStatus" style="color:#38bdf8;">-</div>
+        </div>
+      </div>
+
+      <!-- PART 1: 5 UNIQUE ASSIGNED SOUNDS -->
+      <div class="sec-head">
+        <h2>🎯 भाग 1: आपके लिए आवंटित 5 विशेष अंग्रेजी ध्वनियाँ (Unique Assigned Sounds)</h2>
+        <span style="font-size:0.82rem; color:#94a3b8; font-weight:700;">प्रत्येक कार्ड पर "🎙️ बोलकर रिकॉर्ड करें" दबाएं और ध्वनि + शब्द बोलें</span>
+      </div>
+
+      <div class="sounds-grid" id="assignedSoundsGrid">
+        <!-- 5 Unique Sound Cards rendered dynamically -->
+      </div>
+
+      <!-- PART 2: 1 UNIQUE ASSIGNED SENTENCE FOR READING -->
+      <div class="sec-head">
+        <h2>📖 भाग 2: पढ़ने के लिए आपका विशेष वाक्य (Assigned Sentence Reading)</h2>
+        <span style="font-size:0.82rem; color:#94a3b8; font-weight:700;">नीचे दिए गए अंग्रेजी वाक्य को स्पष्ट उच्चारण के साथ पढ़कर रिकॉर्ड करें</span>
+      </div>
+
+      <div class="sentence-rec-card" id="sentenceRecCard">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <span class="s-num-badge" id="sentIdBadge">SENTENCE #S01</span>
+          <span style="font-size:0.8rem; color:#fda4af; font-weight:800;" id="sentFocusBadge">ध्वनि फोकस: /æ/, /ɒ/, /ʌ/</span>
+        </div>
+
+        <div class="sent-english-text" id="sentEnglishText">
+          "The quick brown fox jumps over the lazy sleeping dog."
+        </div>
+        <div class="sent-hindi-text" id="sentHindiText">
+          हिंदी अर्थ: तेज़ भूरी लोमड़ी आलसी सोते हुए कुत्ते के ऊपर से कूदती है।
+        </div>
+
+        <div class="sent-controls-row">
+          <button type="button" class="pill-btn" onclick="speakReferenceSentence()">
+            🔊 आदर्श वाक्य उच्चारण सुनें (Listen Demo)
+          </button>
+          <button type="button" class="btn-sent-rec" id="btnRecSentence" onclick="toggleSentenceRecording()">
+            🎙️ वाक्य पढ़कर रिकॉर्ड करें (Record Sentence)
+          </button>
+          <span id="sentRecStatusText" style="font-size:0.85rem; font-weight:800; color:#94a3b8;">
+            माइक दबाएं और पूरा वाक्य स्पष्ट पढ़ें...
+          </span>
+        </div>
+
+        <div id="sentAudioPreviewWrap" style="margin-top:14px; display:none;">
+          <div style="font-size:0.8rem; color:#6ee7b7; font-weight:800; margin-bottom:4px;">▶️ आपकी रिकॉर्ड की गई वाक्य आवाज़:</div>
+          <audio id="sentAudioPlayer" controls style="width:100%; max-width:520px; height:38px;"></audio>
+        </div>
+      </div>
+
+      <!-- SUBMIT ALL RECORDINGS BAR -->
+      <div class="submit-all-bar">
+        <div>
+          <div style="font-size:1.05rem; font-weight:900; color:#ffffff;">✅ रिकॉर्डिंग पूर्ण होने पर सर्वर पर सबमिट करें</div>
+          <div style="font-size:0.84rem; color:#a7f3d0; margin-top:3px;" id="submitProgressText">
+            आपकी आवाज़ सीधे प्रशिक्षक (Course Director) के डैशबोर्ड पर सुनाई देगी और वे आपको फीडबैक देंगे।
+          </div>
+        </div>
+        <button type="button" class="btn-submit-all" id="btnSubmitAllVoice" onclick="submitAllVoiceRecordings()">
+          🚀 सभी रिकॉर्डिंग सबमिट करें (Submit to Trainer)
+        </button>
+      </div>
+
+    </div>
+
+    <!-- =================================================================
+         VIEW 2: TRAINER / ADMIN LINK GENERATOR, AUDIO LISTENER & FEEDBACK
+         ================================================================= -->
+    <div id="adminReviewView" class="admin-panel-wrap">
+
+      <div class="hero-card">
+        <div class="hero-left">
+          <h1>🎧 प्रशिक्षक (Course Director) ऑडियो मूल्यांकन, अलग-अलग साउंड आवंटन एवं मोबाइल लिंक केंद्र</h1>
+          <p>यहाँ से आप प्रत्येक पंजीकृत शिक्षक के मोबाइल नंबर पर <strong>1-Click में WhatsApp / SMS लिंक</strong> भेज सकते हैं (सबके पास अलग-अलग साउंड और अलग वाक्य जाएगा), नया वाक्य दे सकते हैं, और शिक्षकों द्वारा रिकॉर्ड की गई आवाज़ सुनकर <strong>फीडबैक (Feedback)</strong> दे सकते हैं।</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="lookup-btn" onclick="loadAdminProfilesList()">
+            🔄 सूची रिफ्रेश करें
+          </button>
+          <button type="button" class="pill-btn" onclick="openQuickAddTeacherModal()" style="border-color:#10b981; color:#6ee7b7;">
+            ➕ नया शिक्षक मोबाइल नंबर जोड़ें व लिंक बनाएं
+          </button>
+          <button type="button" class="pill-btn" onclick="clearAllTeacherResponsesFromHub()" style="border-color:#ef4444; background:rgba(220,38,38,0.2); color:#fca5a5;">
+            🗑️ सभी डेमो रिस्पॉन्स डिलीट करें
+          </button>
+        </div>
+      </div>
+
+      <div class="admin-stats-row">
+        <div class="stat-box">
+          <div class="num" id="statTotalTeachers">0</div>
+          <div class="lbl">कुल पंजीकृत शिक्षक प्रोफाइल (Unique Links)</div>
+        </div>
+        <div class="stat-box">
+          <div class="num" id="statSubmittedCount" style="color:#10b981;">0</div>
+          <div class="lbl">प्राप्त ऑडियो रिकॉर्डिंग (Submitted Audio)</div>
+        </div>
+        <div class="stat-box">
+          <div class="num" id="statReviewedCount" style="color:#f59e0b;">0</div>
+          <div class="lbl">प्रशिक्षक फीडबैक पूर्ण (Reviewed)</div>
+        </div>
+        <div class="stat-box">
+          <div class="num" id="statServerIp" style="font-size:1.1rem; color:#a7f3d0;">http://10.48.184.111:3000</div>
+          <div class="lbl">मोबाइल वाई-फाई / हॉटस्पॉट सर्वर लिंक</div>
+        </div>
+      </div>
+
+      <!-- 1-CLICK SHARE REGISTRATION FORM & VOICE LINK TO TEACHERS' MOBILES -->
+      <div class="lookup-bar" style="margin-bottom:16px; border-color:#10b981; background:rgba(6, 78, 59, 0.35);">
+        <div>
+          <div style="font-weight:900; color:#6ee7b7; font-size:0.96rem;">📲 शिक्षकों के मोबाइल / WhatsApp ग्रुप में फॉर्म व रिकॉर्डिंग लिंक भेजें:</div>
+          <div style="font-size:0.8rem; color:#cbd5e1; margin-top:3px;">आप नीचे से <strong>Google Form लिंक (4G/5G कहीं से भी खुलने वाला)</strong> एवं <strong>मोबाइल साउंड रिकॉर्डिंग लिंक</strong> दोनों एक क्लिक में WhatsApp पर भेज सकते हैं।</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-wa" onclick="shareRegistrationFormOnWhatsApp()">
+            📲 Google Form / पंजीकरण लिंक WhatsApp करें
+          </button>
+          <button type="button" class="btn-sms" onclick="shareVoicePortalOnWhatsApp()">
+            🎙️ सीधा साउंड रिकॉर्डिंग लिंक WhatsApp करें
+          </button>
+          <button type="button" class="btn-copy" onclick="copyTextToClipboard(googleConfig.googleFormUrl || (serverBaseUrl + '/diet-registration.html'))">
+            🔗 फॉर्म लिंक कॉपी करें
+          </button>
+        </div>
+      </div>
+
+      <!-- GOOGLE FORM & GOOGLE APPS SCRIPT CLOUD INTEGRATION PANEL -->
+      <div class="lookup-bar" style="margin-bottom:16px; border-color:#38bdf8; background:rgba(15, 23, 42, 0.96); flex-direction:column; align-items:stretch; gap:12px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+          <div>
+            <div style="font-weight:900; color:#38bdf8; font-size:0.98rem;">☁️ Google Form एवं Google Sheet Cloud सेटअप (phonics.scert2026@gmail.com)</div>
+            <div style="font-size:0.8rem; color:#94a3b8; margin-top:2px;">
+              15 सेकंड में अपना लाइव Google Form बनाने के लिए <strong>"📋 Google Form कोड कॉपी करें"</strong> दबाएं ➔ <strong>"🚀 script.new खोलें"</strong> में पेस्ट करके <strong>Run (▶️)</strong> करें, और प्राप्त Google Form लिंक नीचे सेव कर दें:
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-reshuffle" onclick="copyGoogleFormsGeneratorScript()">
+              📋 1. Google Form कोड कॉपी करें
+            </button>
+            <a href="https://script.new" target="_blank" class="btn-sms" style="text-decoration:none;">
+              🚀 2. script.new खोलें (Run करें)
+            </a>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:10px;">
+          <input type="text" id="gFormUrlInput" class="lookup-input" style="height:40px; font-size:0.85rem;" placeholder="🔗 यहाँ Google Form लिंक पेस्ट करें (https://docs.google.com/forms/...)">
+          <input type="text" id="gWebAppUrlInput" class="lookup-input" style="height:40px; font-size:0.85rem;" placeholder="☁️ Google Web App लिंक (https://script.google.com/macros/s/.../exec)">
+          <input type="text" id="gSheetUrlInput" class="lookup-input" style="height:40px; font-size:0.85rem;" placeholder="📊 Master Google Sheet लिंक (वैकल्पिक)">
+          <button type="button" class="lookup-btn" style="height:40px;" onclick="saveGoogleCloudLinks()">
+            💾 Google Form लिंक सेव करें
+          </button>
+        </div>
+      </div>
+
+      <!-- SEARCH & FILTER -->
+      <div class="lookup-bar" style="margin-bottom:16px;">
+        <input type="text" id="adminSearchInput" class="lookup-input" placeholder="🔍 शिक्षक का नाम, मोबाइल नंबर या जनपद खोजें..." oninput="renderAdminTeachersList()">
+      </div>
+
+      <!-- LIST OF ALL TEACHERS WITH LINKS, AUDIO PLAYERS & FEEDBACK -->
+      <div id="adminTeachersContainer"></div>
+
+    </div>
+
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    let serverBaseUrl = window.location.origin;
+    let googleConfig = {
+      googleFormUrl: '',
+      googleWebAppUrl: '',
+      googleSheetUrl: '',
+      adminEmail: 'phonics.scert2026@gmail.com'
+    };
+    let currentTeacherProfile = null;
+    let allTeacherProfiles = [];
+
+    // Recording state
+    let activeMediaRecorder = null;
+    let activeRecChunks = [];
+    let activeRecognition = null;
+    let activeRecTarget = null; // { type: 'sound', index: 0 } or { type: 'sentence' }
+    let localRecordings = {
+      sounds: {}, // ipa -> { ipa, word, audioBase64, transcript, recordedAt }
+      sentence: null // { text, audioBase64, transcript, recordedAt }
+    };
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      await fetchServerInfo();
+      const params = new URLSearchParams(window.location.search);
+      const mode = params.get('mode');
+      const mob = params.get('mobile');
+      const id = params.get('id');
+
+      if (mode === 'admin') {
+        switchPortalMode('admin');
+      } else if (mob || id) {
+        if (mob) document.getElementById('mobileLookupInput').value = mob;
+        await loadTeacherProfile(mob, id);
+      } else {
+        // Load first registered teacher or default demo profile
+        await loadAdminProfilesList(true);
+        if (allTeacherProfiles.length > 0) {
+          const first = allTeacherProfiles[0];
+          document.getElementById('mobileLookupInput').value = first.mobile;
+          await loadTeacherProfile(first.mobile, first.regId);
+        } else {
+          await loadTeacherProfile('9415012345', 'DIET-UP-001');
+        }
+      }
+    });
+
+    async function fetchServerInfo() {
+      try {
+        const res = await fetch('/api/server-info');
+        if (res.ok) {
+          const info = await res.json();
+          if (info.baseUrl) {
+            serverBaseUrl = info.baseUrl;
+            const ipEl = document.getElementById('statServerIp');
+            if (ipEl) ipEl.textContent = info.baseUrl;
+          }
+          if (info.googleConfig) {
+            googleConfig = Object.assign(googleConfig, info.googleConfig);
+            const fEl = document.getElementById('gFormUrlInput');
+            const wEl = document.getElementById('gWebAppUrlInput');
+            const sEl = document.getElementById('gSheetUrlInput');
+            if (fEl && googleConfig.googleFormUrl) fEl.value = googleConfig.googleFormUrl;
+            if (wEl && googleConfig.googleWebAppUrl) wEl.value = googleConfig.googleWebAppUrl;
+            if (sEl && googleConfig.googleSheetUrl) sEl.value = googleConfig.googleSheetUrl;
+          }
+        }
+      } catch (e) {}
+    }
+
+    async function saveGoogleCloudLinks() {
+      const googleFormUrl = (document.getElementById('gFormUrlInput').value || '').trim();
+      const googleWebAppUrl = (document.getElementById('gWebAppUrlInput').value || '').trim();
+      const googleSheetUrl = (document.getElementById('gSheetUrlInput').value || '').trim();
+      try {
+        const res = await fetch('/api/save-google-config', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ googleFormUrl, googleWebAppUrl, googleSheetUrl })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          googleConfig = data.googleConfig;
+          showToast('✅ Google Form एवं Cloud Links सफलतापूर्वक सेव हो गए! अब आप इन्हें सीधे WhatsApp पर भेज सकते हैं।');
+          renderAdminTeachersList();
+        }
+      } catch (e) {
+        alert('त्रुटि: ' + e.message);
+      }
+    }
+
+    async function copyGoogleFormsGeneratorScript() {
+      try {
+        const res = await fetch('/Create_SCERT_Google_Forms.gs');
+        if (res.ok) {
+          const scriptText = await res.text();
+          await navigator.clipboard.writeText(scriptText);
+          showToast('📋 Google Form जनरेटर कोड कॉपी हो गया! अब "🚀 script.new खोलें" पर क्लिक करके पेस्ट करें और Run (▶️) दबाएं।');
+        }
+      } catch (e) {
+        alert('कोड फ़ाइल कॉपी करने में त्रुटि: ' + e.message);
+      }
+    }
+
+    function switchPortalMode(mode) {
+      const tView = document.getElementById('teacherRecordingView');
+      const aView = document.getElementById('adminReviewView');
+      const tBtn = document.getElementById('tabTeacherBtn');
+      const aBtn = document.getElementById('tabAdminBtn');
+
+      if (mode === 'admin') {
+        tView.style.display = 'none';
+        aView.style.display = 'block';
+        tBtn.classList.remove('active-tab');
+        aBtn.classList.add('active-tab');
+        loadAdminProfilesList();
+      } else {
+        tView.style.display = 'block';
+        aView.style.display = 'none';
+        aBtn.classList.remove('active-tab');
+        tBtn.classList.add('active-tab');
+      }
+    }
+
+    async function loadProfileByInput() {
+      const mob = document.getElementById('mobileLookupInput').value.trim().replace(/[^0-9]/g, '');
+      const nameVal = (document.getElementById('teacherNameInput') && document.getElementById('teacherNameInput').value.trim()) || '';
+      const distVal = (document.getElementById('teacherDistrictInput') && document.getElementById('teacherDistrictInput').value.trim()) || '';
+      if (mob.length !== 10) {
+        alert('कृपया वैध 10 अंकों का मोबाइल नंबर दर्ज करें।');
+        return;
+      }
+      await loadTeacherProfile(mob, '', nameVal, distVal);
+    }
+
+    async function loadTeacherProfile(mobile, regId, nameVal = '', distVal = '') {
+      try {
+        const res = await fetch(`/api/voice-test/profile?mobile=${encodeURIComponent(mobile || '')}&id=${encodeURIComponent(regId || '')}&name=${encodeURIComponent(nameVal)}&district=${encodeURIComponent(distVal)}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data.ok && data.profile) {
+            currentTeacherProfile = data.profile;
+            if (document.getElementById('teacherNameInput') && currentTeacherProfile.name) {
+              document.getElementById('teacherNameInput').value = currentTeacherProfile.name;
+            }
+            if (document.getElementById('teacherDistrictInput') && currentTeacherProfile.district) {
+              document.getElementById('teacherDistrictInput').value = currentTeacherProfile.district;
+            }
+            localRecordings = {
+              sounds: Object.assign({}, (currentTeacherProfile.recordings && currentTeacherProfile.recordings.sounds) || {}),
+              sentence: (currentTeacherProfile.recordings && currentTeacherProfile.recordings.sentence) || null
+            };
+            renderTeacherRecordingView();
+            showToast(`✅ ${currentTeacherProfile.name} की व्यक्तिगत ध्वनि प्रोफाइल लोड हो गई!`);
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn('Offline fallback profile generation:', e);
+      }
+
+      // Offline fallback if opened via file://
+      const assign = SCERTVoiceEngine.generateUniqueTeacherAssignment(mobile || '9415012345', regId || 'DIET-UP-001', []);
+      currentTeacherProfile = {
+        regId: regId || 'DIET-UP-001',
+        name: 'पंजीकृत प्रवक्ता (' + (mobile || '9415012345') + ')',
+        mobile: mobile || '9415012345',
+        district: 'प्रयागराज / लखनऊ (UP)',
+        status: 'pending',
+        assignment: assign,
+        recordings: { sounds: {}, sentence: null },
+        feedback: null
+      };
+      renderTeacherRecordingView();
+    }
+
+    function highlightTargetLetters(word, soundLetters) {
+      if (!word || !soundLetters) return word;
+      const idx = word.toLowerCase().indexOf(soundLetters.toLowerCase());
+      if (idx === -1) return `<u>${word}</u>`;
+      return (
+        word.substring(0, idx) +
+        '<u>' +
+        word.substring(idx, idx + soundLetters.length) +
+        '</u>' +
+        word.substring(idx + soundLetters.length)
+      );
+    }
+
+    function renderTeacherRecordingView() {
+      if (!currentTeacherProfile) return;
+      const p = currentTeacherProfile;
+      const assign = p.assignment || SCERTVoiceEngine.generateUniqueTeacherAssignment(p.mobile, p.regId, []);
+
+      document.getElementById('profName').textContent = p.name || 'प्रवक्ता';
+      document.getElementById('profMobile').textContent = '📱 ' + (p.mobile || '-');
+      document.getElementById('profDistrict').textContent = '📍 ' + (p.district || '-');
+
+      const statusMap = {
+        pending: '⏳ रिकॉर्डिंग प्रतीक्षारत',
+        submitted: '✅ रिकॉर्डिंग सबमिट हो चुकी है',
+        reviewed: '🏆 प्रशिक्षक द्वारा मूल्यांकित (Feedback Ready)'
+      };
+      document.getElementById('profStatus').textContent = `${p.regId} • ${statusMap[p.status] || p.status}`;
+
+      // Trainer Feedback Banner if available
+      const fbBanner = document.getElementById('teacherFeedbackBanner');
+      if (p.feedback) {
+        fbBanner.style.display = 'block';
+        const isOk = p.feedback.overallStatus === 'approved';
+        fbBanner.innerHTML = `
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+            <div>
+              <div style="font-size:1.1rem; font-weight:900; color:${isOk ? '#6ee7b7' : '#fde68a'};">
+                ${isOk ? '✅ प्रशिक्षक फीडबैक: सही उच्चारण सत्यापित (Approved!)' : '⚠️ प्रशिक्षक फीडबैक: उच्चारण में थोड़ा और अभ्यास करें'}
+              </div>
+              <div style="font-size:0.92rem; color:#ffffff; margin-top:6px;">
+                💬 <strong>प्रशिक्षक टिप्पणी:</strong> "${p.feedback.trainerComment || 'सराहनीय प्रयास!'}"
+              </div>
+            </div>
+            <div style="padding:8px 18px; border-radius:999px; background:rgba(0,0,0,0.45); font-weight:900; font-size:1.1rem; color:#38bdf8;">
+              🌟 स्कोर: ${p.feedback.score || 90}%
+            </div>
+          </div>
+        `;
+      } else {
+        fbBanner.style.display = 'none';
+      }
+
+      // Render 5 Unique Assigned Sounds
+      const grid = document.getElementById('assignedSoundsGrid');
+      grid.innerHTML = '';
+
+      (assign.sounds || []).forEach((s, idx) => {
+        const savedRec = localRecordings.sounds && localRecordings.sounds[s.ipa];
+        const card = document.createElement('div');
+        card.className = 'sound-rec-card' + (savedRec && savedRec.audioBase64 ? ' recorded-done' : '');
+        card.id = `soundCard_${idx}`;
+        card.innerHTML = `
+          <div>
+            <div class="s-card-top">
+              <span class="s-num-badge">ध्वनि #${idx + 1}/5</span>
+              <span class="s-type-badge">${s.type}</span>
+            </div>
+            <div class="s-ipa-giant">${s.ipa}</div>
+            <div class="s-word-box">
+              <div class="s-word-eng">${highlightTargetLetters(s.word, s.sound)}</div>
+              <div class="s-word-hindi">${s.hindi}</div>
+            </div>
+          </div>
+
+          <div class="s-tip-text">💡 <strong>उच्चारण विधि:</strong> ${s.tip}</div>
+
+          <div>
+            <div class="s-btn-row">
+              <button type="button" class="btn-demo-listen" onclick="speakDemoSound('${s.word}', '${s.sound}')">
+                🔊 सुनें
+              </button>
+              <button type="button" class="btn-rec-sound" id="btnRecSound_${idx}" onclick="toggleSoundRecording(${idx})">
+                ${savedRec && savedRec.audioBase64 ? '🔄 पुनः रिकॉर्ड करें' : '🎙️ बोलकर रिकॉर्ड करें'}
+              </button>
+            </div>
+            <div class="s-rec-status ${savedRec && savedRec.audioBase64 ? 'ok' : ''}" id="soundRecStatus_${idx}" style="margin-top:6px;">
+              ${savedRec && savedRec.audioBase64 ? `✅ रिकॉर्ड हो गया ${savedRec.transcript ? '("' + savedRec.transcript + '")' : ''}` : 'माइक दबाकर "' + s.word + '" बोलें'}
+            </div>
+            <div class="s-audio-preview" id="soundAudioWrap_${idx}" style="display:${savedRec && savedRec.audioBase64 ? 'block' : 'none'};">
+              <audio id="soundAudioPlayer_${idx}" controls src="${(savedRec && savedRec.audioBase64) || ''}"></audio>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      // Render Assigned Reading Sentence
+      const sent = assign.sentence || SCERTVoiceEngine.VOICE_TEST_SENTENCES[0];
+      document.getElementById('sentIdBadge').textContent = `वाक्य कोड: #${sent.id || 'S01'}`;
+      document.getElementById('sentFocusBadge').textContent = `ध्वनि फोकस: ${sent.focus || 'All Sounds'}`;
+      document.getElementById('sentEnglishText').textContent = `"${sent.text}"`;
+      document.getElementById('sentHindiText').textContent = `हिंदी अर्थ: ${sent.hindi || ''}`;
+
+      const sentCard = document.getElementById('sentenceRecCard');
+      const sentWrap = document.getElementById('sentAudioPreviewWrap');
+      const sentPlayer = document.getElementById('sentAudioPlayer');
+      const sentStatus = document.getElementById('sentRecStatusText');
+      const sentBtn = document.getElementById('btnRecSentence');
+
+      if (localRecordings.sentence && localRecordings.sentence.audioBase64) {
+        sentCard.classList.add('recorded-done');
+        sentWrap.style.display = 'block';
+        sentPlayer.src = localRecordings.sentence.audioBase64;
+        sentStatus.innerHTML = `<span style="color:#6ee7b7;">✅ वाक्य रिकॉर्ड हो चुका है! ${localRecordings.sentence.transcript ? '("' + localRecordings.sentence.transcript + '")' : ''}</span>`;
+        sentBtn.textContent = '🔄 वाक्य पुनः रिकॉर्ड करें';
+      } else {
+        sentCard.classList.remove('recorded-done');
+        sentWrap.style.display = 'none';
+        sentPlayer.src = '';
+        sentStatus.textContent = 'माइक दबाएं और पूरा वाक्य स्पष्ट पढ़ें...';
+        sentBtn.textContent = '🎙️ वाक्य पढ़कर रिकॉर्ड करें (Record Sentence)';
+      }
+
+      updateSubmitProgressCount();
+    }
+
+    function updateSubmitProgressCount() {
+      if (!currentTeacherProfile || !currentTeacherProfile.assignment) return;
+      const totalSounds = (currentTeacherProfile.assignment.sounds || []).length;
+      const doneSounds = Object.keys(localRecordings.sounds || {}).filter(k => localRecordings.sounds[k] && localRecordings.sounds[k].audioBase64).length;
+      const doneSent = (localRecordings.sentence && localRecordings.sentence.audioBase64) ? 1 : 0;
+      const el = document.getElementById('submitProgressText');
+      if (el) {
+        el.innerHTML = `रिकॉर्डिंग प्रगति: <strong>${doneSounds}/${totalSounds} ध्वनियाँ</strong> एवं <strong>${doneSent}/1 वाक्य</strong> रिकॉर्ड हो चुके हैं।`;
+      }
+    }
+
+    function speakDemoSound(word, sound) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(`${word}. Sound: ${sound}. ${word}.`);
+      u.lang = 'en-GB';
+      u.rate = 0.82;
+      window.speechSynthesis.speak(u);
+    }
+
+    function speakReferenceSentence() {
+      if (!currentTeacherProfile || !currentTeacherProfile.assignment) return;
+      const text = currentTeacherProfile.assignment.sentence.text;
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB';
+      u.rate = 0.85;
+      window.speechSynthesis.speak(u);
+    }
+
+    // =====================================================================
+    // REAL MICROPHONE AUDIO RECORDING (MediaRecorder + SpeechRecognition)
+    // =====================================================================
+    async function toggleSoundRecording(idx) {
+      if (activeMediaRecorder && activeMediaRecorder.state === 'recording') {
+        stopActiveRecording();
+        return;
+      }
+      const s = currentTeacherProfile.assignment.sounds[idx];
+      if (!s) return;
+
+      const btn = document.getElementById(`btnRecSound_${idx}`);
+      const statusEl = document.getElementById(`soundRecStatus_${idx}`);
+
+      await startAudioCapture({
+        type: 'sound',
+        index: idx,
+        ipa: s.ipa,
+        word: s.word,
+        btnEl: btn,
+        statusEl: statusEl,
+        maxDurationMs: 4500
+      });
+    }
+
+    async function toggleSentenceRecording() {
+      if (activeMediaRecorder && activeMediaRecorder.state === 'recording') {
+        stopActiveRecording();
+        return;
+      }
+      const sent = currentTeacherProfile.assignment.sentence;
+      const btn = document.getElementById('btnRecSentence');
+      const statusEl = document.getElementById('sentRecStatusText');
+
+      await startAudioCapture({
+        type: 'sentence',
+        text: sent.text,
+        btnEl: btn,
+        statusEl: statusEl,
+        maxDurationMs: 9000
+      });
+    }
+
+    async function startAudioCapture(opts) {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        activeRecChunks = [];
+        activeRecTarget = opts;
+
+        let capturedTranscript = '';
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SpeechRec) {
+          try {
+            activeRecognition = new SpeechRec();
+            activeRecognition.lang = 'en-IN';
+            activeRecognition.continuous = true;
+            activeRecognition.interimResults = true;
+            activeRecognition.onresult = (e) => {
+              let t = '';
+              for (let i = 0; i < e.results.length; i++) {
+                t += e.results[i][0].transcript + ' ';
+              }
+              capturedTranscript = t.trim();
+              if (opts.statusEl) {
+                opts.statusEl.innerHTML = `<span style="color:#38bdf8;">🎙️ सुना जा रहा है: "${capturedTranscript}"</span>`;
+              }
+            };
+            activeRecognition.start();
+          } catch (e) {}
+        }
+
+        activeMediaRecorder = new MediaRecorder(stream);
+        activeMediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) activeRecChunks.push(e.data);
+        };
+
+        activeMediaRecorder.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
+          if (activeRecognition) {
+            try { activeRecognition.stop(); } catch (e) {}
+            activeRecognition = null;
+          }
+
+          const blob = new Blob(activeRecChunks, { type: activeMediaRecorder.mimeType || 'audio/webm' });
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            const base64Audio = reader.result;
+            if (opts.type === 'sound') {
+              localRecordings.sounds[opts.ipa] = {
+                ipa: opts.ipa,
+                word: opts.word,
+                audioBase64: base64Audio,
+                transcript: capturedTranscript || opts.word,
+                recordedAt: new Date().toISOString()
+              };
+            } else {
+              localRecordings.sentence = {
+                text: opts.text,
+                audioBase64: base64Audio,
+                transcript: capturedTranscript || opts.text,
+                recordedAt: new Date().toISOString()
+              };
+            }
+            renderTeacherRecordingView();
+            showToast('✅ आपकी आवाज़ स्पष्ट रूप से रिकॉर्ड हो गई!');
+          };
+          reader.readAsDataURL(blob);
+        };
+
+        activeMediaRecorder.start();
+        if (opts.btnEl) {
+          opts.btnEl.classList.add('recording-active');
+          opts.btnEl.textContent = '⏹️ रिकॉर्डिंग रोकें (Stop)';
+        }
+        if (opts.statusEl) {
+          opts.statusEl.innerHTML = `<span style="color:#f43f5e;">🔴 रिकॉर्डिंग चालू है... कृपया अब स्पष्ट बोलें!</span>`;
+        }
+
+        setTimeout(() => {
+          if (activeMediaRecorder && activeMediaRecorder.state === 'recording') {
+            stopActiveRecording();
+          }
+        }, opts.maxDurationMs || 5000);
+
+      } catch (err) {
+        // Fallback for Mobile Browsers over HTTP Wi-Fi (opens native mobile voice recorder)
+        const nativeInput = document.getElementById('mobileNativeAudioInput');
+        if (nativeInput) {
+          nativeInput.onchange = (ev) => {
+            const file = ev.target.files && ev.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onloadend = () => {
+              const base64Audio = reader.result;
+              if (opts.type === 'sound') {
+                localRecordings.sounds[opts.ipa] = {
+                  ipa: opts.ipa,
+                  word: opts.word,
+                  audioBase64: base64Audio,
+                  transcript: opts.word,
+                  recordedAt: new Date().toISOString()
+                };
+              } else {
+                localRecordings.sentence = {
+                  text: opts.text,
+                  audioBase64: base64Audio,
+                  transcript: opts.text,
+                  recordedAt: new Date().toISOString()
+                };
+              }
+              renderTeacherRecordingView();
+              showToast('✅ मोबाइल से आपकी आवाज़ सफलतापूर्वक जुड़ गई!');
+            };
+            reader.readAsDataURL(file);
+          };
+          nativeInput.click();
+          return;
+        }
+        alert('माइक्रोफ़ोन की अनुमति आवश्यक है। कृपया ब्राउज़र में Allow Microphone पर क्लिक करें।\nत्रुटि: ' + err.message);
+      }
+    }
+
+    function shareRegistrationFormOnWhatsApp() {
+      const gForm = googleConfig.googleFormUrl ? `\n☁️ *Google Form लिंक (4G/5G कहीं से भी भरें):* ${googleConfig.googleFormUrl}\n` : '';
+      const localLink = `${serverBaseUrl}/diet-registration.html`;
+      const voiceLink = `${serverBaseUrl}/teacher-voice-test.html`;
+      const msg = encodeURIComponent(
+        `🏛️ *SCERT UP लखनऊ एवं ELTI प्रयागराज - डायट प्रवक्ता पंजीकरण एवं ध्वनि परीक्षण 2026*\n\n` +
+        `सभी प्रवक्ता साथी कृपया नीचे दिए गए लिंक पर क्लिक करके अपने मोबाइल से अपना पंजीकरण फॉर्म भरें। फॉर्म भरते ही आपके मोबाइल नंबर पर आपकी 5 अलग अंग्रेजी ध्वनियाँ एवं पठन वाक्य का रिकॉर्डिंग लिंक खुल जाएगा:\n` +
+        gForm +
+        `👉 *पंजीकरण फॉर्म लिंक:* ${localLink}\n` +
+        `🎙️ *सीधा साउंड रिकॉर्डिंग पोर्टल लिंक:* ${voiceLink}`
+      );
+      window.open(`https://wa.me/?text=${msg}`, '_blank');
+    }
+
+    function shareVoicePortalOnWhatsApp() {
+      const gForm = googleConfig.googleFormUrl ? `\n📋 *Google Form पंजीकरण लिंक:* ${googleConfig.googleFormUrl}` : '';
+      const link = `${serverBaseUrl}/teacher-voice-test.html`;
+      const msg = encodeURIComponent(
+        `🏛️ *SCERT UP लखनऊ एवं ELTI प्रयागराज - शिक्षक ध्वनि एवं वाक्य रिकॉर्डिंग पोर्टल*\n\n` +
+        `नीचे दिए गए लिंक पर क्लिक करके अपना 10-अंकीय मोबाइल नंबर दर्ज करें और अपने लिए आवंटित 5 अलग अंग्रेजी ध्वनियाँ एवं 1 वाक्य बोलकर रिकॉर्ड करें:\n\n` +
+        `👉 *रिकॉर्डिंग लिंक:* ${link}` + gForm
+      );
+      window.open(`https://wa.me/?text=${msg}`, '_blank');
+    }
+
+    function stopActiveRecording() {
+      if (activeMediaRecorder && activeMediaRecorder.state === 'recording') {
+        activeMediaRecorder.stop();
+      }
+    }
+
+    async function submitAllVoiceRecordings() {
+      if (!currentTeacherProfile) return;
+      const doneSounds = Object.keys(localRecordings.sounds || {}).length;
+      if (doneSounds === 0 && !localRecordings.sentence) {
+        alert('कृपया सबमिट करने से पहले कम से कम एक ध्वनि या वाक्य रिकॉर्ड करें।');
+        return;
+      }
+
+      const btn = document.getElementById('btnSubmitAllVoice');
+      btn.disabled = true;
+      btn.textContent = '⏳ सर्वर व Google Sheet पर आवाज़ सेव हो रही है...';
+
+      try {
+        const res = await fetch('/api/voice-test/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            mobile: currentTeacherProfile.mobile,
+            regId: currentTeacherProfile.regId,
+            name: currentTeacherProfile.name,
+            district: currentTeacherProfile.district,
+            sounds: localRecordings.sounds,
+            sentence: localRecordings.sentence
+          })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          currentTeacherProfile = data.profile;
+          // Also sync summary to Google Apps Script Web App if configured
+          if (googleConfig && googleConfig.googleWebAppUrl) {
+            try {
+              const assign = currentTeacherProfile.assignment || {};
+              fetch(googleConfig.googleWebAppUrl, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  type: 'voice_recording_submission',
+                  regId: currentTeacherProfile.regId,
+                  name: currentTeacherProfile.name,
+                  mobile: currentTeacherProfile.mobile,
+                  district: currentTeacherProfile.district,
+                  soundsSummary: (assign.sounds || []).map(s => `${s.ipa}(${s.word})`).join(', '),
+                  sentenceText: assign.sentence ? assign.sentence.text : '',
+                  status: 'submitted'
+                })
+              }).catch(() => {});
+            } catch (ge) {}
+          }
+          renderTeacherRecordingView();
+          showToast('🎉 बधाई हो! आपकी सभी ध्वनि व वाक्य रिकॉर्डिंग प्रशिक्षक के पास सफलतापूर्वक सबमिट हो गईं!');
+        } else {
+          alert('त्रुटि: ' + (data.error || 'सबमिट नहीं हो सका'));
+        }
+      } catch (err) {
+        alert('सर्वर से संपर्क नहीं हो सका: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🚀 सभी रिकॉर्डिंग सबमिट करें (Submit to Trainer)';
+      }
+    }
+
+    // =====================================================================
+    // VIEW 2: TRAINER / ADMIN DASHBOARD FUNCTIONS
+    // =====================================================================
+    async function loadAdminProfilesList(silent = false) {
+      try {
+        const res = await fetch('/api/voice-test/list');
+        if (res.ok) {
+          const data = await res.json();
+          if (data.baseUrl) serverBaseUrl = data.baseUrl;
+          allTeacherProfiles = data.profiles || [];
+          if (!silent) renderAdminTeachersList();
+        }
+      } catch (e) {
+        console.warn('Error loading admin list:', e);
+      }
+    }
+
+    function renderAdminTeachersList() {
+      const container = document.getElementById('adminTeachersContainer');
+      const q = (document.getElementById('adminSearchInput').value || '').toLowerCase().trim();
+
+      const total = allTeacherProfiles.length;
+      const submitted = allTeacherProfiles.filter(p => p.status === 'submitted' || p.status === 'reviewed').length;
+      const reviewed = allTeacherProfiles.filter(p => p.status === 'reviewed').length;
+
+      document.getElementById('statTotalTeachers').textContent = total;
+      document.getElementById('statSubmittedCount').textContent = submitted;
+      document.getElementById('statReviewedCount').textContent = reviewed;
+      document.getElementById('statServerIp').textContent = serverBaseUrl;
+
+      const filtered = allTeacherProfiles.filter(p =>
+        !q ||
+        (p.name && p.name.toLowerCase().includes(q)) ||
+        (p.mobile && p.mobile.includes(q)) ||
+        (p.district && p.district.toLowerCase().includes(q)) ||
+        (p.regId && p.regId.toLowerCase().includes(q))
+      );
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div style="text-align:center; padding:40px; color:#94a3b8;">कोई शिक्षक रिकॉर्ड नहीं मिला।</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((p, idx) => {
+        const assign = p.assignment || { sounds: [], sentence: { text: '-' } };
+        const personalLink = `${serverBaseUrl}/teacher-voice-test.html?mobile=${encodeURIComponent(p.mobile)}&id=${encodeURIComponent(p.regId)}`;
+        const gFormLine = (googleConfig && googleConfig.googleFormUrl) ? `\n☁️ *Google Form लिंक:* ${googleConfig.googleFormUrl}\n` : '';
+        const soundListStr = (assign.sounds || []).map(s => `${s.ipa} (${s.word})`).join(', ');
+        const waMsg = encodeURIComponent(
+          `🏛️ *SCERT UP लखनऊ एवं ELTI प्रयागराज*\n` +
+          `नमस्कार *${p.name}* जी (${p.district}),\n\n` +
+          `आपकी पंजीकरण प्रोफाइल (*${p.regId}*) के आधार पर आपके लिए *अलग अंग्रेजी ध्वनियाँ (Unique IPA Sounds)* और *पढ़ने के लिए 1 वाक्य* आवंटित किया गया है:\n\n` +
+          `🎯 *आपकी 5 ध्वनियाँ:* ${soundListStr}\n` +
+          `📖 *आपका वाक्य:* "${assign.sentence ? assign.sentence.text : ''}"\n` +
+          gFormLine +
+          `\n👇 कृपया नीचे दिए गए अपने व्यक्तिगत लिंक पर क्लिक करके अपनी आवाज़ रिकॉर्ड करें और सबमिट करें:\n` +
+          `${personalLink}`
+        );
+        const smsMsg = encodeURIComponent(
+          `SCERT UP Phonics Test (${p.name}): आपकी 5 ध्वनियाँ: ${soundListStr}. रिकॉर्डिंग लिंक: ${personalLink}`
+        );
+
+        const soundPillsHtml = (assign.sounds || []).map(s =>
+          `<span class="sound-mini-pill">${s.ipa} <strong>${s.word}</strong> (${s.hindi.split(' ')[0]})</span>`
+        ).join('');
+
+        // Audio recordings if submitted
+        const recSounds = (p.recordings && p.recordings.sounds) || {};
+        const recSent = (p.recordings && p.recordings.sentence) || null;
+        const hasAnyAudio = Object.keys(recSounds).length > 0 || (recSent && recSent.audioBase64);
+
+        let audioPlayersHtml = '';
+        if (hasAnyAudio) {
+          const soundBoxes = (assign.sounds || []).map(s => {
+            const r = recSounds[s.ipa];
+            return `
+              <div class="audio-clip-box">
+                <div style="font-size:0.8rem; font-weight:800; color:#f8fafc;">
+                  🔊 ध्वनि ${s.ipa} (${s.word}) ${r && r.audioBase64 ? '<span style="color:#10b981;">✅</span>' : '<span style="color:#94a3b8;">(रिकॉर्ड नहीं किया)</span>'}
+                </div>
+                ${r && r.transcript ? `<div style="font-size:0.72rem; color:#93c5fd;">बोला गया: "${r.transcript}"</div>` : ''}
+                ${r && r.audioBase64 ? `<audio controls src="${r.audioBase64}"></audio>` : ''}
+              </div>
+            `;
+          }).join('');
+
+          const sentBox = `
+            <div class="audio-clip-box" style="grid-column: 1 / -1; border-color:#10b981;">
+              <div style="font-size:0.84rem; font-weight:900; color:#6ee7b7;">
+                📖 रिकॉर्ड किया गया वाक्य (Sentence Audio): "${assign.sentence ? assign.sentence.text : ''}"
+              </div>
+              ${recSent && recSent.transcript ? `<div style="font-size:0.76rem; color:#fde68a; margin-top:2px;">शिक्षक द्वारा पढ़ा गया: "${recSent.transcript}"</div>` : ''}
+              ${recSent && recSent.audioBase64 ? `<audio controls src="${recSent.audioBase64}" style="width:100%; max-width:540px; margin-top:6px;"></audio>` : '<div style="font-size:0.76rem; color:#94a3b8; margin-top:4px;">वाक्य की ऑडियो अभी रिकॉर्ड नहीं की गई है।</div>'}
+            </div>
+          `;
+
+          audioPlayersHtml = `<div class="audio-review-grid">${soundBoxes}${sentBox}</div>`;
+        } else {
+          audioPlayersHtml = `<div style="margin-top:10px; padding:10px 14px; border-radius:10px; background:rgba(245,158,11,0.1); border:1px dashed rgba(245,158,11,0.4); color:#fde68a; font-size:0.8rem; font-weight:700;">⏳ शिक्षक ने अभी अपनी आवाज़ रिकॉर्ड करके सबमिट नहीं की है। ऊपर दिए गए WhatsApp बटन से उन्हें लिंक भेजें।</div>`;
+        }
+
+        const fb = p.feedback || {};
+
+        return `
+          <div class="teacher-admin-card ${hasAnyAudio ? 'has-submission' : ''}">
+            <div class="t-admin-top">
+              <div>
+                <div class="t-admin-name">${idx + 1}. ${p.name} <span style="font-size:0.8rem; color:#38bdf8;">(${p.regId})</span></div>
+                <div class="t-admin-meta">📱 मोबाइल: <strong>${p.mobile}</strong> • 📍 डायट/जनपद: <strong>${p.district}</strong> • स्थिति: <strong>${p.status.toUpperCase()}</strong></div>
+              </div>
+              <div class="share-btns-row">
+                <a href="https://wa.me/91${p.mobile}?text=${waMsg}" target="_blank" class="btn-wa" title="शिक्षक के WhatsApp नंबर पर उनका अलग साउंड लिंक भेजें">
+                  📲 WhatsApp पर लिंक भेजें
+                </a>
+                <a href="sms:+91${p.mobile}?body=${smsMsg}" class="btn-sms" title="SMS द्वारा लिंक भेजें">
+                  💬 SMS लिंक
+                </a>
+                <button type="button" class="btn-copy" onclick="copyTextToClipboard('${personalLink}')">
+                  🔗 लिंक कॉपी करें
+                </button>
+                <button type="button" class="btn-reshuffle" onclick="reshuffleTeacherSounds('${p.mobile}', '${p.regId}')">
+                  🎲 अलग नया साउंड सेट दें
+                </button>
+                <button type="button" class="btn-copy" onclick="promptCustomSentence('${p.mobile}', '${p.regId}')">
+                  ✏️ नया वाक्य दें
+                </button>
+                <button type="button" class="btn-copy" style="border-color:#ef4444; color:#fca5a5; background:rgba(185,28,28,0.25);" onclick="deleteSingleTeacherFromHub('${p.mobile}', '${p.regId}')">
+                  🗑️ डिलीट करें
+                </button>
+              </div>
+            </div>
+
+            <div class="assigned-summary-row">
+              <div class="assigned-box">
+                <div style="font-size:0.76rem; color:#94a3b8; font-weight:800; margin-bottom:4px;">🎯 इस शिक्षक को आवंटित 5 अलग ध्वनियाँ (Unique Sounds):</div>
+                <div>${soundPillsHtml}</div>
+              </div>
+              <div class="assigned-box">
+                <div style="font-size:0.76rem; color:#94a3b8; font-weight:800; margin-bottom:4px;">📖 पढ़ने के लिए आवंटित अलग वाक्य (Assigned Sentence):</div>
+                <div style="font-size:0.9rem; font-weight:800; color:#f8fafc;">"${assign.sentence ? assign.sentence.text : ''}"</div>
+                <div style="font-size:0.76rem; color:#fde68a; margin-top:2px;">${assign.sentence ? assign.sentence.hindi : ''}</div>
+              </div>
+            </div>
+
+            <!-- RECORDED AUDIO PLAYERS -->
+            ${audioPlayersHtml}
+
+            <!-- TRAINER FEEDBACK & EVALUATION BAR -->
+            <div class="feedback-form-row">
+              <select id="fbStatus_${p.mobile}" class="fb-input" style="max-width:230px; font-weight:800;">
+                <option value="approved" ${fb.overallStatus === 'approved' ? 'selected' : ''}>✅ सही उच्चारण बोल पा रहे हैं (Approved)</option>
+                <option value="needs_practice" ${fb.overallStatus === 'needs_practice' ? 'selected' : ''}>⚠️ उच्चारण में सुधार आवश्यक (Needs Practice)</option>
+              </select>
+              <input type="number" id="fbScore_${p.mobile}" class="fb-input" style="max-width:95px;" min="10" max="100" value="${fb.score || 92}" title="अंक (%)">
+              <input type="text" id="fbComment_${p.mobile}" class="fb-input" placeholder="प्रशिक्षक फीडबैक लिखें (उदा. /ʃ/ और वाक्य पठन बहुत स्पष्ट है)..." value="${fb.trainerComment || ''}">
+              <button type="button" class="lookup-btn" style="height:38px; padding:0 16px; font-size:0.8rem;" onclick="saveTrainerFeedback('${p.mobile}', '${p.regId}', '${p.name}')">
+                💾 फीडबैक सेव करें
+              </button>
+              <button type="button" class="btn-wa" style="height:38px;" onclick="sendFeedbackOnWhatsApp('${p.mobile}', '${p.name}', '${personalLink}')">
+                📲 फीडबैक WhatsApp करें
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function copyTextToClipboard(txt) {
+      navigator.clipboard.writeText(txt).then(() => {
+        showToast('🔗 शिक्षक का व्यक्तिगत वॉइस टेस्ट लिंक कॉपी हो गया! (' + txt + ')');
+      }).catch(() => {
+        prompt('यह लिंक कॉपी करें:', txt);
+      });
+    }
+
+    
+    async function deleteSingleTeacherFromHub(mobile, regId) {
+      if (!confirm('क्या आप इस शिक्षक का रिस्पॉन्स डिलीट करना चाहते हैं? (' + (mobile || regId) + ')')) return;
+      try {
+        const res = await fetch('/api/delete-form-response', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ type: 'registration', mobile, regId })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          showToast('🗑️ शिक्षक का रिस्पॉन्स डिलीट कर दिया गया!');
+          await loadAdminProfilesList();
+        }
+      } catch (e) {
+        alert('त्रुटि: ' + e.message);
+      }
+    }
+
+    async function clearAllTeacherResponsesFromHub() {
+      if (!confirm('क्या आप सभी पुराने/डेमो रिस्पॉन्स डिलीट करना चाहते हैं ताकि नए शिक्षकों से फॉर्म भरवाकर चेक किया जा सके?')) return;
+      try {
+        const res = await fetch('/api/clear-all-form-responses', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ target: 'all' })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          showToast('✅ सभी पुराने रिस्पॉन्स डिलीट कर दिए गए!');
+          await loadAdminProfilesList();
+        }
+      } catch (e) {
+        alert('त्रुटि: ' + e.message);
+      }
+    }
+
+    async function reshuffleTeacherSounds(mobile, regId) {
+      try {
+        const res = await fetch('/api/voice-test/assign', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mobile, regId, reshuffleSounds: true })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          showToast('🎲 शिक्षक के लिए 5 नई अलग ध्वनियाँ व नया वाक्य आवंटित कर दिया गया!');
+          await loadAdminProfilesList();
+        }
+      } catch (e) {
+        alert('त्रुटि: ' + e.message);
+      }
+    }
+
+    async function promptCustomSentence(mobile, regId) {
+      const sent = prompt('इस शिक्षक के पढ़ने के लिए नया अंग्रेजी वाक्य (English Sentence) लिखें:', 'Clear English pronunciation builds confidence in every classroom.');
+      if (!sent || !sent.trim()) return;
+      const hindi = prompt('इस वाक्य का हिंदी अर्थ या उच्चारण निर्देश (वैकल्पिक):', 'स्पष्ट अंग्रेजी उच्चारण प्रत्येक कक्षा में आत्मविश्वास बढ़ाता है।');
+      try {
+        const res = await fetch('/api/voice-test/assign', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            mobile,
+            regId,
+            customSentence: sent.trim(),
+            customHindi: hindi ? hindi.trim() : 'प्रशिक्षक द्वारा आवंटित वाक्य'
+          })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          showToast('✏️ शिक्षक के लिए नया वाक्य सफलतापूर्वक अपडेट हो गया!');
+          await loadAdminProfilesList();
+        }
+      } catch (e) {
+        alert('त्रुटि: ' + e.message);
+      }
+    }
+
+    async function saveTrainerFeedback(mobile, regId, name) {
+      const overallStatus = document.getElementById(`fbStatus_${mobile}`).value;
+      const score = document.getElementById(`fbScore_${mobile}`).value;
+      const trainerComment = document.getElementById(`fbComment_${mobile}`).value.trim() || 'आपका ध्वनि एवं वाक्य उच्चारण स्पष्ट है।';
+
+      try {
+        const res = await fetch('/api/voice-test/feedback', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mobile, regId, overallStatus, score, trainerComment })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          showToast(`✅ ${name} के लिए आपका फीडबैक सर्वर पर सेव हो गया!`);
+          await loadAdminProfilesList();
+        }
+      } catch (e) {
+        alert('त्रुटि: ' + e.message);
+      }
+    }
+
+    function sendFeedbackOnWhatsApp(mobile, name, link) {
+      const overallStatus = document.getElementById(`fbStatus_${mobile}`).value;
+      const score = document.getElementById(`fbScore_${mobile}`).value;
+      const trainerComment = document.getElementById(`fbComment_${mobile}`).value.trim() || 'आपका उच्चारण सराहनीय है।';
+      const statusText = overallStatus === 'approved'
+        ? '✅ *परिणाम: सही उच्चारण सत्यापित (Approved)*'
+        : '⚠️ *परिणाम: उच्चारण में थोड़ा और अभ्यास आवश्यक*';
+
+      const msg = encodeURIComponent(
+        `🏛️ *SCERT UP लखनऊ एवं ELTI प्रयागराज - ध्वनि मूल्यांकन रिपोर्ट*\n\n` +
+        `नमस्कार *${name}* जी,\n` +
+        `आपकी रिकॉर्ड की गई अंग्रेजी ध्वनियों (IPA Sounds) एवं वाक्य पठन को प्रशिक्षक द्वारा सुना गया:\n\n` +
+        `${statusText}\n` +
+        `🌟 *प्राप्तांक:* ${score}%\n` +
+        `💬 *प्रशिक्षक फीडबैक:* "${trainerComment}"\n\n` +
+        `🔗 प्रोफाइल व रिपोर्ट लिंक: ${link}`
+      );
+      window.open(`https://wa.me/91${mobile}?text=${msg}`, '_blank');
+    }
+
+    async function openQuickAddTeacherModal() {
+      const name = prompt('शिक्षक / प्रवक्ता का नाम दर्ज करें:');
+      if (!name || !name.trim()) return;
+      const mobile = prompt('शिक्षक का 10 अंकों का WhatsApp मोबाइल नंबर दर्ज करें:');
+      if (!mobile || mobile.replace(/[^0-9]/g, '').length !== 10) {
+        alert('कृपया सही 10 अंकों का मोबाइल नंबर दर्ज करें।');
+        return;
+      }
+      const district = prompt('जनपद / DIET का नाम दर्ज करें:', 'Lucknow (लखनऊ)');
+      try {
+        const res = await fetch('/api/submit-diet-registration', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: name.trim(),
+            mobile: mobile.replace(/[^0-9]/g, ''),
+            email: 'teacher@scertup.in',
+            district: district || 'Uttar Pradesh',
+            designation: 'प्रवक्ता (DIET Lecturer)'
+          })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          showToast(`✅ ${name} का पंजीकरण व अलग साउंड लिंक तैयार हो गया!`);
+          await loadAdminProfilesList();
+        }
+      } catch (e) {
+        alert('त्रुटि: ' + e.message);
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toastBox');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 4500);
+    }
+  </script>
+</body>
+</html>

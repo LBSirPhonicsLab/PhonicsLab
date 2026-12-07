@@ -1,0 +1,137 @@
+{
+  "title": "राज्य शैक्षिक अनुसंधान एवं प्रशिक्षण परिषद (SCERT UP) लखनऊ",
+  "subtitle": "3-दिवसीय राज्य स्तरीय आंग्ल भाषा (English Phonics) कार्यशाला — डायट प्रवक्ता आधिकारिक पंजीकरण 2026",
+  "venue": "आंग्ल भाषा शिक्षण संस्थान (ELTI), प्रयागराज / SCERT लखनऊ",
+  "adminEmail": "phonics.scert2026@gmail.com",
+  "fields": [
+    {
+      "id": "name",
+      "label": "1. प्रवक्ता का पूरा नाम (Full Name)",
+      "type": "text",
+      "placeholder": "उदा. डॉ. अरुण कुमार त्रिपाठी",
+      "required": true,
+      "hint": "कृपया सेवा पुस्तिका / आधिकारिक अभिलेख के अनुसार लिखें"
+    },
+    {
+      "id": "designation",
+      "label": "2. पदनाम (Post / Designation)",
+      "type": "select",
+      "options": [
+        "वरिष्ठ प्रवक्ता (Senior Lecturer - DIET)",
+        "प्रवक्ता - अंग्रेजी (Lecturer - English)",
+        "प्रवक्ता - भाषा / मानविकी (Lecturer - Language & Humanities)",
+        "डायट मेंटर (DIET Mentor)",
+        "नोडल अधिकारी - भाषा प्रकोष्ठ (Nodal Officer - Language Cell)",
+        "सहायक उप शिक्षा निदेशक / प्राचार्य नामित (Nominated Official)",
+        "अन्य विशेषज्ञ प्रवक्ता (Other Faculty)"
+      ],
+      "required": true,
+      "hint": "वर्तमान आधिकारिक पद का चयन करें"
+    },
+    {
+      "id": "district",
+      "label": "3. पदस्थापित जनपद (UP 75 Districts)",
+      "type": "select",
+      "options": [
+        "Agra (आगरा)", "Aligarh (अलीगढ़)", "Ambedkar Nagar (अम्बेडकर नगर)", "Amethi (अमेठी)", "Amroha (अमरोहा)",
+        "Auraiya (औरैया)", "Ayodhya (अयोध्या)", "Azamgarh (आजमगढ़)", "Baghpat (बागपत)", "Bahraich (बहराइच)",
+        "Ballia (बलिया)", "Balrampur (बलरामपुर)", "Banda (बांदा)", "Barabanki (बाराबंकी)", "Bareilly (बरेली)",
+        "Basti (बस्ती)", "Bhadohi (भदोही)", "Bijnor (बिजनौर)", "Budaun (बदायूँ)", "Bulandshahr (बुलन्दशहर)",
+        "Chandauli (चंदौली)", "Chitrakoot (चित्रकूट)", "Deoria (देवरिया)", "Etah (एटा)", "Etawah (इटावा)",
+        "Farrukhabad (फर्रुखाबाद)", "Fatehpur (फतेहपुर)", "Firozabad (फिरोजाबाद)", "Gautam Buddha Nagar (गौतम बुद्ध नगर)", "Ghaziabad (गाजियाबाद)",
+        "Ghazipur (गाजीपुर)", "Gonda (गोंडा)", "Gorakhpur (गोरखपुर)", "Hamirpur (हमीरपुर)", "Hapur (हापुड़)",
+        "Hardoi (हरदोई)", "Hathras (हाथरस)", "Jalaun (जालौन)", "Jaunpur (जौनपुर)", "Jhansi (झांसी)",
+        "Kannauj (कन्नौज)", "Kanpur Dehat (कानपुर देहात)", "Kanpur Nagar (कानपुर नगर)", "Kasganj (कासगंज)", "Kaushambi (कौशाम्बी)",
+        "Kheri (लखीमपुर खीरी)", "Kushinagar (कुशीनगर)", "Lalitpur (ललितपुर)", "Lucknow (लखनऊ)", "Maharajganj (महाराजगंज)",
+        "Mahoba (महोबा)", "Mainpuri (मैनपुरी)", "Mathura (मथुरा)", "Mau (मऊ)", "Meerut (मेरठ)",
+        "Mirzapur (मिर्जापुर)", "Moradabad (मुरादाबाद)", "Muzaffarnagar (मुजफ्फरनगर)", "Pilibhit (पीलीभीत)", "Pratapgarh (प्रतापगढ़)",
+        "Prayagraj (प्रयागराज)", "Raebareli (रायबरेली)", "Rampur (रामपुर)", "Saharanpur (सहारनपुर)", "Sambhal (सम्भल)",
+        "Sant Kabir Nagar (संत कबीर नगर)", "Shahjahanpur (शाहजहाँपुर)", "Shamli (शामली)", "Shravasti (श्रावस्ती)", "Siddharthnagar (सिद्धार्थनगर)",
+        "Sitapur (सीतापुर)", "Sonbhadra (सोनभद्र)", "Sultanpur (सुलतानपुर)", "Unnao (उन्नाव)", "Varanasi (वाराणसी)"
+      ],
+      "required": true,
+      "hint": "उत्तर प्रदेश के सभी 75 जनपदों की संपूर्ण सूची"
+    },
+    {
+      "id": "dietName",
+      "label": "4. डायट का नाम / संस्थान (Name of DIET Institute)",
+      "type": "text",
+      "placeholder": "उदा. जिला शिक्षा एवं प्रशिक्षण संस्थान (DIET) लखनऊ",
+      "required": true,
+      "hint": "जिस डायट में आप वर्तमान में पदस्थापित हैं उसका नाम लिखें"
+    },
+    {
+      "id": "mobile",
+      "label": "5. व्हाट्सएप मोबाइल नंबर (WhatsApp Mobile Number)",
+      "type": "tel",
+      "placeholder": "10 अंकों का सक्रिय मोबाइल नंबर (उदा. 9876543210)",
+      "required": true,
+      "pattern": "^[0-9]{10}$",
+      "hint": "प्रशिक्षण WhatsApp ग्रुप एवं सभी आधिकारिक सूचनाओं हेतु मुख्य नंबर"
+    },
+    {
+      "id": "email",
+      "label": "6. ईमेल आईडी (Active Email ID)",
+      "type": "email",
+      "placeholder": "उदा. lecturer.diet@gmail.com",
+      "required": true,
+      "hint": "डिजिटल प्रमाण पत्र, अध्ययन सामग्री एवं फीडबैक लिंक हेतु मुख्य ईमेल"
+    },
+    {
+      "id": "subject",
+      "label": "7. विशेषज्ञता विषय / शिक्षण विषय (Subject Specialization)",
+      "type": "select",
+      "options": [
+        "अंग्रेजी (English Language & Literature)",
+        "फोनिक्स एवं भाषा ध्वन्यात्मकता (Phonics & Phonetics)",
+        "भाषा शिक्षण शास्त्र (Language Pedagogy)",
+        "आधारभूत साक्षरता एवं संख्या ज्ञान (FLN - Foundational Learning)",
+        "शैक्षिक प्रशासन एवं प्रबंधन (Educational Administration)",
+        "हिंदी / संस्कृत भाषा (Hindi / Sanskrit)",
+        "विज्ञान एवं गणित शिक्षा (Science & Mathematics)",
+        "सामाजिक विज्ञान / पर्यावरण (Social Studies & EVS)",
+        "अन्य शिक्षण विषय (Other Subject)"
+      ],
+      "required": true,
+      "hint": "अपने मुख्य अध्यापन / प्रशिक्षण विषय का चयन करें"
+    },
+    {
+      "id": "gender",
+      "label": "8. लिंग (Gender)",
+      "type": "radio",
+      "options": [
+        "पुरुष (Male)",
+        "महिला (Female)",
+        "अन्य (Other)"
+      ],
+      "required": true
+    },
+    {
+      "id": "priorTraining",
+      "label": "9. क्या पूर्व में ELTI / SCERT Phonics प्रशिक्षण प्राप्त किया है? (Prior Phonics Training)",
+      "type": "radio",
+      "options": [
+        "हां, पूर्व में प्रशिक्षित हैं (Already Trained)",
+        "नहीं, प्रथम बार प्रतिभाग कर रहे हैं (First Time Participant)"
+      ],
+      "required": true
+    },
+    {
+      "id": "stayRequirement",
+      "label": "10. आवास एवं भोजन व्यवस्था (Accommodation & Food)",
+      "type": "radio",
+      "options": [
+        "SCERT / ELTI परिसर में आवासीय सुविधा एवं भोजन अपेक्षित है (Campus Accommodation Required)",
+        "स्वयं की निजी व्यवस्था है (Own Private Arrangement)"
+      ],
+      "required": true
+    },
+    {
+      "id": "expectations",
+      "label": "11. प्रशिक्षण से मुख्य अपेक्षाएं व सुझाव (Expectations / Suggestions)",
+      "type": "textarea",
+      "placeholder": "कार्यशाला से आप फोनिक्स, ध्वनियों एवं शिक्षण विधियों पर क्या विशेष सीखना चाहते हैं...",
+      "required": false
+    }
+  ]
+}

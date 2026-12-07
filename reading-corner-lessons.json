@@ -1,0 +1,1067 @@
+[
+  {
+    "id": "pre_sound_1",
+    "lessonNo": 0.1,
+    "title": "Pre-Lesson 1: Short Vowels (7 Sounds & Symbols)",
+    "level": "Pre-Lesson (Sounds)",
+    "focusSounds": "/æ/, /e/, /ɪ/, /ɒ/, /ʌ/, /ʊ/, /ə/",
+    "text": "Welcome to Short Vowels. Repeat each symbol and word clearly.\n\n1. Symbol /æ/ as in cat, hat, apple, and bag.\n2. Symbol /e/ as in bed, pen, ten, and red.\n3. Symbol /ɪ/ as in sit, fish, milk, and big.\n4. Symbol /ɒ/ as in hot, box, dog, and stop.\n5. Symbol /ʌ/ as in cup, bus, sun, and run.\n6. Symbol /ʊ/ as in book, look, foot, and good.\n7. Symbol /ə/ (Schwa) as in teacher, about, and doctor.",
+    "hindiMeaning": "यह 7 छोटे स्वर (Short Vowels) हैं: /æ/ (ऐ - cat), /e/ (ए - bed), /ɪ/ (इ - sit), /ɒ/ (ऑ - hot), /ʌ/ (अ - cup), /ʊ/ (उ - book), और /ə/ (हल्का अ/श्वा - teacher)।",
+    "createdAt": "2026-12-01T03:09:17.683Z",
+    "image": "/assets/phonetics_art.jpg"
+  },
+  {
+    "id": "pre_sound_2",
+    "lessonNo": 0.2,
+    "title": "Pre-Lesson 2: Long Vowels (5 Sounds & Symbols)",
+    "level": "Pre-Lesson (Sounds)",
+    "focusSounds": "/iː/, /ɑː/, /ɔː/, /uː/, /ɜː/",
+    "text": "Welcome to Long Vowels. The colon mark (ː) means a longer sound.\n\n1. Symbol /iː/ as in sheep, see, tree, and green.\n2. Symbol /ɑː/ as in father, car, star, and heart.\n3. Symbol /ɔː/ as in door, four, saw, and call.\n4. Symbol /uː/ as in moon, blue, food, and cool.\n5. Symbol /ɜː/ as in bird, girl, work, and learn.",
+    "hindiMeaning": "यह 5 लंबे स्वर (Long Vowels) हैं, जिनमें (ː) चिह्न लंबी ध्वनि दर्शाता है: /iː/ (ई: - sheep), /ɑː/ (आ: - father), /ɔː/ (ऑ: - door), /uː/ (ऊ: - moon), और /ɜː/ (अ: - bird)।",
+    "createdAt": "2026-12-01T03:09:17.684Z",
+    "image": "/assets/vocal_tract_3d.png"
+  },
+  {
+    "id": "pre_sound_3",
+    "lessonNo": 0.3,
+    "title": "Pre-Lesson 3: Diphthongs (8 Gliding Sounds & Symbols)",
+    "level": "Pre-Lesson (Sounds)",
+    "focusSounds": "/eɪ/, /aɪ/, /ɔɪ/, /aʊ/, /əʊ/, /ɪə/, /eə/, /ʊə/",
+    "text": "Welcome to the 8 Diphthongs. A diphthong glides smoothly from one vowel to another.\n\n1. Symbol /eɪ/ as in face, play, day, and rain.\n2. Symbol /aɪ/ as in price, time, sky, and night.\n3. Symbol /ɔɪ/ as in boy, coin, toy, and voice.\n4. Symbol /aʊ/ as in mouth, house, now, and town.\n5. Symbol /əʊ/ as in goat, home, boat, and gold.\n6. Symbol /ɪə/ as in near, ear, clear, and here.\n7. Symbol /eə/ as in square, hair, care, and chair.\n8. Symbol /ʊə/ as in cure, pure, tour, and poor.",
+    "hindiMeaning": "यह 8 संयुक्त स्वर (Diphthongs) हैं जिनमें ध्वनि एक स्वर से दूसरे स्वर की ओर फिसलती है: /eɪ/ (एइ), /aɪ/ (आइ), /ɔɪ/ (ऑइ), /aʊ/ (आउ), /əʊ/ (ओ), /ɪə/ (इअ), /eə/ (एअ), और /ʊə/ (उअ)।",
+    "createdAt": "2026-12-01T03:09:17.684Z",
+    "image": "/assets/cartoon_magice.jpg"
+  },
+  {
+    "id": "pre_sound_4",
+    "lessonNo": 0.4,
+    "title": "Pre-Lesson 4: Plosives, Affricates & Nasals (11 Consonants)",
+    "level": "Pre-Lesson (Sounds)",
+    "focusSounds": "/p/, /b/, /t/, /d/, /k/, /g/, /tʃ/, /dʒ/, /m/, /n/, /ŋ/",
+    "text": "Practice Plosives, Affricates, and Nasal consonant sounds.\n\n1. /p/ as in pen, paper. /b/ as in ball, book.\n2. /t/ as in tea, time. /d/ as in dog, door.\n3. /k/ as in cat, king. /g/ as in girl, game.\n4. /tʃ/ as in chair, cheese. /dʒ/ as in judge, joy.\n5. /m/ as in man, moon. /n/ as in night, sun. /ŋ/ as in sing, king.",
+    "hindiMeaning": "यहाँ 6 Plosives (/p, b, t, d, k, g/), 2 Affricates (/tʃ/ च, /dʒ/ ज), और 3 नासिका ध्वनियाँ (/m, n, ŋ/) दी गई हैं। प्रत्येक शब्द पर क्लिक करके अंतर सुनें।",
+    "createdAt": "2026-12-01T03:09:17.684Z",
+    "image": "/assets/phonetics_studio_anatomy.png"
+  },
+  {
+    "id": "pre_sound_5",
+    "lessonNo": 0.5,
+    "title": "Pre-Lesson 5: Fricatives, Lateral & Approximants (13 Consonants)",
+    "level": "Pre-Lesson (Sounds)",
+    "focusSounds": "/f/, /v/, /θ/, /ð/, /s/, /z/, /ʃ/, /ʒ/, /h/, /l/, /r/, /w/, /j/",
+    "text": "Practice Fricatives, Lateral, and Approximant consonant sounds.\n\n1. /f/ as in fish, five. /v/ as in van, very.\n2. /θ/ as in think, three. /ð/ as in this, mother.\n3. /s/ as in sun, star. /z/ as in zebra, zoo.\n4. /ʃ/ as in shoe, ship. /ʒ/ as in vision, measure.\n5. /h/ as in hat, home. /l/ as in light, ball.\n6. /r/ as in red, run. /w/ as in water, win. /j/ as in yes, yellow.",
+    "hindiMeaning": "यहाँ 9 Fricatives (/f, v, θ, ð, s, z, ʃ, ʒ, h/), 1 Lateral (/l/), और 3 Approximants (/r, w, j/) दिए गए हैं। /v/ व /w/ तथा /θ/ व /ð/ के उच्चारण पर विशेष ध्यान दें।",
+    "createdAt": "2026-12-01T03:09:17.684Z",
+    "image": "/assets/cartoon_digraph.jpg"
+  },
+  {
+    "id": "kids_story_1",
+    "lessonNo": 1,
+    "title": "🐶 Story 1: Pip the Happy Pup",
+    "level": "Kids Story",
+    "focusSounds": "/p/, /ɪ/, /ʌ/, /æ/",
+    "text": "Pip is a little brown pup. Pip can run and jump in the sun. He has a red ball and a blue cup. Pip sits on a soft mat and wags his tail. Good job, Pip!",
+    "hindiMeaning": "पिप एक छोटा भूरा पिल्ला है। पिप धूप में दौड़ सकता है और कूद सकता है। उसके पास एक लाल गेंद और एक नीला कप है। पिप एक मुलायम चटाई पर बैठता है और अपनी पूंछ हिलाता है। शाबाश, पिप!",
+    "createdAt": "2026-11-27T15:43:40.626Z"
+  },
+  {
+    "id": "kids_story_2",
+    "lessonNo": 2,
+    "title": "🐔 Story 2: The Red Hen & Ten Eggs",
+    "level": "Kids Story",
+    "focusSounds": "/e/, /n/, /t/, /g/",
+    "text": "Ben has a little red hen. The red hen sits in a warm nest. Look! There are ten white eggs in the nest. Ben feeds the hen corn and fresh water every morning.",
+    "hindiMeaning": "बेन के पास एक छोटी लाल मुर्गी है। लाल मुर्गी एक गर्म घोंसले में बैठती है। देखो! घोंसले में दस सफेद अंडे हैं। बेन हर सुबह मुर्गी को दाना और ताज़ा पानी देता है।",
+    "createdAt": "2026-11-27T15:43:40.627Z"
+  },
+  {
+    "id": "kids_story_3",
+    "lessonNo": 3,
+    "title": "🚌 Story 3: Sam and the Big Yellow Bus",
+    "level": "Kids Story",
+    "focusSounds": "/s/, /b/, /ʌ/, /ɪ/",
+    "text": "Sam wakes up early for school. He packs his bag, pen, and lunch box. Beep, beep! Here comes the big yellow bus. Sam waves to Mom and hops onto the bus with a smile.",
+    "hindiMeaning": "सैम स्कूल के लिए जल्दी उठता है। वह अपना बैग, पेन और लंच बॉक्स पैक करता है। बीप, बीप! बड़ी पीली बस आ गई। सैम माँ को हाथ हिलाता है और मुस्कुराते हुए बस में चढ़ जाता है।",
+    "createdAt": "2026-11-27T15:43:40.627Z"
+  },
+  {
+    "id": "kids_story_4",
+    "lessonNo": 4,
+    "title": "🌟 Story 4: Twinkle Star & Bright Sun",
+    "level": "Kids Story",
+    "focusSounds": "/st/, /aɪ/, /ʃ/, /l/",
+    "text": "In the morning, the bright yellow sun shines in the sky. Birds sing sweet songs on green trees. At night, the silver moon and tiny stars twinkle above us. Good night, little star!",
+    "hindiMeaning": "सुबह के समय, चमकदार पीला सूरज आसमान में चमकता है। पक्षी हरे पेड़ों पर मीठे गीत गाते हैं। रात में, चांदी जैसा चांद और नन्हे तारे हमारे ऊपर टिमटिमाते हैं। शुभ रात्रि, नन्हे तारे!",
+    "createdAt": "2026-11-27T15:43:40.627Z"
+  },
+  {
+    "id": "lesson_1",
+    "lessonNo": 1,
+    "title": "Lesson 1: Good Morning & Classroom Greetings",
+    "level": "Beginner",
+    "focusSounds": "/æ/, /iː/, /θ/, /w/",
+    "text": "Good morning, teachers and students. Welcome to our English Reading Corner. Please open your book and read each word clearly. When we practice every day, our pronunciation becomes smooth and confident.",
+    "hindiMeaning": "सुप्रभात, शिक्षकों और विद्यार्थियों। हमारे इंग्लिश रीडिंग कॉर्नर में आपका स्वागत है। कृपया अपनी पुस्तक खोलें और प्रत्येक शब्द को स्पष्ट रूप से पढ़ें। जब हम प्रतिदिन अभ्यास करते हैं, तो हमारा उच्चारण सहज और आत्मविश्वासपूर्ण हो जाता है।",
+    "createdAt": "2026-11-27T00:00:00.000Z"
+  },
+  {
+    "id": "lesson_2",
+    "lessonNo": 2,
+    "title": "Lesson 2: Short Vowel Story — The Cat on the Mat",
+    "level": "Phonics Basic",
+    "focusSounds": "/æ/, /e/, /ɪ/, /ɒ/, /ʌ/",
+    "text": "A fat cat sat on a red mat. A big dog ran past the hut. The sun was hot, so the cat took a nap in the shade. Ten red pens lay on the desk near the bag.",
+    "hindiMeaning": "एक मोटी बिल्ली लाल चटाई पर बैठी थी। एक बड़ा कुत्ता झोपड़ी के पास से दौड़ा। सूरज तेज़ था, इसलिए बिल्ली ने छाया में झपकी ली। बैग के पास मेज़ पर दस लाल कलम रखे थे।",
+    "createdAt": "2026-11-27T00:00:00.000Z"
+  },
+  {
+    "id": "lesson_3",
+    "lessonNo": 3,
+    "title": "Lesson 3: Teaching with Care and Joy",
+    "level": "Intermediate",
+    "focusSounds": "/tʃ/, /ʃ/, /ð/, /ŋ/",
+    "text": "A good teacher brings light into every classroom. Children learn best when they feel happy, safe, and heard. Let us speak English with warmth, clear rhythm, and natural intonation every single day.",
+    "hindiMeaning": "एक अच्छा शिक्षक हर कक्षा में प्रकाश लाता है। बच्चे तब सबसे अच्छा सीखते हैं जब वे खुश, सुरक्षित और सुने जाने का अनुभव करते हैं। आइए हम हर दिन आत्मीयता, स्पष्ट लय और स्वाभाविक स्वर-लहर के साथ अंग्रेज़ी बोलें।",
+    "createdAt": "2026-11-27T00:00:00.000Z"
+  },
+  {
+    "id": "elti_mod1_1",
+    "lessonNo": 4,
+    "title": "Topic 1: A WORD ABOUT THE HANDBOOK",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 1 (Voice Reading)",
+    "text": "The English Language Teaching Institute (ELTI), Uttar Pradesh, Allahabad, has consistently worked towards improving the standard of English Language Teaching (ELT) at the school and college levels across the state. Since its establishment, the institute has focused primarily on providing in-service teacher training and developing effective teaching-learning materials.\n\nThis handbook aims to familiarise them with various methods and approaches of English Language Teaching in accordance with contemporary academic requirements. It also updates their knowledge and understanding of teaching English as a second language.\n\nExperience gained through various training programmes has highlighted the need to create greater awareness of different aspects of English language teaching and learning. Keeping this objective in mind, the handbook has been designed to improve the quality of English Language Teaching together across the state and to strengthen teachers' classroom performance. It addresses essential aspects of language teaching and provides practical guidance to teachers in dealing with various classroom challenges.\n\nFurthermore, this handbook is intended to serve as comprehensive study material for teachers. It fulfils their academic and professional requirements by bringing important concepts, methods, approaches, and guidelines related to English Language Teaching together in one place.\n\nIt is hoped that the trainees, as well as all those interested in the field of English Language Teaching, will find this handbook informative, useful, and beneficial for their professional development.\n\nNovember, 2026\n\n✦ Index ✦\n\n★ LANGUAGE LEARNING Vs. LANGUAGE ACQUISITION 2-3\n\n★ INTERFERENCE 15-17: ★ Speech sounds in English 18-26 ★ About This Module 27\n\n★ PART 5 TEACHER PRACTICUM AND RESOURCE DEVELOPMENT 38: ★ Effective Listening Skills 39-40 ★ Effective Speaking Skills 41-43 ✦ ✦ ✦ ✦ ✦ ✦ ✦",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"A WORD ABOUT THE HANDBOOK\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.067Z"
+  },
+  {
+    "id": "elti_mod1_2",
+    "lessonNo": 5,
+    "title": "Topic 2: LANGUAGE LEARNING Vs. LANGUAGE ACQUISITION",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 2 (Voice Reading)",
+    "text": "As we all know language is a means of communication. Every country in this civilized world has a language of its own. It is through language that we express our thoughts, ideas and wants. In simple words we can say that language is a set of sounds (phonetics) put together to form words (morphology) these words are put in order (structure) syntax to give a meaning (semantics). How can this be acquired?\n\nIt is simple, language can be acquired through-\n\nexposure\n\nmotivation\n\nrepetition\n\nNo language is acquired without exposure. A child when born does not know any language. In fact he is new to the world. We begin to talk to the baby as if he is aware of what he is being talked about. The sound he hears most is what he talked about. Say /p/ /m/, /b/, /d/. How could he do so? It is the listening process which goes on within him/ her. So we say it is exposure which makes him speak. He begins speaking words, though of his own dictionary/vocabulary. We have to decypher what he is saying.\n\nHere the child was motivated to speak. He coins words of his own. This motivation to speak gradually when repeated again and again gives him correct words to speak, Which he may learn at home or when he steps out among other children. A child learns his mother tongue this way. He is in constant touch of the language spoken at home. He develops the language gradually.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"LANGUAGE LEARNING Vs. LANGUAGE ACQUISITION\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.067Z"
+  },
+  {
+    "id": "elti_mod1_3",
+    "lessonNo": 6,
+    "title": "Topic 3: Learning of Mother Tongue-",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 3 (Voice Reading)",
+    "text": "Mother tongue is a natural expression of what the child thinks and expresses himself with. As time passes he/she gets exposed to the language spoken by his parents, members of his family or neighbour. He listens to it in his society, Television etc. We can say the child learns the language spoken in his environment. A small child looks at the world around him, knows the objects by their name. He begins thinking and talking about them. He in a way begins to store language. This language that a child grows up with is known as his mother tongue. As the child grows the language becomes internal. This increases his thoughts. With these thoughts they develop imagination. They imagine various things. These thoughts and imaginations are there, but they cannot speak it aloud. The rising and whirling of imagination and ideas is an essential part in the development of the mind. Language is constantly generated in the minds of human beings in the form of thought. This language though has a vocabulary and grammar identical to spoken language, but its content is very different.\n\nOur thoughts are governed by feelings and perceptions arising within us. We are aware that we have little control over our feelings and perception. In order to strengthen expression in the mother tongue among children, it is essential to pay attention to what happens in the mind of children before they say or write anything.\n\nLanguage acquisition is thus a chain of stimulus-response. It is need based. To learn the mother tongue is a social need. The survival of a child depends on the acquisition of his mother tongue. Every child is born with a built in-language learning mechanism which enables him to pick up the language spoken around him. As soon as the child is exposed to the language, he starts deducing the rules of the language.\n\nIn the learning of the mother tongue, the learning process of the child is full of variety and interest but never wearisome. We can say mother tongue is acquired in the most natural environment. Because the exposure given to him is through feelings sentiments and ideas. Language acquisition here is a constant revision (repetition) of the same sounds words, sentences of the same objects, ideas and statements. In a way unconsciously but in a natural way he learns his mother tongue.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Learning of Mother Tongue-\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.067Z"
+  },
+  {
+    "id": "elti_mod1_4",
+    "lessonNo": 7,
+    "title": "Topic 4: Learning of a second language-",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 4 (Voice Reading)",
+    "text": "While learning a second language we not only acquire fresh speech habits, but learn how to hold at bay the habits formed in connection with the speaking of the mother tongue. Language cannot be separated from sound. No two languages have similar sound system. So while learning a second language we find it difficult. As earlier mentioned we need three things to learn a language. All the three factors are almost missing in the learning of the second language.\n\nThe exposure in this case is limited as compared to the vast exposure of ones mother tongue. Very limited time is given to the learner for the target language. This effects his/her learning. At times we find that the child gets his learning hindered by his mother tongue. The child coins his/her own rules of grammar and thus keeps on making mistakes. The learner does not get any help apart from his class room as the environment in which he is has rather say no knowledge of English or not even encouraged to learn. L2\n\nThe learning of L2 is not a compulsion, nor does need arise for him in his society, so the child does not feel motivated to learn L2 as he is in learning his mother tongue. Proper motivation lacks its stand in learning L2.\n\nRepetition is limited while learning L2, as the language is hardly exposed to him outside his class, so the child makes little progress and the path of learning a second language becomes difficult and complex.\n\nIn order to encourage the child to learn and acquire L2 and transfer the habits of L1 to L2 the learner should to expose to the language with sufficient listening and speaking. Various teaching aids should be used to motivate them Spaced, controlled and meaningful repetition with sufficient exercises should be given to establish language.\n\nQuestions-\n\nWhat are the factors that help in learning a language?\n\nWhat is the difference in learning a mother tongue and a second language?\n\nHow would you plan to teach your class English effectively and successfully?\n\nWhat according to you should a teacher of English do to help the children acquire the language?",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Learning of a second language-\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.067Z"
+  },
+  {
+    "id": "elti_mod1_5",
+    "lessonNo": 8,
+    "title": "Topic 5: Introduction",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 5 (Voice Reading)",
+    "text": "English as you know is spoken as a first or second language by a very large number of people throughout the world. In some countries like the United Kingdom, the United States of America, Canada and Australia, English is a native or first language. In other countries such as India, Pakistan, Bangladesh, Sri Lanka, Nigeria and Tanzania, English is spoken as a non-native or second language. In these countries as Russia, Japan, Germany France and Italy, English is used as a foreign language. (I am making a distinction between a second language and a foreign language. A Second language is one which is used for various purposes within the country while a foreign language is used for international purposes).",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Introduction\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.067Z"
+  },
+  {
+    "id": "elti_mod1_6",
+    "lessonNo": 9,
+    "title": "Topic 6: Language Skills",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 6 (Voice Reading)",
+    "text": "Whatever be the status of English – First, second or foreign – knowledge of the four skills i.e. LISTENING, SPEAKING, READING and WRITING is essential for communication. In a native or first language situation children learn from a very early age to respond to sounds and tunes which their elders habitually use in talking to them. In due course they themselves begin to imitate recurrent sound patterns with which they have become familiar. In other words the children begin to make use of speech. This natural acquisition of language is lacking in a non-native situation.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Language Skills\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.067Z"
+  },
+  {
+    "id": "elti_mod1_7",
+    "lessonNo": 10,
+    "title": "Topic 7: Spoken Language",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 7 (Voice Reading)",
+    "text": "In a first language learning situation the child is constantly exposed to the language, i.e. the spoken form of language. This leads to a rapid acquisition of the framework of the spoken language. But the learning of a second language (often in a classroom situation) entails a great deal of conscious analytical effort. Hence we have to teach pronunciation consciously. This conscious teaching of pronunciation becomes all the more necessary as a second language is generally learnt later in life and the adult learner lacks the child's ready and fascile imitation. Also, as the second language is learnt after the child has mastered the first language, the first language influences his/her learning of the second language. Of the four skills of language mentioned earlier we are going to concentrate on two skills i.e. listening and speaking, as they are interdependent. That is to say your ability to speak well depends on your ability to listen well.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Spoken Language\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.067Z"
+  },
+  {
+    "id": "elti_mod1_8",
+    "lessonNo": 11,
+    "title": "Topic 8: Language Variety",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 8 (Voice Reading)",
+    "text": "There is usually a standard form of written English all over the world. But even in countries where English is spoken as a native language there are variations in speech. For example in the UK there are variations between the speech of England, Scotland, Wales and Ireland and again within each of these areas there will be a wide spoken as a second language it has developed a variety of accents. For example the speech of a Bengali speaker of English will differ markedly from that of a Punjabi or Tamil or Gujarati speaker.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Language Variety\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.067Z"
+  },
+  {
+    "id": "elti_mod1_9",
+    "lessonNo": 12,
+    "title": "Topic 9: Accent",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 9 (Voice Reading)",
+    "text": "As there is such a wide range of variation in accent (both native and non-native), it is essential that for teaching spoken English we follow a standard. One native regional accent that has gained social prestige is the Received Pronunciation of England (R.P. for short). It is the pronunciation of the south-east of England and is used by educated English speakers. It is also characteristic of \"elite\" society. R.P. today is generally equated with the \"correct\" pronunciation of English.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Accent\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.067Z"
+  },
+  {
+    "id": "elti_mod1_10",
+    "lessonNo": 13,
+    "title": "Topic 10: Model in a Non-native Situation",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 10 (Voice Reading)",
+    "text": "In many non-English-Speaking countries R.P. is chosen as a model mainly for historical reasons. It is also well-documented in dictionaries and books. R.P. is generally used by BBC news readers and serves as a model for Indian news readers.\n\nThe teaching and learning of pronunciation concerns the following:\n\nthe sound system (i.e. the segmental features-consonants and vowels)\n\nword accent, rhythm and intonation (i.e. the supra-segmental features)",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Model in a Non-native Situation\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.067Z"
+  },
+  {
+    "id": "elti_mod1_11",
+    "lessonNo": 14,
+    "title": "Topic 11: The Need for Teaching Pronunciation",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 11 (Voice Reading)",
+    "text": "Let's, however, remember that the teaching and learning of pronunciation constitute only a part of the whole business of teaching and learning a language. To get a complete picture of language we have to understand the other systems and sub-systems that comprise language: morphology (the way in which the shape of words varies according to their function), syntax (the conventions according to which words may be combined to form sentences), semantics (the meaningful concepts which are related to words) and lexicon (the total number of words in the language).",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"The Need for Teaching Pronunciation\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.067Z"
+  },
+  {
+    "id": "elti_mod1_12",
+    "lessonNo": 15,
+    "title": "Topic 12: The Object of Studying Phonetics",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 12 (Voice Reading)",
+    "text": "You may have an excellent command of the spoken aspect of English yourself, yet you may find difficulty in training others up to your own high standard. You say the words and sentences time and again, yet some pupils are unable to imitate you properly. You are aware that something is wrong, Yet in all probability you can not identify the mistakes positively, and consequently you do not know how to correct them. Furthermore you may be aware of a lot of \"mistakes\", and may jump to the conclusion that they are all of the same order of importance. You have little or no idea of which mistakes are truly serious and which are not.\n\nPhonetics can give you the knowledge you need to distinguish between serious and unimportant mistakes. Even a teacher whose own command of spoken English is perfect, therefore, can benefit from knowledge of Phonetics. A teacher whose own command of spoken English is faulty can profit from such knowledge to improve himself as well as his pupils.\n\nQuestions-\n\nWhat is phonetics and its importance in learning of English?\n\nWhy is it necessary for a teacher of English to have knowledge about phonetics?\n\nHow can one improve pronunciation through the knowledge of phonetics?\n\nWhat are the ways of improving ones own pronunciation of English?",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"The Object of Studying Phonetics\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.067Z"
+  },
+  {
+    "id": "elti_mod1_13",
+    "lessonNo": 16,
+    "title": "Topic 13: LANGUAGE AND ITS NATURE",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 13 (Voice Reading)",
+    "text": "Language is a distinctively human possession. It is a non instinctive method of communicating human experience by means of a system of voluntarily produced signals. Communication means sharing of news, information feelings, thoughts, ideas and emotions by means of a set of rules. A system of communication, which is basically the transmission of information of some kind from one source to another by encoding and decoding of signals and marks as message.\n\nThe notion of language as a means of communication is regarded as a sociological way of looking at language since it involves taking into account a speaker and listener who encodes and decodes the signals into message, that is why language is said to be a system of systems or a device for paring of sounds, marks and meaning.\n\nThus sound, form and meaning are the three basic components of language. These three components represent three related dissensions of the organization of language and the three levels at which language may be analysed.\n\nComponents of Language\n\nPhonologySyntacticSemantic\n\n(substance) (form)(meaning)\n\nPhonicGraphic Syntactic\n\n(Sounds)(marks)\n\nGrammatical Lexical Semantics\n\nLanguage is not only the means of communication among human beings but animals also, as they hoot, bleat, howl, bark etc only. But human beings have the ability to create and understand an unlimited number of complete sentences. They can produce a variety of sentences to express a variety of thoughts from simple to sublime and lofty thoughts in a variety of situations.\n\nCreativity and innovation are two distinguishing features of language.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"LANGUAGE AND ITS NATURE\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.067Z"
+  },
+  {
+    "id": "elti_mod1_14",
+    "lessonNo": 17,
+    "title": "Topic 14: Nature of Language-",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 14 (Voice Reading)",
+    "text": "Creativity and innovation: Human beings have the ability to create and understand an unlimited number of incomplete sentences. They can produce a variety of sentences to express variety of thoughts.\n\nArbitraries – the relation between a word and its meaning is in general arbitrary, it is a matter of convention. There is nothing inherent in water (English) and पानी (Hindi) to make them mean what they mean. If arbitrariness were not a property of language and if there were to be a necessary connection between the sounds used and the meaning expressed by them then there would have been just one language in the world.\n\nWords that irritate the sounds (onomatopoeia) is a part of every language. But such words are few in languages and so do not invalidate the general principle of arbitrary relation between a word and its referent Even the words (onomatopaeia) are conventionalised in different languages.\n\ne.g. Crowing of a cock – English cock – a – doodle-do\n\nHindi – कुकड़ू कूं\n\nbarking of a dog – English - bow wow\n\nHindi – भौ भौ\n\nLinguistic symbols are arbitrary vocal symbols. The signifier has a structure. The combination of k a t is cat possible one in English.\n\nSo is a k t (act), tack (tack) but it is not possible to combine these sounds in the order kta or tka in English. This is because speech sounds in a word in any language can occur only in a certain specified order.\n\nLinguistic symbols have a meaning attached to it. These symbols, words, can be combined together and it allows a speaker to communicate messages which have not been expressed before.\n\nRecursive ness- The number of sentences in a language is potentially infinite. This is so because sentences may be produced with other sentences. This is called recursion – use of conjunction – Radha came in and went to sleep – Relative clause – This is the book that was lost.\n\nDisplacement- Language as a system of communication does not necessitate the presence of both the encoder and decoder.\n\nRedundancy – A difference between the total theoretical capacity of a code and the amount of information conveyed by it. All human languages use certain rules and features which prove to be redundant, for example the yes/no form of questions. In English yes/no questions, intonation, punctuation marks are some.\n\nA system of systems – language is a symbolic system. It makes use of words and words are symbols. A symbol is a concrete sign which stands for a relatively abstract idea or meaning. The word cross sign (+) is a religious sign of Christianity, it is a sign of danger black clothes represent mourning.\n\nThus a symbol consists of\n\na concrete object or form\n\nit conveys a meaning or idea\n\nLanguage is not a random collection of sounds: and forms but a highly organised system in which each unit has its own place and value. Each unit is made up of parts which are related to one another. Each part represents a complex network of systems of sounds, forms and meanings.\n\nAn individual and social phenomenon: Language mediates between man and his environment. It not only brings human beings together, but brings them into relationship with the external world. On one hand it is the tool by which one’s social activities are controlled and co-ordinated, on the other hand it is essentially an individual thing. Thus language is a socially barred behaviour and yet it is shaped creatively by individuals. It is an acquired skill.\n\nLanguage is deeply rooted in culture: A child gets his language by his own genetic language. A child picks up his language from the culture in which he is born. Culture creates and borrows words to meet his socio-cultural or economic requirements. Language is the best reflection of culture.\n\nSpecialization: Man has been given speech organs to produce and receive language.\n\nQuestions-\n\nWhat is language? What are its components? Elaborate.\n\nWhat is the nature of language?\n\n\"Language is a system of systems.\" Discuss",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Nature of Language-\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_15",
+    "lessonNo": 18,
+    "title": "Topic 15: Teaching the listening skill",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 15 (Voice Reading)",
+    "text": "Listening to spoken English is an important way of acquiring the language – of 'picking up' structures and vocabulary. We cannot develop speaking skills unless we develop listening skills. To develop this ability, students need plenty of practice in listening to English spoken at a normal speed.\n\nIn real life, there are two ways in which we often listen:\n\nCasual Listening: Sometimes we listen with no particular purpose in mind, and often without much concentration. Example: Listening to radio while talking to a friend or doing some other work.\n\nFocused Listening: At other times we listen for a particular purpose, to find out information we need to know. Example: listening to a piece of important news on the radio; listening to someone explaining how to operate a machine.\n\nIn class, when the students are listening to a Text being read aloud, this second kind of listening is required. We ask the students to listen to the text attentively and remember afterwards what they have heard. This however is not a very fruitful exercise as no specific purpose for listening is assigned beforehand. In place of just asking the students to listen to a text first and then answer the questions, we must give them some 'Before' questions well-written on the blackboard and then make them to listen to the Text carefully – this will naturally focus their listening and develop the desired comprehension skills.\n\nThe ability to predict what the speaker is going to say next is another important part of the skill of listening. We can develop this ability by giving the students some idea of what they are going to listen to. While organizing listening activities in an English language classroom, we can also ask students to guess what they are going to listen to next. This will in turn enhance their concentration and help in promoting the skills of comprehension. This is also a good way of keeping the class actively involved in a purposeful listening activity.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Teaching the listening skill\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_16",
+    "lessonNo": 19,
+    "title": "Topic 16: Teaching the speaking skill",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 16 (Voice Reading)",
+    "text": "The aim of spoken English is to enable students to communicate in the target language. The learners would need to serve various communicative purposes like: exchanging greetings, expressing thanks, apologies, needs etc., asking for information, advice, help etc. and sharing personal experiences, agreements, opinions etc.\n\nWe cannot give this ability to our learners simply by talking about the language and by making them to talk about it in terms of rules/explanations etc. It would be important to expose the learners to maximum use of language to help them see how language functions in different situations and also to help them internalize the rules of grammar.\n\nSpeech like writing, being a productive skill must follow enough receptive experience either through listening or reading. The need is to increase the receptive experience because the learning of a language is not a process of reproduction; it is a process of recreation. Once this is done, the stress can be laid on activities which allow interaction among students in the language classroom.\n\nThere are four basic types of activities which can be organized by teachers:\n\nControlled activities – to give students confidence and support.\n\nAwareness activities – to increase sensitivity in students to what they are aiming at.\n\nFluency activities – to give students the practice they need to use English for communication.\n\nFeedback tasks – to allow students to reflect on their own performance so that they become aware of areas in which they have to improve.\n\nThe psychological barriers of 'inhibition', 'stage frieght', 'self-consciousness' can be overcome by involving the students in pair-work and group-work activities, role-play and dramatization. When they have overcome these inhibitions at the classroom level, they can be motivated to take part in Assembly programmes and co-curricular activities. Accuracy, Appropriacy and Fluency are essential features of Spoken English and activities promoting these need to be organized.\n\nQuestions-\n\nWhat are the ways in which we listen? Discuss.\n\nHow can spoken skill be developed in a learner?",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Teaching the speaking skill\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_17",
+    "lessonNo": 20,
+    "title": "Topic 17: What is linguistics?",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 17 (Voice Reading)",
+    "text": "Linguistics is a study of human language. But there is a considerable body of knowledge available about the nature of human language- How it is learned? What part it plays in the life of individual and community? Which are the matters of scientific investigation? Thus we may say that \"Linguistics is a scientific study of the systems or principles underlying human language.\" Science is based on facts and figures. So linguistics provides a growing body of scientific knowledge of the system or principles underlying human language.\n\nAccording to this definition we see three things\n\nLinguistics\n\nScientific Study Human language",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"What is linguistics?\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_18",
+    "lessonNo": 21,
+    "title": "Topic 18: Scientific-",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 18 (Voice Reading)",
+    "text": "A scientific investigation is one which is based on the systematic investigation of data, conducted with reference to general theory of language structure. The linguist, studies data, in order to discover the nature of the underlying system, but he is not likely to make sense of the data unless he has some prior concept of the way in which language is structured. Linguistics is thus concerned with the nature and form of language: All scientific studies start with assumptions, vision and questions. These assumptions, vision and questions are tested by analysing actual data and then systematically formalised in the form of presentable theory.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Scientific-\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_19",
+    "lessonNo": 22,
+    "title": "Topic 19: Study-",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 19 (Voice Reading)",
+    "text": "Under this 'study' comes the understanding of the mechanism on which language functions. So learning means the art of using a particular thing. Study means to know the mechanism, how it works?",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Study-\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_20",
+    "lessonNo": 23,
+    "title": "Topic 20: How is the knowledge of Linguistics useful to a language teacher?",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 20 (Voice Reading)",
+    "text": "For a teacher of English, it is necessary to learn how students use language. Linguistics is supposed to give language teachers an insight of the complex network of language. Language teaching is not a process to pour language into an empty vessel, but all effective language teaching is a process of helping students to move from the level of context governed performance to that of context free competence. It is not enough to have our students perform well in doing simple context bound exercise, but they must be helped to use the language in non-classroom situation, communicating with a or in varieties of contexts variety of speakers in a variety of contexts. It is reasonable to suppose that a teacher who has some degree of awareness and some sight of the mechanism of the language can solve the problems of language teaching with great confidence and efficiency.\n\nWhen the teacher uses the correct language, it will be beneficial for the students as much over English, a language teacher should be aware of linguistic principles. With the help of linguistic knowledge a teacher can correct the errors of the students which will be beneficial in the teaching, learning process.\n\nLinguistics helps a teacher in selecting a good book on grammar for teaching, as this is the greatest faced problem.\n\nBeing language teachers all of us face the problem of mother tongue interference. When a learner learns L2 he is supposed to make use of the mother tongue. This is done in all the four levels – phonology, morphology, syntactic and semantics for example the word day in Hindi means yesterday and tomorrow. A sensitive teacher who is aware of this distinction will handle such a situation efficiently.\n\nA teacher who has the knowledge of linguistics will easily find the area of error committed by the student frequently and thus along with the main teaching remedial teaching can be done.\n\nA language teacher is supposed to be a psychologist, as language teaching has to face questions-\n\nHow can a student acquire language?\n\nWhat are the reasons for language disorders? (Special attention has to be paid here).\n\nSpelling system is a big problem. English has no consistency between spellings and their pronunciation as there are 26 letters and 44 sounds.\n\nThere are silent letters in English which create problem of sound. A letter written in a word is sometimes not pronounced, this creates a great problem while teaching English language. If a teacher is aware of these intricacies he/she can guide the students well.\n\nThus all linguistic evidence suggests that children are not born to learn any one language. All children regardless of race, culture and parentage, are born with the same ability for learning languages. The primary function of language teaching is not to shape their language but to activate the linguistic competence with which they are born with.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"How is the knowledge of Linguistics useful to a language teacher?\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_21",
+    "lessonNo": 24,
+    "title": "Topic 21: Component of Language",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 21 (Voice Reading)",
+    "text": "Language is the medium of expression and communication of thoughts and ideas. It is a skill based subject. It has an arbitrary system of sounds used by human beings for communication. It has sounds, words, sentences and meaning. There are two ways in which the relationship between linguistics and language teaching can be approached. One approach is the practical end, when we identify and analyze the problems that arise in teaching and then we see what kind of linguistic knowledge is relevant for their solution. The second approach is when we start from the theoretical end by giving an account of the goals, scope and finding of various enquiries into the nature of language, in the light of a practical experience of language teaching.\n\nPeople often say that language teaching is an art. We call a particular practical activity an art when it cannot be carried out successfully by following a set of rules. When knowledge of all the factors involved is in complete order and consequently gives a meaning of the decisions on how to proceed must be left to the private knowledge and experience of the practioner. Language teaching involves many different considerations – variables, the relative importance, Value of which cannot readily be assessed or quantified.\n\nIn short we can say that linguistics enables to produce a complete and accurate description of language and study of the language as a means to further end.\n\nComponents of Language\n\nPhonology Morphology Syntax Semantics\n\n- Phonology (Sounds):It is concerned with the sound system of the language. Linguistics teaches the sounds of a particular language and corrects the errors. Every language has its own sound system.\n\n- Morphology (words) A word is the joining of various sounds to form a meaningful word. Speech sounds in a word can occur in a specified order.\n\n- Syntax (structure):When words are organized into phrases or sentences it helps in learning sentence patterns. As no two languages have the same sentence pattern e.g. English uses S+V+O whereas Hindi uses S+O+V.\n\nRam / is / a boyराम / लड़का / है",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Component of Language\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_22",
+    "lessonNo": 25,
+    "title": "Topic 22: S + V + OS / O / V",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 22 (Voice Reading)",
+    "text": "- Semantics (meaning) :It is the meaningful concept of sounds, words, sentence to give a clear meaning. If they are not clear there will be no meaning. We will not be able to understand what is being said.\n\nWe can say if the sounds do not produce a correct word, the words are not placed in proper order, we derive no meaning.\n\nQuestions-\n\nWhat is linguistics? How is linguistics useful for a teacher of English?\n\nWhat is language? Take any definition and justify it.\n\nWhat are the components of linguistics?",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"S + V + OS / O / V\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_23",
+    "lessonNo": 26,
+    "title": "Topic 23: INTRODUCTION",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 23 (Voice Reading)",
+    "text": "It is very important that a teacher's pronunciation should be reasonably good as it has a direct impact on his/her students. Therefore the knowledge of the intricacies of English speech, its sounds, accent, rhythm and intonation is very necessary for the teachers of English.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"INTRODUCTION\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_24",
+    "lessonNo": 27,
+    "title": "Topic 24: Sounds in English",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 24 (Voice Reading)",
+    "text": "Look at the following letters given in circles. Pronounce the words given against each of them. You will find that these words though have the same letter they are pronounced differently. This suggests that in English one letter can represent a number of sounds.\n\nbusy. put — girl. u — but — i — ivory. bury — fit. cute. all. womb — fat. worm — father. pond — fair. o — host — a — about. occasion — many. phoenix — village. woman — was. faith. pen. pretty — machine. e — berth — ch — church. former — character. poem. c — cat — g — great. cycle — gem\n\nsip. s — boys. sugar. pleasure\n\nAt the same time you can see that all the five vowel letters can produce the vowel sound /i/ as in the following words.\n\nvillage. pretty. i — sit. women. busy\n\nSimilarly the consonant sound / f / can be produced with the help of the following consonant letters.\n\nfan. f — coffee. physics. rough\n\nYou will find that single letters are giving different sounds. It means there is no one to one relationship between the letters and their sounds. In Hindi, one letter gives only one sound. The sound changes only when a 'matra' (vowel) is added. But in English there is no consistency between the letters and their sounds. There are 26 letters in English alphabet but the sounds produced with them are 44 in number. Out of those 44 sounds there are 20 vowels and 24 consonants.\n\nFor these 44 sounds there are symbols which look like small letters of English but they represent sounds. With the help of these symbols one can look up the dictionary for correct pronunciation. These symbols are written within two slant bars as can be seen in the given boxes displaying the sound symbols.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Sounds in English\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_25",
+    "lessonNo": 28,
+    "title": "Topic 25: INTERFERENCE",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 25 (Voice Reading)",
+    "text": "By interference we mean to prevent something succeeding or being done in a planned way. It also means obstruction or hindrance. In learning of a second language interference plays a vital role in habit formation because, one learns the mother tongue or L1 in the natural way. The habit of one language is fixed and when we go along to another language it is natural that interference is bound to creep in.\n\nAs no two languages work the same way so at the initial stage or rather later stage also if language teaching is not handled skillfully there will always be an interference of language. Every language has its own system which differs on all its form components. There is no one to one relation or similarity among the languages regarding components. Thus we can say all the four components are the causes of interference.\n\nLanguage is a set of sounds put together to form a word. These words are then put into a structure to give us a meaning:\n\nThe above statement reveals that language is-\n\nsounds\n\nwords\n\nstructures\n\nmeaning",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"INTERFERENCE\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_26",
+    "lessonNo": 29,
+    "title": "Topic 26: Sounds",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 26 (Voice Reading)",
+    "text": "We always find that the sounds of English are in some ways different from our mother tongue. Though we have vowel and consonant sounds but there are some sounds which do not occur in our mother tongue.\n\ne.g.-f, v, w, zThe articulation of these words makes it difficult for Hindi speakers.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Sounds\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_27",
+    "lessonNo": 30,
+    "title": "Topic 27: Words",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 27 (Voice Reading)",
+    "text": "Interference from one language to another language is in its grammatical system and vocabulary. English compared to Hindi uses more language items to cover the same area. Mostly in the use of demonstrative pronouns, third person as well as in singular pronouns. Short forms are also a common area where interference takes place. In Hindi we say उसका, के, की etc. but in English we say her's, theirs, you're', to show relationship we also use apostrophe 's'\n\nWe do not have 'head words' in Hindi where as in English we use head words where the subject is not known आज रविवार है- It is Sunday today.\n\nA student would say Sunday is today. or Today is Sunday.\n\nThere were two friends in a forest – जंगल में दो दोस्त थे। The student would say – Two friends in a forest. Besides as articles have no place in Hindi. The teacher finds great difficulty in teaching the importance of articles. Even after learning much of English we find articles missing.\n\nRam is boy – is usually heard being said. Where as – Ram is a boy, should have been stated. The use of 'the' is another area which causes problems.\n\nThere are many words in English which give a different meaning in various situations e.g.-\n\nMy teeth are 'too' weak for apples.\n\nHere too means 'very'\n\nGopal was happy 'too'\n\nHere too means 'also'.\n\nThe weather is fair today.\n\nHere 'fair' means clear and good weather.\n\nThe punishment was 'fair'.\n\nHere 'fair' means appropriate.\n\nThere was a big 'fair' in the city.\n\nHere 'fair' means a mela.\n\nA 'fair' number of people came along.\n\nHere 'fair' means a large number.\n\nThere are many more meanings to the word fair according to context. This creates a lot of problem and with out knowing the meaning the child gets confused and uses wrong words according to his understanding.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Words\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_28",
+    "lessonNo": 31,
+    "title": "Topic 28: Sentences",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 28 (Voice Reading)",
+    "text": "The English sentence structure is different to the structure of Hindi.\n\nEnglish uses S+V+O= The mango tree / was / happy\n\nSubject/ Verb / Object\n\nWhere as Hindi uses S+O+Vआम का पेड़/प्रसन्न/था\n\nSubject/Object/verb\n\nThe का, के, की, था, थे, थी etc. in Hindi i.e. verbs come in the end of a sentence.\n\nWord order plays an important part in a sentence. A slight change would give a different meaning to the sentence or statement.\n\nWe use the subject, verb, preposition, adjective, adverb etc. in their proper order to get a complete sentence. For this the sounds and words play an important role.\n\ne.g.'A person who dies because of cholera' would create a lot of problem and inference of the mother tongue could be seen clearly.\n\nवह कॉलरा से मरा - The word 'से' is 'with' accordingly.\n\nThe speaker would say- He died with cholera\n\n-He died by cholera\n\n-He died on account of Cholera\n\nWhere as neither of them are correct.\n\nThe correct use of correct prepositions is one of the main causes of inference. The non English speaker uses his mother tongue or regional language and sets up sentences.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Sentences\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_29",
+    "lessonNo": 32,
+    "title": "Topic 29: Meaning",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 29 (Voice Reading)",
+    "text": "Grammatically correct and appropriate language use gives us a meaning. In a language the components sounds, words and sentences when put correctly would give us the meaning, so contextually appropriate and effective style is important which can be got by an effective exposure to the language. It is for the teacher from the initial stage to expose the language effectively to avoid interference. In the modern world, media is playing an important role in the learning of a language. There has been a vast sea change in the use of language. The scientific and technologic attitude of modern man has changed languages.\n\nLanguage is being shortened. Hi, in place of Hello. 'You are' places Ur\n\n'For you' places 4U\n\nThis kind of knowledge is only hampering and interfering in the process of learning.\n\nWe have been more influenced by the American style rather than the British Style. We must keep in mind that we follow British English and not American English. So no Short Cuts. English as the English speak.\n\nQuestions-\n\nWhat do you understand by the term language interference? Explain with example.\n\nHow can interference of the mother tongue be overcome?\n\nWhat are the areas where L1 interferes with L2? Give examples.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Meaning\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_30",
+    "lessonNo": 33,
+    "title": "Topic 30: Speech sounds in English",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 30 (Voice Reading)",
+    "text": "44 sounds\n\n20 24\n\nVowel sounds Consonant sounds\n\n12 8\n\nMonophthongs Diphthongs 6 plosives\n\n2 Affricates\n\n9 Fricatives\n\n3 Nasals\n\n1 Lateral\n\n7 Long vowels5 Short vowels 3 5 3 Approximants\n\nCentering Closing",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Speech sounds in English\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_31",
+    "lessonNo": 34,
+    "title": "Topic 31: The Sounds of English: Consonants",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 31 (Voice Reading)",
+    "text": "Consonant — Initial — Medial — Final. / p / — pin — spin — ship. / b / — bit — bubble — hub. / t / — take — stone — lit. / d / — day — heads — lid. / k / — key — sky — talk. / g / — go — eggs — bag. / t∫ / — chain — fetched — teach. / dz / — jail — barged — large. / m / — main — small — sum. / n / — nail — snake — shine. / ŋ / — think — sing. / l / — late — slate — tell. / f / — fan — sphere — half. / v / — view — thieves — live. / θ / — thin — months — bath. / ð / — then — bathes — clothe. / s / — sit — taste — loss. / z / — zoo — buzzed — lose. / ∫ / — ship — wished — fresh. / З / — division — revision. / h / — hat — behave. / r / — run — shrewd. / w / — win — swim. / j / — yes — tune",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"The Sounds of English: Consonants\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_32",
+    "lessonNo": 35,
+    "title": "Topic 32: THE SOUNDS OF ENGLISH: VOWELS",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 32 (Voice Reading)",
+    "text": "Vowel Monophthongs — Initial — Medial — Final. / i: / — east — seen — key. / i / — it — hit — duty. / e / — end — lend. / æ / — and — land. / a: / — arm — harm — car. / כ / — on — cot. / כ: / — all — caught — saw. / u / — put. / u: / — ooze — choose — shoe. / ^ / — up — cup. / 3: / — earn — turn — sir. / ə / — ago — police — tailor. Diphthongs. / ei / — eight — straight — stray. / əu / — oak — joke — slow. / ai / — ice — mice — my. / au / — out — shout — how. / oi / — oil — boil — boy. / iə / — ear — beard — clear. / eə / — air — shared — care. / uə / — cured — poor\n\n.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"THE SOUNDS OF ENGLISH: VOWELS\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_33",
+    "lessonNo": 36,
+    "title": "Topic 33: Accent",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 33 (Voice Reading)",
+    "text": "It is a characteristic of English speech that the accented syllables are very prominent and they overshadow the unaccented syllables. Placing accent on the right syllable is very important to make the communication intelligible.\n\nEnglish accent can be divided into two sections:-\n\nA – Word Accent\n\nB – Accent in connected speech",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Accent\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_34",
+    "lessonNo": 37,
+    "title": "Topic 34: (A) Word Accent",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 34 (Voice Reading)",
+    "text": "A word of English has one or more than one syllable. A syllable is produced with one chest pulse. Words like cat, bus, dog, teach, go and strange have one syllable each. Words like about, behind, doctor, student have two syllables each; words like remember, aeroplane, beautiful, character, furniture have three syllables each and the words like education and grammatical have four syllables.\n\nIn an English word of more than one syllable, one of the syllables is pronounced with greater prominence than the others. The syllable that is pronounced more prominently than the others in the same word is said to be accented. In most of the modern dictionaries, the syllable which is to be accented is marked with a vertical bar above and before the syllable to which it refers.\n\nFor example:\n\n'also — a'round — 'dangerous. de'pend — after'noon — ho'tel\n\nNow let us see some words which have two syllables and the accent falls on the first syllable.\n\n'angry — 'gaiety — 'ostrich. 'anxious — 'grumble — 'panther. 'building — 'husband — 'patience. 'breakfast — 'interest — 'pebble. 'chicken — 'kitchen — 'petal. 'conquest — 'language — 'prayer. 'courtyard — 'lazy — 'quarrel. 'daughter — 'miser — 'quarter. 'different. 'empty — 'neighbour — 'sculptor. 'forest — 'nephew — 'social. 'fowler — 'onion — 'tortoise. 'funny — 'orchard — 'zebra\n\nHere are some bisyllabic words again but the accent is on the second syllable:\n\na'bout — en'joy — per'haps. a'bove — e'nough — po'lice. ac'hieve — e'vent — pro'ceed. ad'dress — ex'plain — suc'cess. bal'loon — for'get — through'out. ba'zaar — ho'tel — to'day. be'gin — i'dea — u'pon. be'have — neg'lect — wi'thin. dis'cuss — o'bey — wi'thout. em'brace — op'pose\n\nNow let's see some words more than two syllables:\n\n'aeroplane — 'continue — 'opposite. after'noon — de'velop — par'ticular. 'alphabet — ex'periment — 'probably. al'ready — 'favourite — 'recognize. 'ancestor — im'mediately — refe'ree. 'atmosphere — in'telligent — 'relative. 'beautiful — 'jewellery — s'pectacle. 'bicycle — 'luxury — 'sympathy. 'comfortable — 'nightingale — under'stand\n\nSo we saw that accent can be on any of the syllables : that is in some words it was on the first syllable, in some words on the second, in some it was on the third or fourth and so on.\n\nSo we find that in English word accent is irregular. But it is, however, possible to find some rules.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"(A) Word Accent\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_35",
+    "lessonNo": 38,
+    "title": "Topic 35: Rule-1",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 35 (Voice Reading)",
+    "text": "Words ending in – ion have the accent on the last but one syllable. e.g.\n\ncongratu'lation — edu'cation — hiber'nation. di'vision — exami'nation — va'cation",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Rule-1\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_36",
+    "lessonNo": 39,
+    "title": "Topic 36: Rule-2",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 36 (Voice Reading)",
+    "text": "Words ending in ec, -ical, -ically, -ial, -ion, -ious, -ially, and –ity have the accent on the syllable just before these suffixes.\n\nFor example:\n\na'bility — elec'tricity — offi'cially. arti'ficial — e'quality — oppor'tunity. ar'tistic — in'jurious — sympa'thetic. eco'nomically — me'chamical — vege'tarian",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Rule-2\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_37",
+    "lessonNo": 40,
+    "title": "Topic 37: Rule-3",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 37 (Voice Reading)",
+    "text": "Compound words with –ever and –self as their second elements have the accent on the second element e.g.:\n\nher'self — my'self — what'ever. him'self — them'selves — when'ever. your'selves — how'ever — who'ever",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Rule-3\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_38",
+    "lessonNo": 41,
+    "title": "Topic 38: Rule-4",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 38 (Voice Reading)",
+    "text": "Compound words with –man as the second element has the accent on the first element e.g.:\n\n'boatman — 'ploughman — 'gentleman. 'countryman — po'liceman — 'gateman",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Rule-4\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_39",
+    "lessonNo": 42,
+    "title": "Topic 39: Rule-5",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 39 (Voice Reading)",
+    "text": "There are a number of two syllable words in English in which the accent depends on whether the word is used as a noun or a verb. If they are used as nouns the accent is on the first syllable and if these words are used as verbs the accent is on the second syllable.\n\n'Meera's' conduct is good.\n\n'Mr. 'Verma will con'duct the programme.\n\nThe 'camel is the 'ship of the 'desert.\n\n'Buddha de'cided to de'sert his family.\n\nShe 'took it as an' insult\n\n'Don't in'sult the poor\n\n'English is a 'difficult' subject\n\n'Don't sub'ject him to 'mental torture.\n\nIn English the word accent also shifts with the derivatives: e.g.\n\n'politics, — po'litical — poli'tician. 'photograph — pho'tographer — photo'graphical. psy'chology — psycho'logical. 'sympathy — sympa'thetic.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Rule-5\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_40",
+    "lessonNo": 43,
+    "title": "Topic 40: (B) Accent in Connected Speech",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 40 (Voice Reading)",
+    "text": "Just as it is necessary to accent the right syllable in a word so it is necessary to accent the right words in a sentence. As a general rule we can say that the words which are important for meaning are accented in connected speech. They are called Content words. They are generally nouns, adjectives, main verbs, adverbs and interrogative and demonstrative pronouns. As regards grammatical/structural words such as articles, personal and relative pronouns, auxiliary verbs, prepositions and conjunctions are generally not accented. Look at the following sentences:\n\nThe 'bullocks and the 'cows are in the 'cattle-shed.\n\nHe will 'plough the 'field and 'sow the 'seeds.\n\nThe 'old 'man 'put the 'soup into the two 'bowls.\n\nThe 'wind was in a 'mood to 'play.\n\n'Seema, 'Sharma and 'Ruby are 'good 'friends.\n\nThe 'emperor 'wanted to 'wear his 'favourite 'ring.\n\nYou can 'clean and 'tidy up your 'room and your 'house.\n\nYou can 'clean and 'tidy up your 'room and your 'house.\n\nYou can 'spin a 'little 'yarn.\n\nI 'go to my 'tutor on 'Sundays 'too.\n\nShe is the 'greatest 'person in the 'history of 'nursing.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"(B) Accent in Connected Speech\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_41",
+    "lessonNo": 44,
+    "title": "Topic 41: Rhythm in English Sentences",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 41 (Voice Reading)",
+    "text": "Rhythm is a very important feature of English speech. In English speech the accented syllables have the tendency to occur at regular interval of time. To maintain the rhythm weak forms of structural words are used. Suppose there are many unaccented syllables between two accented syllables, the unaccented syllables will be said quickly.\n\nWe don't say\n\nGo'pal 'had 'been beaten 'cruelly\n\nInstead we say\n\nGo'pal had 'been' beaten 'cruelly.\n\nTo maintain the rhythm we will use the weak forms of 'had' and 'been'.\n\nSome Common Weak-forms\n\nWord — Strong form — Weak form. and — ænd — ənd. am — æm — əm, 'm. are — a:(r) — ə. was — wəz — wəz. do — du: — də. had — hæd — həd. will — will — 'l. to — tu: — tə. been — bi:n — bin. me — mi: — mi. for — fə: — fə. from — frəm — frəm",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Rhythm in English Sentences\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_42",
+    "lessonNo": 45,
+    "title": "Topic 42: INTONATION",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 42 (Voice Reading)",
+    "text": "When someone speaks he does not always speak on the same note. Sometimes his pitch rises and sometime it falls. At times it remains level, high or low. The way in which the pitch varies, makes the intonation of a language rising or falling. In one tone group the pitch falls or rises on one particular syllable. See the following examples. In the first two sentences falling tone has been used and in the third and the fourth sentences rising tone has been used. Also notice how it is marked:\n\n∕The 'dog is 'going to the 'gate\\\n\n∕The 'hide is 'spread over 'poles\\\n\n∕Is 'Ravi present?\\\n\n∕'Please 'give me a 'glass of water.\\\n\nIf the sentences are long we divide them into tone groups. The division is marked with a slash ( / ) when the sentence is complete we put a mark like this ( // ). One tone is used in one tone group. If there is no particular intention, the pitch movement takes place on the last accented syllable for example:\n\nI'll 'go 'round and 'round the moon/till my 'little 'fairy 'calls me back//\n\nWhen he 'reached his house/he 'found the 'door 'locked//\n\nUse of appropriate intonation serves many functions in communication Look at the following sentences:\n\n'Deepu is 'present.(Statement)\n\n'Deepu is present_ _ _(Yes/no question)\n\n'Shut the door.(command)\n\n'Shut the door.(request)\n\n'Come to my 'place.(complete statement)\n\nWhen you 'come to my (incomplete)\n\nplace/ _ _ _\n\nI'll 'get you what you (complete)\n\n'want//\n\nSo broadly there are four types of tones. They are generally used to serve the following functions:\n\n(a) — falling tone [ \\ ] — complete statements. wh questions. commands. (b) — Rising tone [ / ] — yes/no questions. incomplete sentences. requests. (c) — falling –rising tone [ ] — when the speaker keeps some reservation.. (d) — Rising –falling tone [ ^ ] — used for showing sarcasm",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"INTONATION\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_43",
+    "lessonNo": 46,
+    "title": "Topic 43: It should now be clear that the above intonation patterns are used",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 43 (Voice Reading)",
+    "text": "to distinguish various kinds of sentences, e.g.\n\nStatements and questions:\n\nIts 'no good. (falling pitch on 'good'; statement.)\n\nCommands and requests:\n\n'Leave it on the 'table. (command)\n\n'Leave it on the table. (request).\n\nto indicate the information focussed in the sentence:",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"It should now be clear that the above intonation patterns are used\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_44",
+    "lessonNo": 47,
+    "title": "Topic 44: 'Is it my coat? (rising pitch on 'coat')",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 44 (Voice Reading)",
+    "text": "Situation:I do not know what is in the bundle. So I ask whether it is the coat that I expected to receive from the cleaners.)\n\nIs it my coat (rising pitch on 'my')\n\nSituation:The coats all look alike. So I ask whether this particular one is mine.\n\nto indicate the speaker's attitude:\n\nIt 'doesn' t'matter. (matter-of-fact)\n\nIt 'doesn't matter. (encouraging).\n\nTo summarize we can say that to make our speech and reading aloud more effective, expressive and intelligible we should take into account the following:\n\ndivide utterances into appropriate tone groups.\n\nplace the pitch movement on the right syllable.\n\nput accentuation ....................................\n\nHere a prose text and a poem have been marked for you. Read these aloud to practice the use of the right intonation pattern:\n\nUsha — : — Brother/you have been 'very 'busy to'day // I 'came in 'once to 'ask you about a 'problem in Arithmetic / but you would 'not 'even 'look up // 'what are you doing // 'what is 'this //. Suresh — : — I'm 'making our 'national 'flag // 'Don't you see the 'three colours //. Usha — : — Oh/Yes/I can 'see the 'three colours //. Suresh — : — Look/the 'wheel is in the 'middle //. Usha — : — 'What are you 'going to 'do with the 'flag //. Suresh — : — 'Do with the flag! // 'Don't you know / that tomorrow is '15th August / and we are going to unfurl the flag //\n\nLittle Birdie\n\n'What does 'little 'birdie say,\n\nIn her 'nest at 'peep of day?\n\n'Let me fly, 'says 'little birdie.\n\n'Mother, 'let me 'fly away.\n\n'Birdie, 'rest a 'little longer,\n\n'Till the 'little 'wings are stronger\n\nSo she 'rests a 'little longer,\n\nThen she 'flies away.\n\n'What does 'little 'baby say,\n\nIn her 'bed at 'peep of 'day?\n\n'Baby 'says, 'like 'little birdie,\n\nLet me 'rise and 'fly away.\n\n'Baby 'sleep a 'little longer,\n\nTill the 'little 'limbs are stronger\n\nIf she 'sleeps a 'little longer\n\n'Baby 'too shall 'fly away.\n\nQuestions-\n\nEnglish is a time stressed language. Discuss.\n\nWhat is a syllable? Give examples and discuss any 2 syllables.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"'Is it my coat? (rising pitch on 'coat')\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_45",
+    "lessonNo": 48,
+    "title": "Topic 45: About This Module",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 45 (Voice Reading)",
+    "text": "This module helps teachers understand how English sounds work, find phonics chances in the NCERT English textbooks, and use them in class.\n\nHOW TO USE THIS MODULE Read the notes on your own, do the tasks in groups, and use the practicum pages to make a resource. Adapt the examples to your learners and your textbook edition.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"About This Module\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_46",
+    "lessonNo": 49,
+    "title": "Topic 46: Module at a Glance",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 46 (Voice Reading)",
+    "text": "Part — Focus — Evidence of learning. 1 — Foundations and conceptual understanding — Teachers can explain the key terms and tell similar ideas apart.. 2 — Phonics knowledge and language structure — Teachers can break words into sounds, spellings, syllables, blends, digraphs and VC and CVC words.. 3 — NCERT textbook analysis — Teachers can pick out sound and spelling patterns from textbook words that are worth teaching.. 4 — Pedagogy and classroom practice — Teachers can plan clear lessons that go step by step and include every child.. 5 — Practicum and resource development — Teachers can make a classroom resource, show how it is used and check if it works.\n\nPART 1 FOUNDATIONS AND CONCEPTUAL UNDERSTANDING: The basics of phonics.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Module at a Glance\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_47",
+    "lessonNo": 50,
+    "title": "Topic 47: Learning Outcomes",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 47 (Voice Reading)",
+    "text": "Say what phonics is and why it matters when children begin to read and spell.\n\nTell the difference between phonological awareness, phonemic awareness and phonics.\n\nUse the words phoneme, grapheme, letter and sound correctly.\n\nUnderstand that English spelling follows patterns, but one letter does not always give one sound.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Learning Outcomes\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_48",
+    "lessonNo": 51,
+    "title": "Topic 48: 1.1 What is Phonics?",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 48 (Voice Reading)",
+    "text": "Phonics teaches children which letters (graphemes) stand for which sounds (phonemes), so they can read new words (decoding) and spell words (encoding).\n\nTerm — Meaning — Example. Phoneme — The smallest sound that can change the meaning of a word. — The word ship has three phonemes: /ʃ/ /ɪ/ /p/.. Grapheme — A letter or group of letters that writes one sound. — sh represents /ʃ/ in ship.. Letter — A written symbol in the alphabet. — s, h, a, t. Decoding — Using sound–spelling knowledge to read a word. — /ʃ/ /ɪ/ /p/ → ship. Encoding — Using sound knowledge to spell a word. — Hearing /m/ /æ/ /p/ and writing map.\n\nREMEMBER THIS Teach the sound a letter makes, not just its name. Say consonant sounds short and clean. Do not add an extra vowel at the end, so say /b/ and not 'buh'.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"1.1 What is Phonics?\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_49",
+    "lessonNo": 52,
+    "title": "Topic 49: 1.2 The Awareness-to-Phonics Continuum",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 49 (Voice Reading)",
+    "text": "Phonological awareness is noticing the sounds of spoken language: words, syllables, rhymes and single phonemes. Phonemic awareness is about single phonemes only. Phonics connects these sounds to print.\n\nSkill — Focus — Example. Phonological awareness — Bigger and smaller sound parts of spoken language — Clap the syllables in ba-na-na. Find the words that rhyme.. Phonemic awareness — Single sounds in spoken words — Say that /m/ is the first sound in moon.. Phonics — Link between sounds and letters — Match /ʃ/ to sh and read ship.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"1.2 The Awareness-to-Phonics Continuum\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_50",
+    "lessonNo": 53,
+    "title": "Topic 50: 1.3 Phonemic Awareness: A Developmental Sequence",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 50 (Voice Reading)",
+    "text": "Skill — Teacher prompt — Example response. Sound isolation — What is the first sound in dog? — /d/. Blending — What word do these sounds make: /m/ /æ/ /p/? — map. Segmentation — Tell me each sound in fish. — /f/ /ɪ/ /ʃ/. Deletion — Say stop without /s/. — top. Substitution — Change /t/ in tag to /b/. — bag\n\nPART 2 PHONICS KNOWLEDGE AND LANGUAGE STRUCTURE: How English words are built.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"1.3 Phonemic Awareness: A Developmental Sequence\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_51",
+    "lessonNo": 54,
+    "title": "Topic 51: Learning Outcomes",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 51 (Voice Reading)",
+    "text": "Tell apart letters, sounds and spelling patterns in a word.\n\nLook closely at blends, digraphs and short VC and CVC words.\n\nBuild, read and spell VC and CVC words using sound and letter cards.\n\nExplain that a syllable is a beat of sound, not a count of vowel letters.\n\nUse reading (decoding) and spelling (encoding) together when you teach.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Learning Outcomes\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_52",
+    "lessonNo": 55,
+    "title": "Topic 52: 2.1 Letter–Sound Relationships",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 52 (Voice Reading)",
+    "text": "One letter can make different sounds, and one sound can be written in different ways. Teach the common patterns clearly and let children notice the exceptions.\n\nPattern — Example — Teaching point. One letter, different sounds — c in cat /k/; c in city /s/ — The letter that comes after c decides its sound.. Two letters, one phoneme — sh in ship; ch in chair — Teach it as one unit.. One sound, different spellings — /f/ in fan, phone, laugh — Build word families and compare spellings.. Same spelling, different sounds — ea in team and bread — The same letters can be said in more than one way.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"2.1 Letter–Sound Relationships\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_53",
+    "lessonNo": 56,
+    "title": "Topic 53: 2.2 Consonant Blends",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 53 (Voice Reading)",
+    "text": "In a blend, two or three consonants sit together and each sound is heard.\n\nPosition — Examples — Sound analysis. Initial — bl in black /blæk/; st in stop /stɒp/; gr in green /ɡriːn/ — /b/ + /l/ = /bl/; /s/ + /t/ = /st/; /ɡ/ + /r/ = /ɡr/. Final — nd in hand /hænd/; mp in lamp /læmp/; sk in desk /desk/ — /n/ + /d/ = /nd/; /m/ + /p/ = /mp/; /s/ + /k/ = /sk/. Three-consonant sequence — str in street /striːt/; spl in splash /splæʃ/ — /s/ + /t/ + /r/ = /str/; /s/ + /p/ + /l/ = /spl/",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"2.2 Consonant Blends\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_54",
+    "lessonNo": 57,
+    "title": "Topic 54: 2.3 Digraphs",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 54 (Voice Reading)",
+    "text": "A digraph is two letters that make one sound, such as sh, ch and th (consonant) or ee, ai and oa (vowel). Some patterns have more than one sound.\n\nGrapheme — Example — Sound note. sh — ship /ʃɪp/, fish /fɪʃ/ — /ʃ/. ch — chair /tʃeə/, rich /rɪtʃ/ — Usually /tʃ/ here; some words are different.. th — thin /θɪn/, this /ðɪs/ — /θ/ in thin; /ð/ in this. ee — tree /triː/, green /ɡriːn/ — Usually /iː/ in these words. ai — rain /reɪn/, train /treɪn/ — Usually /eɪ/ in these words. oo — moon /muːn/, book /bʊk/ — Different vowel sounds: /uː/ in moon, /ʊ/ in book",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"2.3 Digraphs\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_55",
+    "lessonNo": 58,
+    "title": "Topic 55: 2.4 Blend vs Digraph",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 55 (Voice Reading)",
+    "text": "Feature — Blend — Digraph. Letters — Usually two or three consonant letters — Two letters. Phonemes — Each consonant phoneme is heard — The grapheme represents one phoneme. Example — sl in slip /slɪp/: /s/ + /l/ = /sl/ — sh in ship /ʃɪp/: one sound, /ʃ/. Teacher prompt — What sounds can you hear separately? — Which one sound do these two letters make together?",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"2.4 Blend vs Digraph\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_56",
+    "lessonNo": 59,
+    "title": "Topic 56: 2.5 VC and CVC Words",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 56 (Voice Reading)",
+    "text": "A VC word is a vowel plus a consonant (at, in, up). A CVC word is a consonant, a vowel and a consonant (cat, pen, sit). Each letter gives one sound, and the vowel is a short vowel.\n\nPattern — How it works — Examples. VC — Vowel + consonant. Two letters, two sounds. — at /æt/, in /ɪn/, up /ʌp/, on /ɒn/. CVC — Consonant + vowel + consonant. Three letters, three sounds. — cat /kæt/, pen /pen/, sit /sɪt/, hot /hɒt/, cup /kʌp/\n\nTranscriptions follow the reference accent of this module. Check them against your own accent.\n\nShort vowel — VC words — CVC words. a /æ/ — am /æm/, an /æn/, at /æt/ — cat /kæt/, map /mæp/, bag /bæɡ/, sad /sæd/, ham /hæm/. e /e/ — Very few common VC words. Begin with CVC words. — pen /pen/, bed /bed/, net /net/, hen /hen/, red /red/. i /ɪ/ — in /ɪn/, it /ɪt/, is /ɪz/, if /ɪf/ — sit /sɪt/, pin /pɪn/, big /bɪɡ/, lip /lɪp/, dig /dɪɡ/. o /ɒ/ — on /ɒn/ — hot /hɒt/, dog /dɒɡ/, pot /pɒt/, mop /mɒp/, top /tɒp/. u /ʌ/ — up /ʌp/, us /ʌs/ — cup /kʌp/, sun /sʌn/, bus /bʌs/, mud /mʌd/, bug /bʌɡ/",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"2.5 VC and CVC Words\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_57",
+    "lessonNo": 60,
+    "title": "Topic 57: 2.6 Syllables",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 57 (Voice Reading)",
+    "text": "A syllable is a beat of speech built around a vowel sound. Count syllables by listening, not by counting vowel letters.\n\nWord — Syllable division — Count. cat — cat — 1. apple — ap-ple — 2. banana — ba-na-na — 3. watermelon — wa-ter-mel-on — 4. ship — ship — 1 syllable, 3 phonemes\n\nKEEP IN MIND Syllables and phonemes are not the same thing. Cat has one syllable and three sounds. Ship also has one syllable and three sounds, though it is written with four letters.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"2.6 Syllables\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_58",
+    "lessonNo": 61,
+    "title": "Topic 58: 2.7 Decoding and Encoding",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 58 (Voice Reading)",
+    "text": "Process — Direction — Example. Decoding — Print → sound → word — Read sh-i-p as ship.. Encoding — Spoken word → phonemes → spelling — Hear /m/ /æ/ /p/ and write map.\n\nTeach both reading (blending sounds) and spelling (breaking words into sounds).",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"2.7 Decoding and Encoding\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_59",
+    "lessonNo": 62,
+    "title": "Topic 59: Activity 2A | Word Pattern Sort",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 59 (Voice Reading)",
+    "text": "Goal: To practise sorting words by their phonics pattern.\n\nMake word cards with blends, consonant digraphs, vowel digraphs and words with single-letter sounds.\n\nSort the cards under headings that are written clearly.\n\nTake two words from each group and break them into sounds.\n\nMark any word that needs a pronunciation note or a tag saying it is an exception.\n\nWHAT TO SHOW The sorted cards with headings, and a short explanation by the teacher.\n\nAsk yourself: How would you change this sort for children who need more speaking practice?",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Activity 2A | Word Pattern Sort\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_60",
+    "lessonNo": 63,
+    "title": "Topic 60: Activity 2B | Build It, Read It",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 60 (Voice Reading)",
+    "text": "Aim: To practise blending sounds to read VC and CVC words, and to see how changing one letter makes a new word.\n\nGive each pair letter cards for a, i, o, u and for t, p, n, s, m.\n\nMake the VC word at and read it sound by sound: /æ/ /t/, at /æt/.\n\nPut s in front to make the CVC word sat. Say /s/ /æ/ /t/, then blend it: sat /sæt/.\n\nNow change one letter at a time to make this chain: sat, mat, map, mop, top, tip, tin. Read each new word aloud before you move on.\n\nWrite the whole chain in your notebook, put the sounds beside each word in / /, and underline the vowel.\n\nWHAT TO SHOW A written word chain of at least eight words, with the sounds written in / / for each one.\n\nThink about: What happens when only the vowel changes? Which change was the hardest for you to hear?",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Activity 2B | Build It, Read It\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_61",
+    "lessonNo": 64,
+    "title": "Topic 61: Activity 2C | Sound Boxes",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 61 (Voice Reading)",
+    "text": "Goal: To match each sound in a word with one letter.\n\nDraw three boxes in a row on paper or on the board. For a VC word, use two boxes.\n\nSay a word slowly, for example dog /dɒɡ/. Push one counter into a box for each sound you hear.\n\nWrite the letter for each sound in its box. Say the word again and touch each box as you say the sound.\n\nRepeat with these words: at, in, up, cat, pen, sit, hot, cup.\n\nPART 3 NCERT TEXTBOOK ANALYSIS: Linking phonics with the curriculum and with classroom texts.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Activity 2C | Sound Boxes\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_62",
+    "lessonNo": 65,
+    "title": "Topic 62: Learning Outcomes",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 62 (Voice Reading)",
+    "text": "Connect the aims of early literacy with phonics teaching.\n\nFind sound and spelling chances in the NCERT textbook you are using.\n\nKeep what the textbook actually says separate from what you read into it.\n\nMake short phonics activities from the words in the lesson.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Learning Outcomes\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_63",
+    "lessonNo": 66,
+    "title": "Topic 63: 3.1 Curriculum Connection: NCF-FS 2022",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 63 (Voice Reading)",
+    "text": "NCF-FS links early literacy with oral language, listening, sound awareness, letter knowledge, print, shared reading, writing and the child's home language. Phonics is one part of this and does not replace stories, conversation or comprehension.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"3.1 Curriculum Connection: NCF-FS 2022\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_64",
+    "lessonNo": 67,
+    "title": "Topic 64: Pick the exact NCERT textbook, class, edition and lesson. Write down the title and page number.",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 64 (Voice Reading)",
+    "text": "Read through the lesson text, captions, poems, instructions and picture labels. Look for words and sound patterns that keep coming back.\n\nLook at each chosen word: how it is said, its sounds, its graphemes, its syllables and the pattern you want to teach.\n\nPlan a short activity that goes from speaking to print, and bring it back to what the lesson means.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Pick the exact NCERT textbook, class, edition and lesson. Write down the title and page number.\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_65",
+    "lessonNo": 68,
+    "title": "Topic 65: Activity 3A | NCERT Textbook Detective",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 65 (Voice Reading)",
+    "text": "What this is for: To help teachers find real phonics chances in a textbook, not forced ones.\n\nSit in groups with the NCERT English textbook of the same class.\n\nPick one poem, story or prose lesson and list 8 to 10 words from it.\n\nChoose three of them and work out the sounds and the letters for each.\n\nFind one pattern you can teach directly, and one word you should be careful with or check for pronunciation.\n\nPrepare a 3-minute talk. Show the textbook page and the activity you suggest.\n\n3.3 Textbook Page Study: The Swing (page 107)Mouth shape for /w/ and /v/, a tongue twister and rhyming words.\n\nTEXTBOOK PAGE The Swing, page 107. LET US SPEAK Read aloud the following tongue twister. How much wood would a woodchuck chuck if a woodchuck could chuck wood? a) Now, read aloud the tongue twister by making an ‘O’ shape with your lips while pronouncing the ‘W’ sound. Repeat it 4–5 times. b) Read aloud the following words. Remember to make an ‘O’ shape with your mouth while pronouncing ‘W’. fever fewer valley white vine wise win wait vet wet NOTE TO THE TEACHER Practice with learners. Pronounce a few words for them first. /V/ is pronounced by placing the upper teeth on the bottom lip. You may introduce this to learners when you feel they are ready to learn it after /W/. LET US LISTEN Your teacher will read out the poem again. Listen carefully and make a list of words that rhyme. You may add two more words of your choice as well.\n\nRhyming words in ‘The Swing’ — My words. swing – thing — ring, king\n\nWhat this page offers\n\nPart of the page — Phonics focus — Teacher move. Tongue twister (a) — Rounded lips for /w/; repeated /w/ and /tʃ/ sounds — Say it slowly first. Learners watch your lips, then repeat 4–5 times as the page asks.. Word list (b) — Contrast between /w/ and /v/: wet – vet; win, wait, wise, white with /w/; vine, valley, fever with /v/ — Read two or three words yourself, then let learners sort the list into a /w/ column and a /v/ column.. Note to the Teacher — /v/ is made with the upper teeth on the lower lip — Teach /w/ first. Bring in /v/ only when learners are ready, as the note says.. Rhyming words — Rime -ing: swing, thing, ring, king — Read the poem again; learners note rhyming pairs and add words of their own, such as sing or wing.\n\nPART 4 PEDAGOGICAL APPROACH AND CLASSROOM PRACTICE: From what the teacher knows to what happens in the lesson.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Activity 3A | NCERT Textbook Detective\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_66",
+    "lessonNo": 69,
+    "title": "Topic 66: Learning Outcomes",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 66 (Voice Reading)",
+    "text": "Plan phonics lessons that are clear and follow a proper order.\n\nUse all three: showing, practising together, and practising alone.\n\nBring together speaking, reading, spelling and understanding.\n\nWatch the mistakes learners make and give the right help.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Learning Outcomes\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_67",
+    "lessonNo": 70,
+    "title": "Topic 67: 4.1 Principles of Effective Phonics Instruction",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 67 (Voice Reading)",
+    "text": "Clear: say which sound goes with which spelling and show how it works.\n\nStep by step: teach in a planned order, from simple patterns to harder ones.\n\nBuilding up: bring back what you taught earlier in new words and texts.\n\nResponsive: look at how learners are doing, then decide whether to reteach, practise or move ahead.\n\nMeaningful: connect word reading to vocabulary, sentences, stories and understanding.\n\nInclusive: give learners different ways to hear, see, say, touch and practise, because not everyone needs the same support.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"4.1 Principles of Effective Phonics Instruction\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_68",
+    "lessonNo": 71,
+    "title": "Topic 68: 4.2 Gradual Release: I Do – We Do – You Do",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 68 (Voice Reading)",
+    "text": "Stage — Teacher action — Learner action. I Do — Show the sound, the mouth position, the letters and how to blend. Say your thinking aloud, briefly. — Watch and listen; repeat when invited.. We Do — Take the group through examples. Give hints and correct mistakes kindly. — Answer together. Blend, break up or sort words with help.. You Do — Give a task to do alone or in pairs, and watch how they do. — Read, spell, sort or explain on their own.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"4.2 Gradual Release: I Do – We Do – You Do\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_69",
+    "lessonNo": 72,
+    "title": "Topic 69: 4.5 Sight Words by Level",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 69 (Voice Reading)",
+    "text": "Frequent words learners should recognise at a glance.\n\nSight words appear again and again in early texts, so learners need to read them quickly and without sounding out every time. Many of them can be decoded (can, in, not). Others have a tricky part that does not follow the usual sound–spelling pattern (said, was, one). Teach the regular part through phonics and point out the tricky part. Words in bold below are the ones with a tricky part.\n\nLEVEL 1 Beginning Short, very common words. I — a — am — to — at — in — is. it — on — up — we — he — me — my. go — no — and — can — see — the — you\n\nLEVEL 2 Developing Common words with some tricky spellings. are — was — were — his — her — she — they. this — that — with — have — said — come — some. look — like — play — what — when — from — one\n\nLEVEL 3 Consolidating Longer words for fluent reading. because — again — always — before — every — friend — people. school — water — would — could — should — where — there. their — thought — through — together — little — around — world",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"4.5 Sight Words by Level\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_70",
+    "lessonNo": 73,
+    "title": "Topic 70: A simple routine for each new word",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 70 (Voice Reading)",
+    "text": "1 Look — 2 Say — 3 Spell — 4 Cover — 5 Write and check. Show the word on a card and read it aloud. — Learners say it with you, then on their own. — Name the letters. Mark any tricky part. — Hide the card. — Write from memory, then compare with the card.\n\nTEACHER NOTE Introduce only a few new words at a time and bring earlier words back in short sentences and in lesson texts. Move to the next level when learners read the current list quickly and without hesitation. Add words from your own textbook to any list.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"A simple routine for each new word\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_71",
+    "lessonNo": 74,
+    "title": "Topic 71: Learning Outcomes",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 71 (Voice Reading)",
+    "text": "Make a cheap phonics teaching aid that you can use again and again.\n\nWrite a clear learning objective and a short set of teaching steps.\n\nShow how the resource works and collect proof that children learned.\n\nThink about whether every child can use it, the language of your learners, and how it will work in your own class.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Learning Outcomes\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_72",
+    "lessonNo": 75,
+    "title": "Topic 72: 5.1 Design a Phonics Teaching Resource",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 72 (Voice Reading)",
+    "text": "Pick one concept and make a resource that is correct, suits the age group, is cheap, lasts long and is easy to use in class.\n\nSuggested focus — Possible resource. 44-sound recognition — Sound cards or a sound wall that follows one pronunciation reference. VC and CVC words — Letter cards, word-building strips or sound boxes with picture cards. Consonant blends — Blend ladder, word-building strip or picture-word sort. Digraphs — Grapheme cards and word family board. Syllable awareness — Syllable clapping / sorting cards. Sound–word association — Picture cards matched to spoken words and graphemes. Textbook-based phonics — A chart of words taken from one lesson",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"5.1 Design a Phonics Teaching Resource\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_73",
+    "lessonNo": 76,
+    "title": "Topic 73: Practical Task | Design a Phonics Teaching Resource",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 73 (Voice Reading)",
+    "text": "Why we do this: To change what you know about phonics into something you can use in class.\n\nChoose one concept from the focus areas listed above.\n\nWrite one learning objective that you can measure.\n\nMake a teaching aid using paper, cards, bottle caps, a board, digital slides or anything else that works.\n\nPrepare a short demo of how you will use it.\n\nAdd a practice task for learners and a quick way to check learning.\n\nExplain one change you would make for children who need extra help.\n\nFINAL OUTPUT One finished TLM, a one-page guide for the teacher and a demo of 3 to 5 minutes.\n\nPronunciation Note: The set of English sounds and the way vowels are spoken differ from accent to accent. Pick one reference pronunciation and use it for all charts and demonstrations. The IPA examples in this module are only illustrations; they do not claim that every variety of English has the same sounds.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Practical Task | Design a Phonics Teaching Resource\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_74",
+    "lessonNo": 77,
+    "title": "Topic 74: Effective Listening Skills",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 74 (Voice Reading)",
+    "text": "“We listen at about an efficiency rate of 25 percent maximum, and we remember only about 50 percent of what is delivered during a ten-minute speech/lecture/communication.”\n\n(Theoretical and Practical Aspect of Scientific Study of Communication Competence- Prof R L Meena)",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Effective Listening Skills\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_75",
+    "lessonNo": 78,
+    "title": "Topic 75: Communication",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 75 (Voice Reading)",
+    "text": "Communication means sharing of information, messages, facts, feelings or ideas from one person to another. Every communication involves at least one sender, a message and a recipient. Communication skills refer to the set of skills that enable a person to express oneself and to convey information so that it is received and understood. This leads to the basic skills of language- listening, speaking, reading and writing. The core Communicative skills are Listening, Speaking, Reading and Writing. Out of these skills two are input skills and the rest two are output skills. To become an effective communicator, one must achieve all these four skills.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Communication\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_76",
+    "lessonNo": 79,
+    "title": "Topic 76: Listening Skills",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 76 (Voice Reading)",
+    "text": "Listening is a significant part of communication process. Communication cannot take place until and unless a message is heard and retained thoroughly and positively by the receivers/listeners. Listening is a dynamic process. Listening means attentiveness and interest perceptible in the posture as well as expressions. Listening implies decoding (i.e., translating the symbols into meaning) and interpreting the messages correctly in communication process.\n\nListening differs from hearing in sense that:\n\nHearing implies just perceiving the sounds while listening means listening with understanding whatever you are listening. Both the body as well as mind is involved in listening process.\n\nListening is an active process while hearing is a passive activity.\n\nHearing is an effortless activity while listening is an act requiring conscious efforts, concentration and interest. Listening involves both physical and psychological efforts.\n\nA teacher has a two pronged job– Be a good listener himself/herself\n\nEnsure that the students are good listeners.\n\nEffective listening requires both deliberate efforts and a keen mind. Effective listeners appreciate flow of new ideas and information. Effective listening promotes organizational relationships, encourages product delivery and innovation, as well as helps organization to deal with the diversity in employees and customers it serves.\n\nTo improve your communication skills, you must learn to listen effectively. Effective listening gives you an advantage and makes you more impressive when you speak. It also boosts your performance.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Listening Skills\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_77",
+    "lessonNo": 80,
+    "title": "Topic 77: Effective Listening Skills",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 77 (Voice Reading)",
+    "text": "Grasp and understand the matter/content.\n\nRemain calm. Do not lose your temper. Anger hampers and inhibits communication. Angry people jam their minds to the words of others.\n\nBe open to accept new ideas and information.\n\nJot down and take a note of important points.\n\nRephrase and summarize the speaker’s ideas.\n\nKeep on asking questions. This demonstrates that how well you understand the speaker’s ideas and also that you are listening.\n\nAvoid distractions.\n\n“Step into the shoes of others”, i.e., put yourself in the position of the speaker and observe things from his view point.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Effective Listening Skills\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_78",
+    "lessonNo": 81,
+    "title": "Topic 78: Characteristics of Good and Effective Listener",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 78 (Voice Reading)",
+    "text": "Good and effective listener tries to give maximum amount of thought to the speaker’s ideas being communicated, leaving a minimum amount of time for mental exercises to go off track.\n\nA good listener:\n\nIs attentive-\n\nDoes not assume-\n\nListens for feelings and facts-\n\nConcentrates on the other speakers kindly and generously-\n\nOpportunist- A good listener tries to take benefit from the opportunities arising. He asks “What’s in it for me?”",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Characteristics of Good and Effective Listener\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_79",
+    "lessonNo": 82,
+    "title": "Topic 79: Barriers to Listening",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 79 (Voice Reading)",
+    "text": "1. Uninterested Subject matter\n\n2. False/Forged Attention\n\n3. Prejudiced Mentality/Premature Evaluation of the Subject\n\n4. Different Accent or Language Variety\n\n5. Lack of interest towards the Speaker\n\n6. Physical Conditions\n\n7. Lack of concentration\n\nSome listeners easily get distracted since they have very poor listening skills.\n\nThe above need to be kept in mind to be an effective listener, as well as to ensure you are being listened to.\n\nTo conclude, effective listening enhances the communication quality. It makes all attentive. It encourages optimistic attitude, healthy relations and more participation. It leads to better decision-making and compliance in any organization including a school or a class.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Barriers to Listening\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_80",
+    "lessonNo": 83,
+    "title": "Topic 80: Effective Speaking Skills",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 80 (Voice Reading)",
+    "text": "Speaking effectively is defined as speaking in such a way that your message is clearly heard and, if possible, acted upon. Speaking is regarded as the one of the core skills, we learn as it helps us to share our thoughts feelings, ideas and emotions with others.\n\nSpeaking skills can be further divided into formal and informal speaking skills, and we use both types in different contexts in our life. Informal speaking skills are the skills for conversations with friends and family, helping us to form emotional connections. Formal speech, on the other hand, is necessary for workplaces, in presentations or for conversations with people you are not familiar with.\n\nThere are two main elements to speaking effectively: what you say, and how you say it.\n\nWhat you say means your choice of words. The words you might use when chatting to a friend are likely to be quite different from those used in a formal presentation or interview.\n\nSimilarly, the way that you speak will also vary in different situations.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Effective Speaking Skills\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_81",
+    "lessonNo": 84,
+    "title": "Topic 81: Aspects of Effective Speaking",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 81 (Voice Reading)",
+    "text": "Effective speaking means being able to say what you want to say in such a way that it is heard and acted upon.\n\nWhether you are talking to a major conference about a new scientific discovery, lecturing a class of students, your children about their behaviour, or your boss about a pay rise, you need to be able to speak effectively. This means considering every possible tool and aspect to ensure that nothing distracts or detracts from your message.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Aspects of Effective Speaking\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_82",
+    "lessonNo": 85,
+    "title": "Topic 82: Main elements of effective speaking",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 82 (Voice Reading)",
+    "text": "There are three main elements of effective speaking\n\nThe words you use.\n\nYour voice and accent\n\nYour other non-verbal communication, particularly body language.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Main elements of effective speaking\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_83",
+    "lessonNo": 86,
+    "title": "Topic 83: Choosing Your Words",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 83 (Voice Reading)",
+    "text": "What you say—the words you choose—matters.\n\nThings to consider include:\n\n• Your audience. The words you choose will be different if you are talking to 200 people at a conference, a trusted colleague, your boss, or your children. You need to think about your audience’s overall level of understanding of the subject, and also the type of language that you use.\n\n• Shorter sentences are easier to process and understand. Using shorter sentences also creates urgency.\n\n• Simpler words are also easier to understand. If you cannot explain something in simple terms, you have probably not understood it yourself. This is particularly important if your audience are not all native speakers of the language.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Choosing Your Words\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_84",
+    "lessonNo": 87,
+    "title": "Topic 84: Your Voice and accent",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 84 (Voice Reading)",
+    "text": "Regional and ethnic accents are part of individual personality and add a unique element to the way that you speak.\n\nThey may also, however, in some situations, create potential barriers to communication. For example, if you have a very strong accent, people from another area or country may find it harder to understand what you are saying. You may therefore need to slow down your speech to ensure that they have time to process what you are saying.\n\nYour voice can reveal as much about your personal history as your appearance. The sound of a voice and the content of speech can provide clues to an individual's emotional state.\n\nFor instance, if self-esteem is low, it may be reflected by hesitancy in the voice. A shy person may speak quietly, but someone who is confident in themselves will be more likely to have command of their voice and clarity of speech.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Your Voice and accent\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_85",
+    "lessonNo": 88,
+    "title": "Topic 85: Non-verbal communication",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 85 (Voice Reading)",
+    "text": "It is worth remembering, however, that words are only a part of your overall communication and message. The tone of voice and your body language also send strong messages.\n\nThe many different types of nonverbal communication or body language include Facial expressions, Body movement and posture, Gestures, Eye contact, Touch, Space, Voice,",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Non-verbal communication\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_86",
+    "lessonNo": 89,
+    "title": "Topic 86: Simple ways to improve the speaking skills",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 86 (Voice Reading)",
+    "text": "Often, we hesitate to speak in English because we are afraid of making mistakes or embarrassing ourselves in front of others. Sometimes mistakes are unavoidable. But like any other skills, you can improve your spoken English if you practise regularly and follow these simple techniques.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"Simple ways to improve the speaking skills\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_87",
+    "lessonNo": 90,
+    "title": "Topic 87: 1. Listen",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 87 (Voice Reading)",
+    "text": "The first step in improving your speaking skills is actually working on your listening.\n\nListening to English has several benefits – it allows you to pick up new words, phrases, and ways to respond in conversations. Secondly, listening provides opportunities to understand pronunciation.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"1. Listen\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_88",
+    "lessonNo": 91,
+    "title": "Topic 88: What should you listen to?",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 88 (Voice Reading)",
+    "text": "There are many resources available to you to listen to for free. Start with short English clips or videos: pick your favourite English TV show or YouTube channel. Listen to a clip and notice carefully what the characters are saying.\n\nRadio and TV are the best resources to improve speaking skills.\n\nFinally, nothing can beat actual English conversations with people. Listen to your colleagues speaking in English, listen to your teacher speaking in English – all of these real-life conversations will help you become a better listener and a better speaker of the language.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"What should you listen to?\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_89",
+    "lessonNo": 92,
+    "title": "Topic 89: 2. Imitate",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 89 (Voice Reading)",
+    "text": "Imitating or copying someone is a wonderful method/way to improve your speaking skills. Not convinced? Watch babies and children – how do they learn a language? They copy everything an adult says.\n\nAnother benefit of imitation is that it will help you become more accurate in English without having to learn grammar rules. With lots of practice you will begin to remember chunks of words and phrases. This helps in remembering word patterns in a sentence and how certain words go with others.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"2. Imitate\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_90",
+    "lessonNo": 93,
+    "title": "Topic 90: 3. Read",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 90 (Voice Reading)",
+    "text": "Reading is yet another important skill to have when learning a language. Whether you prefer a novel or an article, reading a few minutes every day will help you acquire new vocabulary. When learning a language, reading even for a few minutes is greatly beneficial. Short articles in newspapers are helpful in this. They only take a few minutes to read and are quite easy to find. You can read short stories and novels written in English.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"3. Read\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_91",
+    "lessonNo": 94,
+    "title": "Topic 91: 4. Reflect",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 91 (Voice Reading)",
+    "text": "Reflection is a very useful step in improving your speaking skills. Reflection is nothing but asking questions to think about what you learnt, how you learnt, what progress you see, what could be done differently, and how to change the way you learn to allow progress.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"4. Reflect\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_92",
+    "lessonNo": 95,
+    "title": "Topic 92: 5. Prepare",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 92 (Voice Reading)",
+    "text": "A lot of us hesitate to speak or take part in conversations in English because we are nervous about what to say. We are anxious that what we say may not be appropriate or we may make mistakes. We can easily fix this problem by preparing ahead. Are you going to a restaurant with your colleagues? Think of situations that require you to speak English. Order food, perhaps? Ask for changes to a dish? Ask your colleagues’ preferences? Ask for the bill? What vocabulary do you need in these situations? Write up a simple list of phrases to use. This will make you more confident.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"5. Prepare\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_93",
+    "lessonNo": 96,
+    "title": "Topic 93: 6. Speak",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 93 (Voice Reading)",
+    "text": "Yes, speaking. There is no magic pill that would help you speak better. You must put yourself in situations where you are forced to speak in English to get better at it. Start small. Do you live or work at a place where you need to speak English to get by? Great! Take advantage of this situation by speaking to people around you. It could be at your workplace or even at a tea shop – doesn’t matter where, as long as you can speak.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"6. Speak\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  },
+  {
+    "id": "elti_mod1_94",
+    "lessonNo": 97,
+    "title": "Topic 94: 7. Practise",
+    "level": "Reading Module",
+    "focusSounds": "Module Topic 94 (Voice Reading)",
+    "text": "Regular and consistent practice is the key to success when it comes to speaking English. The tips and suggestions that we’ve described above only work if you use them regularly. So, here’s what we recommend. Start small – spend just 10 minutes every day doing 1-2 of the above things.",
+    "hindiMeaning": "यह पाठ SCERT UP पठन मॉड्यूल के टॉपिक \"7. Practise\" से लिया गया है। ऊपर दिए गए \"🔊 पूरा पाठ सुनें\" बटन से आप इसका पूरा वॉइस उच्चारण सुन सकते हैं।",
+    "createdAt": "2026-11-27T01:08:51.068Z"
+  }
+]

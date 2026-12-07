@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>डायट प्रवक्ता राज्य स्तरीय पंजीकरण पोर्टल 2026 | SCERT UP लखनऊ &amp; ELTI प्रयागराज</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-dark: #0f172a;
+      --accent-gold: #f59e0b;
+      --accent-gold-dark: #d97706;
+      --emerald: #059669;
+      --emerald-dark: #047857;
+      --rose: #e11d48;
+      --bg-dark: #090e1a;
+      --card-bg: rgba(15, 23, 42, 0.85);
+      --border-color: rgba(255, 255, 255, 0.12);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', -apple-system, sans-serif;
+      background: var(--bg-dark);
+      background-image: radial-gradient(circle at 10% 20%, rgba(30, 58, 138, 0.35) 0%, transparent 40%),
+                        radial-gradient(circle at 90% 80%, rgba(5, 150, 105, 0.25) 0%, transparent 40%),
+                        radial-gradient(circle at 50% 50%, rgba(217, 119, 6, 0.15) 0%, transparent 60%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 24px 16px 60px;
+      line-height: 1.5;
+    }
+
+    /* TOP BAR */
+    .top-action-bar {
+      max-width: 940px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-color);
+      color: #e2e8f0;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+    .nav-btn.primary {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border-color: #3b82f6;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+    .nav-btn.primary:hover {
+      background: linear-gradient(135deg, #1d4ed8, #1e40af);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.5);
+    }
+    .nav-btn.gold {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      border-color: #f59e0b;
+      color: #ffffff;
+    }
+
+    /* MAIN CONTAINER */
+    .form-container {
+      max-width: 940px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    /* ROYAL HEADER */
+    .form-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #064e3b 100%);
+      padding: 32px 28px 24px;
+      text-align: center;
+      position: relative;
+      border-bottom: 2px solid var(--accent-gold);
+    }
+    .form-header::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #fbbf24, transparent);
+    }
+
+    .emblem-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+    .emblem-icon {
+      font-size: 2.4rem;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.4));
+    }
+    .state-seal-badge {
+      background: rgba(251, 191, 36, 0.15);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: #fde68a;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 14px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+
+    .main-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.3;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    }
+    .sub-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #fbbf24;
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+    .venue-chip {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 5px 16px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* MANDATORY NOTICE BANNER */
+    .alert-banner {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.18), rgba(185, 28, 28, 0.25));
+      border: 1.5px solid rgba(239, 68, 68, 0.45);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin: 24px 28px 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .alert-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .alert-text {
+      font-size: 0.85rem;
+      color: #fecdd3;
+      line-height: 1.45;
+    }
+    .alert-text strong {
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    /* FORM BODY */
+    .form-body {
+      padding: 24px 28px 32px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-group.featured-field {
+      background: rgba(30, 58, 138, 0.2);
+      border: 1.5px solid rgba(59, 130, 246, 0.4);
+      padding: 14px 16px;
+      border-radius: 16px;
+      position: relative;
+    }
+    .featured-badge {
+      position: absolute;
+      top: -10px;
+      right: 14px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .required-star {
+      color: #ef4444;
+      font-weight: 800;
+    }
+    .field-hint {
+      font-size: 0.72rem;
+      color: #94a3b8;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      padding: 10px 14px;
+      border-radius: 12px;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+      background: rgba(15, 23, 42, 0.95);
+    }
+    input.valid-field {
+      border-color: #10b981;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.25);
+    }
+    input.invalid-field {
+      border-color: #ef4444;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.25);
+    }
+
+    select option {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    /* RADIO CHOICES */
+    .radio-choices-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .radio-choice-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .radio-choice-card:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+    .radio-choice-card input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #38bdf8;
+      cursor: pointer;
+    }
+    .radio-choice-card span {
+      font-size: 0.86rem;
+      color: #f1f5f9;
+      font-weight: 600;
+    }
+
+    /* SUBMIT ROW */
+    .submit-row {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .submit-btn {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 800;
+      padding: 14px 32px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .submit-btn:hover {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(16, 185, 129, 0.6);
+    }
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    /* SUCCESS SLIP MODAL / CONTAINER */
+    .confirmation-slip-wrap {
+      display: none;
+      max-width: 720px;
+      margin: 30px auto;
+      background: linear-gradient(135deg, #ffffff, #f8fafc);
+      color: #0f172a;
+      border: 3px solid #f59e0b;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+      position: relative;
+    }
+    .slip-header {
+      text-align: center;
+      border-bottom: 2px dashed #cbd5e1;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    .slip-emblem {
+      font-size: 2.4rem;
+    }
+    .slip-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+    .slip-subtitle {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #b45309;
+    }
+    .slip-badge-pill {
+      display: inline-block;
+      background: #059669;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 16px;
+      border-radius: 20px;
+      margin-top: 8px;
+    }
+    .slip-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 20px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+    .slip-field-label {
+      font-weight: 700;
+      color: #475569;
+      font-size: 0.8rem;
+    }
+    .slip-field-val {
+      font-weight: 800;
+      color: #0f172a;
+      font-size: 0.95rem;
+    }
+    .slip-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 2px dashed #cbd5e1;
+    }
+    .slip-btn {
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+    .slip-btn.print {
+      background: #1e3a8a;
+      color: #ffffff;
+    }
+    .slip-btn.print:hover {
+      background: #172554;
+    }
+    .slip-btn.email {
+      background: #ea4335;
+      color: #ffffff;
+    }
+    .slip-btn.new {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    /* MODAL POPUPS */
+    .admin-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .admin-modal-card {
+      background: #0f172a;
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 840px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 18px 24px;
+      background: rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-head h3 {
+      font-size: 1.15rem;
+      color: #f8fafc;
+      font-weight: 800;
+    }
+    .modal-close-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #ffffff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+    .modal-body {
+      padding: 20px 24px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .field-editor-item {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .field-editor-item .field-info {
+      flex: 1;
+    }
+    .field-editor-item strong {
+      color: #f8fafc;
+      font-size: 0.9rem;
+    }
+    .field-editor-item small {
+      color: #94a3b8;
+      display: block;
+      font-size: 0.75rem;
+    }
+    .btn-del-field {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      padding: 5px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .btn-del-field:hover {
+      background: #ef4444;
+      color: #ffffff;
+    }
+
+    /* TOAST */
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #064e3b;
+      border: 1.5px solid #10b981;
+      color: #ffffff;
+      padding: 12px 22px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      z-index: 2000;
+      display: none;
+      animation: slideUpToast 0.3s ease;
+    }
+    @keyframes slideUpToast {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @media (max-width: 640px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .main-title {
+        font-size: 1.25rem;
+      }
+      .form-body, .form-header {
+        padding: 20px 16px;
+      }
+      .slip-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      .confirmation-slip-wrap, .confirmation-slip-wrap * {
+        visibility: visible;
+      }
+      .confirmation-slip-wrap {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        border: 2px solid #000;
+        box-shadow: none;
+      }
+      .slip-actions {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP ACTION NAVIGATION -->
+  <script src="voice-test-engine.js"></script>
+  <div class="top-action-bar">
+    <a href="index.html" class="nav-btn">
+      <span>⬅️ मुख्य डैशबोर्ड (Language Lab)</span>
+    </a>
+    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+      <a href="google-form-live.html?form=registration" class="nav-btn" style="background:rgba(168,85,247,0.25); border-color:#a855f7; color:#e9d5ff;">
+        <span>📝 DIET Google Form देखें (phonics.scert2026@gmail.com)</span>
+      </a>
+      <a href="google-form-live.html?tab=responses" class="nav-btn" style="background:rgba(56,189,248,0.2); border-color:#38bdf8; color:#7dd3fc;">
+        <span>📊 Google Form Responses डैशबोर्ड</span>
+      </a>
+      <a href="teacher-voice-test.html" class="nav-btn" style="background:rgba(244,63,94,0.2); border-color:#f43f5e; color:#fda4af;">
+        <span>🎙️ शिक्षक ध्वनि व वाक्य रिकॉर्डिंग लिंक</span>
+      </a>
+      <a href="teacher-voice-test.html?mode=admin" class="nav-btn" style="background:rgba(16,185,129,0.2); border-color:#10b981; color:#6ee7b7;">
+        <span>🎧 प्रशिक्षक ऑडियो मूल्यांकन व लिंक वितरण केंद्र</span>
+      </a>
+      <a href="teacher-profiles.html" class="nav-btn" style="background:rgba(34,197,94,0.25); border-color:#22c55e; color:#86efac;">
+        <span>👥 प्रवक्ता प्रोफाइल व कार्ड (Teacher Profiles)</span>
+      </a>
+      <button onclick="openRegistrationsListModal()" class="nav-btn primary">
+        <span>📊 पंजीकृत प्रवक्ता सूची (<span id="regCountNav">0</span>)</span>
+      </button>
+      <button onclick="openFormEditorModal()" class="nav-btn gold">
+        <span>✏️ फॉर्म फील्ड्स एडिटर</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- REGISTRATION FORM CONTAINER -->
+  <div class="form-container" id="regFormContainer">
+    
+    <!-- ROYAL HEADER -->
+    <div class="form-header">
+      <div class="emblem-row">
+        <span class="emblem-icon">🏛️</span>
+        <div>
+          <span class="state-seal-badge">उत्तर प्रदेश शासन • बेसिक व माध्यमिक शिक्षा</span>
+        </div>
+        <span class="emblem-icon">📖</span>
+      </div>
+      <h1 class="main-title" id="displayFormTitle">राज्य शैक्षिक अनुसंधान एवं प्रशिक्षण परिषद (SCERT UP) लखनऊ</h1>
+      <h2 class="sub-title" id="displayFormSubtitle">3-दिवसीय राज्य स्तरीय आंग्ल भाषा (English Phonics) कार्यशाला - डायट प्रवक्ता पंजीकरण 2026</h2>
+      <div class="venue-chip">
+        <span>📍 आयोजन स्थल:</span> <strong id="displayVenue">आंग्ल भाषा शिक्षण संस्थान (ELTI), प्रयागराज / SCERT लखनऊ</strong>
+      </div>
+    </div>
+
+    <!-- MANDATORY NOTICE BANNER (MOBILE & EMAIL EMPHASIS) -->
+    <div class="alert-banner">
+      <div class="alert-icon">⚠️</div>
+      <div class="alert-text">
+        <strong>महत्वपूर्ण निर्देश:</strong> कार्यशाला में उत्तर प्रदेश के समस्त 75 जनपदों के DIET प्रवक्ता सम्मिलित हो रहे हैं। कृपया अपना <strong>सक्रिय WhatsApp मोबाइल नंबर</strong> एवं <strong>वैध ईमेल आईडी</strong> अत्यंत सावधानीपूर्वक भरें। आपका डिजिटल प्रशिक्षण प्रमाण पत्र, समय-सारणी एवं सत्र सामग्री इसी ईमेल पर प्रेषित की जाएगी।
+      </div>
+    </div>
+
+    <!-- FORM BODY -->
+    <form class="form-body" id="dietRegForm" onsubmit="handleRegistrationSubmit(event)">
+      <div class="form-grid" id="dynamicFormGrid">
+        <!-- Fields will be dynamically injected here from schema -->
+      </div>
+
+      <!-- SUBMIT ROW -->
+      <div class="submit-row">
+        <div style="font-size:0.78rem; color:#94a3b8;">
+          🔒 डेटा सीधे SCERT UP प्रशासनिक ईमेल (<strong style="color:#f1f5f9;">phonics.scert2026@gmail.com</strong>) एवं मास्टर स्प्रेडशीट में सुरक्षित होगा।
+        </div>
+        <button type="submit" class="submit-btn" id="btnSubmitForm">
+          <span>✅ पंजीकरण सबमिट करें</span> <span>➔</span>
+        </button>
+      </div>
+    </form>
+
+  </div>
+
+  <!-- CONFIRMATION SLIP (PRINTABLE RECEIPT) -->
+  <div class="confirmation-slip-wrap" id="confirmationSlipWrap">
+    <div class="slip-header">
+      <div class="slip-emblem">🏛️</div>
+      <div class="slip-title">राज्य शैक्षिक अनुसंधान एवं प्रशिक्षण परिषद (SCERT UP)</div>
+      <div class="slip-subtitle">डायट प्रवक्ता राज्य स्तरीय कार्यशाला 2026 - आधिकारिक पंजीकरण पर्ची</div>
+      <div class="slip-badge-pill" id="slipRegId">पंजीकरण आईडी: DIET-UP-2026-001</div>
+    </div>
+
+    <div class="slip-grid" id="slipGridDetails">
+      <!-- Injected dynamically on successful submit -->
+    </div>
+
+    <div style="font-size:0.8rem; color:#64748b; background:#f1f5f9; padding:10px 14px; border-radius:10px; margin-bottom:12px;">
+      ℹ️ कृपया इस पंजीकरण पर्ची का प्रिंट निकाल लें अथवा स्क्रीनशॉट सुरक्षित रखें। प्रशिक्षण स्थल (ELTI प्रयागराज / SCERT लखनऊ) पर उपस्थिति दर्ज कराते समय यह पर्ची प्रस्तुत करना अनिवार्य है।
+    </div>
+
+    <div class="slip-actions">
+      <button type="button" class="slip-btn print" onclick="window.print()">
+        <span>🖨️ पर्ची प्रिंट करें</span>
+      </button>
+      <button type="button" class="slip-btn email" onclick="sendSlipEmailToAdmin()">
+        <span>📧 ईमेल पर कॉपी भेजें (phonics.scert2026@gmail.com)</span>
+      </button>
+      <button type="button" class="slip-btn new" onclick="resetFormForNewEntry()">
+        <span>➕ नया पंजीकरण भरें</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ADMIN MODAL: VIEW ALL REGISTRATIONS -->
+  <div class="admin-modal" id="modalRegistrationsList">
+    <div class="admin-modal-card">
+      <div class="modal-head">
+        <h3>📊 सभी पंजीकृत प्रवक्ता रिकॉर्ड्स (<span id="modalRegTotal">0</span>)</h3>
+        <button class="modal-close-btn" onclick="closeAdminModals()">✕</button>
+      </div>
+      <div style="padding:12px 24px; background:rgba(255,255,255,0.03); display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border-color);">
+        <input type="text" id="searchRegInput" oninput="filterRegistrationsList()" placeholder="🔍 नाम, मोबाइल या जनपद खोजें..." style="max-width:280px; padding:7px 12px; font-size:0.84rem;">
+        <div style="display:flex; gap:8px;">
+          <a href="/api/download-diet-registrations-csv" class="nav-btn primary" style="padding:7px 14px; font-size:0.8rem;">
+            <span>📥 Excel (.csv) डाउनलोड</span>
+          </a>
+          <button onclick="sendBulkEmailReport()" class="nav-btn gold" style="padding:7px 14px; font-size:0.8rem;">
+            <span>📧 ईमेल रिपोर्ट भेजें</span>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body" id="registrationsTableContainer">
+        <!-- Table injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN MODAL: EDIT FORM SCHEMA & ADD NEW FIELDS -->
+  <div class="admin-modal" id="modalFormEditor">
+    <div class="admin-modal-card">
+      <div class="modal-head">
+        <h3>✏️ डायट पंजीकरण फॉर्म एडिटर (Customize &amp; Add Fields)</h3>
+        <button class="modal-close-btn" onclick="closeAdminModals()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:0.82rem; color:#94a3b8; margin-bottom:16px;">
+          यहाँ से आप फॉर्म के किसी भी फील्ड को संपादित कर सकते हैं या नया प्रश्न/फील्ड जोड़ सकते हैं। किए गए परिवर्तन तुरंत लाइव फॉर्म पर लागू होंगे।
+        </p>
+
+        <h4 style="font-size:0.92rem; color:#f59e0b; margin-bottom:10px;">📋 वर्तमान फॉर्म फील्ड्स सूची:</h4>
+        <div id="editorFieldsList">
+          <!-- Injected dynamically -->
+        </div>
+
+        <div style="background:rgba(255,255,255,0.05); padding:16px; border-radius:14px; margin-top:20px; border:1px dashed var(--border-color);">
+          <h4 style="font-size:0.9rem; color:#38bdf8; margin-bottom:10px;">➕ नया फील्ड जोड़ें (Add New Field):</h4>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+            <input type="text" id="newFieldLabel" placeholder="फील्ड का नाम (उदा. आधार संख्या / यात्रा साधन)">
+            <select id="newFieldType">
+              <option value="text">टेक्स्ट बॉक्स (Single Line Text)</option>
+              <option value="tel">मोबाइल / फोन नंबर (Phone/Tel)</option>
+              <option value="email">ईमेल (Email Address)</option>
+              <option value="textarea">बड़ा विवरण (Multi-line Textarea)</option>
+              <option value="radio">विकल्प चयन (Radio Yes/No)</option>
+            </select>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <label style="cursor:pointer; font-size:0.82rem; color:#cbd5e1;">
+              <input type="checkbox" id="newFieldRequired" checked style="width:16px; height:16px; margin-right:6px; accent-color:#10b981;"> अनिवार्य (Required) फील्ड बनाएं
+            </label>
+            <button type="button" onclick="addNewFieldToSchema()" class="nav-btn primary" style="padding:7px 16px;">
+              <span>➕ फील्ड जोड़ें</span>
+            </button>
+          </div>
+        </div>
+
+        <div style="margin-top:24px; text-align:right;">
+          <button type="button" onclick="saveFormSchemaToServer()" class="submit-btn" style="padding:10px 24px; font-size:0.92rem;">
+            <span>💾 परिवर्तन सर्वर पर सेव करें</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast-msg" id="toastMsg"></div>
+
+  <script>
+    // ==========================================
+    // GLOBAL APP STATE & SCHEMA
+    // ==========================================
+    let currentSchema = null;
+    let allRegistrations = [];
+    let lastRegisteredRecord = null;
+    const SCERT_ADMIN_EMAIL = 'phonics.scert2026@gmail.com';
+
+    // ==========================================
+    // INITIALIZATION ON LOAD
+    // ==========================================
+    window.addEventListener('DOMContentLoaded', async () => {
+      await loadFormSchema();
+      await loadRegistrationsCount();
+    });
+
+    async function loadFormSchema() {
+      try {
+        const res = await fetch('/api/get-diet-schema');
+        if (res.ok) {
+          currentSchema = await res.json();
+          renderDynamicForm();
+        } else {
+          console.error('Failed to load schema, status:', res.status);
+        }
+      } catch (err) {
+        console.error('Error fetching schema:', err);
+      }
+    }
+
+    async function loadRegistrationsCount() {
+      try {
+        const res = await fetch('/api/get-diet-registrations');
+        if (res.ok) {
+          allRegistrations = await res.json();
+          const countEl = document.getElementById('regCountNav');
+          const totalEl = document.getElementById('modalRegTotal');
+          if (countEl) countEl.innerText = allRegistrations.length;
+          if (totalEl) totalEl.innerText = allRegistrations.length;
+        }
+      } catch (err) {
+        console.error('Error loading count:', err);
+      }
+    }
+
+    // ==========================================
+    // RENDER DYNAMIC FORM FROM SCHEMA
+    // ==========================================
+    function renderDynamicForm() {
+      if (!currentSchema) return;
+
+      // Update Header Text
+      if (currentSchema.title) document.getElementById('displayFormTitle').innerText = currentSchema.title;
+      if (currentSchema.subtitle) document.getElementById('displayFormSubtitle').innerText = currentSchema.subtitle;
+      if (currentSchema.venue) document.getElementById('displayVenue').innerText = currentSchema.venue;
+
+      const grid = document.getElementById('dynamicFormGrid');
+      grid.innerHTML = '';
+
+      (currentSchema.fields || []).forEach(field => {
+        const group = document.createElement('div');
+        group.className = 'form-group';
+        
+        // Emphasize Mobile and Email as Featured Cards
+        const isFeatured = (field.id === 'mobile' || field.id === 'email');
+        if (isFeatured) {
+          group.classList.add('featured-field');
+        }
+        if (field.type === 'textarea' || (field.type === 'radio' && field.options && field.options.length > 2)) {
+          group.classList.add('full-width');
+        }
+
+        let labelHtml = `
+          <label for="field_${field.id}">
+            ${field.label}
+            ${field.required ? '<span class="required-star">*</span>' : ''}
+          </label>
+        `;
+        if (isFeatured) {
+          labelHtml += `<span class="featured-badge">⭐ अनिवार्य मुख्य फ़ील्ड</span>`;
+        }
+        if (field.hint) {
+          labelHtml += `<span class="field-hint">${field.hint}</span>`;
+        }
+
+        let inputHtml = '';
+        if (field.type === 'text') {
+          inputHtml = `<input type="text" id="field_${field.id}" name="${field.id}" placeholder="${field.placeholder || ''}" ${field.required ? 'required' : ''}>`;
+        } else if (field.type === 'tel') {
+          inputHtml = `<input type="tel" id="field_${field.id}" name="${field.id}" placeholder="${field.placeholder || '10 अंकों का मोबाइल नंबर'}" maxlength="10" ${field.required ? 'required' : ''} oninput="validateMobileField(this)">`;
+        } else if (field.type === 'email') {
+          inputHtml = `<input type="email" id="field_${field.id}" name="${field.id}" placeholder="${field.placeholder || 'name@domain.com'}" ${field.required ? 'required' : ''} oninput="validateEmailField(this)">`;
+        } else if (field.type === 'select') {
+          inputHtml = `<select id="field_${field.id}" name="${field.id}" ${field.required ? 'required' : ''}>`;
+          inputHtml += `<option value="" disabled selected>-- कृपया चयन करें (${(field.options && field.options.length) || 0} विकल्प) --</option>`;
+          (field.options || []).forEach(opt => {
+            inputHtml += `<option value="${opt}">${opt}</option>`;
+          });
+          inputHtml += `</select>`;
+        } else if (field.type === 'radio') {
+          inputHtml = `<div class="radio-choices-group">`;
+          (field.options || []).forEach((opt, idx) => {
+            const isChecked = idx === 0 ? 'checked' : '';
+            inputHtml += `
+              <label class="radio-choice-card">
+                <input type="radio" name="${field.id}" value="${opt}" ${isChecked} ${field.required ? 'required' : ''}>
+                <span>${opt}</span>
+              </label>
+            `;
+          });
+          inputHtml += `</div>`;
+        } else if (field.type === 'textarea') {
+          inputHtml = `<textarea id="field_${field.id}" name="${field.id}" placeholder="${field.placeholder || ''}" ${field.required ? 'required' : ''}></textarea>`;
+        }
+
+        group.innerHTML = labelHtml + inputHtml;
+        grid.appendChild(group);
+      });
+    }
+
+    // ==========================================
+    // LIVE VALIDATIONS
+    // ==========================================
+    function validateMobileField(input) {
+      input.value = input.value.replace(/[^0-9]/g, '');
+      if (input.value.length === 10) {
+        input.classList.remove('invalid-field');
+        input.classList.add('valid-field');
+      } else {
+        input.classList.remove('valid-field');
+        if (input.value.length > 0) input.classList.add('invalid-field');
+      }
+    }
+
+    function validateEmailField(input) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (emailRegex.test(input.value.trim())) {
+        input.classList.remove('invalid-field');
+        input.classList.add('valid-field');
+      } else {
+        input.classList.remove('valid-field');
+        if (input.value.length > 0) input.classList.add('invalid-field');
+      }
+    }
+
+    // ==========================================
+    // FORM SUBMISSION HANDLER
+    // ==========================================
+    async function handleRegistrationSubmit(event) {
+      event.preventDefault();
+      const form = document.getElementById('dietRegForm');
+      const formData = new FormData(form);
+
+      const payload = {};
+      const customData = {};
+
+      for (let [key, val] of formData.entries()) {
+        val = val.trim();
+        if (['name', 'mobile', 'email', 'district', 'dietName', 'post', 'designation', 'ehrms', 'number', 'subject', 'gender', 'priorTraining', 'stayRequirement', 'expectations'].includes(key)) {
+          payload[key] = val;
+        } else {
+          customData[key] = val;
+        }
+      }
+      if (!payload.dietName && payload.district) payload.dietName = 'DIET ' + payload.district;
+      if (!payload.designation && payload.post) payload.designation = payload.post;
+      if (!payload.ehrms && payload.number) payload.ehrms = payload.number;
+      payload.customData = customData;
+
+      // Strict validation for Mobile and Email
+      if (!payload.mobile || payload.mobile.length !== 10) {
+        alert('कृपया वैध 10 अंकों का WhatsApp मोबाइल नंबर भरें।');
+        const mobInput = document.getElementById('field_mobile');
+        if (mobInput) mobInput.focus();
+        return;
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!payload.email || !emailRegex.test(payload.email)) {
+        alert('कृपया सही ईमेल आईडी दर्ज करें (उदा. username@gmail.com)।');
+        const emailInput = document.getElementById('field_email');
+        if (emailInput) emailInput.focus();
+        return;
+      }
+
+      const submitBtn = document.getElementById('btnSubmitForm');
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span>⏳ पंजीकरण दर्ज हो रहा है...</span>';
+
+      try {
+        const res = await fetch('/api/submit-diet-registration', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+        if (data.ok) {
+          lastRegisteredRecord = data.record;
+          lastRegisteredRecord.voiceProfile = data.voiceProfile || null;
+          lastRegisteredRecord.voiceTestLink = data.voiceTestLink || null;
+          showConfirmationSlip(data.record, data.voiceProfile, data.voiceTestLink);
+          showToast('✅ DIET प्रवक्ता पंजीकरण व व्यक्तिगत साउंड रिकॉर्डिंग लिंक तैयार हो गया!');
+          loadRegistrationsCount();
+        } else {
+          alert('त्रुटि: ' + (data.error || 'पंजीकरण सबमिट नहीं हो सका'));
+        }
+      } catch (err) {
+        console.error('Submission error:', err);
+        alert('सर्वर से संपर्क नहीं हो सका। कृपया जांचें कि लोकल सर्वर सक्रिय है।');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<span>✅ पंजीकरण सबमिट करें</span> <span>➔</span>';
+      }
+    }
+
+    // ==========================================
+    // DISPLAY CONFIRMATION SLIP + UNIQUE VOICE TEST LINK
+    // ==========================================
+    function showConfirmationSlip(rec, voiceProfile, voiceTestLink) {
+      document.getElementById('regFormContainer').style.display = 'none';
+      const slipWrap = document.getElementById('confirmationSlipWrap');
+      slipWrap.style.display = 'block';
+
+      document.getElementById('slipRegId').innerText = 'पंजीकरण संख्या: ' + rec.id;
+
+      const assign = (voiceProfile && voiceProfile.assignment) ||
+        (window.SCERTVoiceEngine ? window.SCERTVoiceEngine.generateUniqueTeacherAssignment(rec.mobile, rec.id, []) : null);
+      const personalUrl = voiceTestLink || `${window.location.origin}/teacher-voice-test.html?mobile=${encodeURIComponent(rec.mobile)}&id=${encodeURIComponent(rec.id)}`;
+      const soundListText = assign && assign.sounds ? assign.sounds.map(s => `${s.ipa} (${s.word})`).join(', ') : '';
+      const sentText = assign && assign.sentence ? assign.sentence.text : '';
+
+      const waShareUrl = `https://wa.me/91${rec.mobile}?text=` + encodeURIComponent(
+        `🏛️ *SCERT UP लखनऊ एवं ELTI प्रयागराज*\n` +
+        `नमस्कार *${rec.name}* जी (${rec.district}),\n\n` +
+        `आपका पंजीकरण (*${rec.id}*) पूर्ण हो गया है। आपके मोबाइल नंबर पर *5 अलग अंग्रेजी ध्वनियाँ* एवं *पढ़ने के लिए 1 वाक्य* आवंटित किया गया है:\n` +
+        `🎯 *ध्वनियाँ:* ${soundListText}\n` +
+        `📖 *वाक्य:* "${sentText}"\n\n` +
+        `👇 अपनी आवाज़ रिकॉर्ड करने के लिए इस लिंक पर क्लिक करें:\n${personalUrl}`
+      );
+
+      const grid = document.getElementById('slipGridDetails');
+      grid.innerHTML = `
+        <div>
+          <div class="slip-field-label">प्रवक्ता का नाम:</div>
+          <div class="slip-field-val">${rec.name}</div>
+        </div>
+        <div>
+          <div class="slip-field-label">गृह जनपद / डायट:</div>
+          <div class="slip-field-val">${rec.district}</div>
+        </div>
+        <div>
+          <div class="slip-field-label">मोबाइल नंबर (WhatsApp):</div>
+          <div class="slip-field-val" style="color:#059669;">📱 ${rec.mobile}</div>
+        </div>
+        <div>
+          <div class="slip-field-label">ईमेल आईडी:</div>
+          <div class="slip-field-val" style="color:#1d4ed8;">✉️ ${rec.email}</div>
+        </div>
+        <div>
+          <div class="slip-field-label">डायट संस्थान का नाम:</div>
+          <div class="slip-field-val">${rec.dietName || ('DIET ' + rec.district)}</div>
+        </div>
+        <div>
+          <div class="slip-field-label">विशेषज्ञता विषय:</div>
+          <div class="slip-field-val">${rec.subject || '-'}</div>
+        </div>
+        <div>
+          <div class="slip-field-label">पदनाम:</div>
+          <div class="slip-field-val">${rec.designation || rec.post || '-'}</div>
+        </div>
+        <div style="grid-column: 1 / -1; background:#ecfdf5; border:2px solid #10b981; border-radius:14px; padding:14px 16px; margin-top:6px;">
+          <div style="font-weight:900; color:#065f46; font-size:0.95rem; margin-bottom:6px;">
+            🎙️ आपका व्यक्तिगत ध्वनि एवं वाक्य रिकॉर्डिंग लिंक (Unique Mobile Voice Test Link):
+          </div>
+          <div style="font-size:0.84rem; color:#0f172a; margin-bottom:6px;">
+            <strong>🎯 आपकी 5 अलग ध्वनियाँ:</strong> <span style="color:#be123c; font-weight:800;">${soundListText}</span>
+          </div>
+          <div style="font-size:0.84rem; color:#0f172a; margin-bottom:10px;">
+            <strong>📖 आपका पठन वाक्य:</strong> <span style="color:#1e3a8a; font-weight:800;">"${sentText}"</span>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <a href="teacher-voice-test.html?mobile=${encodeURIComponent(rec.mobile)}&id=${encodeURIComponent(rec.id)}" style="background:#059669; color:#fff; padding:8px 16px; border-radius:10px; font-weight:800; font-size:0.84rem; text-decoration:none;">
+              🎙️ अभी ध्वनि व वाक्य रिकॉर्ड करें ➔
+            </a>
+            <a href="teacher-profiles.html" target="_blank" style="background:#1e3a8a; color:#fff; padding:8px 16px; border-radius:10px; font-weight:800; font-size:0.84rem; text-decoration:none;">
+              👥 शिक्षक प्रोफ़ाइल व कार्ड देखें ➔
+            </a>
+            <a href="${waShareUrl}" target="_blank" style="background:#16a34a; color:#fff; padding:8px 16px; border-radius:10px; font-weight:800; font-size:0.84rem; text-decoration:none;">
+              📲 WhatsApp (${rec.mobile}) पर लिंक भेजें
+            </a>
+            <button type="button" onclick="navigator.clipboard.writeText('${personalUrl}'); showToast('🔗 व्यक्तिगत वॉइस लिंक कॉपी हो गया!');" style="background:#1e293b; color:#fff; padding:8px 14px; border-radius:10px; font-weight:800; font-size:0.82rem; border:none; cursor:pointer;">
+              🔗 लिंक कॉपी करें
+            </button>
+          </div>
+        </div>
+      `;
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetFormForNewEntry() {
+      document.getElementById('dietRegForm').reset();
+      document.getElementById('confirmationSlipWrap').style.display = 'none';
+      document.getElementById('regFormContainer').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function sendSlipEmailToAdmin() {
+      if (!lastRegisteredRecord) return;
+      const rec = lastRegisteredRecord;
+      const subject = encodeURIComponent(`SCERT UP DIET Workshop 2026 Registration - ${rec.name} (${rec.district})`);
+      const body = encodeURIComponent(
+        `आदरणीय महोदय / महोदया,\n\n3-दिवसीय राज्य स्तरीय आंग्ल भाषा (English Phonics) कार्यशाला हेतु डायट प्रवक्ता पंजीकरण विवरण:\n\n` +
+        `• पंजीकरण आईडी: ${rec.id}\n` +
+        `• प्रवक्ता का नाम: ${rec.name}\n` +
+        `• गृह जनपद / डायट: ${rec.district}\n` +
+        `• मोबाइल नंबर: ${rec.mobile}\n` +
+        `• ईमेल आईडी: ${rec.email}\n` +
+        `• पदनाम: ${rec.designation}\n` +
+        `• आवास व्यवस्था: ${rec.stayRequirement}\n` +
+        `• पंजीकरण समय: ${rec.registeredAtFormatted}\n\n` +
+        `धन्यवाद,\nDIET Registration Desk, SCERT UP / ELTI Prayagraj`
+      );
+      window.open(`mailto:${SCERT_ADMIN_EMAIL}?subject=${subject}&body=${body}`, '_blank');
+    }
+
+    // ==========================================
+    // ADMIN MODAL: VIEW ALL REGISTRATIONS
+    // ==========================================
+    async function openRegistrationsListModal() {
+      await loadRegistrationsCount();
+      renderRegistrationsTable(allRegistrations);
+      document.getElementById('modalRegistrationsList').style.display = 'flex';
+    }
+
+    function renderRegistrationsTable(list) {
+      const container = document.getElementById('registrationsTableContainer');
+      if (!list || list.length === 0) {
+        container.innerHTML = `<div style="text-align:center; padding:40px; color:#94a3b8;">अभी तक कोई DIET प्रवक्ता पंजीकरण दर्ज नहीं हुआ है।</div>`;
+        return;
+      }
+
+      let html = `
+        <table style="width:100%; border-collapse:collapse; font-size:0.84rem; text-align:left;">
+          <thead>
+            <tr style="background:rgba(255,255,255,0.08); color:#f8fafc; border-bottom:1px solid var(--border-color);">
+              <th style="padding:10px 12px;">आईडी</th>
+              <th style="padding:10px 12px;">प्रवक्ता का नाम</th>
+              <th style="padding:10px 12px;">मोबाइल (WhatsApp)</th>
+              <th style="padding:10px 12px;">ईमेल आईडी</th>
+              <th style="padding:10px 12px;">जनपद / डायट</th>
+              <th style="padding:10px 12px;">व्यक्तिगत साउंड लिंक व ऑडियो जांच</th>
+              <th style="padding:10px 12px;">दिनांक</th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+
+      list.forEach(r => {
+        const assign = window.SCERTVoiceEngine ? window.SCERTVoiceEngine.generateUniqueTeacherAssignment(r.mobile, r.id, []) : null;
+        const soundListStr = assign && assign.sounds ? assign.sounds.map(s => `${s.ipa}(${s.word})`).join(', ') : '';
+        const sentStr = assign && assign.sentence ? assign.sentence.text : '';
+        const tLink = `${window.location.origin}/teacher-voice-test.html?mobile=${encodeURIComponent(r.mobile)}&id=${encodeURIComponent(r.id)}`;
+        const waLink = `https://wa.me/91${r.mobile}?text=` + encodeURIComponent(
+          `🏛️ *SCERT UP लखनऊ एवं ELTI प्रयागराज*\nनमस्कार *${r.name}* जी (${r.district}),\nआपके लिए 5 अलग ध्वनियाँ (${soundListStr}) एवं पठन वाक्य ("${sentStr}") आवंटित है।\n👇 अपनी आवाज़ रिकॉर्ड करने का लिंक:\n${tLink}`
+        );
+        html += `
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.06); transition:background 0.15s;" onmouseover="this.style.background='rgba(255,255,255,0.05)'" onmouseout="this.style.background=''">
+            <td style="padding:10px 12px; font-weight:800; color:#38bdf8;">${r.id}</td>
+            <td style="padding:10px 12px; font-weight:700; color:#ffffff;">${r.name}</td>
+            <td style="padding:10px 12px; color:#34d399; font-weight:700;">${r.mobile}</td>
+            <td style="padding:10px 12px; color:#93c5fd;">${r.email}</td>
+            <td style="padding:10px 12px; color:#fde68a;">${r.district}</td>
+            <td style="padding:10px 12px;">
+              <div style="font-size:0.72rem; color:#fda4af; font-weight:700; margin-bottom:4px;">🎯 ${soundListStr}</div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <a href="${waLink}" target="_blank" style="background:#16a34a; color:#fff; padding:4px 9px; border-radius:7px; font-size:0.72rem; font-weight:800; text-decoration:none;">📲 WhatsApp लिंक</a>
+                <a href="teacher-voice-test.html?mobile=${encodeURIComponent(r.mobile)}&id=${encodeURIComponent(r.id)}" style="background:#0ea5e9; color:#fff; padding:4px 9px; border-radius:7px; font-size:0.72rem; font-weight:800; text-decoration:none;">🎙️ रिकॉर्डिंग</a>
+                <a href="teacher-voice-test.html?mode=admin" style="background:#f59e0b; color:#020617; padding:4px 9px; border-radius:7px; font-size:0.72rem; font-weight:800; text-decoration:none;">🎧 फीडबैक सुनें</a>
+              </div>
+            </td>
+            <td style="padding:10px 12px; color:#94a3b8; font-size:0.75rem;">${r.registeredAtFormatted || '-'}</td>
+          </tr>
+        `;
+      });
+
+      html += `</tbody></table>`;
+      container.innerHTML = html;
+    }
+
+    function filterRegistrationsList() {
+      const q = (document.getElementById('searchRegInput').value || '').toLowerCase().trim();
+      if (!q) {
+        renderRegistrationsTable(allRegistrations);
+        return;
+      }
+      const filtered = allRegistrations.filter(r => 
+        (r.name && r.name.toLowerCase().includes(q)) ||
+        (r.mobile && r.mobile.includes(q)) ||
+        (r.email && r.email.toLowerCase().includes(q)) ||
+        (r.district && r.district.toLowerCase().includes(q)) ||
+        (r.id && r.id.toLowerCase().includes(q))
+      );
+      renderRegistrationsTable(filtered);
+    }
+
+    function sendBulkEmailReport() {
+      const count = allRegistrations.length;
+      const subject = encodeURIComponent(`SCERT UP - Master Report: ${count} DIET Lecturers Registered`);
+      let bodyText = `आदरणीय महोदय / महोदया,\n\nSCERT UP लखनऊ एवं ELTI प्रयागराज डायट प्रवक्ता अंग्रेजी फोनिक्स कार्यशाला 2026 पंजीकरण विवरण:\n\n• कुल पंजीकृत प्रवक्ता: ${count}\n• दिनांक: ${new Date().toLocaleString('hi-IN')}\n\nपंजीकृत प्रवक्ताओं की सूची (शीर्ष):\n`;
+      allRegistrations.slice(0, 15).forEach((r, idx) => {
+        bodyText += `${idx+1}. ${r.name} | डायट: ${r.district} | मो: ${r.mobile} | ईमेल: ${r.email}\n`;
+      });
+      bodyText += `\nसंपूर्ण विवरण संलग्न CSV फ़ाइल में सुरक्षित है।\n\nधन्यवाद,\nDIET Registration Desk`;
+      window.open(`mailto:${SCERT_ADMIN_EMAIL}?subject=${subject}&body=${encodeURIComponent(bodyText)}`, '_blank');
+    }
+
+    // ==========================================
+    // ADMIN MODAL: EDIT FORM SCHEMA
+    // ==========================================
+    function openFormEditorModal() {
+      renderEditorFieldsList();
+      document.getElementById('modalFormEditor').style.display = 'flex';
+    }
+
+    function renderEditorFieldsList() {
+      const list = document.getElementById('editorFieldsList');
+      list.innerHTML = '';
+      (currentSchema.fields || []).forEach((field, index) => {
+        const item = document.createElement('div');
+        item.className = 'field-editor-item';
+        item.innerHTML = `
+          <div class="field-info">
+            <strong>${index + 1}. ${field.label}</strong>
+            <small>प्रकार (Type): ${field.type} | आवश्यक: ${field.required ? 'हां (Mandatory)' : 'ऐच्छिक (Optional)'} | आईडी: ${field.id}</small>
+          </div>
+          ${(field.id === 'name' || field.id === 'mobile' || field.id === 'email' || field.id === 'district') ? '<span style="font-size:0.72rem; color:#94a3b8; font-weight:700;">🔒 मुख्य फ़ील्ड</span>' : `<button type="button" class="btn-del-field" onclick="deleteFieldFromSchema(${index})">🗑️ हटाएं</button>`}
+        `;
+        list.appendChild(item);
+      });
+    }
+
+    function addNewFieldToSchema() {
+      const label = document.getElementById('newFieldLabel').value.trim();
+      const type = document.getElementById('newFieldType').value;
+      const required = document.getElementById('newFieldRequired').checked;
+
+      if (!label) {
+        alert('कृपया नए फ़ील्ड का नाम दर्ज करें।');
+        return;
+      }
+
+      const id = 'custom_' + Date.now();
+      const newField = {
+        id: id,
+        label: label,
+        type: type,
+        placeholder: label + ' दर्ज करें...',
+        required: required
+      };
+
+      if (type === 'radio') {
+        newField.options = ['हां (Yes)', 'नहीं (No)'];
+      }
+
+      currentSchema.fields.push(newField);
+      document.getElementById('newFieldLabel').value = '';
+      renderEditorFieldsList();
+      showToast('➕ नया फ़ील्ड जोड़ा गया! सेव करने के लिए नीचे दिए बटन पर क्लिक करें।');
+    }
+
+    function deleteFieldFromSchema(index) {
+      if (confirm('क्या आप वाकई इस फ़ील्ड को हटाना चाहते हैं?')) {
+        currentSchema.fields.splice(index, 1);
+        renderEditorFieldsList();
+        showToast('🗑️ फ़ील्ड हटाया गया।');
+      }
+    }
+
+    async function saveFormSchemaToServer() {
+      try {
+        const res = await fetch('/api/save-diet-schema', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(currentSchema, null, 2)
+        });
+        const data = await res.json();
+        if (data.ok) {
+          showToast('💾 फॉर्म स्कीमा सफलतापूर्वक सर्वर पर सेव हो गई!');
+          renderDynamicForm();
+          closeAdminModals();
+        } else {
+          alert('त्रुटि: ' + (data.error || 'सेव नहीं हो सका'));
+        }
+      } catch (err) {
+        console.error('Error saving schema:', err);
+        alert('सर्वर त्रुटि: फॉर्म सेव नहीं हो सका।');
+      }
+    }
+
+    function closeAdminModals() {
+      document.querySelectorAll('.admin-modal').forEach(m => m.style.display = 'none');
+    }
+
+    // ==========================================
+    // TOAST UTILITY
+    // ==========================================
+    function showToast(msg) {
+      const t = document.getElementById('toastMsg');
+      t.innerText = msg;
+      t.style.display = 'block';
+      setTimeout(() => {
+        t.style.display = 'none';
+      }, 4000);
+    }
+  </script>
+</body>
+</html>

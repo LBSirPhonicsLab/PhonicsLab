@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pre-Test Answer Key Setter (25 Questions) — SCERT UP 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.5;
+      padding-bottom: 80px;
+    }
+    .header-bar {
+      background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+      color: #fff;
+      padding: 20px 24px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(30, 58, 138, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-bar h1 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+    .header-bar p {
+      font-size: 0.88rem;
+      color: #dbeafe;
+    }
+    .toolbar-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .btn-save { background: #10b981; color: #fff; }
+    .btn-save:hover { background: #059669; transform: translateY(-2px); }
+    .btn-copy { background: #f59e0b; color: #0f172a; }
+    .btn-copy:hover { background: #d97706; color: #fff; transform: translateY(-2px); }
+    .btn-back { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+    .btn-back:hover { background: rgba(255,255,255,0.28); }
+
+    .container {
+      max-width: 900px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    .info-box {
+      background: #eff6ff;
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      color: #1e40af;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .q-card {
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .q-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 12px;
+    }
+    .q-title span {
+      color: #2563eb;
+      margin-right: 6px;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 10px;
+    }
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #334155;
+      user-select: none;
+    }
+    .opt-label:hover {
+      border-color: #60a5fa;
+      background: #eff6ff;
+    }
+    .opt-label input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #10b981;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .opt-label.selected {
+      border-color: #10b981;
+      background: #ecfdf5;
+      color: #065f46;
+      font-weight: 800;
+      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.2);
+    }
+    .opt-badge {
+      margin-left: auto;
+      font-size: 0.76rem;
+      background: #10b981;
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 20px;
+      display: none;
+    }
+    .opt-label.selected .opt-badge {
+      display: inline-block;
+    }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #065f46;
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      z-index: 9999;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-bar">
+    <h1>🔑 Pre-Test (25 Questions) — सही उत्तर चुनें (Click Points Answer Key)</h1>
+    <p>SCERT UP लखनऊ एवं ELTI प्रयागराज • हर प्रश्न के नीचे दिए गए सही विकल्प (⭕) पर क्लिक करके चुनें और सेव करें</p>
+    <div class="toolbar-actions">
+      <button type="button" class="btn btn-save" onclick="saveAllAnswers()">
+        💾 सभी 25 सही उत्तर सेव करें (Save &amp; Update Reports)
+      </button>
+      <a href="/teacher-profiles.html" target="_blank" class="btn btn-copy">
+        👤 Teacher Profile व Report देखें
+      </a>
+      <a href="/" class="btn btn-back">
+        ← मुख्य डैशबोर्ड
+      </a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="info-box">
+      💡 <strong>सरल निर्देश:</strong> नीचे सभी 25 प्रश्नों के सामने चारों विकल्प (Click Points) दिए गए हैं। जो उत्तर आपको सही लगता है, बस उस पर <strong>क्लिक</strong> करें (वह हरा ✅ हो जाएगा)। अंत में ऊपर या नीचे दिए हरे <strong>'💾 सभी 25 सही उत्तर सेव करें'</strong> बटन को दबा दें — आपके टीचर रिपोर्ट और प्रोफाइल दोनों में यही उत्तर और नंबर अपने-आप अपडेट हो जाएंगे!
+    </div>
+
+    <div id="questionsWrap">लोड हो रहा है...</div>
+
+    <div style="text-align:center; margin-top:28px;">
+      <button type="button" class="btn btn-save" style="font-size:1.05rem; padding:14px 32px;" onclick="saveAllAnswers()">
+        💾 सभी 25 सही उत्तर सेव करें (Save Answer Key)
+      </button>
+    </div>
+  </div>
+
+  <div id="toastMsg" class="toast"></div>
+
+  <script>
+    let loadedQuestions = [];
+
+    // Dynamically load phonics-assessment-data.js with cache-buster
+    const s = document.createElement('script');
+    s.src = '/phonics-assessment-data.js?v=' + Date.now();
+    s.onload = () => {
+      if (typeof PRE_TEST_QUESTIONS !== 'undefined') {
+        loadedQuestions = PRE_TEST_QUESTIONS;
+        renderQuestions();
+      }
+    };
+    document.head.appendChild(s);
+
+    function renderQuestions() {
+      const wrap = document.getElementById('questionsWrap');
+      wrap.innerHTML = '';
+
+      loadedQuestions.forEach((q, qIdx) => {
+        const card = document.createElement('div');
+        card.className = 'q-card';
+
+        let optsHtml = '';
+        q.options.forEach((optText, oIdx) => {
+          const isChecked = (q.correct === oIdx);
+          optsHtml += `
+            <label class="opt-label ${isChecked ? 'selected' : ''}" id="lbl_${qIdx}_${oIdx}">
+              <input type="radio" name="q_${qIdx}" value="${oIdx}" ${isChecked ? 'checked' : ''} onchange="selectAnswer(${qIdx}, ${oIdx})">
+              <span>${optText}</span>
+              <span class="opt-badge">✅ सही उत्तर</span>
+            </label>
+          `;
+        });
+
+        card.innerHTML = `
+          <div class="q-title"><span>Q${q.id}.</span> ${q.question}</div>
+          <div class="options-grid">${optsHtml}</div>
+        `;
+        wrap.appendChild(card);
+      });
+    }
+
+    function selectAnswer(qIdx, oIdx) {
+      loadedQuestions[qIdx].correct = oIdx;
+      for (let i = 0; i < 4; i++) {
+        const lbl = document.getElementById(`lbl_${qIdx}_${i}`);
+        if (lbl) {
+          if (i === oIdx) lbl.classList.add('selected');
+          else lbl.classList.remove('selected');
+        }
+      }
+    }
+
+    async function saveAllAnswers() {
+      const answers = loadedQuestions.map(q => q.correct);
+      try {
+        const res = await fetch('/api/save-pretest-answer-key', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ answers })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          showToast('✅ सभी 25 सही उत्तर सफलतापूर्वक सेव हो गए हैं! Teacher Report और Profile अपडेट कर दिए गए हैं।');
+        } else {
+          alert('एरर: ' + (data.error || 'सेव करने में समस्या आई'));
+        }
+      } catch (err) {
+        alert('नेटवर्क एरर: ' + err.message);
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toastMsg');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 4500);
+    }
+  </script>
+</body>
+</html>

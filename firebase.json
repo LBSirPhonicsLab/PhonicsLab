@@ -1,0 +1,22 @@
+﻿{
+  "hosting": {
+    "public": ".",
+    "cleanUrls": true,
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "package*.json",
+      "README.md",
+      "server.js",
+      "voice-test-engine.js",
+      "google-sheet-sync.js",
+      "teacher-profile-report.js",
+      "district-register.js",
+      "group-activity-form.js",
+      "sounds-44-test.js",
+      "sound-wall-portal.js",
+      "reading-corner.js"
+    ]
+  }
+}

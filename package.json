@@ -1,0 +1,12 @@
+{
+  "name": "english-phonics-lab",
+  "version": "5.0.0",
+  "description": "English Language Lab v5 - Interactive Phonics & Skills Dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["phonics", "english-lab", "ipa", "speech", "dashboard"],
+  "author": "Antigravity",
+  "license": "MIT"
+}

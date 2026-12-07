@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DIET Lecturer Official Registration Form — SCERT UP 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin:0; padding:0; }
+    body {
+      background: #e2e8f0;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+      color: #0f172a;
+      line-height: 1.45;
+      padding-top: 60px;
+    }
+    
+    /* STICKY TOP TOOLBAR */
+    .print-toolbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 56px;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    .print-toolbar-title {
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .print-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-print { background: #10b981; color: #fff; }
+    .btn-print:hover { background: #059669; transform: translateY(-1px); }
+    .btn-edit { background: #f59e0b; color: #0f172a; }
+    .btn-edit:hover { background: #d97706; color: #fff; transform: translateY(-1px); }
+    .btn-edit.active { background: #22c55e; color: #fff; box-shadow: 0 0 12px rgba(34,197,94,0.6); }
+    .btn-reset { background: #ef4444; color: #fff; display: none; }
+    .btn-reset:hover { background: #dc2626; }
+    .btn-doc { background: #3b82f6; color: #fff; }
+    .btn-doc:hover { background: #2563eb; transform: translateY(-1px); }
+    .btn-back { background: rgba(255,255,255,0.12); color: #e2e8f0; }
+    .btn-back:hover { background: rgba(255,255,255,0.2); }
+
+    /* EDITABLE MODE STYLES */
+    .edit-banner {
+      display: none;
+      background: #fef3c7;
+      border-bottom: 2px solid #f59e0b;
+      color: #92400e;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      position: fixed;
+      top: 56px;
+      left: 0;
+      right: 0;
+      z-index: 99998;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .a4-page.is-editing {
+      outline: 3px dashed #f59e0b;
+      outline-offset: 6px;
+      cursor: text;
+    }
+    .a4-page.is-editing *:hover {
+      background-color: rgba(254, 243, 199, 0.35);
+    }
+    .a4-page.is-editing *:focus {
+      outline: 2px solid #3b82f6;
+      background-color: #fffbeb;
+    }
+
+    /* A4 PAPER CONTAINER */
+    .a4-page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 16mm 18mm;
+      margin: 20px auto 40px auto;
+      background: #ffffff;
+      box-shadow: 0 6px 30px rgba(0,0,0,0.15);
+      border-radius: 4px;
+    }
+
+    /* REORDER CONTROLS */
+    .a4-page.is-reordering .reorder-controls {
+      display: inline-flex !important;
+    }
+    .btn-reorder { background: #8b5cf6; color: #fff; }
+    .btn-reorder:hover { background: #7c3aed; transform: translateY(-1px); }
+    .btn-reorder.active { background: #22c55e; color: #fff; box-shadow: 0 0 12px rgba(34,197,94,0.6); }
+
+    /* PRINT SPECIFIC STYLES */
+    @media print {
+      body { background: #fff; padding-top: 0; }
+      .print-toolbar, .edit-banner, .reorder-controls { display: none !important; }
+      .a4-page, .a4-page.is-editing {
+        width: 100%; margin: 0; padding: 0;
+        box-shadow: none; border-radius: 0; outline: none !important;
+      }
+      @page { size: A4 portrait; margin: 12mm 14mm 14mm 14mm; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP ACTION BAR -->
+  <div class="print-toolbar">
+    <div class="print-toolbar-title">
+      <span>🏛️</span>
+      <span>DIET Lecturer Official Registration Form (English • SCERT UP 2026)</span>
+    </div>
+    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+      <button type="button" id="toggleReorderBtn" class="print-btn btn-reorder" onclick="toggleReorderMode()">
+        ↕️ Reorder (Up/Down)
+      </button>
+      <button type="button" id="toggleEditBtn" class="print-btn btn-edit" onclick="toggleLiveEdit()">
+        ✏️ Edit Document
+      </button>
+      <button type="button" id="resetEditBtn" class="print-btn btn-reset" onclick="resetOriginalContent()">
+        🔄 Reset Original
+      </button>
+      <button type="button" class="print-btn btn-print" onclick="printCleanDocument()">
+        🖨️ Print / Save as PDF
+      </button>
+      <button type="button" class="print-btn btn-doc" onclick="downloadEditedAsWord('SCERT_UP_DIET_Lecturer_Registration_Form_English')">
+        📥 Download Word (.doc)
+      </button>
+      <a href="/" class="print-btn btn-back">
+        ← Dashboard
+      </a>
+    </div>
+  </div>
+
+  <!-- EDIT MODE HELPER BANNER -->
+  <div id="editHelperBanner" class="edit-banner">
+    ✏️ <strong>Interactive Mode Active:</strong> Click any text to edit it, or use ⬆️ / ⬇️ buttons to reorder items! Numbering updates automatically.
+  </div>
+
+  <!-- A4 PRINTABLE DOCUMENT -->
+  <div id="a4DocumentContent" class="a4-page">
+    
+    <!-- HEADER -->
+    <div style="text-align:center; border-bottom:2.5px solid #1e3a8a; padding-bottom:12px; margin-bottom:16px;">
+      <div style="display:flex; align-items:center; justify-content:center; gap:16px; margin-bottom:6px;">
+        <img src="assets/scert-logo.png" onerror="this.style.display='none'" style="height:60px; width:auto;" alt="SCERT UP Logo">
+        <div>
+          <div style="font-size:18px; font-weight:900; color:#1e3a8a; letter-spacing:0.02em;">STATE COUNCIL OF EDUCATIONAL RESEARCH &amp; TRAINING (SCERT UP), LUCKNOW</div>
+          <div style="font-size:14px; font-weight:bold; color:#0f766e; margin-top:2px;">English Language Teaching Institute (ELTI), Prayagraj</div>
+        </div>
+      </div>
+      <div style="display:inline-block; background:#1e3a8a; color:#fff; font-size:12.5px; font-weight:bold; padding:5px 22px; border-radius:20px; margin-top:4px;">
+        3-Day State Level English Phonics Workshop 2026
+      </div>
+      <div style="font-size:17px; font-weight:900; color:#ea580c; margin-top:8px;">
+        📋 DIET LECTURER OFFICIAL REGISTRATION FORM
+      </div>
+      <div style="font-size:12px; color:#475569; margin-top:3px;">
+        For Faculty &amp; Lecturers of District Institutes of Education and Training (DIET) across all 75 Districts of Uttar Pradesh
+      </div>
+    </div>
+
+    <!-- IMPORTANT INSTRUCTIONS -->
+    <div style="background:#fef2f2; border:1px solid #fecaca; border-radius:6px; padding:8px 14px; font-size:12px; color:#991b1b; margin-bottom:16px; line-height:1.45;">
+      <strong>⚠️ Important Instructions:</strong> Please fill all details clearly in BLOCK LETTERS as per your official service record. Providing an active WhatsApp mobile number and valid Email ID is mandatory for digital certification.
+    </div>
+
+    <!-- 11 POINTS FORM TABLE -->
+    <table style="width:100%; border-collapse:collapse; margin-bottom:18px; font-size:13px;">
+      
+      <!-- 1. FULL NAME -->
+      <tr class="reorder-item diet-row">
+        <td style="width:38%; padding:10px 12px; border:1.5px solid #cbd5e1; background:#f8fafc; font-weight:bold; vertical-align:top;">
+          <span class="item-num field-num">1.</span> Full Name of Lecturer *<br>
+          <small style="font-size:11px; font-weight:normal; color:#64748b;">(As per Service Book / Official Record)</small>
+          <div class="reorder-controls" contenteditable="false" style="display:none; gap:4px; margin-top:6px;"><button type="button" onclick="moveItem(this, -1)" style="background:#3b82f6;color:#fff;border:none;border-radius:4px;padding:2px 8px;font-size:11px;cursor:pointer;">⬆️ Up</button><button type="button" onclick="moveItem(this, 1)" style="background:#64748b;color:#fff;border:none;border-radius:4px;padding:2px 8px;font-size:11px;cursor:pointer;">⬇️ Down</button></div>
+        </td>
+        <td style="padding:10px 12px; border:1.5px solid #cbd5e1;">
+          <div style="font-size:13px; color:#94a3b8; height:24px; border-bottom:1px dotted #64748b;"></div>
+        </td>
+      </tr>
+
+      <!-- 2. DESIGNATION -->
+      <tr class="reorder-item diet-row">
+        <td style="padding:10px 12px; border:1.5px solid #cbd5e1; background:#f8fafc; font-weight:bold; vertical-align:top;">
+          <span class="item-num field-num">2.</span> Post / Designation *<br>
+          <small style="font-size:11px; font-weight:normal; color:#64748b;">(Tick the appropriate box)</small>
+          <div class="reorder-controls" contenteditable="false" style="display:none; gap:4px; margin-top:6px;"><button type="button" onclick="moveItem(this, -1)" style="background:#3b82f6;color:#fff;border:none;border-radius:4px;padding:2px 8px;font-size:11px;cursor:pointer;">⬆️ Up</button><button type="button" onclick="moveItem(this, 1)" style="background:#64748b;color:#fff;border:none;border-radius:4px;padding:2px 8px;font-size:11px;cursor:pointer;">⬇️ Down</button></div>
+        </td>
+        <td style="padding:10px 12px; border:1.5px solid #cbd5e1;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:12px;">
+            <div>[ &nbsp; ] Senior Lecturer (DIET)</div>
+            <div>[ &nbsp; ] Lecturer - English</div>
+            <div>[ &nbsp; ] Lecturer - Language &amp; Humanities</div>
+            <div>[ &nbsp; ] DIET Mentor</div>
+            <div>[ &nbsp; ] Nodal Officer - Language Cell</div>
+            <div>[ &nbsp; ] Deputy Director / Principal Nominee</div>
+            <div>[ &nbsp; ] Other Faculty: _________________</div>
+          </div>
+        </td>
+      </tr>
+
+      <!-- 3. DISTRICT -->
+      <tr class="reorder-item diet-row">
+        <td style="padding:10px 12px; border:1.5px solid #cbd5e1; background:#f8fafc; font-weight:bold; vertical-align:top;">
+          <span class="item-num field-num">3.</span> Posted District (UP 75 Districts) *
+          <div class="reorder-controls" contenteditable="false" style="display:none; gap:4px; margin-top:6px;"><button type="button" onclick="moveItem(this, -1)" style="background:#3b82f6;color:#fff;border:none;border-radius:4px;padding:2px 8px;font-size:11px;cursor:pointer;">⬆️ Up</button><button type="button" onclick="moveItem(this, 1)" style="background:#64748b;color:#fff;border:none;border-radius:4px;padding:2px 8px;font-size:11px;cursor:pointer;">⬇️ Down</button></div>
+        </td>
+        <td style="padding:10px 12px; border:1.5px solid #cbd5e1;">
+          <div style="font-size:13px; color:#94a3b8; height:24px; border-bottom:1px dotted #64748b;">
+            District Name: _________________________________________________
+          </div>
+        </td>
+      </tr>
+
+      <!-- 4. DIET NAME -->
+      <tr class="reorder-item diet-row">
+        <td style="padding:10px 12px; border:1.5px solid #cbd5e1; background:#f8fafc; font-weight:bold; vertical-align:top;">
+          <span class="item-num field-num">4.</span> Name of DIET Institute *
+          <div class="reorder-controls" contenteditable="false" style="display:none; gap:4px; margin-top:6px;"><button type="button" onclick="moveItem(this, -1)" style="background:#3b82f6;color:#fff;border:none;border-radius:4px;padding:2px 8px;font-size:11px;cursor:pointer;">⬆️ Up</button><button type="button" onclick="moveItem(this, 1)" style="background:#64748b;color:#fff;border:none;border-radius:4px;padding:2px 8px;font-size:11px;cursor:pointer;">⬇️ Down</button></div>
+        </td>
+        <td style="padding:10px 12px; border:1.5px solid #cbd5e1;">
+          <div style="font-size:13px; color:#94a3b8; height:24px; border-bottom:1px dotted #64748b;">
+            District Institute of Education &amp; Training (DIET), __________________
+          </div>
+        </td>
+      </tr>
+
+      <!-- 5. WHATSAPP MOBILE -->
+      <tr class="reorder-item diet-row">
+        <td style="padding:10px 12px; border:1.5px solid #cbd5e1; background:#f8fafc; font-weight:bold; vertical-align:top;">
+          <span class="item-num field-num">5.</span> Active WhatsApp Mobile Number *<br>
+          <small style="font-size:11px; font-weight:normal; color:#64748b;">(10-Digit Mobile Number)</small>
+          <div class="reorder-controls" contenteditable="false" style="display:none; gap:4px; margin-top:6px;"><button type="button" onclick="moveItem(this, -1)" style="background:#3b82f6;color:#fff;border:none;border-radius:4px;padding:2px 8px;font-size:11px;cursor:pointer;">⬆️ Up</button><button type="button" onclick="moveItem(this, 1)" style="background:#64748b;color:#fff;border:none;border-radius:4px;padding:2px 8px;font-size:11px;cursor:pointer;">⬇️ Down</button></div>
+        </td>
+        <td style="padding:10px 12px; border:1.5px solid #cbd5e1;">
+          <div style="display:flex; gap:6px;">
+            <span style="font-weight:bold;">+91 &nbsp;</span>
+            <span style="letter-spacing:6px; font-size:15px; font-family:monospace; border-bottom:1px solid #1e293b; width:220px; display:inline-block;">_ _ _ _ _ _ _ _ _ _</span>
+          </div>
+        </td>
+      </tr>
+
+      <!-- 6. EMAIL -->
+      <tr class="reorder-item diet-row">
+        <td style="padding:10px 12px; border:1.5px solid #cbd5e1; background:#f8fafc; font-weight:bold; vertical-align:top;">
+          <span class="item-num field-num">6.</span> Official / Personal Email ID *<br>
+          <small style="font-size:11px; font-weight:normal; color:#64748b;">(Digital Certificate will be sent here)</small>
+          <div class="reorder-controls" contenteditable="false" style="display:none; gap:4px; margin-top:6px;"><button type="button" onclick="moveItem(this, -1)" style="background:#3b82f6;color:#fff;border:none;border-radius:4px;padding:2px 8px;font-size:11px;cursor:pointer;">⬆️ Up</button><button type="button" onclick="moveItem(this, 1)" style="background:#64748b;color:#fff;border:none;border-radius:4px;padding:2px 8px;font-size:11px;cursor:pointer;">⬇️ Down</button></div>
+        </td>
+        <td style="padding:10px 12px; border:1.5px solid #cbd5e1;">
+          <div style="font-size:13px; color:#94a3b8; height:24px; border-bottom:1px dotted #64748b;"></div>
+        </td>
+      </tr>
+
+      <!-- 7. SUBJECT SPECIALIZATION -->
+      <tr class="reorder-item diet-row">
+        <td style="padding:10px 12px; border:1.5px solid #cbd5e1; background:#f8fafc; font-weight:bold; vertical-align:top;">
+          <span class="item-num field-num">7.</span> Subject Specialization *<br>
+          <small style="font-size:11px; font-weight:normal; color:#64748b;">(Primary Teaching Subject)</small>
+          <div class="reorder-controls" contenteditable="false" style="display:none; gap:4px; margin-top:6px;"><button type="button" onclick="moveItem(this, -1)" style="background:#3b82f6;color:#fff;border:none;border-radius:4px;padding:2px 8px;font-size:11px;cursor:pointer;">⬆️ Up</button><button type="button" onclick="moveItem(this, 1)" style="background:#64748b;color:#fff;border:none;border-radius:4px;padding:2px 8px;font-size:11px;cursor:pointer;">⬇️ Down</button></div>
+        </td>
+        <td style="padding:10px 12px; border:1.5px solid #cbd5e1;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:12px;">
+            <div>[ &nbsp; ] English Language &amp; Literature</div>
+            <div>[ &nbsp; ] Phonics &amp; Phonetics</div>
+            <div>[ &nbsp; ] Language Pedagogy</div>
+            <div>[ &nbsp; ] Foundational Literacy (FLN)</div>
+            <div>[ &nbsp; ] Educational Administration</div>
+            <div>[ &nbsp; ] Other: _______________________</div>
+          </div>
+        </td>
+      </tr>
+
+      <!-- 8. GENDER -->
+      <tr class="reorder-item diet-row">
+        <td style="padding:10px 12px; border:1.5px solid #cbd5e1; background:#f8fafc; font-weight:bold; vertical-align:top;">
+          <span class="item-num field-num">8.</span> Gender *
+          <div class="reorder-controls" contenteditable="false" style="display:none; gap:4px; margin-top:6px;"><button type="button" onclick="moveItem(this, -1)" style="background:#3b82f6;color:#fff;border:none;border-radius:4px;padding:2px 8px;font-size:11px;cursor:pointer;">⬆️ Up</button><button type="button" onclick="moveItem(this, 1)" style="background:#64748b;color:#fff;border:none;border-radius:4px;padding:2px 8px;font-size:11px;cursor:pointer;">⬇️ Down</button></div>
+        </td>
+        <td style="padding:10px 12px; border:1.5px solid #cbd5e1; font-size:13px;">
+          <span style="margin-right:24px;">[ &nbsp; ] Male</span>
+          <span style="margin-right:24px;">[ &nbsp; ] Female</span>
+          <span>[ &nbsp; ] Other</span>
+        </td>
+      </tr>
+
+      <!-- 9. PRIOR TRAINING -->
+      <tr class="reorder-item diet-row">
+        <td style="padding:10px 12px; border:1.5px solid #cbd5e1; background:#f8fafc; font-weight:bold; vertical-align:top;">
+          <span class="item-num field-num">9.</span> Prior Phonics Training Experience *
+          <div class="reorder-controls" contenteditable="false" style="display:none; gap:4px; margin-top:6px;"><button type="button" onclick="moveItem(this, -1)" style="background:#3b82f6;color:#fff;border:none;border-radius:4px;padding:2px 8px;font-size:11px;cursor:pointer;">⬆️ Up</button><button type="button" onclick="moveItem(this, 1)" style="background:#64748b;color:#fff;border:none;border-radius:4px;padding:2px 8px;font-size:11px;cursor:pointer;">⬇️ Down</button></div>
+        </td>
+        <td style="padding:10px 12px; border:1.5px solid #cbd5e1; font-size:12px;">
+          <div style="margin-bottom:4px;">[ &nbsp; ] Yes, Already Trained in ELTI / SCERT Phonics</div>
+          <div>[ &nbsp; ] No, First Time Participant</div>
+        </td>
+      </tr>
+
+      <!-- 10. ACCOMMODATION -->
+      <tr class="reorder-item diet-row">
+        <td style="padding:10px 12px; border:1.5px solid #cbd5e1; background:#f8fafc; font-weight:bold; vertical-align:top;">
+          <span class="item-num field-num">10.</span> Accommodation &amp; Food Arrangement *
+          <div class="reorder-controls" contenteditable="false" style="display:none; gap:4px; margin-top:6px;"><button type="button" onclick="moveItem(this, -1)" style="background:#3b82f6;color:#fff;border:none;border-radius:4px;padding:2px 8px;font-size:11px;cursor:pointer;">⬆️ Up</button><button type="button" onclick="moveItem(this, 1)" style="background:#64748b;color:#fff;border:none;border-radius:4px;padding:2px 8px;font-size:11px;cursor:pointer;">⬇️ Down</button></div>
+        </td>
+        <td style="padding:10px 12px; border:1.5px solid #cbd5e1; font-size:12px;">
+          <div style="margin-bottom:4px;">[ &nbsp; ] Residential facility &amp; meals required at SCERT / ELTI Campus</div>
+          <div>[ &nbsp; ] Own private arrangement (Accommodation not required)</div>
+        </td>
+      </tr>
+
+      <!-- 11. SUGGESTIONS -->
+      <tr class="reorder-item diet-row">
+        <td style="padding:10px 12px; border:1.5px solid #cbd5e1; background:#f8fafc; font-weight:bold; vertical-align:top;">
+          <span class="item-num field-num">11.</span> Expectations or Suggestions<br>
+          <small style="font-size:11px; font-weight:normal; color:#64748b;">(Optional)</small>
+          <div class="reorder-controls" contenteditable="false" style="display:none; gap:4px; margin-top:6px;"><button type="button" onclick="moveItem(this, -1)" style="background:#3b82f6;color:#fff;border:none;border-radius:4px;padding:2px 8px;font-size:11px;cursor:pointer;">⬆️ Up</button><button type="button" onclick="moveItem(this, 1)" style="background:#64748b;color:#fff;border:none;border-radius:4px;padding:2px 8px;font-size:11px;cursor:pointer;">⬇️ Down</button></div>
+        </td>
+        <td style="padding:10px 12px; border:1.5px solid #cbd5e1;">
+          <div style="font-size:13px; color:#94a3b8; height:45px; border-bottom:1px dotted #64748b;"></div>
+        </td>
+      </tr>
+
+    </table>
+
+    <!-- SIGNATURES & VERIFICATION -->
+    <div style="border:1.5px solid #334155; border-radius:8px; padding:14px; margin-top:20px; page-break-inside:avoid; background:#f8fafc;">
+      <div style="font-size:12px; color:#334155; line-height:1.5; margin-bottom:20px;">
+        <strong>Declaration:</strong> I hereby declare that all the information furnished above is true and correct to the best of my knowledge. I assure active participation in all sessions of the 3-Day State Level Phonics Workshop.
+      </div>
+      
+      <table style="width:100%; border-collapse:collapse; margin-top:25px;">
+        <tr>
+          <td style="width:50%; text-align:left; border:none; vertical-align:bottom;">
+            <div style="border-top:1.5px solid #1e293b; width:220px; padding-top:6px; font-weight:bold; font-size:12.5px;">
+              Signature of Participant Lecturer<br>
+              <span style="font-size:11px; font-weight:normal; color:#64748b;">Date: _______________</span>
+            </div>
+          </td>
+          <td style="width:50%; text-align:right; border:none; vertical-align:bottom;">
+            <div style="display:inline-block; text-align:center; border-top:1.5px solid #1e293b; width:250px; padding-top:6px; font-weight:bold; font-size:12.5px;">
+              Principal / Deputy Director (DIET)<br>
+              <span style="font-size:11px; font-weight:normal; color:#64748b;">Signature &amp; Official Seal</span>
+            </div>
+          </td>
+        </tr>
+      </table>
+    </div>
+  
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'scert_editable_doc_' + window.location.pathname;
+    const docEl = document.getElementById('a4DocumentContent');
+    const ORIGINAL_HTML = docEl.innerHTML;
+    let isEditing = false;
+    let isReordering = false;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved && saved.trim().length > 50) {
+          docEl.innerHTML = saved;
+          document.getElementById('resetEditBtn').style.display = 'inline-flex';
+        }
+      } catch(e) {}
+    });
+
+    function toggleReorderMode() {
+      isReordering = !isReordering;
+      const btn = document.getElementById('toggleReorderBtn');
+      const banner = document.getElementById('editHelperBanner');
+      if (isReordering) {
+        docEl.classList.add('is-reordering');
+        btn.classList.add('active');
+        btn.innerHTML = '✅ Save Order (Done)';
+        banner.style.display = 'block';
+        document.body.style.paddingTop = '96px';
+        document.getElementById('resetEditBtn').style.display = 'inline-flex';
+      } else {
+        docEl.classList.remove('is-reordering');
+        btn.classList.remove('active');
+        btn.innerHTML = '↕️ Reorder (Up/Down)';
+        if (!isEditing) {
+          banner.style.display = 'none';
+          document.body.style.paddingTop = '60px';
+        }
+        saveEdits();
+      }
+    }
+
+    function moveItem(btn, dir) {
+      const item = btn.closest('.reorder-item');
+      if (!item || !item.parentNode) return;
+      const parent = item.parentNode;
+
+      if (dir === -1) {
+        let prev = item.previousElementSibling;
+        while (prev && !prev.classList.contains('reorder-item')) {
+          prev = prev.previousElementSibling;
+        }
+        if (prev) parent.insertBefore(item, prev);
+      } else if (dir === 1) {
+        let next = item.nextElementSibling;
+        while (next && !next.classList.contains('reorder-item')) {
+          next = next.nextElementSibling;
+        }
+        if (next) parent.insertBefore(next, item);
+      }
+
+      renumberAllItems();
+      saveEdits();
+      document.getElementById('resetEditBtn').style.display = 'inline-flex';
+    }
+
+    function renumberAllItems() {
+      docEl.querySelectorAll('.q-num').forEach((el, idx) => {
+        el.textContent = 'Q' + (idx + 1) + '.';
+      });
+      docEl.querySelectorAll('.field-num').forEach((el, idx) => {
+        el.textContent = (idx + 1) + '.';
+      });
+    }
+
+    function toggleLiveEdit() {
+      isEditing = !isEditing;
+      const btn = document.getElementById('toggleEditBtn');
+      const banner = document.getElementById('editHelperBanner');
+      if (isEditing) {
+        docEl.setAttribute('contenteditable', 'true');
+        docEl.classList.add('is-editing');
+        banner.style.display = 'block';
+        document.body.style.paddingTop = '96px';
+        btn.classList.add('active');
+        btn.innerHTML = '✅ Done Editing (Save)';
+        document.getElementById('resetEditBtn').style.display = 'inline-flex';
+      } else {
+        docEl.removeAttribute('contenteditable');
+        docEl.classList.remove('is-editing');
+        if (!isReordering) {
+          banner.style.display = 'none';
+          document.body.style.paddingTop = '60px';
+        }
+        btn.classList.remove('active');
+        btn.innerHTML = '✏️ Edit Document';
+        saveEdits();
+      }
+    }
+
+    function saveEdits() {
+      try { localStorage.setItem(STORAGE_KEY, docEl.innerHTML); } catch(e) {}
+    }
+
+    docEl.addEventListener('input', () => { saveEdits(); });
+
+    function resetOriginalContent() {
+      if (confirm('Are you sure you want to reset all edits back to the original English document?')) {
+        localStorage.removeItem(STORAGE_KEY);
+        docEl.innerHTML = ORIGINAL_HTML;
+        document.getElementById('resetEditBtn').style.display = 'none';
+        if (isEditing) toggleLiveEdit();
+        if (isReordering) toggleReorderMode();
+      }
+    }
+
+    function printCleanDocument() {
+      if (isEditing || isReordering) saveEdits();
+      window.print();
+    }
+
+    function downloadEditedAsWord(docName) {
+      saveEdits();
+      const clone = docEl.cloneNode(true);
+      clone.querySelectorAll('.reorder-controls').forEach(el => el.remove());
+      const content = clone.innerHTML;
+      const wordHtml = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>" +
+        "<head><meta charset='utf-8'><title>" + docName + "</title>" +
+        "<style>@page Section1 { size: 595.3pt 841.9pt; margin: 36pt; } div.Section1 { page: Section1; } body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.5pt; color: #0f172a; line-height: 1.4; } table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid #64748b; padding: 5pt; }</style>" +
+        "</head><body><div class='Section1'>" + content + "</div></body></html>";
+
+      const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = docName + '.doc';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>

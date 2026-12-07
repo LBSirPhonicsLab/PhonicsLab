@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <title>समय सारिणी (3 पृष्ठ) - 3-दिवसीय मास्टर ट्रेनर प्रशिक्षण कार्यशाला | SCERT UP & ELTI</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 30px 15px 80px;
+      background: #0f172a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #1e293b;
+    }
+
+    /* TOP FLOATING NAV BAR */
+    .top-nav-bar {
+      position: sticky;
+      top: 15px;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid #334155;
+      border-radius: 999px;
+      padding: 8px 20px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .nav-btn {
+      padding: 7px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-btn-day { background: #1e293b; color: #f8fafc; border: 1px solid #475569; }
+    .nav-btn-day:hover, .nav-btn-day.active { background: #f59e0b; color: #000; border-color: #f59e0b; }
+    .nav-btn-print { background: #10b981; color: white; }
+    .nav-btn-doc { background: #2563eb; color: white; }
+    .nav-btn-home { background: #64748b; color: white; }
+
+    /* SCROLL CONTAINER (724 x 1024) */
+    .scroll-page {
+      position: relative;
+      width: 724px;
+      height: 1024px;
+      margin-bottom: 40px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+      border-radius: 12px;
+      overflow: hidden;
+      background-image: url('assets/royal_scroll_template.jpg');
+      background-size: cover;
+      background-position: center;
+      page-break-after: always;
+    }
+
+    /* TOP RED BANNER OVERLAY */
+    .top-banner-overlay {
+      position: absolute;
+      top: 76px;
+      left: 110px;
+      width: 504px;
+      height: 142px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 14px;
+    }
+
+    .main-title {
+      margin: 0;
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: 1.2px;
+      color: #fffbeb;
+      text-shadow: 
+        0 2px 0 #b45309,
+        0 3px 0 #92400e,
+        0 4px 0 #78350f,
+        0 6px 12px rgba(0,0,0,0.8);
+      background: linear-gradient(180deg, #fef08a 0%, #facc15 45%, #eab308 55%, #ca8a04 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
+    }
+
+    .sub-title {
+      margin: 2px 0 0;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fef3c7;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.9);
+      letter-spacing: 0.4px;
+    }
+
+    .scert-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #fde047;
+      letter-spacing: 0.6px;
+      margin-top: 2px;
+      text-transform: uppercase;
+    }
+
+    /* PARCHMENT BODY CONTENT */
+    .parchment-content {
+      position: absolute;
+      top: 268px;
+      left: 78px;
+      width: 568px;
+      height: 642px;
+      padding: 4px 14px 12px;
+      color: #271c10;
+      font-size: 11.5px;
+      line-height: 1.35;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* DECREE TOP STRIP */
+    .decree-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5px solid rgba(138, 90, 43, 0.4);
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+    }
+
+    .decree-title {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #78350f;
+      margin: 0;
+    }
+
+    .decree-badge {
+      font-size: 10px;
+      font-weight: 800;
+      color: #047857;
+      background: rgba(220, 252, 231, 0.8);
+      border: 1px solid #86efac;
+      padding: 1px 7px;
+      border-radius: 4px;
+    }
+
+    /* SESSIONS STACK */
+    .sessions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .sess-card {
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(180, 83, 9, 0.35);
+      border-radius: 6px;
+      padding: 5px 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+
+    .sess-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px dashed rgba(180, 83, 9, 0.35);
+      padding-bottom: 3px;
+      margin-bottom: 4px;
+    }
+
+    .sess-num {
+      background: #1e3a8a;
+      color: white;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .sess-name {
+      font-weight: 900;
+      font-size: 11.5px;
+      color: #0f172a;
+      margin-left: 5px;
+    }
+
+    .sess-time-pill {
+      font-size: 10px;
+      font-weight: 800;
+      color: #b45309;
+      background: rgba(254, 243, 199, 0.85);
+      padding: 1px 6px;
+      border-radius: 999px;
+      border: 1px solid #fde68a;
+    }
+
+    .sess-trainer-row {
+      font-size: 9.5px;
+      color: #57534e;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    /* 3-PILLAR GRID */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 4px;
+      font-size: 9.5px;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .pillar-box {
+      border-radius: 4px;
+      padding: 3px 5px;
+    }
+    .pillar-lecture { background: rgba(239, 246, 255, 0.85); border-left: 2.5px solid #3b82f6; }
+    .pillar-activity { background: rgba(240, 253, 244, 0.85); border-left: 2.5px solid #16a34a; }
+    .pillar-writing { background: rgba(254, 252, 232, 0.85); border-left: 2.5px solid #f59e0b; }
+
+    .pillar-title {
+      font-weight: 800;
+      font-size: 9px;
+      margin-bottom: 1px;
+    }
+    .pillar-lecture .pillar-title { color: #1e40af; }
+    .pillar-activity .pillar-title { color: #14532d; }
+    .pillar-writing .pillar-title { color: #92400e; }
+
+    /* MIN-TO-MIN MINI TABLE */
+    .min-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9px;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .min-table td {
+      padding: 1.5px 4px;
+      border-bottom: 1px solid rgba(226, 232, 240, 0.7);
+    }
+    .min-time { font-weight: 800; color: #1e3a8a; width: 85px; white-space: nowrap; }
+    .min-type { font-weight: 700; color: #047857; width: 105px; }
+    .min-desc { color: #334155; }
+
+    /* BREAKS VISUAL BANNERS */
+    .tea-break-strip {
+      text-align: center;
+      background: rgba(254, 243, 199, 0.85);
+      border: 1px dashed #f59e0b;
+      border-radius: 5px;
+      padding: 3px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #92400e;
+    }
+
+    .lunch-break-strip {
+      text-align: center;
+      background: rgba(220, 252, 231, 0.9);
+      border: 1.5px solid #16a34a;
+      border-radius: 6px;
+      padding: 4px;
+      font-size: 11px;
+      font-weight: 900;
+      color: #14532d;
+    }
+
+    .parchment-footer {
+      border-top: 1.5px solid rgba(138, 90, 43, 0.4);
+      padding-top: 3px;
+      margin-top: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #78350f;
+    }
+
+    @media print {
+      body { background: white; padding: 0; }
+      .top-nav-bar { display: none; }
+      .scroll-page { box-shadow: none; margin: 0; page-break-after: always; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP STICKY NAV BAR -->
+  <div class="top-nav-bar">
+    <span style="color:#facc15; font-weight:800; font-size:13px;">📜 समय-सारणी पत्र:</span>
+    <button class="nav-btn nav-btn-day active" onclick="scrollToPage('page1')">पृष्ठ 1: दिवस 1</button>
+    <button class="nav-btn nav-btn-day" onclick="scrollToPage('page2')">पृष्ठ 2: दिवस 2</button>
+    <button class="nav-btn nav-btn-day" onclick="scrollToPage('page3')">पृष्ठ 3: दिवस 3</button>
+    <button class="nav-btn nav-btn-print" onclick="window.print()">🖨️ तीनों पृष्ठ प्रिंट करें (Print 3 Pages)</button>
+    <a class="nav-btn nav-btn-doc" href="/SCERT_UP_ELTI_3Day_Training_Schedule_Border.doc" download style="background: linear-gradient(135deg, #b45309, #d97706); color: white; border: 1.5px solid #fde68a;" title="3 पृष्ठों की शाही बॉर्डर युक्त समय-सारणी वर्ड फाइल डाउनलोड करें">📥 3-पृष्ठ बॉर्डर समय-सारणी (.doc)</a>
+    <a class="nav-btn nav-btn-doc" href="ELTI_Pronunciation_Of_English_Master_Book_SCERT_UP.doc" download title="21-पृष्ठ सम्पूर्ण मास्टर बुक डाउनलोड करें">📚 मास्टर बुक (.doc)</a>
+    <a class="nav-btn nav-btn-home" href="/">🚀 डैशबोर्ड</a>
+  </div>
+
+  <!-- ===================================================================
+       PAGE 1: DAY 1 SCROLL
+       =================================================================== -->
+  <div class="scroll-page" id="page1">
+    
+    <!-- Top Red Banner -->
+    <div class="top-banner-overlay">
+      <h1 class="main-title">समय सारिणी</h1>
+      <div class="sub-title">दिवस 1: वाक-अंग तंत्र, ध्वनि उत्पत्ति एवं 44 ध्वनियाँ</div>
+      <div class="scert-badge">🏛️ SCERT उत्तर प्रदेश • ELTI प्रयागराज (पृष्ठ 1 / 3)</div>
+    </div>
+
+    <!-- Parchment Content -->
+    <div class="parchment-content">
+      
+      <div class="decree-header">
+        <span class="decree-title">📜 दिवस 1 समय-विभाजन पत्र (4 सत्र: लंच पूर्व 2 + लंच पश्चात 2)</span>
+        <span class="decree-badge">📖 ELTI पुस्तिका पृष्ठ 30 से 37</span>
+      </div>
+
+      <div class="sessions-stack">
+        
+        <!-- SESSION 1 -->
+        <div class="sess-card">
+          <div class="sess-head">
+            <div>
+              <span class="sess-num">सत्र 1</span>
+              <strong class="sess-name">अभिविन्यास, 50 प्री-टेस्ट व वाक-अंग तंत्र</strong>
+            </div>
+            <span class="sess-time-pill">⏰ 09:30–11:00 AM (90 मिनट)</span>
+          </div>
+          <div class="sess-trainer-row">
+            <span>👤 <strong>सत्र संचालक 1</strong> (लंच से पहले)</span>
+            <span>📖 <strong>पुस्तिका:</strong> पृष्ठ 30–31 (3 Systems &amp; Voicing)</span>
+          </div>
+          <div class="pillars-grid">
+            <div class="pillar-box pillar-lecture">
+              <div class="pillar-title">🗣️ व्याख्यान</div>
+              <div>श्वसन (Lungs), स्वरयंत्र (Vocal Cords) व उच्चारण तंत्र। सघोष/अघोष ध्वनि विज्ञान। 3D पोस्टर 1।</div>
+            </div>
+            <div class="pillar-box pillar-activity">
+              <div class="pillar-title">🎭 कक्षा गतिविधि</div>
+              <div>कंठ कंपन परीक्षण: गले पर हाथ रखकर /z/ (कंपन) व /s/ (अकंपित), /v/ vs /f/ का अनुभव।</div>
+            </div>
+            <div class="pillar-box pillar-writing">
+              <div class="pillar-title">✍️ लेखन कार्य</div>
+              <div>मानव मुख-आरेख में सक्रिय (जीभ, होंठ) व निष्क्रिय (तालु, दाँत) अंगों का नामकरण।</div>
+            </div>
+          </div>
+          <table class="min-table">
+            <tr>
+              <td class="min-time">09:30–10:00</td>
+              <td class="min-type">पंजीयन व प्री-टेस्ट</td>
+              <td class="min-desc">50 प्रश्नों का पूर्व-मूल्यांकन (Pre-Test - Google Form/OMR)</td>
+            </tr>
+            <tr>
+              <td class="min-time">10:00–10:30</td>
+              <td class="min-type">व्याख्यान (Lecture)</td>
+              <td class="min-desc">वाक-अंगों के 3 तंत्र, वोकल कॉर्ड्स में कंपन एवं ध्वनि उत्पत्ति</td>
+            </tr>
+            <tr>
+              <td class="min-time">10:30–10:50</td>
+              <td class="min-type">गतिविधि (Activity)</td>
+              <td class="min-desc">सघोष (Voiced) व अघोष (Voiceless) ध्वनियों का युग्म-अभ्यास</td>
+            </tr>
+            <tr>
+              <td class="min-time">10:50–11:00</td>
+              <td class="min-type">लेखन (Writing)</td>
+              <td class="min-desc">सक्रिय/निष्क्रिय वाक-अंग तालिका व सारांश आलेखन</td>
+            </tr>
+          </table>
+        </div>
+
+        <!-- MORNING TEA -->
+        <div class="tea-break-strip">
+          ☕ 11:00 AM – 11:15 AM: प्रातःकालीन चाय विश्राम (Morning Tea Break - 15 मिनट)
+        </div>
+
+        <!-- SESSION 2 -->
+        <div class="sess-card">
+          <div class="sess-head">
+            <div>
+              <span class="sess-num">सत्र 2</span>
+              <strong class="sess-name">मुख व नासा विवर, कोमल तालु व वायुधारा</strong>
+            </div>
+            <span class="sess-time-pill">⏰ 11:15 AM–01:00 PM (105 मिनट)</span>
+          </div>
+          <div class="sess-trainer-row">
+            <span>👤 <strong>सत्र संचालक 2</strong> (लंच से पहले)</span>
+            <span>📖 <strong>पुस्तिका:</strong> पृष्ठ 32–33 (Cavities, Palate &amp; Air-Stream)</span>
+          </div>
+          <div class="pillars-grid">
+            <div class="pillar-box pillar-lecture">
+              <div class="pillar-title">🗣️ व्याख्यान</div>
+              <div>Oral/Nasal विवर, Velum की क्रिया, जीभ के 5 भाग (Tip, Blade, Front, Back, Root), बहिर्गामी वायुधारा।</div>
+            </div>
+            <div class="pillar-box pillar-activity">
+              <div class="pillar-title">🎭 कक्षा गतिविधि</div>
+              <div>दर्पण उच्चारण अभ्यास: आईने में देखकर जीभ के विभिन्न भागों को तालु से स्पर्श कराने का अभ्यास।</div>
+            </div>
+            <div class="pillar-box pillar-writing">
+              <div class="pillar-title">✍️ लेखन कार्य</div>
+              <div>नासिक्य ध्वनियों (/m, n, ŋ/) और मौखिक ध्वनियों का प्रवाह-चित्र (Flowchart) बनाना।</div>
+            </div>
+          </div>
+          <table class="min-table">
+            <tr>
+              <td class="min-time">11:15–12:05</td>
+              <td class="min-type">व्याख्यान (Lecture)</td>
+              <td class="min-desc">जीभ के 5 भाग, कोमल तालु की क्रियाशीलता व फुफ्फुसीय वायुधारा</td>
+            </tr>
+            <tr>
+              <td class="min-time">12:05–12:40</td>
+              <td class="min-type">गतिविधि (Activity)</td>
+              <td class="min-desc">दर्पण के सम्मुख जीभ व तालु के संपर्क बिंदुओं का अभ्यास</td>
+            </tr>
+            <tr>
+              <td class="min-time">12:40–01:00</td>
+              <td class="min-type">लेखन (Writing)</td>
+              <td class="min-desc">नासिक्य बनाम मौखिक वायु प्रवाह चार्ट बनाना</td>
+            </tr>
+          </table>
+        </div>
+
+        <!-- LUNCH BREAK -->
+        <div class="lunch-break-strip">
+          🍽️ 01:00 PM – 02:00 PM: दोपहर भोजन विश्राम (Lunch Break - पूरा 1 घंटा)
+        </div>
+
+        <!-- SESSION 3 -->
+        <div class="sess-card">
+          <div class="sess-head">
+            <div>
+              <span class="sess-num">सत्र 3</span>
+              <strong class="sess-name">44 ध्वनियों का वृक्ष-चित्र व 3-टर्म लेबल</strong>
+            </div>
+            <span class="sess-time-pill">⏰ 02:00–03:00 PM (60 मिनट)</span>
+          </div>
+          <div class="sess-trainer-row">
+            <span>👤 <strong>सत्र संचालक 3</strong> (लंच के बाद)</span>
+            <span>📖 <strong>पुस्तिका:</strong> पृष्ठ 34–35 (Phonics Tree &amp; 3-Term Labels)</span>
+          </div>
+          <div class="pillars-grid">
+            <div class="pillar-box pillar-lecture">
+              <div class="pillar-title">🗣️ व्याख्यान</div>
+              <div>26 अक्षर vs 44 ध्वनियाँ (20 स्वर + 24 व्यंजन)। 3D पोस्टर 2। Three-Term Label के 3 नियम।</div>
+            </div>
+            <div class="pillar-box pillar-activity">
+              <div class="pillar-title">🎭 कक्षा गतिविधि</div>
+              <div>ध्वनि कार्ड छँटाई खेल: 44 ध्वनि कार्ड्स को Vowel और Consonant बास्केट में छांटना।</div>
+            </div>
+            <div class="pillar-box pillar-writing">
+              <div class="pillar-title">✍️ लेखन कार्य</div>
+              <div>/i:/ (see), /æ/ (cat), /a:/ (car), /u:/ (too) के वैज्ञानिक थ्री-टर्म लेबल लिखना।</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EVENING TEA -->
+        <div class="tea-break-strip">
+          ☕ 03:00 PM – 03:15 PM: सायंकालीन चाय विश्राम (Evening Tea Break - 15 मिनट)
+        </div>
+
+        <!-- SESSION 4 -->
+        <div class="sess-card">
+          <div class="sess-head">
+            <div>
+              <span class="sess-num">सत्र 4</span>
+              <strong class="sess-name">कार्डिनल स्वर स्केल व 8 डिफ्थॉन्ग्स (ग्लाइड्स)</strong>
+            </div>
+            <span class="sess-time-pill">⏰ 03:15–05:00 PM (105 मिनट)</span>
+          </div>
+          <div class="sess-trainer-row">
+            <span>👤 <strong>सत्र संचालक 4</strong> (लंच के बाद)</span>
+            <span>📖 <strong>पुस्तिका:</strong> पृष्ठ 36–37 (Cardinal Vowels &amp; Diphthongs)</span>
+          </div>
+          <div class="pillars-grid">
+            <div class="pillar-box pillar-lecture">
+              <div class="pillar-title">🗣️ व्याख्यान</div>
+              <div>डैनियल जोन्स के 8 कार्डिनल स्वर, 3 सेंट्रिंग व 5 क्लोज़िंग डिफ्थॉन्ग्स (/eɪ, aɪ, ɔɪ, əʊ, aʊ/)।</div>
+            </div>
+            <div class="pillar-box pillar-activity">
+              <div class="pillar-title">🎭 कक्षा गतिविधि</div>
+              <div>ग्लाइडिंग वोवेल ड्रिल: हाथ की फिसलपट्टी बनाकर एक स्वर से दूसरे स्वर तक फिसलने का अभ्यास।</div>
+            </div>
+            <div class="pillar-box pillar-writing">
+              <div class="pillar-title">✍️ लेखन कार्य</div>
+              <div>8 डिफ्थॉन्ग्स के प्राथमिक स्तरीय 3-3 शब्दों का चार्ट बनाना + दिवस 1 दैनिक डायरी।</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="parchment-footer">
+        <span>🏁 05:00 PM: दिवस 1 प्रशिक्षण संपन्न</span>
+        <span>SCERT UP • 200 प्राथमिक शिक्षक प्रशिक्षण</span>
+        <span>पृष्ठ 1 / 3 ➔</span>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ===================================================================
+       PAGE 2: DAY 2 SCROLL
+       =================================================================== -->
+  <div class="scroll-page" id="page2">
+    
+    <!-- Top Red Banner -->
+    <div class="top-banner-overlay">
+      <h1 class="main-title">समय सारिणी</h1>
+      <div class="sub-title">दिवस 2: व्यंजन वर्गीकरण, शब्दांश एवं स्वराघात नियम</div>
+      <div class="scert-badge">🏛️ SCERT उत्तर प्रदेश • ELTI प्रयागराज (पृष्ठ 2 / 3)</div>
+    </div>
+
+    <!-- Parchment Content -->
+    <div class="parchment-content">
+      
+      <div class="decree-header">
+        <span class="decree-title">📜 दिवस 2 समय-विभाजन पत्र (4 सत्र: लंच पूर्व 2 + लंच पश्चात 2)</span>
+        <span class="decree-badge">📖 ELTI पुस्तिका पृष्ठ 38 से 46</span>
+      </div>
+
+      <div class="sessions-stack">
+        
+        <!-- SESSION 1 -->
+        <div class="sess-card">
+          <div class="sess-head">
+            <div>
+              <span class="sess-num">सत्र 1</span>
+              <strong class="sess-name">व्यंजन अवरोध (Strictures) व मैट्रिक्स चार्ट</strong>
+            </div>
+            <span class="sess-time-pill">⏰ 09:30–11:00 AM (90 मिनट)</span>
+          </div>
+          <div class="sess-trainer-row">
+            <span>👤 <strong>सत्र संचालक 1</strong> (लंच से पहले)</span>
+            <span>📖 <strong>पुस्तिका:</strong> पृष्ठ 38–40 (Strictures, Chart &amp; Labels)</span>
+          </div>
+          <div class="pillars-grid">
+            <div class="pillar-box pillar-lecture">
+              <div class="pillar-title">🗣️ व्याख्यान</div>
+              <div>Plosive, Fricative, Affricate, Nasal, Lateral, Approximants। Bilabial से Glottal 24 लेबल।</div>
+            </div>
+            <div class="pillar-box pillar-activity">
+              <div class="pillar-title">🎭 कक्षा गतिविधि</div>
+              <div>हथेली पर वायु झोंका: स्फोटक (/p, t, k/) व संघर्षी (/s, ʃ/) ध्वनियों का अंतर पहचानना।</div>
+            </div>
+            <div class="pillar-box pillar-writing">
+              <div class="pillar-title">✍️ लेखन कार्य</div>
+              <div>24 व्यंजनों की 'Place vs Manner' मैट्रिक्स तालिका को रिक्त स्थानों सहित पूरा करना।</div>
+            </div>
+          </div>
+          <table class="min-table">
+            <tr>
+              <td class="min-time">09:30–09:45</td>
+              <td class="min-type">रीकैप व अभिविन्यास</td>
+              <td class="min-desc">दिवस 1 का त्वरित 15-मिनट रीकैप एवं दिवस 2 की रूपरेखा</td>
+            </tr>
+            <tr>
+              <td class="min-time">09:45–10:20</td>
+              <td class="min-type">व्याख्यान (Lecture)</td>
+              <td class="min-desc">6 प्रकार के अवरोध, 8 उच्चारण स्थान एवं 24 व्यंजनों के 3-टर्म लेबल</td>
+            </tr>
+            <tr>
+              <td class="min-time">10:20–10:45</td>
+              <td class="min-type">गतिविधि (Activity)</td>
+              <td class="min-desc">आवाज़ पहचानो व स्थान बताओ खेल + वायु झोंका परीक्षण</td>
+            </tr>
+            <tr>
+              <td class="min-time">10:45–11:00</td>
+              <td class="min-type">लेखन (Writing)</td>
+              <td class="min-desc">24 व्यंजनों की पूर्ण प्लेस-मैनर तालिका का आलेखन</td>
+            </tr>
+          </table>
+        </div>
+
+        <!-- MORNING TEA -->
+        <div class="tea-break-strip">
+          ☕ 11:00 AM – 11:15 AM: प्रातःकालीन चाय विश्राम (Morning Tea Break - 15 मिनट)
+        </div>
+
+        <!-- SESSION 2 -->
+        <div class="sess-card">
+          <div class="sess-head">
+            <div>
+              <span class="sess-num">सत्र 2</span>
+              <strong class="sess-name">शब्दांश रचना व व्यंजन गुच्छ (Clusters)</strong>
+            </div>
+            <span class="sess-time-pill">⏰ 11:15 AM–01:00 PM (105 मिनट)</span>
+          </div>
+          <div class="sess-trainer-row">
+            <span>👤 <strong>सत्र संचालक 2</strong> (लंच से पहले)</span>
+            <span>📖 <strong>पुस्तिका:</strong> पृष्ठ 41–42 (Syllable Architecture &amp; Clusters)</span>
+          </div>
+          <div class="pillars-grid">
+            <div class="pillar-box pillar-lecture">
+              <div class="pillar-title">🗣️ व्याख्यान</div>
+              <div>Syllable रचना: Onset, Nucleus, Coda (V से CCCVCCC)। 3D पोस्टर 3। सिलाबिक व्यंजन (/l, n/)।</div>
+            </div>
+            <div class="pillar-box pillar-activity">
+              <div class="pillar-title">🎭 कक्षा गतिविधि</div>
+              <div>ताली बजाओ शब्दांश गिनो: cat (1 ताली), doc-tor (2 ताली), wa-ter-mel-on (4 ताली)। क्लस्टर रेलगाड़ी।</div>
+            </div>
+            <div class="pillar-box pillar-writing">
+              <div class="pillar-title">✍️ लेखन कार्य</div>
+              <div>15 प्राथमिक शब्दों का शब्दांश विभाजन (Syllabification) एवं CVC पैटर्न अंकन।</div>
+            </div>
+          </div>
+          <table class="min-table">
+            <tr>
+              <td class="min-time">11:15–12:05</td>
+              <td class="min-type">व्याख्यान (Lecture)</td>
+              <td class="min-desc">शब्दांश की आंतरिक रचना, V से CCCVCCC तक के पैटर्न एवं सिलाबिक व्यंजन</td>
+            </tr>
+            <tr>
+              <td class="min-time">12:05–12:40</td>
+              <td class="min-type">गतिविधि (Activity)</td>
+              <td class="min-desc">'Syllable Train' ताली खेल व कठिन व्यंजन गुच्छों का समूह अभ्यास</td>
+            </tr>
+            <tr>
+              <td class="min-time">12:40–01:00</td>
+              <td class="min-type">लेखन (Writing)</td>
+              <td class="min-desc">Onset-Nucleus-Coda घटकों को अलग करना व तालिका बनाना</td>
+            </tr>
+          </table>
+        </div>
+
+        <!-- LUNCH BREAK -->
+        <div class="lunch-break-strip">
+          🍽️ 01:00 PM – 02:00 PM: दोपहर भोजन विश्राम (Lunch Break - पूरा 1 घंटा)
+        </div>
+
+        <!-- SESSION 3 -->
+        <div class="sess-card">
+          <div class="sess-head">
+            <div>
+              <span class="sess-num">सत्र 3</span>
+              <strong class="sess-name">शब्द स्वराघात (Word Accent) के 5 नियम</strong>
+            </div>
+            <span class="sess-time-pill">⏰ 02:00–03:00 PM (60 मिनट)</span>
+          </div>
+          <div class="sess-trainer-row">
+            <span>👤 <strong>सत्र संचालक 3</strong> (लंच के बाद)</span>
+            <span>📖 <strong>पुस्तिका:</strong> पृष्ठ 43–44 (Word Accent &amp; 5 Golden Rules)</span>
+          </div>
+          <div class="pillars-grid">
+            <div class="pillar-box pillar-lecture">
+              <div class="pillar-title">🗣️ व्याख्यान</div>
+              <div>स्वराघात चिन्ह (`ˈ`) का नियम। Noun vs Verb नियम (*ˈobject* संज्ञा vs *obˈject* क्रिया)। प्रत्यय नियम।</div>
+            </div>
+            <div class="pillar-box pillar-activity">
+              <div class="pillar-title">🎭 कक्षा गतिविधि</div>
+              <div>ड्रम-बीट / फुट-टैप ड्रिल: बल वाले शब्दांश पर जोर से ताली/पैर पटकना और कमजोर शब्दांश धीमे बोलना।</div>
+            </div>
+            <div class="pillar-box pillar-writing">
+              <div class="pillar-title">✍️ लेखन कार्य</div>
+              <div>20 समरूपी शब्दों (Noun vs Verb) की सूची बनाकर उन पर सही स्वराघात चिन्ह (`ˈ`) लगाना।</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EVENING TEA -->
+        <div class="tea-break-strip">
+          ☕ 03:00 PM – 03:15 PM: सायंकालीन चाय विश्राम (Evening Tea Break - 15 मिनट)
+        </div>
+
+        <!-- SESSION 4 -->
+        <div class="sess-card">
+          <div class="sess-head">
+            <div>
+              <span class="sess-num">सत्र 4</span>
+              <strong class="sess-name">Stress Shift, Rhythm व Weak Forms</strong>
+            </div>
+            <span class="sess-time-pill">⏰ 03:15–05:00 PM (105 मिनट)</span>
+          </div>
+          <div class="sess-trainer-row">
+            <span>👤 <strong>सत्र संचालक 4</strong> (लंच के बाद)</span>
+            <span>📖 <strong>पुस्तिका:</strong> पृष्ठ 45–46 (Accent Shift &amp; Weak Forms 1-2)</span>
+          </div>
+          <div class="pillars-grid">
+            <div class="pillar-box pillar-lecture">
+              <div class="pillar-title">🗣️ व्याख्यान</div>
+              <div>प्रत्यय जोड़ने पर स्वराघात खिसकना (*phoˈtograph* -> *phoˈtography*)। समय-बद्ध लय व 30 Weak Forms।</div>
+            </div>
+            <div class="pillar-box pillar-activity">
+              <div class="pillar-title">🎭 कक्षा गतिविधि</div>
+              <div>लयबद्ध वाक्य पठन: कमजोर रूपों का प्रयोग करते हुए प्राकृतिक लय में सामूहिक संवाद वाचन।</div>
+            </div>
+            <div class="pillar-box pillar-writing">
+              <div class="pillar-title">✍️ लेखन कार्य</div>
+              <div>10 वाक्यों का सामान्य रूप और कमजोर रूप (Strong vs Weak Transcription) आलेखन।</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="parchment-footer">
+        <span>🏁 05:00 PM: दिवस 2 प्रशिक्षण संपन्न</span>
+        <span>SCERT UP • 200 प्राथमिक शिक्षक प्रशिक्षण</span>
+        <span>पृष्ठ 2 / 3 ➔</span>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ===================================================================
+       PAGE 3: DAY 3 SCROLL
+       =================================================================== -->
+  <div class="scroll-page" id="page3">
+    
+    <!-- Top Red Banner -->
+    <div class="top-banner-overlay">
+      <h1 class="main-title">समय सारिणी</h1>
+      <div class="sub-title">दिवस 3: सुर-अनुतान, 78 शब्द लैब व अंतिम मूल्यांकन</div>
+      <div class="scert-badge">🏛️ SCERT उत्तर प्रदेश • ELTI प्रयागराज (पृष्ठ 3 / 3)</div>
+    </div>
+
+    <!-- Parchment Content -->
+    <div class="parchment-content">
+      
+      <div class="decree-header">
+        <span class="decree-title">📜 दिवस 3 समय-विभाजन पत्र (4 सत्र: लंच पूर्व 2 + लंच पश्चात 2)</span>
+        <span class="decree-badge">📖 ELTI पुस्तिका पृष्ठ 47 से 50</span>
+      </div>
+
+      <div class="sessions-stack">
+        
+        <!-- SESSION 1 -->
+        <div class="sess-card">
+          <div class="sess-head">
+            <div>
+              <span class="sess-num">सत्र 1</span>
+              <strong class="sess-name">सुर-अनुतान (Intonation) व उषा-सुरेश संवाद</strong>
+            </div>
+            <span class="sess-time-pill">⏰ 09:30–11:00 AM (90 मिनट)</span>
+          </div>
+          <div class="sess-trainer-row">
+            <span>👤 <strong>सत्र संचालक 1</strong> (लंच से पहले)</span>
+            <span>📖 <strong>पुस्तिका:</strong> पृष्ठ 47–48 (4 Tones &amp; Usha-Suresh Dialogue)</span>
+          </div>
+          <div class="pillars-grid">
+            <div class="pillar-box pillar-lecture">
+              <div class="pillar-title">🗣️ व्याख्यान</div>
+              <div>4 प्रकार के टोन: Falling (↘), Rising (↗), Falling-Rising, Rising-Falling। 3D पोस्टर 4।</div>
+            </div>
+            <div class="pillar-box pillar-activity">
+              <div class="pillar-title">🎭 कक्षा गतिविधि</div>
+              <div>उषा-सुरेश संवाद अभिनय: 15 अगस्त ध्वजारोहण संवाद का सही आरोह-अवरोह टोन के साथ युगल रोल-प्ले।</div>
+            </div>
+            <div class="pillar-box pillar-writing">
+              <div class="pillar-title">✍️ लेखन कार्य</div>
+              <div>दिए गए 10 वाक्यों में टोन चिन्ह (Rising ↗ या Falling ↘) अंकित करना।</div>
+            </div>
+          </div>
+          <table class="min-table">
+            <tr>
+              <td class="min-time">09:30–09:45</td>
+              <td class="min-type">रीकैप व लक्ष्य</td>
+              <td class="min-desc">दिवस 2 का संक्षिप्त रीकैप एवं दिवस 3 के अंतिम लक्ष्यों का निर्धारण</td>
+            </tr>
+            <tr>
+              <td class="min-time">09:45–10:20</td>
+              <td class="min-type">व्याख्यान (Lecture)</td>
+              <td class="min-desc">स्वर-अनुतान का विज्ञान, पिच मूवमेंट एवं 4 प्रकार के टोन के नियम</td>
+            </tr>
+            <tr>
+              <td class="min-time">10:20–10:45</td>
+              <td class="min-type">गतिविधि (Activity)</td>
+              <td class="min-desc">उषा-सुरेश 15 अगस्त संवाद का पिच कर्व्स के साथ युगल रोल-प्ले</td>
+            </tr>
+            <tr>
+              <td class="min-time">10:45–11:00</td>
+              <td class="min-type">लेखन (Writing)</td>
+              <td class="min-desc">संवाद वाक्यों पर Rising (↗) व Falling (↘) टोन चिन्ह लगाना</td>
+            </tr>
+          </table>
+        </div>
+
+        <!-- MORNING TEA -->
+        <div class="tea-break-strip">
+          ☕ 11:00 AM – 11:15 AM: प्रातःकालीन चाय विश्राम (Morning Tea Break - 15 मिनट)
+        </div>
+
+        <!-- SESSION 2 -->
+        <div class="sess-card">
+          <div class="sess-head">
+            <div>
+              <span class="sess-num">सत्र 2</span>
+              <strong class="sess-name">कविता 'Little Birdie' व ध्वन्यात्मक शिक्षण</strong>
+            </div>
+            <span class="sess-time-pill">⏰ 11:15 AM–01:00 PM (105 मिनट)</span>
+          </div>
+          <div class="sess-trainer-row">
+            <span>👤 <strong>सत्र संचालक 2</strong> (लंच से पहले)</span>
+            <span>📖 <strong>पुस्तिका:</strong> पृष्ठ 48 (Tennyson's 'Little Birdie' Pedagogy)</span>
+          </div>
+          <div class="pillars-grid">
+            <div class="pillar-box pillar-lecture">
+              <div class="pillar-title">🗣️ व्याख्यान</div>
+              <div>प्राथमिक स्तर पर कविता शिक्षण की तकनीक। टेनिसन की 'Little Birdie' में सुर, ताल व स्वराघात।</div>
+            </div>
+            <div class="pillar-box pillar-activity">
+              <div class="pillar-title">🎭 कक्षा गतिविधि</div>
+              <div>एक्शन कविता गान: हाथ के हाव-भाव और एक्शन के साथ सामूहिक लयबद्ध कविता गान प्रतियोगिता।</div>
+            </div>
+            <div class="pillar-box pillar-writing">
+              <div class="pillar-title">✍️ लेखन कार्य</div>
+              <div>कक्षा 1 से 5 के लिए स्वयं एक 4-पंक्ति की ध्वन्यात्मक एक्शन कविता की रचना करना।</div>
+            </div>
+          </div>
+          <table class="min-table">
+            <tr>
+              <td class="min-time">11:15–12:05</td>
+              <td class="min-type">व्याख्यान (Lecture)</td>
+              <td class="min-desc">टेनिसन की कविता 'Little Birdie' का ध्वन्यात्मक विश्लेषण व शिक्षण कला</td>
+            </tr>
+            <tr>
+              <td class="min-time">12:05–12:40</td>
+              <td class="min-type">गतिविधि (Activity)</td>
+              <td class="min-desc">हाथ के हाव-भाव और एक्शन के साथ सामूहिक लयबद्ध कविता गान</td>
+            </tr>
+            <tr>
+              <td class="min-time">12:40–01:00</td>
+              <td class="min-type">लेखन (Writing)</td>
+              <td class="min-desc">प्राथमिक स्तर की 4-पंक्ति स्वर-सम्मत कविता रचना</td>
+            </tr>
+          </table>
+        </div>
+
+        <!-- LUNCH BREAK -->
+        <div class="lunch-break-strip">
+          🍽️ 01:00 PM – 02:00 PM: दोपहर भोजन विश्राम (Lunch Break - पूरा 1 घंटा)
+        </div>
+
+        <!-- SESSION 3 -->
+        <div class="sess-card">
+          <div class="sess-head">
+            <div>
+              <span class="sess-num">सत्र 3</span>
+              <strong class="sess-name">78 मानक शब्दों की IPA ऑडियो लैब</strong>
+            </div>
+            <span class="sess-time-pill">⏰ 02:00–03:00 PM (60 मिनट)</span>
+          </div>
+          <div class="sess-trainer-row">
+            <span>👤 <strong>सत्र संचालक 3</strong> (लंच के बाद)</span>
+            <span>📖 <strong>पुस्तिका:</strong> पृष्ठ 49–50 (78 Words Transcription Lab)</span>
+          </div>
+          <div class="pillars-grid">
+            <div class="pillar-box pillar-lecture">
+              <div class="pillar-title">🗣️ व्याख्यान</div>
+              <div>आर.पी. ध्वन्यात्मक लिप्यंतरण के नियम। प्रथम शब्दांश (38 शब्द) व द्वितीय/बहु शब्दांशी (40 शब्द)।</div>
+            </div>
+            <div class="pillar-box pillar-activity">
+              <div class="pillar-title">🎭 कक्षा गतिविधि</div>
+              <div>लाइव ऑडियो लैब: डिजिटल ऑडियो प्लेयर से 78 शब्दों का शुद्ध उच्चारण सुनकर दोहराना।</div>
+            </div>
+            <div class="pillar-box pillar-writing">
+              <div class="pillar-title">✍️ लेखन कार्य</div>
+              <div>कार्यपुस्तिका में 10 कठिन शब्दों (*committee*, *success*, *education*) का IPA लिप्यंतरण।</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EVENING TEA -->
+        <div class="tea-break-strip">
+          ☕ 03:00 PM – 03:15 PM: सायंकालीन चाय विश्राम (Evening Tea Break - 15 मिनट)
+        </div>
+
+        <!-- SESSION 4 -->
+        <div class="sess-card">
+          <div class="sess-head">
+            <div>
+              <span class="sess-num">सत्र 4</span>
+              <strong class="sess-name">50 प्रश्नों का फाइनल पोस्ट-टेस्ट व समापन</strong>
+            </div>
+            <span class="sess-time-pill">⏰ 03:15–05:00 PM (105 मिनट)</span>
+          </div>
+          <div class="sess-trainer-row">
+            <span>👤 <strong>सत्र संचालक 4 व कोर्स डायरेक्टर</strong> (लंच के बाद)</span>
+            <span>🏆 <strong>अंतिम मूल्यांकन एवं प्रमाणन समारोह</strong></span>
+          </div>
+          <div class="pillars-grid">
+            <div class="pillar-box pillar-lecture">
+              <div class="pillar-title">📝 अंतिम मूल्यांकन</div>
+              <div>03:15–04:15: 50 प्रश्नों का फाइनल पोस्ट-मूल्यांकन (100 पूर्णांक Google Form / OMR)।</div>
+            </div>
+            <div class="pillar-box pillar-activity">
+              <div class="pillar-title">🎯 विद्यालय कार्ययोजना</div>
+              <div>04:15–04:45: प्राथमिक विद्यालयों में 4 3D पोस्टर्स व TLM प्रदर्शन हेतु कार्ययोजना।</div>
+            </div>
+            <div class="pillar-box pillar-writing">
+              <div class="pillar-title">🏆 प्रमाण-पत्र वितरण</div>
+              <div>04:45–05:00: कोर्स डायरेक्टर द्वारा समीक्षा, प्रमाण-पत्र वितरण व राष्ट्रगान।</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="parchment-footer">
+        <span>🏆 05:00 PM: 3-दिवसीय प्रशिक्षण महाकुंभ संपन्न!</span>
+        <span>SCERT UP • 200 प्राथमिक शिक्षक प्रशिक्षण</span>
+        <span>पृष्ठ 3 / 3 (समाप्त)</span>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function scrollToPage(pageId) {
+      const el = document.getElementById(pageId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+        document.querySelectorAll('.nav-btn-day').forEach(b => b.classList.remove('active'));
+        if (event && event.target) event.target.classList.add('active');
+      }
+    }
+  </script>
+
+</body>
+</html>

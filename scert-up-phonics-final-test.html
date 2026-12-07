@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Final-Test (50 Questions) - SCERT UP Lucknow</title>
+  <style>
+    :root {
+      --primary: #047857;
+      --accent: #10b981;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 90px;
+    }
+    .top-header {
+      background: linear-gradient(135deg, #047857 0%, #0f172a 100%);
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      position: relative;
+    }
+    .emblem-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .top-header h1 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .top-header h2 {
+      font-size: 18px;
+      font-weight: 500;
+      opacity: 0.95;
+    }
+    .sub-meta {
+      margin-top: 10px;
+      font-size: 13px;
+      opacity: 0.85;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .container {
+      max-width: 860px;
+      margin: -20px auto 0;
+      padding: 0 16px;
+      position: relative;
+      z-index: 10;
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+      border: 1px solid var(--border);
+    }
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .top-header h1 { font-size: 20px; }
+      .top-header h2 { font-size: 15px; }
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-group label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .form-group input {
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+    }
+    .sticky-progress {
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      padding: 14px 20px;
+      border-radius: var(--radius);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .progress-bar-bg {
+      flex: 1;
+      min-width: 180px;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #047857, #10b981);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    .progress-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .q-matrix {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      max-height: 120px;
+      overflow-y: auto;
+      padding: 4px;
+    }
+    .q-bubble {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .q-bubble.answered {
+      background: #d1fae5;
+      color: #065f46;
+      border-color: #10b981;
+    }
+    .q-card {
+      scroll-margin-top: 90px;
+      transition: transform 0.2s;
+    }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+    .q-num {
+      background: #d1fae5;
+      color: #065f46;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .q-points {
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+    .q-category {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .q-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 14px;
+      color: #334155;
+    }
+    .option-label:hover {
+      border-color: var(--accent);
+      background: #f1f5f9;
+    }
+    .option-label.selected {
+      border-color: var(--accent);
+      background: #d1fae5;
+      color: #065f46;
+      font-weight: 600;
+    }
+    .option-label input[type="radio"] {
+      margin-top: 3px;
+      accent-color: var(--primary);
+    }
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      z-index: 1000;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.06);
+    }
+    .btn {
+      padding: 12px 28px;
+      border-radius: 999px;
+      border: none;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #047857, #10b981);
+      color: white;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+    }
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+    .btn-whatsapp {
+      background: #25d366;
+      color: white;
+    }
+    .btn-whatsapp:hover {
+      background: #20bd5a;
+    }
+
+    /* Results Screen */
+    #resultContainer {
+      display: none;
+    }
+    .result-score-card {
+      text-align: center;
+      padding: 30px;
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      border-radius: var(--radius);
+      border: 2px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .score-circle {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: white;
+      border: 6px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    }
+    .score-num {
+      font-size: 38px;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1;
+    }
+    .score-total {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .badge-pass {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #15803d;
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    .review-card {
+      border-left: 5px solid #cbd5e1;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      background: white;
+      border-radius: 8px;
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .review-card.correct { border-left-color: var(--success); }
+    .review-card.incorrect { border-left-color: var(--danger); }
+    .review-meta {
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .explanation-box {
+      background: #f8fafc;
+      border-left: 3px solid #3b82f6;
+      padding: 8px 12px;
+      border-radius: 4px;
+      margin-top: 10px;
+      font-size: 13px;
+      color: #1e293b;
+    }
+    @media print {
+      .top-header, .sticky-progress, .bottom-bar, #inputSection { display: none !important; }
+      #resultContainer { display: block !important; }
+      body { background: white; padding: 0; }
+      .container { max-width: 100%; margin: 0; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-header">
+    <div class="emblem-strip">
+      <span>🏛️ SCERT LUCKNOW, U.P.</span>
+      <span>•</span>
+      <span>200 प्राथमिक शिक्षक प्रशिक्षण</span>
+    </div>
+    <h1>राज्य शैक्षिक अनुसंधान और प्रशिक्षण परिषद, उत्तर प्रदेश</h1>
+    <h2>अंतिम फोनिक्स मूल्यांकन (Final-Test (50 Questions))</h2>
+    <div class="sub-meta">
+      <span>📝 कुल प्रश्न: 50 बहुविकल्पीय (MCQs)</span>
+      <span>⏱️ समय: 60 मिनट</span>
+      <span>🎯 पूर्णांक: 100 अंक (2 अंक/प्रश्न)</span>
+      <span>✨ उत्तीर्णांक: 60%</span>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- TEST INPUT FORM -->
+    <div id="testFormWrapper">
+
+      <!-- TRAINEE DETAILS -->
+      <div class="card">
+        <div class="card-title">👤 शिक्षक/प्रशिक्षु विवरण (Trainee Registration Details)</div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="traineeName">शिक्षक का पूरा नाम (Full Name) *</label>
+            <input type="text" id="traineeName" placeholder="उदा. राकेश कुमार शर्मा" required>
+          </div>
+          <div class="form-group">
+            <label for="schoolName">विद्यालय का नाम एवं UDISE कोड *</label>
+            <input type="text" id="schoolName" placeholder="उदा. प्रा.वि. गोमती नगर (0928...)" required>
+          </div>
+          <div class="form-group">
+            <label for="districtName">जनपद एवं ब्लॉक (District & Block) *</label>
+            <input type="text" id="districtName" placeholder="उदा. लखनऊ (सरोजनी नगर)" required>
+          </div>
+          <div class="form-group">
+            <label for="mobileNo">व्हाट्सएप मोबाइल नंबर *</label>
+            <input type="tel" id="mobileNo" placeholder="उदा. 9876543210" maxlength="10" required>
+          </div>
+        </div>
+      </div>
+
+      <!-- STICKY PROGRESS & QUESTION SELECTOR -->
+      <div class="sticky-progress">
+        <div>
+          <span class="progress-text" id="progressCount">हल किए गए: 0 / 50 प्रश्न</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+        <button type="button" class="btn btn-secondary" style="padding:6px 14px; font-size:12px;" onclick="toggleMatrix()">
+          🗺️ प्रश्न सूची
+        </button>
+      </div>
+
+      <div class="card" id="matrixCard" style="display:none; margin-top:-10px;">
+        <div style="font-size:13px; font-weight:700; margin-bottom:8px;">सभी 50 प्रश्नों पर सीधे जाएं (Click to jump):</div>
+        <div class="q-matrix" id="questionMatrix"></div>
+      </div>
+
+      <!-- QUESTIONS CONTAINER -->
+      <div id="questionsContainer"></div>
+
+      <!-- BOTTOM ACTION BAR -->
+      <div class="bottom-bar">
+        <button type="button" class="btn btn-secondary" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+          ⬆️ ऊपर जाएं
+        </button>
+        <button type="button" class="btn btn-primary" onclick="submitAssessment()">
+          🚀 परीक्षा सबमिट करें (Submit Test)
+        </button>
+      </div>
+
+    </div>
+
+    <!-- RESULT CONTAINER -->
+    <div id="resultContainer">
+      <div class="card result-score-card">
+        <div class="emblem-strip" style="background:#0f172a; color:white;">
+          🏛️ SCERT LUCKNOW, UTTAR PRADESH • मूल्यांकन परिणाम
+        </div>
+        <h2 style="margin-top:10px; font-size:22px; color:#0f172a;" id="resTraineeName">शिक्षक का नाम</h2>
+        <p style="color:var(--text-muted); font-size:14px; margin-bottom:16px;" id="resSchoolMeta">विद्यालय एवं जनपद विवरण</p>
+
+        <div class="score-circle">
+          <span class="score-num" id="resScore">0</span>
+          <span class="score-total">/ 100 अंक</span>
+        </div>
+
+        <div id="resBadge" class="badge-pass">MASTER TEACHER (A+)</div>
+        <p style="font-size:15px; font-weight:600; color:#334155; margin-bottom:20px;" id="resMessage">
+          बधाई! आपने SCERT प्राथमिक फोनिक्स प्रशिक्षण मूल्यांकन सफलतापूर्वक पूरा कर लिया है।
+        </p>
+
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-whatsapp" onclick="shareOnWhatsApp()">
+            💬 व्हाट्सएप पर परिणाम भेजें
+          </button>
+          <button type="button" class="btn btn-primary" onclick="window.print()">
+            🖨️ परिणाम पत्र प्रिंट / PDF सेव करें
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="location.reload()">
+            🔄 पुनः परीक्षा दें (Retake)
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📖 सभी 50 प्रश्नों की विस्तृत उत्तर कुंजी एवं व्याख्या (Detailed Review & Explanations)</div>
+        <div id="reviewList"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    let QUESTIONS_DATA = [{"id":1,"category":"Phonemic Awareness & IPA","question":"What is the difference between 'Phonemic Awareness' and 'Phonics'? ('ध्वन्यात्मक जागरूकता' / Phonemic Awareness और 'फोनिक्स' में क्या बुनियादी अंतर है?)","options":["They are identical terms with no difference","Phonemic Awareness is auditory/oral (sounds only), while Phonics connects sounds to written letters/print (फोनोमिक अवेयरनेस केवल सुनने/बोलने से जुड़ी है, जबकि फोनिक्स अक्षरों व प्रिंट से जोड़ती है)","Phonics is only for adults, phonemic awareness is for kids","Phonemic awareness deals with grammar rules"],"correct":1,"explanation":"ध्वन्यात्मक जागरूकता (Phonemic Awareness) में आँखें बंद करके भी आवाज़ें पहचानी जा सकती हैं (मौखिक); फोनिक्स में उन आवाज़ों को लिखित अक्षरों (Letters/Graphemes) से जोड़ा जाता है।","points":2},{"id":2,"category":"Diphthongs","question":"How many Diphthongs (gliding double vowel sounds) are there in standard English phonetics? (मानक अंग्रेजी फोनेटिक्स में कुल कितने डिफ्थॉन्ग / संयुक्त स्वर होते हैं?)","options":["5 Diphthongs","7 Diphthongs","8 Diphthongs (8 संयुक्त स्वर)","12 Diphthongs"],"correct":2,"explanation":"अंग्रेजी में कुल 8 डिफ्थॉन्ग्स (Diphthongs) होते हैं: /eɪ/, /aɪ/, /ɔɪ/, /aʊ/, /əʊ/, /ɪə/, /eə/, /ʊə/। इनमें जीभ एक स्वर से दूसरे स्वर की ओर फिसलती (Glide) है।","points":2},{"id":3,"category":"Diphthongs","question":"Which diphthong sound is present in the words 'DAY', 'TRAIN', and 'CAKE'? ('DAY', 'TRAIN' और 'CAKE' में कौन सी संयुक्त स्वर ध्वनि उपस्थित है?)","options":["/aɪ/ (आई)","/eɪ/ (एई)","/ɔɪ/ (ऑय)","/eə/ (एअर)"],"correct":1,"explanation":"'DAY', 'TRAIN', 'CAKE' में /eɪ/ डिफ्थॉन्ग होता है। जीभ /e/ से शुरू होकर /ɪ/ की तरफ जाती है।","points":2},{"id":4,"category":"Diphthongs","question":"Identify the word that contains the diphthong /aɪ/ (आई): (निम्न में से /aɪ/ ध्वनि वाला शब्द पहचानें:)","options":["SKY (स्काई)","SAY (से)","SEE (सी)","SAW (सॉ)"],"correct":0,"explanation":"'SKY', 'FLY', 'TIME', 'LIGHT' में /aɪ/ (आई) डिफ्थॉन्ग होता है।","points":2},{"id":5,"category":"Diphthongs","question":"Which diphthong is heard in the words 'BOY' and 'COIN'? ('BOY' और 'COIN' में कौन सा डिफ्थॉन्ग सुनाई देता है?)","options":["/əʊ/ (ओउ)","/aʊ/ (आउ)","/ɔɪ/ (ऑय)","/ɪə/ (इअर)"],"correct":2,"explanation":"'BOY', 'TOY', 'COIN', 'POINT' में /ɔɪ/ (ऑय) डिफ्थॉन्ग होता है।","points":2},{"id":6,"category":"Diphthongs","question":"The words 'COW', 'HOUSE', and 'NOW' share which diphthong? ('COW', 'HOUSE' और 'NOW' में कौन सा साझा डिफ्थॉन्ग है?)","options":["/aʊ/ (आउ)","/əʊ/ (ओउ)","/uː/ (ऊ)","/ɔː/ (ऑ)"],"correct":0,"explanation":"'COW', 'HOUSE', 'ROUND', 'NOW' में /aʊ/ (आउ) डिफ्थॉन्ग होता है। मुंह बड़ा खोलकर होंठ गोल किए जाते हैं।","points":2},{"id":7,"category":"Diphthongs","question":"What diphthong sound is present in the words 'GO', 'HOME', and 'BOAT'? ('GO', 'HOME' और 'BOAT' में कौन सी डिफ्थॉन्ग ध्वनि है?)","options":["/aʊ/ (आउ)","/əʊ/ (ओउ / ओ)","/ɔː/ (ऑ)","/ɒ/ (हॉट वाला ऑ)"],"correct":1,"explanation":"'GO', 'HOME', 'BOAT' में /əʊ/ (ब्रिटिश में श्वा से ऊ की ओर ग्लाइड) ध्वनि होती है।","points":2},{"id":8,"category":"Centring Diphthongs","question":"Which centring diphthong ending in Schwa /ə/ is present in 'EAR', 'NEAR', and 'DEER'? ('EAR', 'NEAR' और 'DEER' में कौन सी श्वा पर समाप्त होने वाली ध्वनि है?)","options":["/ɪə/ (इअर)","/eə/ (एअर)","/ʊə/ (उअर)","/aɪ/ (आई)"],"correct":0,"explanation":"'EAR', 'NEAR', 'HERE', 'DEER' में /ɪə/ (इ-अ) डिफ्थॉन्ग होता है।","points":2},{"id":9,"category":"Centring Diphthongs","question":"Identify the word containing the /eə/ centring diphthong: (/eə/ डिफ्थॉन्ग वाला शब्द पहचानें:)","options":["HAIR (हेअर / बाल)","HER (हर)","HEAR (हिअर)","HARD (हार्ड)"],"correct":0,"explanation":"'HAIR', 'CARE', 'CHAIR', 'BEAR' में /eə/ (ए-अ) डिफ्थॉन्ग होता है।","points":2},{"id":10,"category":"Centring Diphthongs","question":"The word 'TOUR' and 'CURE' contain which diphthong? ('TOUR' और 'CURE' में कौन सा डिफ्थॉन्ग होता है?)","options":["/ɔː/","/ʊə/ (उ-अ)","/ɜː/","/uː/"],"correct":1,"explanation":"'TOUR', 'PURE', 'CURE' में /ʊə/ डिफ्थॉन्ग होता है।","points":2},{"id":11,"category":"Minimal Pairs","question":"What is a 'Minimal Pair' in phonetics? (फोनेटिक्स में 'मिनिमल पेयर' / न्यूनतम युग्म किसे कहते हैं?)","options":["Two words that have the exact same spelling","Two words that differ in meaning by only one single sound (दो ऐसे शब्द जो केवल एक ध्वनि के अंतर से अलग अर्थ रखते हैं)","Two words that start with the same letter","Words that have only 2 letters"],"correct":1,"explanation":"मिनिमल पेयर (उदा० Ship/Sheep, Bat/Bet, Fan/Pan) वे शब्द जोड़े हैं जो केवल एक ध्वनि के अंतर से भिन्न होते हैं। यह उच्चारण दोष सुधारने का अचूक साधन है।","points":2},{"id":12,"category":"Minimal Pairs","question":"Which minimal pair represents the common confusion between short /ɪ/ and long /iː/? (हस्व /ɪ/ और दीर्घ /iː/ के भ्रम को कौन सा मिनिमल पेयर दर्शाता है?)","options":["CAT / CUT","SIT / SEAT (सिट / सीट)","BAT / BET","HOT / HUT"],"correct":1,"explanation":"'SIT' (/sɪt/ - बैठना) और 'SEAT' (/siːt/ - बैठने की जगह) क्लासिक मिनिमल पेयर है।","points":2},{"id":13,"category":"Minimal Pairs & MTI","question":"In Uttar Pradesh classrooms, students often confuse /s/ with /ʃ/. Which pair directly tests this contrast? (कक्षा में छात्र अक्सर 'स' और 'श' में भ्रमित होते हैं; कौन सा जोड़ा इसका परीक्षण करता है?)","options":["SEA and SHE (सी / समुद्र बनाम शी / वह)","CAT and RAT","BED and RED","PEN and PAN"],"correct":0,"explanation":"SEA (/siː/ - स) और SHE (/ʃiː/ - श) का अभ्यास कराने से 'स' और 'श' का अंतर बच्चों के मस्तिष्क में स्पष्ट हो जाता है।","points":2},{"id":14,"category":"Minimal Pairs & MTI","question":"Hindi speakers frequently substitute /pʰ/ (फ) for English /f/ (फ़). Which pair addresses this issue? (हिंदी भाषी प्रायः /f/ की जगह /pʰ/ बोलते हैं; कौन सा जोड़ा इसे दूर करता है?)","options":["FAN / PAN (फ़ैन / पैन)","DOG / FOG","HOT / POT","SUN / BUN"],"correct":0,"explanation":"FAN (/fæn/ - ऊपरी दांत निचले होंठ पर) बनाम PAN (/pæn/ - दोनों होंठ बंद करके) का अंतर स्पष्ट करना प्राथमिक भाषा शिक्षण में आवश्यक है।","points":2},{"id":15,"category":"Consonant Clusters & Blends","question":"What is an 'Initial Consonant Blend' (e.g., BL, TR)? ('आरंभिक कॉन्सोनेंट ब्लेंड' किसे कहते हैं?)","options":["Two or more consonants appearing together at word start where each sound is pronounced (शब्द के शुरू में दो या अधिक व्यंजन जहां प्रत्येक की आवाज अलग सुनाई दे)","A silent letter at the beginning of a word","A vowel followed by a consonant","A punctuation mark"],"correct":0,"explanation":"ब्लेंड (जैसे BL in Blue, TR in Train) में दोनों व्यंजनों की ध्वनियाँ सुरक्षित रहती हैं और एक साथ तेजी से बोली जाती हैं।","points":2},{"id":16,"category":"Consonant Clusters & Blends","question":"Which of the following contains an 'R-Blend'? (निम्न में से किस शब्द में 'R-ब्लेंड' उपस्थित है?)","options":["BLACK","FROG (/fr/ ब्लेंड)","STOP","CLAP"],"correct":1,"explanation":"'FROG' में /f/ + /r/ का R-ब्लेंड है। अन्य उदाहरण: Train, Drum, Green, Crab.","points":2},{"id":17,"category":"Consonant Clusters & Blends","question":"Which word contains an 'S-Blend'? (किस शब्द में 'S-ब्लेंड' उपस्थित है?)","options":["STAR (/st/ ब्लेंड)","CAR","FAR","BAR"],"correct":0,"explanation":"'STAR' में S-Blend (/st/) है। अन्य उदाहरण: Smile (/sm/), Snake (/sn/), Spoon (/sp/).","points":2},{"id":18,"category":"Complex Clusters","question":"Identify the 3-letter consonant blend in the word 'STREET': ('STREET' शब्द में 3-अक्षरीय कॉन्सोनेंट ब्लेंड कौन सा है?)","options":["STR (/s/ + /t/ + /r/)","ST","TR","EE"],"correct":0,"explanation":"'STREET', 'STRONG', 'STRING' में 3-कॉन्सोनेंट क्लस्टर 'STR' (/str/) होता है।","points":2},{"id":19,"category":"Complex Clusters","question":"Which word contains the triple consonant blend 'SPL'? ('SPL' ट्रिपल कॉन्सोनेंट ब्लेंड किस शब्द में है?)","options":["SPRING","SPLASH (स्प्लैश)","SCREAM","STREET"],"correct":1,"explanation":"'SPLASH' और 'SPLIT' में 'SPL' (/spl/) तीन व्यंजनों का संयुक्त समूह है।","points":2},{"id":20,"category":"Ending Blends","question":"Which word features the ending consonant blend '-ND'? (किस शब्द में अंतिम ब्लेंड '-ND' है?)","options":["HAND (हैंड)","HAT","HOP","HEN"],"correct":0,"explanation":"'HAND', 'SAND', 'BEND', 'POND' में अंत में '-ND' ब्लेंड होता है।","points":2},{"id":21,"category":"Ending Blends","question":"Identify the ending blend in the word 'FAST': ('FAST' शब्द में अंतिम ब्लेंड पहचानें:)","options":["-ST (/s/ + /t/)","-FT","-MP","-LT"],"correct":0,"explanation":"'FAST', 'BEST', 'NEST', 'DUST' में अंतिम ब्लेंड '-ST' होता है।","points":2},{"id":22,"category":"Ending Blends","question":"In the word 'BANK', what is the phonetic sound of the letter 'N'? ('BANK' शब्द में अक्षर 'N' की वास्तविक फोनेटिक ध्वनि क्या है?)","options":["/n/ (सामान्य न)","/ŋ/ (नासिक्य ङ् / 'ng' sound)","/m/ (म)","Silent N"],"correct":1,"explanation":"K या G से पहले आने वाला 'N' नासिक्य वेलार /ŋ/ (ङ्) उच्चारित होता है (Bank = /bæŋk/, Think = /θɪŋk/)।","points":2},{"id":23,"category":"CLOVER Syllable Rules","question":"What does the educational acronym 'CLOVER' represent in syllable instruction? (शब्दांश शिक्षण में 'CLOVER' फॉर्मूला क्या दर्शाता है?)","options":["Colors, Letters, Order, Vowels, Ending, Rhyme","The 6 types of English syllables: Closed, Consonant-le, Open, Vowel team, Magic E, R-controlled (अंग्रेजी के 6 प्रकार के शब्दांश)","Classroom Learning Outcomes in Village Education Regions","Continuous Language Observations for Vocal Evaluation"],"correct":1,"explanation":"CLOVER अंग्रेजी के 6 शब्दांश प्रकारों का प्रसिद्ध सूत्र है: C-Closed, L-Consonant-le, O-Open, V-Vowel team, E-Magic E, R-Controlled.","points":2},{"id":24,"category":"CLOVER Syllable Rules","question":"What characterizes a 'Closed Syllable' (the 'C' in CLOVER)? (क्लोज्ड सिलेबल की क्या पहचान है?)","options":["It ends with a vowel and the vowel is long","It ends with a consonant that 'closes in' the vowel, making the vowel short (शब्दांश व्यंजन पर समाप्त होता है और स्वर हस्व/छोटा होता है)","It always has Magic E at the end","It contains no consonants"],"correct":1,"explanation":"Closed Syllable (जैसे cat, nap-kin, rab-bit) में वोवेल के तुरंत बाद कॉन्सोनेंट आकर उसे 'बंद' कर देता है, जिससे वोवेल छोटा बोला जाता है।","points":2},{"id":25,"category":"CLOVER Syllable Rules","question":"Which of the following is an example of a 'Consonant-LE' syllable (the 'L' in CLOVER)? ('L' - Consonant-LE शब्दांश का उदाहरण कौन सा है?)","options":["CAN-DLE (कैंडल)","CAT","CAR","CAKE"],"correct":0,"explanation":"कैन-डल (Can-dle), ए-पल (Ap-ple), टे-बल (Ta-ble) में अंतिम शब्दांश 'Consonant + LE' होता है।","points":2},{"id":26,"category":"CLOVER Syllable Rules","question":"In an 'Open Syllable' (the 'O' in CLOVER), how is the vowel pronounced? (ओपन सिलेबल में स्वर कैसे बोला जाता है?)","options":["Short vowel sound","Long vowel sound / Says its name (दीर्घ स्वर / अपने नाम की तरह)","It is completely silent","It is nasalized"],"correct":1,"explanation":"जब शब्दांश वोवेल पर ही समाप्त हो (कोई कॉन्सोनेंट उसे न रोके), तो वोवेल लम्बा बोला जाता है, जैसे HE, NO, TI-ger, PA-per.","points":2},{"id":27,"category":"CLOVER Syllable Rules","question":"Which word contains a 'Vowel Team' syllable (the 'V' in CLOVER)? ('V' - Vowel Team शब्दांश किस शब्द में है?)","options":["RAIN (रे-इन / Vowel Team 'AI')","RUN","RED","RAT"],"correct":0,"explanation":"'RAIN' (ai), 'BOAT' (oa), 'MEAT' (ea) में दो वोवेल्स की टीम मिलकर एक आवाज बनाती है: 'When two vowels go walking, the first one does the talking!'","points":2},{"id":28,"category":"CLOVER Syllable Rules","question":"The word 'BIRD' is an example of which CLOVER syllable type? ('BIRD' CLOVER के किस शब्दांश प्रकार का उदाहरण है?)","options":["Closed Syllable","Open Syllable","R-Controlled / Bossy R Syllable ('R' नियंत्रित शब्दांश)","Magic E Syllable"],"correct":2,"explanation":"जब वोवेल के ठीक बाद 'R' आए, तो 'Bossy R' वोवेल की पुरानी आवाज बदल देता है (Bird, Car, Fork, Nurse)।","points":2},{"id":29,"category":"Bossy R","question":"Which sound does 'AR' make in 'STAR' and 'PARK'? ('STAR' और 'PARK' में 'AR' कौन सी आवाज बनाता है?)","options":["/æ/","/ɑː/ (दीर्घ आ + र)","/eɪ/","/ʌ/"],"correct":1,"explanation":"Bossy 'AR' कार, स्टार और पार्क में दीर्घ /ɑː/ ध्वनि बनाता है।","points":2},{"id":30,"category":"Bossy R","question":"Which three Bossy R letter combinations produce the exact same /ɜː/ sound? (कौन से तीन 'Bossy R' समूह एक समान /ɜː/ ध्वनि उत्पन्न करते हैं?)","options":["AR, OR, UR","ER, IR, and UR (जैसे Her, Bird, Fur में /ɜː/)","AR, ER, IR","OR, IR, UR"],"correct":1,"explanation":"यह फोनिक्स का सुनहरा नियम है: ER (Her), IR (Bird), और UR (Nurse, Fur) तीनों एक ही ध्वनि /ɜː/ बनाते हैं।","points":2},{"id":31,"category":"Bossy R","question":"What sound does 'OR' make in 'FORK' and 'CORN'? ('FORK' और 'CORN' में 'OR' कौन सी ध्वनि निकालता है?)","options":["/ɔː/ (दीर्घ ऑ)","/ɒ/","/əʊ/","/aʊ/"],"correct":0,"explanation":"'FORK', 'CORN', 'HORN', 'STORM' में 'OR' दीर्घ /ɔː/ ध्वनि देता है।","points":2},{"id":32,"category":"Syllable Division Rules","question":"What is the 'Rabbit Rule' (VCCV) for dividing two-syllable words? (दो शब्दांशों वाले शब्दों को तोड़ने का 'रैबिट नियम' VCCV क्या है?)","options":["Divide after the last letter","Divide between the two consonants in the middle: V-C / C-V (बीच के दोनों व्यंजनों के बीच से तोड़ें: rab-bit)","Divide before the first vowel","Never divide double consonants"],"correct":1,"explanation":"जब दो वोवेल्स के बीच दो कॉन्सोनेंट्स हों (VCCV), तो विभाजन बीच में होता है: rab-bit, nap-kin, muf-fin, sum-mer.","points":2},{"id":33,"category":"Syllable Division Rules","question":"According to the 'Tiger Rule' (V/CV), where should the word 'TIGER' be divided? ('टाइगर नियम' V/CV के अनुसार 'TIGER' को कहाँ से तोड़ा जाता है?)","options":["TIG-ER","TI-GER (पहले ओपन वोवेल के बाद)","T-IGER","TIGE-R"],"correct":1,"explanation":"टाइगर नियम (V/CV) में पहले वोवेल के तुरंत बाद विभाजन होता है, जिससे पहला शब्दांश 'ओपन' (TI-) रहता है और वोवेल लम्बा /aɪ/ बोला जाता है।","points":2},{"id":34,"category":"Syllable Division Rules","question":"In the 'Camel Rule' (VC/V), why is 'CAMEL' divided as 'CAM-EL'? ('कैमल नियम' में 'CAMEL' को 'CAM-EL' क्यों तोड़ा जाता है?)","options":["To keep the first syllable closed so the vowel remains short /æ/ (ताकि पहला शब्दांश क्लोज्ड रहे और वोवेल छोटा /æ/ बोला जाए)","To make the vowel long","Because CAM is a Hindi word","At random"],"correct":0,"explanation":"यदि इसे CA-MEL तोड़ते तो यह 'के-मल' बन जाता! इसे 'कै-मल' (/æ/) रखने के लिए कॉन्सोनेंट के बाद (CAM-EL, ROB-IN, LEM-ON) तोड़ा जाता है।","points":2},{"id":35,"category":"Syllable Division Rules","question":"What is the 'Lion Rule' (V/V) for syllable division? (शब्दांश विभाजन का 'लायन नियम' V/V क्या है?)","options":["Divide between two adjacent vowels that make two separate sounds (दो अलग आवाज देने वाले पास-पास के स्वरों के बीच से तोड़ें)","Combine all vowels into one","Drop the second vowel","Divide before the consonants"],"correct":0,"explanation":"जब दो वोवेल्स साथ हों परंतु Vowel Team न बनाकर दो अलग आवाजें दें, तो उनके बीच से तोड़ते हैं: LI-ON (/laɪ-ən/), DI-ET, PO-ET.","points":2},{"id":36,"category":"Syllable Division Rules","question":"How should the compound word 'SUNLIGHT' be divided into syllables? ('SUNLIGHT' संयुक्त शब्द को शब्दांशों में कैसे तोड़ा जाएगा?)","options":["SUN-LIGHT (दोनों मूल शब्दों के जोड़ से)","SU-NLIGHT","SUNL-IGHT","S-UNLIGHT"],"correct":0,"explanation":"कम्पाउंड वर्ड्स को हमेशा दोनों स्वतंत्र शब्दों के जोड़ से विभाजित किया जाता है: SUN-LIGHT, PAN-CAKE, RAIN-BOW.","points":2},{"id":37,"category":"Hard & Soft C and G","question":"When does the letter 'C' make its soft sound /s/? (अक्षर 'C' अपनी कोमल ध्वनि /s/ कब निकालता है?)","options":["When followed by letters E, I, or Y (जब C के बाद E, I या Y आए)","When followed by A, O, or U","At the very beginning of any word","Only when followed by H"],"correct":0,"explanation":"जब C के बाद E, I या Y आए तो वह 'स' (/s/) बोलता है: City, Circle, Cell, Ice, Cycle।","points":2},{"id":38,"category":"Hard & Soft C and G","question":"When does the letter 'C' make its hard sound /k/? (अक्षर 'C' अपनी कठोर ध्वनि /k/ कब निकालता है?)","options":["When followed by E, I, or Y","When followed by A, O, or U (जब C के बाद A, O या U आए)","Only at the end of words","When followed by S"],"correct":1,"explanation":"जब C के बाद A, O या U आए तो वह 'क' (/k/) बोलता है: Cat, Cot, Cup, Cold, Cake.","points":2},{"id":39,"category":"Hard & Soft C and G","question":"Identify the word where the letter 'G' produces its soft sound /dʒ/ (ज): (निम्न में से किस शब्द में 'G' अपनी कोमल ध्वनि /dʒ/ 'ज' निकालता है?)","options":["GAS (गैस)","GEM / GIANT (जेम / जायंट)","GUN (गन)","GOT (गॉट)"],"correct":1,"explanation":"जब G के बाद E, I, या Y आए तो वह 'ज' (/dʒ/) बोलता है: Gem, Giant, Gym, Ginger, Magic.","points":2},{"id":40,"category":"Hard & Soft C and G","question":"Why does 'G' make the /g/ sound in 'GAME' and 'GOAT'? ('GAME' और 'GOAT' में 'G' 'ग' की ध्वनि क्यों निकालता है?)","options":["Because it is followed by A and O (Hard G Rule) (क्योंकि इसके बाद A और O आए हैं)","Because it is at the beginning","Because of Magic E","It is an irregular exception"],"correct":0,"explanation":"जब G के बाद A, O, U आए तो वह हमेशा कठोर ध्वनि 'ग' (/g/) निकालता है (Game, Goat, Gun, Gap)।","points":2},{"id":41,"category":"Silent Letters","question":"In the word 'KNIFE', why is the letter 'K' silent? ('KNIFE' शब्द में 'K' मूक (Silent) क्यों है?)","options":["K is always silent before N at word beginning (शब्द के आरंभ में N से पहले आने वाला K मूक रहता है)","Because of the letter E","It is a printing error","K is always pronounced"],"correct":0,"explanation":"नियम: जब शब्द के आरंभ में K के तुरंत बाद N आए तो K शांत रहता है: Knife, Knee, Know, Knock, Knot.","points":2},{"id":42,"category":"Silent Letters","question":"Which letter is silent in the words 'WRITE', 'WRIST', and 'WRONG'? ('WRITE', 'WRIST' और 'WRONG' में कौन सा अक्षर मूक रहता है?)","options":["Letter R","Letter W (अक्षर W)","Letter I","Letter T"],"correct":1,"explanation":"नियम: R से पहले आने वाला W हमेशा मूक (Silent) रहता है: Write, Wrong, Wrist, Wrap, Wreck.","points":2},{"id":43,"category":"Silent Letters","question":"In 'CLIMB' and 'THUMB', which letter is silent? ('CLIMB' और 'THUMB' में कौन सा अक्षर मूक है?)","options":["Letter M","Letter B (अक्षर B)","Letter L","Letter U"],"correct":1,"explanation":"नियम: शब्द के अंत में M के बाद आने वाला B हमेशा शांत रहता है: Climb (क्लाइम), Thumb (थम), Comb (कोम), Lamb (लैम)।","points":2},{"id":44,"category":"Silent Letters","question":"Which letter is silent in 'WALK', 'TALK', 'HALF', and 'CALM'? ('WALK', 'TALK', 'HALF' और 'CALM' में कौन सा अक्षर मूक है?)","options":["Letter A","Letter L (अक्षर L)","Letter K","Letter M"],"correct":1,"explanation":"नियम: D, F, K, M से पहले आने वाला L मूक रहता है: Walk (वॉक), Talk (टॉक), Half (हाफ), Calm (काम), Could (कुड)।","points":2},{"id":45,"category":"Silent Letters","question":"Identify the silent letter in 'HONEST' and 'HOUR': ('HONEST' और 'HOUR' में मूक अक्षर पहचानें:)","options":["Letter H (अक्षर H)","Letter O","Letter N","Letter T"],"correct":0,"explanation":"'HONEST', 'HOUR', 'HONOR' में आरंभिक 'H' मूक रहता है, इसीलिए इनके आगे 'AN' आर्टिकल लगता है (An honest man, An hour)।","points":2},{"id":46,"category":"Assessment & Diagnostics","question":"What does the reading fluency metric 'WCPM' measure? (पठन प्रवाह मापक 'WCPM' क्या मापता है?)","options":["Words Copied Per Month","Words Correct Per Minute (प्रति मिनट सही पढ़े गए शब्द)","Writing Capability Per Module","Weighted Consonant Phoneme Metric"],"correct":1,"explanation":"WCPM (Words Correct Per Minute) बच्चे की मौखिक पठन गति और सटीकता को मापने का वैश्विक व निपुण भारत मानक है।","points":2},{"id":47,"category":"Assessment & Diagnostics","question":"In Running Record error analysis, what does the MSV framework evaluate? (रनिंग रिकॉर्ड त्रुटि विश्लेषण में 'MSV' रूपरेखा क्या जांचती है?)","options":["Marks, Score, Value","Meaning (M), Structure/Syntax (S), Visual/Print cues (V) (अर्थ, व्याकरणिक संरचना, और दृश्य/ध्वनि संकेत)","Memory, Speed, Volume","Mastery, Strength, Vocabulary"],"correct":1,"explanation":"जब बच्चा पढ़ने में गलती करता है, तो शिक्षक MSV से जांचता है: क्या अर्थ बिगड़ा (M), क्या वाक्य संरचना बिगड़ी (S), या अक्षर देखने में गलती हुई (V)।","points":2},{"id":48,"category":"FLN Action Plan","question":"In the SCERT UP 40-Day Phonics Action Plan, what should be mastered during Days 1 to 10? (SCERT UP 40-दिवसीय कार्ययोजना में दिवस 1 से 10 तक क्या सिखाया जाता है?)","options":["Silent letters and Shakespeare poems","Group 1-2 Basic Letter Sounds (S, A, T, I, P, N...) with bodily actions & 2-letter oral blending (शारीरिक एक्शन के साथ बुनियादी ध्वनियाँ व 2-अक्षरीय ब्लेंडिंग)","12 English Tenses","Complex syllable division"],"correct":1,"explanation":"प्रथम 10 दिनों में जॉली फोनिक्स ग्रुप 1 और 2 की ध्वनियाँ (s, a, t, i, p, n, c, k, e, h, r, m, d) एक्शन व मौखिक ब्लेंडिंग से पक्की कराई जाती हैं।","points":2},{"id":49,"category":"FLN Action Plan","question":"During which phase of the 40-Day Action Plan are CVC words and Word Families (-at, -en, -in, -ot, -ug) intensively practiced? (40-दिवसीय योजना में CVC शब्द व वर्ड फैमिलीज़ का सघन अभ्यास किस चरण में होता है?)","options":["Days 1 to 5","Days 11 to 20 (दिवस 11 से 20)","Only on the 40th day","After Grade 5"],"correct":1,"explanation":"दिवस 11 से 20 में वर्ड ट्रेन, साउंड स्लाइड और CVC वर्ड फैमिलीज का सघन अभ्यास कराया जाता है ताकि बच्चे 3-अक्षरीय शब्द फर्राटे से पढ़ सकें।","points":2},{"id":50,"category":"Certification & Standards","question":"What is the qualifying benchmark score for the 200 Master Trainers under the SCERT Lucknow UP certification module? (SCERT लखनऊ उत्तर प्रदेश प्रमाणन मॉड्यूल के तहत 200 मास्टर ट्रेनर्स हेतु उत्तीर्ण बेंचमार्क अंक क्या है?)","options":["33%","50%","75% or above in Post-Training Assessment (उत्तर-मूल्यांकन में 75% या अधिक)","99% strictly"],"correct":2,"explanation":"SCERT लखनऊ द्वारा 200 परिषदीय मास्टर ट्रेनर्स को 'Certified Phonics Master Trainer' प्रमाण पत्र प्राप्त करने हेतु उत्तर-मूल्यांकन में न्यूनतम 75% अंक प्राप्त करना आवश्यक है।","points":2}];
+    const TEST_TYPE = "final";
+    const userAnswers = {};
+
+    function initTest() {
+      // Load any custom edited / added questions from localStorage or server
+      const savedCustom = localStorage.getItem('scert_up_final_test_q_v1');
+      if (savedCustom) {
+        try {
+          const parsed = JSON.parse(savedCustom);
+          if (parsed && Array.isArray(parsed) && parsed.length) {
+            QUESTIONS_DATA = parsed;
+          }
+        } catch(e){}
+      }
+      const container = document.getElementById('questionsContainer');
+      const matrix = document.getElementById('questionMatrix');
+      let html = '';
+      let matrixHtml = '';
+
+      QUESTIONS_DATA.forEach((q, idx) => {
+        matrixHtml += '<a href="#q-' + q.id + '" class="q-bubble" id="bubble-' + q.id + '">' + q.id + '</a>';
+
+        html += '<div class="card q-card" id="q-' + q.id + '">' +
+          '<div class="q-header">' +
+            '<div>' +
+              '<span class="q-num">प्रश्न ' + q.id + ' of 50</span> ' +
+              '<span class="q-category">' + q.category + '</span>' +
+            '</div>' +
+            '<span class="q-points">+2 अंक</span>' +
+          '</div>' +
+          '<div class="q-text">' + q.question + '</div>' +
+          '<div class="options-list">';
+
+        q.options.forEach((opt, optIdx) => {
+          const letter = String.fromCharCode(65 + optIdx);
+          html += '<label class="option-label" id="label-' + q.id + '-' + optIdx + '" onclick="selectOption(' + q.id + ', ' + optIdx + ')">' +
+            '<input type="radio" name="q_' + q.id + '" value="' + optIdx + '" onchange="selectOption(' + q.id + ', ' + optIdx + ')">' +
+            '<span><strong>' + letter + ')</strong> ' + opt + '</span>' +
+          '</label>';
+        });
+
+        html += '</div></div>';
+      });
+
+      container.innerHTML = html;
+      matrix.innerHTML = matrixHtml;
+    }
+
+    function selectOption(qId, optIdx) {
+      userAnswers[qId] = optIdx;
+
+      // Update UI classes
+      for (let i = 0; i < 4; i++) {
+        const lbl = document.getElementById('label-' + qId + '-' + i);
+        if (lbl) {
+          if (i === optIdx) {
+            lbl.classList.add('selected');
+            const radio = lbl.querySelector('input');
+            if (radio) radio.checked = true;
+          } else {
+            lbl.classList.remove('selected');
+          }
+        }
+      }
+
+      // Update bubble
+      const bubble = document.getElementById('bubble-' + qId);
+      if (bubble) bubble.classList.add('answered');
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const answeredCount = Object.keys(userAnswers).length;
+      const pct = (answeredCount / 50) * 100;
+      document.getElementById('progressCount').textContent = 'हल किए गए: ' + answeredCount + ' / 50 प्रश्न (' + Math.round(pct) + '%)';
+      document.getElementById('progressBar').style.width = pct + '%';
+    }
+
+    function toggleMatrix() {
+      const card = document.getElementById('matrixCard');
+      card.style.display = card.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function submitAssessment() {
+      const name = document.getElementById('traineeName').value.trim();
+      const school = document.getElementById('schoolName').value.trim();
+      const district = document.getElementById('districtName').value.trim();
+      const mobile = document.getElementById('mobileNo').value.trim();
+
+      if (!name || !school || !district) {
+        alert('कृपया परीक्षा सबमिट करने से पहले शिक्षक का नाम, विद्यालय एवं जनपद दर्ज करें।');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      const answeredCount = Object.keys(userAnswers).length;
+      if (answeredCount < 50) {
+        const confirmSub = confirm('आपने अभी कुल 50 में से केवल ' + answeredCount + ' प्रश्न हल किए हैं। क्या आप अभी सबमिट करना चाहते हैं?');
+        if (!confirmSub) return;
+      }
+
+      // Calculate score
+      let score = 0;
+      let correctCount = 0;
+      const reviewContainer = document.getElementById('reviewList');
+      let reviewHtml = '';
+
+      QUESTIONS_DATA.forEach((q) => {
+        const userChoice = userAnswers[q.id];
+        const isCorrect = userChoice === q.correct;
+        if (isCorrect) {
+          score += q.points;
+          correctCount++;
+        }
+
+        const userText = userChoice !== undefined ? String.fromCharCode(65 + userChoice) + ') ' + q.options[userChoice] : 'कोई उत्तर नहीं दिया (Not Answered)';
+        const correctText = String.fromCharCode(65 + q.correct) + ') ' + q.options[q.correct];
+
+        reviewHtml += '<div class="review-card ' + (isCorrect ? 'correct' : 'incorrect') + '">' +
+          '<div class="review-meta">' +
+            '<span>प्रश्न ' + q.id + ': ' + q.category + '</span>' +
+            '<span style="color:' + (isCorrect ? 'var(--success)' : 'var(--danger)') + ';">' + (isCorrect ? '✅ सही (+2 अंक)' : '❌ गलत (0 अंक)') + '</span>' +
+          '</div>' +
+          '<div style="font-weight:700; margin-bottom:8px; font-size:15px;">' + q.question + '</div>' +
+          '<div style="font-size:13px; margin-bottom:4px;"><strong>आपका उत्तर:</strong> ' + userText + '</div>' +
+          (!isCorrect ? '<div style="font-size:13px; color:var(--success); font-weight:700;"><strong>सही उत्तर:</strong> ' + correctText + '</div>' : '') +
+          '<div class="explanation-box">💡 <strong>व्याख्या (Pedagogical Rationale):</strong> ' + q.explanation + '</div>' +
+        '</div>';
+      });
+
+      // Show result
+      document.getElementById('testFormWrapper').style.display = 'none';
+      document.getElementById('resultContainer').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      document.getElementById('resTraineeName').textContent = name;
+      document.getElementById('resSchoolMeta').textContent = school + ' • ' + district + (mobile ? ' • Mob: ' + mobile : '');
+      document.getElementById('resScore').textContent = score;
+
+      const badge = document.getElementById('resBadge');
+      const msg = document.getElementById('resMessage');
+      if (score >= 90) {
+        badge.textContent = '🌟 PHONICS MASTER TRAINER (ग्रेड A+ / 90%+)';
+        badge.style.background = '#dcfce7'; badge.style.color = '#15803d';
+        msg.textContent = 'अद्भुत प्रदर्शन! आपने फोनिक्स शिक्षण में सर्वोच्च निपुणता प्राप्त की है। आप अन्य शिक्षकों को प्रशिक्षित करने योग्य हैं।';
+      } else if (score >= 75) {
+        badge.textContent = '🥇 PROFICIENT PHONICS TEACHER (ग्रेड A / 75-89%)';
+        badge.style.background = '#dbeafe'; badge.style.color = '#1e40af';
+        msg.textContent = 'बहुत अच्छा! आपने फोनिक्स की मुख्य संकल्पनाओं में बहुत अच्छी पकड़ बनाई है।';
+      } else if (score >= 60) {
+        badge.textContent = '🥈 QUALIFIED TEACHER (ग्रेड B / 60-74%)';
+        badge.style.background = '#fef3c7'; badge.style.color = '#92400e';
+        msg.textContent = 'सफल! आपने 60% उत्तीर्णांक प्राप्त किया है। कठिन नियमों के पुनः अभ्यास की संस्तुति है।';
+      } else {
+        badge.textContent = '⚠️ NEEDS PRACTICE (पुनः अभ्यास आवश्यक / < 60%)';
+        badge.style.background = '#fee2e2'; badge.style.color = '#991b1b';
+        msg.textContent = 'प्रशिक्षण मॉड्यूल एवं कॉमिक नोट्स का पुनः अध्ययन करें तथा पुन: परीक्षा दें।';
+      }
+
+      reviewContainer.innerHTML = reviewHtml;
+    }
+
+    function shareOnWhatsApp() {
+      const name = document.getElementById('traineeName').value.trim();
+      const school = document.getElementById('schoolName').value.trim();
+      const district = document.getElementById('districtName').value.trim();
+      const score = document.getElementById('resScore').textContent;
+      const testName = TEST_TYPE === 'pre' ? 'SCERT UP Phonics Pre-Test (पूर्व-मूल्यांकन)' : 'SCERT UP Phonics Final-Test (उत्तर-मूल्यांकन)';
+
+      const text = encodeURIComponent(
+        '🏛️ *SCERT LUCKNOW (U.P.) - ' + testName + '*\n' +
+        '👤 *शिक्षक का नाम:* ' + name + '\n' +
+        '🏫 *विद्यालय:* ' + school + '\n' +
+        '📍 *जनपद:* ' + district + '\n' +
+        '🎯 *प्राप्तांक:* ' + score + ' / 100 (' + score + '%)\n' +
+        '✅ *प्रशिक्षण स्थिति:* सफलतापूर्वक पूर्ण\n\n' +
+        'ऑनलाइन टेस्ट लिंक: ' + window.location.href
+      );
+      window.open('https://api.whatsapp.com/send?text=' + text, '_blank');
+    }
+
+    window.addEventListener('DOMContentLoaded', initTest);
+  </script>
+</body>
+</html>

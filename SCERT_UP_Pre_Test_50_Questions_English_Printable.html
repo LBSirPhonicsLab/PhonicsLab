@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCERT UP Pre-Test 50 Questions Paper — SCERT UP 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin:0; padding:0; }
+    body {
+      background: #e2e8f0;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+      color: #0f172a;
+      line-height: 1.45;
+      padding-top: 60px;
+    }
+    
+    /* STICKY TOP TOOLBAR */
+    .print-toolbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 56px;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    .print-toolbar-title {
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .print-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-print { background: #10b981; color: #fff; }
+    .btn-print:hover { background: #059669; transform: translateY(-1px); }
+    .btn-edit { background: #f59e0b; color: #0f172a; }
+    .btn-edit:hover { background: #d97706; color: #fff; transform: translateY(-1px); }
+    .btn-edit.active { background: #22c55e; color: #fff; box-shadow: 0 0 12px rgba(34,197,94,0.6); }
+    .btn-reset { background: #ef4444; color: #fff; display: none; }
+    .btn-reset:hover { background: #dc2626; }
+    .btn-doc { background: #3b82f6; color: #fff; }
+    .btn-doc:hover { background: #2563eb; transform: translateY(-1px); }
+    .btn-back { background: rgba(255,255,255,0.12); color: #e2e8f0; }
+    .btn-back:hover { background: rgba(255,255,255,0.2); }
+
+    /* EDITABLE MODE STYLES */
+    .edit-banner {
+      display: none;
+      background: #fef3c7;
+      border-bottom: 2px solid #f59e0b;
+      color: #92400e;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      position: fixed;
+      top: 56px;
+      left: 0;
+      right: 0;
+      z-index: 99998;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .a4-page.is-editing {
+      outline: 3px dashed #f59e0b;
+      outline-offset: 6px;
+      cursor: text;
+    }
+    .a4-page.is-editing *:hover {
+      background-color: rgba(254, 243, 199, 0.35);
+    }
+    .a4-page.is-editing *:focus {
+      outline: 2px solid #3b82f6;
+      background-color: #fffbeb;
+    }
+
+    /* A4 PAPER CONTAINER */
+    .a4-page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 16mm 18mm;
+      margin: 20px auto 40px auto;
+      background: #ffffff;
+      box-shadow: 0 6px 30px rgba(0,0,0,0.15);
+      border-radius: 4px;
+    }
+
+    /* REORDER CONTROLS */
+    .a4-page.is-reordering .reorder-controls {
+      display: inline-flex !important;
+    }
+    .btn-reorder { background: #8b5cf6; color: #fff; }
+    .btn-reorder:hover { background: #7c3aed; transform: translateY(-1px); }
+    .btn-reorder.active { background: #22c55e; color: #fff; box-shadow: 0 0 12px rgba(34,197,94,0.6); }
+
+    /* PRINT SPECIFIC STYLES */
+    @media print {
+      body { background: #fff; padding-top: 0; }
+      .print-toolbar, .edit-banner, .reorder-controls { display: none !important; }
+      .a4-page, .a4-page.is-editing {
+        width: 100%; margin: 0; padding: 0;
+        box-shadow: none; border-radius: 0; outline: none !important;
+      }
+      @page { size: A4 portrait; margin: 12mm 14mm 14mm 14mm; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP ACTION BAR -->
+  <div class="print-toolbar">
+    <div class="print-toolbar-title">
+      <span>🏛️</span>
+      <span>SCERT UP Pre-Test 50 Questions Paper (English • SCERT UP 2026)</span>
+    </div>
+    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+      <button type="button" id="toggleReorderBtn" class="print-btn btn-reorder" onclick="toggleReorderMode()">
+        ↕️ Reorder (Up/Down)
+      </button>
+      <button type="button" id="toggleEditBtn" class="print-btn btn-edit" onclick="toggleLiveEdit()">
+        ✏️ Edit Document
+      </button>
+      <button type="button" id="resetEditBtn" class="print-btn btn-reset" onclick="resetOriginalContent()">
+        🔄 Reset Original
+      </button>
+      <button type="button" class="print-btn btn-print" onclick="printCleanDocument()">
+        🖨️ Print / Save as PDF
+      </button>
+      <button type="button" class="print-btn btn-doc" onclick="downloadEditedAsWord('SCERT_UP_Pre_Test_50_Questions_English')">
+        📥 Download Word (.doc)
+      </button>
+      <a href="/" class="print-btn btn-back">
+        ← Dashboard
+      </a>
+    </div>
+  </div>
+
+  <!-- EDIT MODE HELPER BANNER -->
+  <div id="editHelperBanner" class="edit-banner">
+    ✏️ <strong>Interactive Mode Active:</strong> Click any text to edit it, or use ⬆️ / ⬇️ buttons to reorder items! Numbering updates automatically.
+  </div>
+
+  <!-- A4 PRINTABLE DOCUMENT -->
+  <div id="a4DocumentContent" class="a4-page">
+    
+    <!-- HEADER -->
+    <div style="text-align:center; border-bottom:2.5px solid #1e3a8a; padding-bottom:12px; margin-bottom:14px;">
+      <div style="display:flex; align-items:center; justify-content:center; gap:16px; margin-bottom:6px;">
+        <img src="assets/scert-logo.png" onerror="this.style.display='none'" style="height:55px; width:auto;" alt="SCERT UP Logo">
+        <div>
+          <div style="font-size:18px; font-weight:900; color:#1e3a8a; letter-spacing:0.02em;">STATE COUNCIL OF EDUCATIONAL RESEARCH &amp; TRAINING (SCERT UP), LUCKNOW</div>
+          <div style="font-size:14px; font-weight:bold; color:#0f766e; margin-top:2px;">English Language Teaching Institute (ELTI), Prayagraj</div>
+        </div>
+      </div>
+      <div style="display:inline-block; background:#1e3a8a; color:#fff; font-size:12.5px; font-weight:bold; padding:4px 18px; border-radius:20px; margin-top:4px; text-transform:uppercase;">
+        3-Day State Level English Phonics Workshop 2026
+      </div>
+      <div style="font-size:16px; font-weight:900; color:#b91c1c; margin-top:6px;">
+        📝 PRE-TEST ASSESSMENT QUESTION PAPER (ENGLISH)
+      </div>
+      <div style="font-size:12px; color:#475569; margin-top:2px;">
+        <strong>Total Questions: 50</strong> | <strong>Maximum Marks: 100</strong> (2 Marks Each) | <strong>Duration: 60 Minutes</strong>
+      </div>
+    </div>
+
+    <!-- CANDIDATE DETAILS BOX -->
+    <div style="border:1.5px solid #334155; border-radius:8px; padding:10px 14px; margin-bottom:14px; background:#f8fafc;">
+      <div style="font-weight:bold; font-size:12.5px; color:#0f172a; margin-bottom:8px; text-decoration:underline;">
+        Participant / DIET Lecturer Details:
+      </div>
+      <table style="width:100%; border-collapse:collapse; font-size:12.5px;">
+        <tr>
+          <td style="padding:4px 8px; border:none; width:50%;">
+            <strong>1. Full Name:</strong> ________________________________________
+          </td>
+          <td style="padding:4px 8px; border:none; width:50%;">
+            <strong>2. Designation:</strong> ______________________________________
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:4px 8px; border:none;">
+            <strong>3. DIET / District:</strong> __________________________________
+          </td>
+          <td style="padding:4px 8px; border:none;">
+            <strong>4. WhatsApp Mobile No.:</strong> _____________________________
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:4px 8px; border:none;">
+            <strong>5. Email ID:</strong> _________________________________________
+          </td>
+          <td style="padding:4px 8px; border:none;">
+            <strong>6. Candidate Signature:</strong> _____________________________
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- GENERAL INSTRUCTIONS -->
+    <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:6px; padding:8px 12px; font-size:11.5px; color:#92400e; margin-bottom:14px; line-height:1.45;">
+      <strong>📌 General Instructions:</strong> 
+      1. All 50 questions are compulsory. 
+      2. Each question carries 2 marks. There is no negative marking. 
+      3. Each question has four options (A, B, C, D). Darken the circle or mark a tick (✔) on the correct option.
+    </div>
+
+    <!-- 50 QUESTIONS -->
+    <div>
+      
+      <div class="reorder-item q-card" style="margin-bottom:12px; page-break-inside:avoid; border:1px solid #cbd5e1; border-radius:6px; padding:10px 12px; background:#fff; position:relative;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; gap:8px;">
+          <div style="font-weight:bold; font-size:13px; color:#0f172a; line-height:1.4; flex:1;">
+            <span class="item-num q-num" style="color:#1d4ed8; font-weight:800;">Q1.</span> An older term for the scientific study of the constitution & history of language was –
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <span class="reorder-controls" contenteditable="false" style="display:none; gap:3px; align-items:center;">
+              <button type="button" onclick="moveItem(this, -1)" title="Move Up" style="background:#3b82f6; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬆️</button>
+              <button type="button" onclick="moveItem(this, 1)" title="Move Down" style="background:#64748b; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬇️</button>
+            </span>
+            <span style="font-size:11px; font-weight:bold; color:#475569; background:#f1f5f9; padding:2px 8px; border-radius:4px; white-space:nowrap;">1 Marks</span>
+          </div>
+        </div>
+        <table style="width:100%; border-collapse:collapse; margin-top:4px;">
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">A</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">A. Morphology</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">B</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">B. Phonology</span>
+          </div>
+        </td>
+      
+          </tr>
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">C</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">C. Syntax</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">D</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">D. Philology</span>
+          </div>
+        </td>
+      
+          </tr>
+        </table>
+      </div>
+    
+      <div class="reorder-item q-card" style="margin-bottom:12px; page-break-inside:avoid; border:1px solid #cbd5e1; border-radius:6px; padding:10px 12px; background:#fff; position:relative;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; gap:8px;">
+          <div style="font-weight:bold; font-size:13px; color:#0f172a; line-height:1.4; flex:1;">
+            <span class="item-num q-num" style="color:#1d4ed8; font-weight:800;">Q2.</span> Saussure’s belief that language is a self-sufficient system is based on –
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <span class="reorder-controls" contenteditable="false" style="display:none; gap:3px; align-items:center;">
+              <button type="button" onclick="moveItem(this, -1)" title="Move Up" style="background:#3b82f6; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬆️</button>
+              <button type="button" onclick="moveItem(this, 1)" title="Move Down" style="background:#64748b; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬇️</button>
+            </span>
+            <span style="font-size:11px; font-weight:bold; color:#475569; background:#f1f5f9; padding:2px 8px; border-radius:4px; white-space:nowrap;">1 Marks</span>
+          </div>
+        </div>
+        <table style="width:100%; border-collapse:collapse; margin-top:4px;">
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">A</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">A. Diachronic Linguistics</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">B</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">B. Synchronic Linguistics</span>
+          </div>
+        </td>
+      
+          </tr>
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">C</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">C. Phonic Linguistics</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">D</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">D. General Linguistics</span>
+          </div>
+        </td>
+      
+          </tr>
+        </table>
+      </div>
+    
+      <div class="reorder-item q-card" style="margin-bottom:12px; page-break-inside:avoid; border:1px solid #cbd5e1; border-radius:6px; padding:10px 12px; background:#fff; position:relative;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; gap:8px;">
+          <div style="font-weight:bold; font-size:13px; color:#0f172a; line-height:1.4; flex:1;">
+            <span class="item-num q-num" style="color:#1d4ed8; font-weight:800;">Q3.</span> Phonetics is –
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <span class="reorder-controls" contenteditable="false" style="display:none; gap:3px; align-items:center;">
+              <button type="button" onclick="moveItem(this, -1)" title="Move Up" style="background:#3b82f6; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬆️</button>
+              <button type="button" onclick="moveItem(this, 1)" title="Move Down" style="background:#64748b; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬇️</button>
+            </span>
+            <span style="font-size:11px; font-weight:bold; color:#475569; background:#f1f5f9; padding:2px 8px; border-radius:4px; white-space:nowrap;">1 Marks</span>
+          </div>
+        </div>
+        <table style="width:100%; border-collapse:collapse; margin-top:4px;">
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">A</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">A. The study of morphemes</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">B</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">B. The study of syntax</span>
+          </div>
+        </td>
+      
+          </tr>
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">C</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">C. The study of semantics</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">D</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">D. A branch of phonology</span>
+          </div>
+        </td>
+      
+          </tr>
+        </table>
+      </div>
+    
+      <div class="reorder-item q-card" style="margin-bottom:12px; page-break-inside:avoid; border:1px solid #cbd5e1; border-radius:6px; padding:10px 12px; background:#fff; position:relative;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; gap:8px;">
+          <div style="font-weight:bold; font-size:13px; color:#0f172a; line-height:1.4; flex:1;">
+            <span class="item-num q-num" style="color:#1d4ed8; font-weight:800;">Q4.</span> Read the two statements given below – (1) Morphemes are the smallest unit of speech sound. (2) Phonemes are the smallest meaningful unit of speech sounds within a language.
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <span class="reorder-controls" contenteditable="false" style="display:none; gap:3px; align-items:center;">
+              <button type="button" onclick="moveItem(this, -1)" title="Move Up" style="background:#3b82f6; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬆️</button>
+              <button type="button" onclick="moveItem(this, 1)" title="Move Down" style="background:#64748b; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬇️</button>
+            </span>
+            <span style="font-size:11px; font-weight:bold; color:#475569; background:#f1f5f9; padding:2px 8px; border-radius:4px; white-space:nowrap;">1 Marks</span>
+          </div>
+        </div>
+        <table style="width:100%; border-collapse:collapse; margin-top:4px;">
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">A</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">A. 1 is correct and 2 is incorrect</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">B</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">B. 2 is correct and 1 is incorrect</span>
+          </div>
+        </td>
+      
+          </tr>
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">C</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">C. Both 1 and 2 are correct</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">D</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">D. Both 1 and 2 are incorrect</span>
+          </div>
+        </td>
+      
+          </tr>
+        </table>
+      </div>
+    
+      <div class="reorder-item q-card" style="margin-bottom:12px; page-break-inside:avoid; border:1px solid #cbd5e1; border-radius:6px; padding:10px 12px; background:#fff; position:relative;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; gap:8px;">
+          <div style="font-weight:bold; font-size:13px; color:#0f172a; line-height:1.4; flex:1;">
+            <span class="item-num q-num" style="color:#1d4ed8; font-weight:800;">Q5.</span> LINGUISTICS is the systematic study of the elements of language and –
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <span class="reorder-controls" contenteditable="false" style="display:none; gap:3px; align-items:center;">
+              <button type="button" onclick="moveItem(this, -1)" title="Move Up" style="background:#3b82f6; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬆️</button>
+              <button type="button" onclick="moveItem(this, 1)" title="Move Down" style="background:#64748b; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬇️</button>
+            </span>
+            <span style="font-size:11px; font-weight:bold; color:#475569; background:#f1f5f9; padding:2px 8px; border-radius:4px; white-space:nowrap;">1 Marks</span>
+          </div>
+        </div>
+        <table style="width:100%; border-collapse:collapse; margin-top:4px;">
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">A</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">A. The principles governing their induction</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">B</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">B. The principles governing their intricacies</span>
+          </div>
+        </td>
+      
+          </tr>
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">C</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">C. The principles governing their constitution</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">D</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">D. The principles governing their combination and organization</span>
+          </div>
+        </td>
+      
+          </tr>
+        </table>
+      </div>
+    
+      <div class="reorder-item q-card" style="margin-bottom:12px; page-break-inside:avoid; border:1px solid #cbd5e1; border-radius:6px; padding:10px 12px; background:#fff; position:relative;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; gap:8px;">
+          <div style="font-weight:bold; font-size:13px; color:#0f172a; line-height:1.4; flex:1;">
+            <span class="item-num q-num" style="color:#1d4ed8; font-weight:800;">Q6.</span> The ‘IPA’ stands for –
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <span class="reorder-controls" contenteditable="false" style="display:none; gap:3px; align-items:center;">
+              <button type="button" onclick="moveItem(this, -1)" title="Move Up" style="background:#3b82f6; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬆️</button>
+              <button type="button" onclick="moveItem(this, 1)" title="Move Down" style="background:#64748b; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬇️</button>
+            </span>
+            <span style="font-size:11px; font-weight:bold; color:#475569; background:#f1f5f9; padding:2px 8px; border-radius:4px; white-space:nowrap;">1 Marks</span>
+          </div>
+        </div>
+        <table style="width:100%; border-collapse:collapse; margin-top:4px;">
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">A</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">A. Indian phonetic association</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">B</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">B. International phonetic association</span>
+          </div>
+        </td>
+      
+          </tr>
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">C</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">C. Indian phonetic alphabet</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">D</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">D. International phonetic alphabet</span>
+          </div>
+        </td>
+      
+          </tr>
+        </table>
+      </div>
+    
+      <div class="reorder-item q-card" style="margin-bottom:12px; page-break-inside:avoid; border:1px solid #cbd5e1; border-radius:6px; padding:10px 12px; background:#fff; position:relative;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; gap:8px;">
+          <div style="font-weight:bold; font-size:13px; color:#0f172a; line-height:1.4; flex:1;">
+            <span class="item-num q-num" style="color:#1d4ed8; font-weight:800;">Q7.</span> RP in phonetics stands for –
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <span class="reorder-controls" contenteditable="false" style="display:none; gap:3px; align-items:center;">
+              <button type="button" onclick="moveItem(this, -1)" title="Move Up" style="background:#3b82f6; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬆️</button>
+              <button type="button" onclick="moveItem(this, 1)" title="Move Down" style="background:#64748b; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬇️</button>
+            </span>
+            <span style="font-size:11px; font-weight:bold; color:#475569; background:#f1f5f9; padding:2px 8px; border-radius:4px; white-space:nowrap;">1 Marks</span>
+          </div>
+        </div>
+        <table style="width:100%; border-collapse:collapse; margin-top:4px;">
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">A</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">A. Retrieved path</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">B</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">B. Retrieved phonetics</span>
+          </div>
+        </td>
+      
+          </tr>
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">C</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">C. Received phonetics</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">D</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">D. Received pronunciation</span>
+          </div>
+        </td>
+      
+          </tr>
+        </table>
+      </div>
+    
+      <div class="reorder-item q-card" style="margin-bottom:12px; page-break-inside:avoid; border:1px solid #cbd5e1; border-radius:6px; padding:10px 12px; background:#fff; position:relative;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; gap:8px;">
+          <div style="font-weight:bold; font-size:13px; color:#0f172a; line-height:1.4; flex:1;">
+            <span class="item-num q-num" style="color:#1d4ed8; font-weight:800;">Q8.</span> Stress is used in –
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <span class="reorder-controls" contenteditable="false" style="display:none; gap:3px; align-items:center;">
+              <button type="button" onclick="moveItem(this, -1)" title="Move Up" style="background:#3b82f6; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬆️</button>
+              <button type="button" onclick="moveItem(this, 1)" title="Move Down" style="background:#64748b; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬇️</button>
+            </span>
+            <span style="font-size:11px; font-weight:bold; color:#475569; background:#f1f5f9; padding:2px 8px; border-radius:4px; white-space:nowrap;">1 Marks</span>
+          </div>
+        </div>
+        <table style="width:100%; border-collapse:collapse; margin-top:4px;">
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">A</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">A. Content words</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">B</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">B. Structural words</span>
+          </div>
+        </td>
+      
+          </tr>
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">C</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">C. Phonic words</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">D</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">D. All words</span>
+          </div>
+        </td>
+      
+          </tr>
+        </table>
+      </div>
+    
+      <div class="reorder-item q-card" style="margin-bottom:12px; page-break-inside:avoid; border:1px solid #cbd5e1; border-radius:6px; padding:10px 12px; background:#fff; position:relative;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; gap:8px;">
+          <div style="font-weight:bold; font-size:13px; color:#0f172a; line-height:1.4; flex:1;">
+            <span class="item-num q-num" style="color:#1d4ed8; font-weight:800;">Q9.</span> When someone speaks he/she –
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <span class="reorder-controls" contenteditable="false" style="display:none; gap:3px; align-items:center;">
+              <button type="button" onclick="moveItem(this, -1)" title="Move Up" style="background:#3b82f6; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬆️</button>
+              <button type="button" onclick="moveItem(this, 1)" title="Move Down" style="background:#64748b; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬇️</button>
+            </span>
+            <span style="font-size:11px; font-weight:bold; color:#475569; background:#f1f5f9; padding:2px 8px; border-radius:4px; white-space:nowrap;">1 Marks</span>
+          </div>
+        </div>
+        <table style="width:100%; border-collapse:collapse; margin-top:4px;">
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">A</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">A. Always speaks on the same note</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">B</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">B. Speaks in different notes</span>
+          </div>
+        </td>
+      
+          </tr>
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">C</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">C. Always in a high pitch</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">D</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">D. Sometimes the pitch rises and sometimes it falls</span>
+          </div>
+        </td>
+      
+          </tr>
+        </table>
+      </div>
+    
+      <div class="reorder-item q-card" style="margin-bottom:12px; page-break-inside:avoid; border:1px solid #cbd5e1; border-radius:6px; padding:10px 12px; background:#fff; position:relative;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; gap:8px;">
+          <div style="font-weight:bold; font-size:13px; color:#0f172a; line-height:1.4; flex:1;">
+            <span class="item-num q-num" style="color:#1d4ed8; font-weight:800;">Q10.</span> In the word ‘Photographical’. The stress is on the ………. syllable.
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <span class="reorder-controls" contenteditable="false" style="display:none; gap:3px; align-items:center;">
+              <button type="button" onclick="moveItem(this, -1)" title="Move Up" style="background:#3b82f6; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬆️</button>
+              <button type="button" onclick="moveItem(this, 1)" title="Move Down" style="background:#64748b; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬇️</button>
+            </span>
+            <span style="font-size:11px; font-weight:bold; color:#475569; background:#f1f5f9; padding:2px 8px; border-radius:4px; white-space:nowrap;">1 Marks</span>
+          </div>
+        </div>
+        <table style="width:100%; border-collapse:collapse; margin-top:4px;">
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">A</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">A. First</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">B</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">B. Second</span>
+          </div>
+        </td>
+      
+          </tr>
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">C</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">C. Third</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">D</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">D. Fourth</span>
+          </div>
+        </td>
+      
+          </tr>
+        </table>
+      </div>
+    
+      <div class="reorder-item q-card" style="margin-bottom:12px; page-break-inside:avoid; border:1px solid #cbd5e1; border-radius:6px; padding:10px 12px; background:#fff; position:relative;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; gap:8px;">
+          <div style="font-weight:bold; font-size:13px; color:#0f172a; line-height:1.4; flex:1;">
+            <span class="item-num q-num" style="color:#1d4ed8; font-weight:800;">Q11.</span> In most syllables Vowel is –
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <span class="reorder-controls" contenteditable="false" style="display:none; gap:3px; align-items:center;">
+              <button type="button" onclick="moveItem(this, -1)" title="Move Up" style="background:#3b82f6; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬆️</button>
+              <button type="button" onclick="moveItem(this, 1)" title="Move Down" style="background:#64748b; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬇️</button>
+            </span>
+            <span style="font-size:11px; font-weight:bold; color:#475569; background:#f1f5f9; padding:2px 8px; border-radius:4px; white-space:nowrap;">1 Marks</span>
+          </div>
+        </div>
+        <table style="width:100%; border-collapse:collapse; margin-top:4px;">
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">A</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">A. Symmetrical</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">B</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">B. Asymmetrical</span>
+          </div>
+        </td>
+      
+          </tr>
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">C</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">C. Variable</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">D</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">D. Nucleus</span>
+          </div>
+        </td>
+      
+          </tr>
+        </table>
+      </div>
+    
+      <div class="reorder-item q-card" style="margin-bottom:12px; page-break-inside:avoid; border:1px solid #cbd5e1; border-radius:6px; padding:10px 12px; background:#fff; position:relative;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; gap:8px;">
+          <div style="font-weight:bold; font-size:13px; color:#0f172a; line-height:1.4; flex:1;">
+            <span class="item-num q-num" style="color:#1d4ed8; font-weight:800;">Q12.</span> The way in which the tone varies is –
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <span class="reorder-controls" contenteditable="false" style="display:none; gap:3px; align-items:center;">
+              <button type="button" onclick="moveItem(this, -1)" title="Move Up" style="background:#3b82f6; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬆️</button>
+              <button type="button" onclick="moveItem(this, 1)" title="Move Down" style="background:#64748b; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬇️</button>
+            </span>
+            <span style="font-size:11px; font-weight:bold; color:#475569; background:#f1f5f9; padding:2px 8px; border-radius:4px; white-space:nowrap;">1 Marks</span>
+          </div>
+        </div>
+        <table style="width:100%; border-collapse:collapse; margin-top:4px;">
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">A</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">A. Accent</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">B</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">B. Stress</span>
+          </div>
+        </td>
+      
+          </tr>
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">C</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">C. Rhythm</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">D</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">D. Intonation</span>
+          </div>
+        </td>
+      
+          </tr>
+        </table>
+      </div>
+    
+      <div class="reorder-item q-card" style="margin-bottom:12px; page-break-inside:avoid; border:1px solid #cbd5e1; border-radius:6px; padding:10px 12px; background:#fff; position:relative;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; gap:8px;">
+          <div style="font-weight:bold; font-size:13px; color:#0f172a; line-height:1.4; flex:1;">
+            <span class="item-num q-num" style="color:#1d4ed8; font-weight:800;">Q13.</span> The correct sequence of the language learning skills are –
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <span class="reorder-controls" contenteditable="false" style="display:none; gap:3px; align-items:center;">
+              <button type="button" onclick="moveItem(this, -1)" title="Move Up" style="background:#3b82f6; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬆️</button>
+              <button type="button" onclick="moveItem(this, 1)" title="Move Down" style="background:#64748b; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬇️</button>
+            </span>
+            <span style="font-size:11px; font-weight:bold; color:#475569; background:#f1f5f9; padding:2px 8px; border-radius:4px; white-space:nowrap;">1 Marks</span>
+          </div>
+        </div>
+        <table style="width:100%; border-collapse:collapse; margin-top:4px;">
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">A</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">A. Reading, writing, speaking, listening</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">B</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">B. Writing, reading, speaking, listening</span>
+          </div>
+        </td>
+      
+          </tr>
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">C</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">C. Listening, Speaking, reading, writing</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">D</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">D. Speaking, listening, writing, reading</span>
+          </div>
+        </td>
+      
+          </tr>
+        </table>
+      </div>
+    
+      <div class="reorder-item q-card" style="margin-bottom:12px; page-break-inside:avoid; border:1px solid #cbd5e1; border-radius:6px; padding:10px 12px; background:#fff; position:relative;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; gap:8px;">
+          <div style="font-weight:bold; font-size:13px; color:#0f172a; line-height:1.4; flex:1;">
+            <span class="item-num q-num" style="color:#1d4ed8; font-weight:800;">Q14.</span> The two Primary skills are –
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <span class="reorder-controls" contenteditable="false" style="display:none; gap:3px; align-items:center;">
+              <button type="button" onclick="moveItem(this, -1)" title="Move Up" style="background:#3b82f6; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬆️</button>
+              <button type="button" onclick="moveItem(this, 1)" title="Move Down" style="background:#64748b; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬇️</button>
+            </span>
+            <span style="font-size:11px; font-weight:bold; color:#475569; background:#f1f5f9; padding:2px 8px; border-radius:4px; white-space:nowrap;">1 Marks</span>
+          </div>
+        </div>
+        <table style="width:100%; border-collapse:collapse; margin-top:4px;">
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">A</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">A. Listening and Reading</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">B</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">B. Speaking and Reading</span>
+          </div>
+        </td>
+      
+          </tr>
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">C</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">C. Writing and Reading</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">D</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">D. Listening and Speaking</span>
+          </div>
+        </td>
+      
+          </tr>
+        </table>
+      </div>
+    
+      <div class="reorder-item q-card" style="margin-bottom:12px; page-break-inside:avoid; border:1px solid #cbd5e1; border-radius:6px; padding:10px 12px; background:#fff; position:relative;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; gap:8px;">
+          <div style="font-weight:bold; font-size:13px; color:#0f172a; line-height:1.4; flex:1;">
+            <span class="item-num q-num" style="color:#1d4ed8; font-weight:800;">Q15.</span> The two secondary skills are –
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <span class="reorder-controls" contenteditable="false" style="display:none; gap:3px; align-items:center;">
+              <button type="button" onclick="moveItem(this, -1)" title="Move Up" style="background:#3b82f6; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬆️</button>
+              <button type="button" onclick="moveItem(this, 1)" title="Move Down" style="background:#64748b; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬇️</button>
+            </span>
+            <span style="font-size:11px; font-weight:bold; color:#475569; background:#f1f5f9; padding:2px 8px; border-radius:4px; white-space:nowrap;">1 Marks</span>
+          </div>
+        </div>
+        <table style="width:100%; border-collapse:collapse; margin-top:4px;">
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">A</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">A. Reading and Listening</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">B</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">B. Reading and writing</span>
+          </div>
+        </td>
+      
+          </tr>
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">C</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">C. Speaking and Reading</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">D</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">D. Writing and Listening</span>
+          </div>
+        </td>
+      
+          </tr>
+        </table>
+      </div>
+    
+      <div class="reorder-item q-card" style="margin-bottom:12px; page-break-inside:avoid; border:1px solid #cbd5e1; border-radius:6px; padding:10px 12px; background:#fff; position:relative;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; gap:8px;">
+          <div style="font-weight:bold; font-size:13px; color:#0f172a; line-height:1.4; flex:1;">
+            <span class="item-num q-num" style="color:#1d4ed8; font-weight:800;">Q16.</span> The Receptive Skills are –
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <span class="reorder-controls" contenteditable="false" style="display:none; gap:3px; align-items:center;">
+              <button type="button" onclick="moveItem(this, -1)" title="Move Up" style="background:#3b82f6; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬆️</button>
+              <button type="button" onclick="moveItem(this, 1)" title="Move Down" style="background:#64748b; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬇️</button>
+            </span>
+            <span style="font-size:11px; font-weight:bold; color:#475569; background:#f1f5f9; padding:2px 8px; border-radius:4px; white-space:nowrap;">1 Marks</span>
+          </div>
+        </div>
+        <table style="width:100%; border-collapse:collapse; margin-top:4px;">
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">A</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">A. Listening and Speaking</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">B</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">B. Reading and writing</span>
+          </div>
+        </td>
+      
+          </tr>
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">C</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">C. Listening and Reading</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">D</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">D. Speaking and writing</span>
+          </div>
+        </td>
+      
+          </tr>
+        </table>
+      </div>
+    
+      <div class="reorder-item q-card" style="margin-bottom:12px; page-break-inside:avoid; border:1px solid #cbd5e1; border-radius:6px; padding:10px 12px; background:#fff; position:relative;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; gap:8px;">
+          <div style="font-weight:bold; font-size:13px; color:#0f172a; line-height:1.4; flex:1;">
+            <span class="item-num q-num" style="color:#1d4ed8; font-weight:800;">Q17.</span> The Productive skills are –
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <span class="reorder-controls" contenteditable="false" style="display:none; gap:3px; align-items:center;">
+              <button type="button" onclick="moveItem(this, -1)" title="Move Up" style="background:#3b82f6; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬆️</button>
+              <button type="button" onclick="moveItem(this, 1)" title="Move Down" style="background:#64748b; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬇️</button>
+            </span>
+            <span style="font-size:11px; font-weight:bold; color:#475569; background:#f1f5f9; padding:2px 8px; border-radius:4px; white-space:nowrap;">1 Marks</span>
+          </div>
+        </div>
+        <table style="width:100%; border-collapse:collapse; margin-top:4px;">
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">A</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">A. Listening and Speaking</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">B</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">B. Listening and writing</span>
+          </div>
+        </td>
+      
+          </tr>
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">C</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">C. Speaking and Reading</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">D</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">D. Speaking and writing</span>
+          </div>
+        </td>
+      
+          </tr>
+        </table>
+      </div>
+    
+      <div class="reorder-item q-card" style="margin-bottom:12px; page-break-inside:avoid; border:1px solid #cbd5e1; border-radius:6px; padding:10px 12px; background:#fff; position:relative;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; gap:8px;">
+          <div style="font-weight:bold; font-size:13px; color:#0f172a; line-height:1.4; flex:1;">
+            <span class="item-num q-num" style="color:#1d4ed8; font-weight:800;">Q18.</span> An effective method/way to develop listening skill is to –
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <span class="reorder-controls" contenteditable="false" style="display:none; gap:3px; align-items:center;">
+              <button type="button" onclick="moveItem(this, -1)" title="Move Up" style="background:#3b82f6; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬆️</button>
+              <button type="button" onclick="moveItem(this, 1)" title="Move Down" style="background:#64748b; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬇️</button>
+            </span>
+            <span style="font-size:11px; font-weight:bold; color:#475569; background:#f1f5f9; padding:2px 8px; border-radius:4px; white-space:nowrap;">1 Marks</span>
+          </div>
+        </div>
+        <table style="width:100%; border-collapse:collapse; margin-top:4px;">
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">A</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">A. Read newspaper daily</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">B</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">B. Listen news on radio daily</span>
+          </div>
+        </td>
+      
+          </tr>
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">C</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">C. Write an essay daily</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">D</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">D. Recite a poem daily</span>
+          </div>
+        </td>
+      
+          </tr>
+        </table>
+      </div>
+    
+      <div class="reorder-item q-card" style="margin-bottom:12px; page-break-inside:avoid; border:1px solid #cbd5e1; border-radius:6px; padding:10px 12px; background:#fff; position:relative;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; gap:8px;">
+          <div style="font-weight:bold; font-size:13px; color:#0f172a; line-height:1.4; flex:1;">
+            <span class="item-num q-num" style="color:#1d4ed8; font-weight:800;">Q19.</span> An effective method/way to develop speaking skill is to –
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <span class="reorder-controls" contenteditable="false" style="display:none; gap:3px; align-items:center;">
+              <button type="button" onclick="moveItem(this, -1)" title="Move Up" style="background:#3b82f6; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬆️</button>
+              <button type="button" onclick="moveItem(this, 1)" title="Move Down" style="background:#64748b; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬇️</button>
+            </span>
+            <span style="font-size:11px; font-weight:bold; color:#475569; background:#f1f5f9; padding:2px 8px; border-radius:4px; white-space:nowrap;">1 Marks</span>
+          </div>
+        </div>
+        <table style="width:100%; border-collapse:collapse; margin-top:4px;">
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">A</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">A. Writing two pages in English daily</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">B</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">B. Reading silently two pages daily</span>
+          </div>
+        </td>
+      
+          </tr>
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">C</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">C. Speaking ten minutes in English daily</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">D</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">D. Listening one Hindi song daily</span>
+          </div>
+        </td>
+      
+          </tr>
+        </table>
+      </div>
+    
+      <div class="reorder-item q-card" style="margin-bottom:12px; page-break-inside:avoid; border:1px solid #cbd5e1; border-radius:6px; padding:10px 12px; background:#fff; position:relative;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; gap:8px;">
+          <div style="font-weight:bold; font-size:13px; color:#0f172a; line-height:1.4; flex:1;">
+            <span class="item-num q-num" style="color:#1d4ed8; font-weight:800;">Q20.</span> A good and effective listener –
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <span class="reorder-controls" contenteditable="false" style="display:none; gap:3px; align-items:center;">
+              <button type="button" onclick="moveItem(this, -1)" title="Move Up" style="background:#3b82f6; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬆️</button>
+              <button type="button" onclick="moveItem(this, 1)" title="Move Down" style="background:#64748b; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬇️</button>
+            </span>
+            <span style="font-size:11px; font-weight:bold; color:#475569; background:#f1f5f9; padding:2px 8px; border-radius:4px; white-space:nowrap;">1 Marks</span>
+          </div>
+        </div>
+        <table style="width:100%; border-collapse:collapse; margin-top:4px;">
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">A</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">A. Never concentrates on the speaker</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">B</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">B. Never avoids distractions</span>
+          </div>
+        </td>
+      
+          </tr>
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">C</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">C. Remains calm and is attentive</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">D</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">D. Is not open to accept new ideas and information</span>
+          </div>
+        </td>
+      
+          </tr>
+        </table>
+      </div>
+    
+      <div class="reorder-item q-card" style="margin-bottom:12px; page-break-inside:avoid; border:1px solid #cbd5e1; border-radius:6px; padding:10px 12px; background:#fff; position:relative;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; gap:8px;">
+          <div style="font-weight:bold; font-size:13px; color:#0f172a; line-height:1.4; flex:1;">
+            <span class="item-num q-num" style="color:#1d4ed8; font-weight:800;">Q21.</span> How many sounds are there in the word "ship"?
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <span class="reorder-controls" contenteditable="false" style="display:none; gap:3px; align-items:center;">
+              <button type="button" onclick="moveItem(this, -1)" title="Move Up" style="background:#3b82f6; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬆️</button>
+              <button type="button" onclick="moveItem(this, 1)" title="Move Down" style="background:#64748b; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬇️</button>
+            </span>
+            <span style="font-size:11px; font-weight:bold; color:#475569; background:#f1f5f9; padding:2px 8px; border-radius:4px; white-space:nowrap;">1 Marks</span>
+          </div>
+        </div>
+        <table style="width:100%; border-collapse:collapse; margin-top:4px;">
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">A</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">A) 4</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">B</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">B) 3</span>
+          </div>
+        </td>
+      
+          </tr>
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">C</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">C) 2</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">D</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">D) 5</span>
+          </div>
+        </td>
+      
+          </tr>
+        </table>
+      </div>
+    
+      <div class="reorder-item q-card" style="margin-bottom:12px; page-break-inside:avoid; border:1px solid #cbd5e1; border-radius:6px; padding:10px 12px; background:#fff; position:relative;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; gap:8px;">
+          <div style="font-weight:bold; font-size:13px; color:#0f172a; line-height:1.4; flex:1;">
+            <span class="item-num q-num" style="color:#1d4ed8; font-weight:800;">Q22.</span> Say "tag". Now change /t/ to /b/. Which activity is this?
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <span class="reorder-controls" contenteditable="false" style="display:none; gap:3px; align-items:center;">
+              <button type="button" onclick="moveItem(this, -1)" title="Move Up" style="background:#3b82f6; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬆️</button>
+              <button type="button" onclick="moveItem(this, 1)" title="Move Down" style="background:#64748b; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬇️</button>
+            </span>
+            <span style="font-size:11px; font-weight:bold; color:#475569; background:#f1f5f9; padding:2px 8px; border-radius:4px; white-space:nowrap;">1 Marks</span>
+          </div>
+        </div>
+        <table style="width:100%; border-collapse:collapse; margin-top:4px;">
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">A</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">A) Blending</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">B</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">B) Deleting a sound</span>
+          </div>
+        </td>
+      
+          </tr>
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">C</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">C) Sound substitution</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">D</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">D) Segmenting</span>
+          </div>
+        </td>
+      
+          </tr>
+        </table>
+      </div>
+    
+      <div class="reorder-item q-card" style="margin-bottom:12px; page-break-inside:avoid; border:1px solid #cbd5e1; border-radius:6px; padding:10px 12px; background:#fff; position:relative;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; gap:8px;">
+          <div style="font-weight:bold; font-size:13px; color:#0f172a; line-height:1.4; flex:1;">
+            <span class="item-num q-num" style="color:#1d4ed8; font-weight:800;">Q23.</span> How many claps (syllables) are there in "watermelon"?
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <span class="reorder-controls" contenteditable="false" style="display:none; gap:3px; align-items:center;">
+              <button type="button" onclick="moveItem(this, -1)" title="Move Up" style="background:#3b82f6; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬆️</button>
+              <button type="button" onclick="moveItem(this, 1)" title="Move Down" style="background:#64748b; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬇️</button>
+            </span>
+            <span style="font-size:11px; font-weight:bold; color:#475569; background:#f1f5f9; padding:2px 8px; border-radius:4px; white-space:nowrap;">1 Marks</span>
+          </div>
+        </div>
+        <table style="width:100%; border-collapse:collapse; margin-top:4px;">
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">A</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">A) 2</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">B</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">B) 3</span>
+          </div>
+        </td>
+      
+          </tr>
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">C</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">C) 4</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">D</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">D) 5</span>
+          </div>
+        </td>
+      
+          </tr>
+        </table>
+      </div>
+    
+      <div class="reorder-item q-card" style="margin-bottom:12px; page-break-inside:avoid; border:1px solid #cbd5e1; border-radius:6px; padding:10px 12px; background:#fff; position:relative;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; gap:8px;">
+          <div style="font-weight:bold; font-size:13px; color:#0f172a; line-height:1.4; flex:1;">
+            <span class="item-num q-num" style="color:#1d4ed8; font-weight:800;">Q24.</span> Which word begins with a blend, where you hear both sounds?
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <span class="reorder-controls" contenteditable="false" style="display:none; gap:3px; align-items:center;">
+              <button type="button" onclick="moveItem(this, -1)" title="Move Up" style="background:#3b82f6; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬆️</button>
+              <button type="button" onclick="moveItem(this, 1)" title="Move Down" style="background:#64748b; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬇️</button>
+            </span>
+            <span style="font-size:11px; font-weight:bold; color:#475569; background:#f1f5f9; padding:2px 8px; border-radius:4px; white-space:nowrap;">1 Marks</span>
+          </div>
+        </div>
+        <table style="width:100%; border-collapse:collapse; margin-top:4px;">
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">A</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">A) chair</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">B</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">B) frog</span>
+          </div>
+        </td>
+      
+          </tr>
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">C</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">C) ship</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">D</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">D) thin</span>
+          </div>
+        </td>
+      
+          </tr>
+        </table>
+      </div>
+    
+      <div class="reorder-item q-card" style="margin-bottom:12px; page-break-inside:avoid; border:1px solid #cbd5e1; border-radius:6px; padding:10px 12px; background:#fff; position:relative;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; gap:8px;">
+          <div style="font-weight:bold; font-size:13px; color:#0f172a; line-height:1.4; flex:1;">
+            <span class="item-num q-num" style="color:#1d4ed8; font-weight:800;">Q25.</span> What is the correct order of the teaching method for blends and digraphs?
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <span class="reorder-controls" contenteditable="false" style="display:none; gap:3px; align-items:center;">
+              <button type="button" onclick="moveItem(this, -1)" title="Move Up" style="background:#3b82f6; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬆️</button>
+              <button type="button" onclick="moveItem(this, 1)" title="Move Down" style="background:#64748b; color:#fff; border:none; border-radius:4px; padding:2px 7px; font-size:11px; cursor:pointer; font-weight:bold;">⬇️</button>
+            </span>
+            <span style="font-size:11px; font-weight:bold; color:#475569; background:#f1f5f9; padding:2px 8px; border-radius:4px; white-space:nowrap;">1 Marks</span>
+          </div>
+        </div>
+        <table style="width:100%; border-collapse:collapse; margin-top:4px;">
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">A</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">A) You do, We do, I do</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">B</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">B) We do, I do, You do</span>
+          </div>
+        </td>
+      
+          </tr>
+          <tr>
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">C</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">C) I do, We do, You do</span>
+          </div>
+        </td>
+      
+            
+        <td style="width:50%; vertical-align:top; padding:4px 6px; border:none;">
+          <div style="display:flex; align-items:flex-start; gap:6px;">
+            <span style="display:inline-block; width:18px; height:18px; border:1.5px solid #1e293b; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; font-size:11px; flex-shrink:0;">D</span>
+            <span style="font-size:12.5px; color:#1e293b; line-height:1.35;">D) I do, You do, We do</span>
+          </div>
+        </td>
+      
+          </tr>
+        </table>
+      </div>
+    
+    </div>
+
+    <!-- EVALUATION BLOCK -->
+    <div style="border:2px solid #1e3a8a; border-radius:8px; padding:12px; margin-top:20px; page-break-inside:avoid; background:#f0fdf4;">
+      <div style="font-weight:900; font-size:13px; color:#166534; text-align:center; margin-bottom:8px;">
+        FOR EXAMINER / EVALUATOR USE ONLY
+      </div>
+      <table style="width:100%; border-collapse:collapse; text-align:center; font-size:12px;">
+        <tr>
+          <th style="border:1px solid #166534; padding:6px; background:#dcfce7;">Total Questions</th>
+          <th style="border:1px solid #166534; padding:6px; background:#dcfce7;">Correct Answers</th>
+          <th style="border:1px solid #166534; padding:6px; background:#dcfce7;">Marks Obtained</th>
+          <th style="border:1px solid #166534; padding:6px; background:#dcfce7;">Percentage (%)</th>
+          <th style="border:1px solid #166534; padding:6px; background:#dcfce7;">Evaluator Signature</th>
+        </tr>
+        <tr>
+          <td style="border:1px solid #166534; padding:10px; font-weight:bold;">50</td>
+          <td style="border:1px solid #166534; padding:10px;">&nbsp;</td>
+          <td style="border:1px solid #166534; padding:10px; font-weight:bold;">/ 100</td>
+          <td style="border:1px solid #166534; padding:10px;">%</td>
+          <td style="border:1px solid #166534; padding:10px;">&nbsp;</td>
+        </tr>
+      </table>
+    </div>
+  
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'scert_editable_doc_' + window.location.pathname;
+    const docEl = document.getElementById('a4DocumentContent');
+    const ORIGINAL_HTML = docEl.innerHTML;
+    let isEditing = false;
+    let isReordering = false;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved && saved.trim().length > 50) {
+          docEl.innerHTML = saved;
+          document.getElementById('resetEditBtn').style.display = 'inline-flex';
+        }
+      } catch(e) {}
+    });
+
+    function toggleReorderMode() {
+      isReordering = !isReordering;
+      const btn = document.getElementById('toggleReorderBtn');
+      const banner = document.getElementById('editHelperBanner');
+      if (isReordering) {
+        docEl.classList.add('is-reordering');
+        btn.classList.add('active');
+        btn.innerHTML = '✅ Save Order (Done)';
+        banner.style.display = 'block';
+        document.body.style.paddingTop = '96px';
+        document.getElementById('resetEditBtn').style.display = 'inline-flex';
+      } else {
+        docEl.classList.remove('is-reordering');
+        btn.classList.remove('active');
+        btn.innerHTML = '↕️ Reorder (Up/Down)';
+        if (!isEditing) {
+          banner.style.display = 'none';
+          document.body.style.paddingTop = '60px';
+        }
+        saveEdits();
+      }
+    }
+
+    function moveItem(btn, dir) {
+      const item = btn.closest('.reorder-item');
+      if (!item || !item.parentNode) return;
+      const parent = item.parentNode;
+
+      if (dir === -1) {
+        let prev = item.previousElementSibling;
+        while (prev && !prev.classList.contains('reorder-item')) {
+          prev = prev.previousElementSibling;
+        }
+        if (prev) parent.insertBefore(item, prev);
+      } else if (dir === 1) {
+        let next = item.nextElementSibling;
+        while (next && !next.classList.contains('reorder-item')) {
+          next = next.nextElementSibling;
+        }
+        if (next) parent.insertBefore(next, item);
+      }
+
+      renumberAllItems();
+      saveEdits();
+      document.getElementById('resetEditBtn').style.display = 'inline-flex';
+    }
+
+    function renumberAllItems() {
+      docEl.querySelectorAll('.q-num').forEach((el, idx) => {
+        el.textContent = 'Q' + (idx + 1) + '.';
+      });
+      docEl.querySelectorAll('.field-num').forEach((el, idx) => {
+        el.textContent = (idx + 1) + '.';
+      });
+    }
+
+    function toggleLiveEdit() {
+      isEditing = !isEditing;
+      const btn = document.getElementById('toggleEditBtn');
+      const banner = document.getElementById('editHelperBanner');
+      if (isEditing) {
+        docEl.setAttribute('contenteditable', 'true');
+        docEl.classList.add('is-editing');
+        banner.style.display = 'block';
+        document.body.style.paddingTop = '96px';
+        btn.classList.add('active');
+        btn.innerHTML = '✅ Done Editing (Save)';
+        document.getElementById('resetEditBtn').style.display = 'inline-flex';
+      } else {
+        docEl.removeAttribute('contenteditable');
+        docEl.classList.remove('is-editing');
+        if (!isReordering) {
+          banner.style.display = 'none';
+          document.body.style.paddingTop = '60px';
+        }
+        btn.classList.remove('active');
+        btn.innerHTML = '✏️ Edit Document';
+        saveEdits();
+      }
+    }
+
+    function saveEdits() {
+      try { localStorage.setItem(STORAGE_KEY, docEl.innerHTML); } catch(e) {}
+    }
+
+    docEl.addEventListener('input', () => { saveEdits(); });
+
+    function resetOriginalContent() {
+      if (confirm('Are you sure you want to reset all edits back to the original English document?')) {
+        localStorage.removeItem(STORAGE_KEY);
+        docEl.innerHTML = ORIGINAL_HTML;
+        document.getElementById('resetEditBtn').style.display = 'none';
+        if (isEditing) toggleLiveEdit();
+        if (isReordering) toggleReorderMode();
+      }
+    }
+
+    function printCleanDocument() {
+      if (isEditing || isReordering) saveEdits();
+      window.print();
+    }
+
+    function downloadEditedAsWord(docName) {
+      saveEdits();
+      const clone = docEl.cloneNode(true);
+      clone.querySelectorAll('.reorder-controls').forEach(el => el.remove());
+      const content = clone.innerHTML;
+      const wordHtml = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>" +
+        "<head><meta charset='utf-8'><title>" + docName + "</title>" +
+        "<style>@page Section1 { size: 595.3pt 841.9pt; margin: 36pt; } div.Section1 { page: Section1; } body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.5pt; color: #0f172a; line-height: 1.4; } table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid #64748b; padding: 5pt; }</style>" +
+        "</head><body><div class='Section1'>" + content + "</div></body></html>";
+
+      const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = docName + '.doc';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>

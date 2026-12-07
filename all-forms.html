@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📋 सभी Google Forms के पॉइंट-टू-पॉइंट लिंक्स — SCERT UP लखनऊ एवं ELTI प्रयागराज (2026)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 24px 16px 80px;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    .header-box {
+      background: linear-gradient(135deg, #1e3a8a 0%, #311042 55%, #0f172a 100%);
+      color: #fff;
+      padding: 26px 30px;
+      border-radius: 18px;
+      box-shadow: 0 14px 35px rgba(30, 58, 138, 0.3);
+      margin-bottom: 22px;
+      border: 2px solid rgba(251, 191, 36, 0.5);
+    }
+    .header-box h1 { font-size: 1.55rem; font-weight: 900; margin-bottom: 6px; color: #fde047; }
+    .header-box p { font-size: 0.95rem; color: #e2e8f0; }
+    
+    /* CLEAR RESPONSES PANEL */
+    .clear-bar {
+      background: #fff1f2;
+      border: 2px solid #f43f5e;
+      border-radius: 16px;
+      padding: 18px 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 18px rgba(244, 63, 94, 0.12);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .clear-info h3 { font-size: 1.15rem; font-weight: 900; color: #9f1239; margin-bottom: 4px; }
+    .clear-info p { font-size: 0.9rem; color: #881337; line-height: 1.45; }
+    .resp-badge {
+      display: inline-block;
+      background: #ffffff;
+      border: 1.5px solid #f43f5e;
+      color: #b91c1c;
+      padding: 3px 12px;
+      border-radius: 99px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-top: 6px;
+    }
+
+    .point-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-left: 8px solid #1e3a8a;
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .point-card:hover {
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.1);
+      transform: translateY(-1px);
+    }
+    .point-title {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #0f172a;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .point-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 99px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .point-desc {
+      font-size: 0.92rem;
+      color: #475569;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+    .link-box {
+      background: #f8fafc;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-family: monospace;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #1e3a8a;
+      word-break: break-all;
+      margin-bottom: 12px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-open { background: #1e3a8a; color: #fff; }
+    .btn-open:hover { background: #1d4ed8; }
+    .btn-copy { background: #0284c7; color: #fff; }
+    .btn-copy:hover { background: #0369a1; }
+    .btn-wa { background: #16a34a; color: #fff; }
+    .btn-wa:hover { background: #15803d; }
+    .btn-danger { background: #dc2626; color: #fff; font-size: 0.95rem; padding: 11px 20px; box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3); }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn-secondary { background: #ffffff; color: #0f172a; border: 1.5px solid #cbd5e1; }
+    
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; z-index: 99999;
+      background: #065f46; color: #fff; padding: 14px 24px;
+      border-radius: 12px; font-weight: 800; font-size: 0.95rem; display: none;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35); border: 2px solid #34d399;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- HEADER -->
+    <div class="header-box">
+      <div>
+        <h1>📋 सभी निर्मित Google Forms के पॉइंट-टू-पॉइंट लिंक्स</h1>
+        <p>🏛️ राज्य शैक्षिक अनुसंधान एवं प्रशिक्षण परिषद (SCERT UP) लखनऊ एवं ELTI प्रयागराज • कार्यशाला 2026</p>
+      </div>
+      <div class="btn-row" style="margin-top:14px;">
+        <a href="http://localhost:3000/google-form-live.html?tab=responses" target="_blank" class="btn" style="background:#fde047; color:#0f172a;">📊 रिस्पॉन्स शीट व डिलीट पैनल खोलें</a>
+        <a href="http://localhost:3000/index.html" target="_blank" class="btn" style="background:#ffffff; color:#1e3a8a;">🏠 मुख्य डैशबोर्ड</a>
+      </div>
+    </div>
+
+    <!-- 1-CLICK DELETE ALL DEMO RESPONSES BAR -->
+    <div class="clear-bar">
+      <div class="clear-info">
+        <h3>🗑️ पुराने रिस्पॉन्स डिलीट करने का नियंत्रण बटन (Clear All Responses)</h3>
+        <p>
+          नए प्रतिभागियों से फॉर्म भरवाने और सिस्टम चेक करने के लिए आप <strong>एक क्लिक में सभी पुराने/डेमो रिस्पॉन्स 0 (खाली)</strong> कर सकते हैं:
+        </p>
+        <span class="resp-badge" id="liveRespCountBadge">📊 वर्तमान रिस्पॉन्स: लोड हो रहा है...</span>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-danger" onclick="clearAllResponsesNow()">
+          🗑️ सभी रिस्पॉन्स अभी डिलीट करें (Reset to 0)
+        </button>
+        <a href="http://localhost:3000/google-form-live.html?tab=responses" target="_blank" class="btn btn-secondary">
+          👁️ रिस्पॉन्स शीट देखें
+        </a>
+      </div>
+    </div>
+
+    <!-- POINT 1: DIET LECTURER OFFICIAL REGISTRATION FORM (11 POINTS) -->
+    <div class="point-card" style="border-left-color:#7c3aed;">
+      <div class="point-title">
+        <span>1️⃣ फॉर्म 1: DIET प्रवक्ता आधिकारिक पंजीकरण फॉर्म (विशुद्ध 11 बिंदु)</span>
+        <span class="point-tag" style="background:#ede9fe; color:#6d28d9;">Official DIET Form</span>
+      </div>
+      <div class="point-desc">
+        उत्तर प्रदेश के समस्त 75 जनपदों के DIET प्रवक्ताओं का विशुद्ध 11-बिंदु पंजीकरण फॉर्म (बिना वॉइस रिकॉर्डिंग)। इसका डेटा डैशबोर्ड व Master Sheet दोनों में तुरंत सिंक होता है:
+      </div>
+      <div class="link-box" id="lnk_real_gf">/diet-registration.html</div>
+      <div class="btn-row">
+        <a href="diet-registration.html" target="_blank" class="btn btn-open" style="background:#7c3aed;">👁️ फॉर्म खोलें</a>
+        <a href="google-form-live.html?form=registration" target="_blank" class="btn" style="background:#0284c7; color:#fff; font-weight:800;">🖥️ Google Form लाइव व्यू</a>
+        <button class="btn btn-copy" onclick="copyLink('lnk_real_gf')">📋 लिंक कॉपी करें</button>
+        <button class="btn btn-wa" onclick="waShare('🏛️ SCERT UP Phonics कार्यशाला 2026 — DIET प्रवक्ता आधिकारिक ऑनलाइन पंजीकरण:\nकृपया नीचे दिए गए लिंक से अपना पंजीकरण पूर्ण करें:', 'lnk_real_gf')">📲 WhatsApp पर भेजें</button>
+      </div>
+    </div>
+
+    <!-- POINT 2: DIET REGISTRATION FORM (UP 75 DISTRICTS) -->
+    <div class="point-card" style="border-left-color:#16a34a; background:#f0fdf4;">
+      <div class="point-title">
+        <span>📋 फॉर्म 2: डायट प्रवक्ता आधिकारिक पंजीकरण फॉर्म 2026 (UP 75 Districts)</span>
+        <span class="point-tag" style="background:#dcfce7; color:#15803d;">75 Districts • DIET Portal</span>
+      </div>
+      <div class="point-desc">
+        उत्तर प्रदेश के समस्त 75 जनपदों के डायट प्रवक्ताओं का पूरा नाम, पदनाम, पदस्थापित जनपद (75 जनपदों की ड्रॉपडाउन सूची), डायट संस्थान का नाम, मोबाइल नंबर (WhatsApp), ई-मेल, विशेषज्ञता विषय, लिंग, आवास व्यवस्था एवं कार्यशाला सुझावों वाला आधिकारिक फॉर्म (Teacher Profiles एवं Google Drive से पूर्णतः कनेक्टेड):
+      </div>
+      <div class="link-box" id="lnk_diet_reg">http://localhost:3000/diet-registration.html</div>
+      <div class="btn-row">
+        <a href="http://localhost:3000/diet-registration.html" target="_blank" id="open_diet_reg" class="btn btn-open" style="background:#16a34a;">👁️ DIET फॉर्म खोलें</a>
+        <a href="google-form-live.html?form=registration" target="_blank" class="btn" style="background:#7c3aed; color:#fff; font-weight:800;">📝 Google Form व्यू</a>
+        <a href="http://localhost:3000/teacher-profiles.html" target="_blank" class="btn" style="background:#1e3a8a; color:#fff; font-weight:800;">👥 प्रवक्ता प्रोफ़ाइल व कार्ड</a>
+        <button class="btn btn-copy" onclick="copyLink('lnk_diet_reg')">📋 लिंक कॉपी करें</button>
+        <button class="btn btn-wa" onclick="waShare('🏛️ SCERT UP डायट प्रवक्ता राज्य स्तरीय आंग्ल भाषा (Phonics) कार्यशाला 2026 आधिकारिक पंजीकरण फॉर्म:\nकृपया नीचे दिए गए लिंक से अपना पंजीकरण पूर्ण करें:', 'lnk_diet_reg')">📲 WhatsApp पर भेजें</button>
+      </div>
+    </div>
+
+    <!-- POINT 3: PRE-TEST QUIZ GOOGLE FORM -->
+    <div class="point-card" style="border-left-color:#0284c7;">
+      <div class="point-title">
+        <span>3️⃣ फॉर्म 3: Pre-Test (प्रारंभिक दक्षता मूल्यांकन) Google Form Quiz</span>
+        <span class="point-tag" style="background:#e0f2fe; color:#0369a1;">Pre-Test • Auto Score</span>
+      </div>
+      <div class="point-desc">
+        प्रशिक्षण प्रारंभ होने से पूर्व शिक्षकों के ज्ञान व उच्चारण समझ के परीक्षण हेतु बहुविकल्पीय (MCQ) क्विज़ फॉर्म (स्वतः अंक गणना):
+      </div>
+      <div class="link-box" id="lnk_f2">http://localhost:3000/google-form-live.html?form=pretest</div>
+      <div class="btn-row">
+        <a href="http://localhost:3000/google-form-live.html?form=pretest" target="_blank" id="open_f2" class="btn btn-open" style="background:#0284c7;">👁️ Pre-Test फॉर्म खोलें</a>
+        <button class="btn btn-copy" onclick="copyLink('lnk_f2')">📋 लिंक कॉपी करें</button>
+        <button class="btn btn-wa" onclick="waShare('📝 SCERT UP आंग्ल भाषा (Phonics) Pre-Test Google Form:\nकृपया नीचे दिए गए लिंक से अपना Pre-Test पूर्ण करें:', 'lnk_f2')">📲 WhatsApp पर भेजें</button>
+      </div>
+    </div>
+
+    <!-- POINT 4: FINAL POST-TEST QUIZ GOOGLE FORM -->
+    <div class="point-card" style="border-left-color:#16a34a;">
+      <div class="point-title">
+        <span>4️⃣ फॉर्म 4: Final Post-Test (अंतिम दक्षता मूल्यांकन) Google Form Quiz</span>
+        <span class="point-tag" style="background:#dcfce7; color:#15803d;">Post-Test • 75% Benchmark</span>
+      </div>
+      <div class="point-desc">
+        3-दिवसीय कार्यशाला उपरांत अंतिम दक्षता, 44 ध्वनियों, वर्ड स्ट्रेस व इंटोनेशन का 100 अंकों का फाइनल टेस्ट फॉर्म:
+      </div>
+      <div class="link-box" id="lnk_f3">http://localhost:3000/google-form-live.html?form=finaltest</div>
+      <div class="btn-row">
+        <a href="http://localhost:3000/google-form-live.html?form=finaltest" target="_blank" id="open_f3" class="btn btn-open" style="background:#16a34a;">👁️ Final Post-Test खोलें</a>
+        <button class="btn btn-copy" onclick="copyLink('lnk_f3')">📋 लिंक कॉपी करें</button>
+        <button class="btn btn-wa" onclick="waShare('🏆 SCERT UP Final Post-Test (अंतिम दक्षता मूल्यांकन) Google Form:\nकृपया अपना फाइनल टेस्ट सबमिट करें:', 'lnk_f3')">📲 WhatsApp पर भेजें</button>
+      </div>
+    </div>
+
+    <!-- POINT 5: VOICE RECORDING TEST GOOGLE FORM -->
+    <div class="point-card" style="border-left-color:#e11d48;">
+      <div class="point-title">
+        <span>5️⃣ फॉर्म 5: शिक्षक व्यक्तिगत 5-ध्वनि वॉइस रिकॉर्डिंग Google Form</span>
+        <span class="point-tag" style="background:#ffe4e6; color:#be123c;">AI Audio Recording</span>
+      </div>
+      <div class="point-desc">
+        प्रत्येक शिक्षक को आवंटित 5 अनूठी ध्वनियों व वाक्य को मोबाइल/माइक से रिकॉर्ड करके लाइव सबमिट करने का फॉर्म:
+      </div>
+      <div class="link-box" id="lnk_f4">http://localhost:3000/google-form-live.html?form=voicetest</div>
+      <div class="btn-row">
+        <a href="http://localhost:3000/google-form-live.html?form=voicetest" target="_blank" id="open_f4" class="btn btn-open" style="background:#e11d48;">👁️ वॉइस रिकॉर्डिंग फॉर्म खोलें</a>
+        <button class="btn btn-copy" onclick="copyLink('lnk_f4')">📋 लिंक कॉपी करें</button>
+        <button class="btn btn-wa" onclick="waShare('🎙️ SCERT UP शिक्षक 5-ध्वनि वॉइस टेस्ट Google Form:\nकृपया नीचे दिए गए लिंक से अपना वॉइस टेस्ट रिकॉर्ड कर सबमिट करें:', 'lnk_f4')">📲 WhatsApp पर भेजें</button>
+      </div>
+    </div>
+
+    <!-- POINT 6: WORKSHOP PARTICIPANT FEEDBACK GOOGLE FORM -->
+    <div class="point-card" style="border-left-color:#d97706;">
+      <div class="point-title">
+        <span>6️⃣ फॉर्म 6: राज्य स्तरीय कार्यशाला प्रतिभागी फीडबैक Google Form</span>
+        <span class="point-tag" style="background:#fef3c7; color:#b45309;">Feedback &amp; Rating</span>
+      </div>
+      <div class="point-desc">
+        कार्यशाला के सत्रों, आवास व्यवस्था, भोजन, सामग्री एवं सुझावों पर 5-Star रेटिंग व फीडबैक दर्ज करने का फॉर्म:
+      </div>
+      <div class="link-box" id="lnk_f5">http://localhost:3000/google-form-live.html?form=feedback</div>
+      <div class="btn-row">
+        <a href="http://localhost:3000/google-form-live.html?form=feedback" target="_blank" id="open_f5" class="btn btn-open" style="background:#d97706;">👁️ फीडबैक फॉर्म खोलें</a>
+        <button class="btn btn-copy" onclick="copyLink('lnk_f5')">📋 लिंक कॉपी करें</button>
+        <button class="btn btn-wa" onclick="waShare('⭐ SCERT UP कार्यशाला प्रतिभागी फीडबैक Google Form:\nकृपया अपना फीडबैक नीचे दिए गए लिंक से दर्ज करें:', 'lnk_f5')">📲 WhatsApp पर भेजें</button>
+      </div>
+    </div>
+
+    <!-- POINT 7: RESPONSES VIEW & DELETE PANEL -->
+    <div class="point-card" style="border-left-color:#0d9488; background:#f0fdfa;">
+      <div class="point-title">
+        <span>7️⃣ मास्टर रिस्पॉन्स शीट एवं डिलीट पैनल (Responses View &amp; Delete Panel)</span>
+        <span class="point-tag" style="background:#ccfbf1; color:#0f766e;">Responses &amp; Sheets</span>
+      </div>
+      <div class="point-desc">
+        जहाँ सभी फॉर्म्स के सबमिशन, ऑडियो प्लेयर और अंक दिखते हैं और जहाँ से आप <strong>एक-एक करके या सभी रिस्पॉन्स एक साथ डिलीट</strong> कर सकते हैं:
+      </div>
+      <div class="link-box" id="lnk_resp">http://localhost:3000/google-form-live.html?tab=responses</div>
+      <div class="btn-row">
+        <a href="http://localhost:3000/google-form-live.html?tab=responses" target="_blank" id="open_resp" class="btn btn-open" style="background:#0d9488;">📊 लाइव रिस्पॉन्स व डिलीट पैनल खोलें</a>
+        <a href="https://docs.google.com/spreadsheets/d/1rAznxxZJxZ-Rc72o_ag1aNWpNVcNZRuFwJwOrxB_eQI/edit" target="_blank" class="btn btn-open" style="background:#15803d;">📗 असली Google Drive Sheet खोलें</a>
+        <button class="btn btn-copy" onclick="copyLink('lnk_resp')">📋 रिस्पॉन्स लिंक कॉपी करें</button>
+      </div>
+    </div>
+
+    <!-- POINT 8: MASTER GOOGLE DRIVE FOLDER -->
+    <div class="point-card" style="border-left-color:#4f46e5;">
+      <div class="point-title">
+        <span>8️⃣ आधिकारिक Google Drive मास्टर फ़ोल्डर (All Assets &amp; Sheets)</span>
+        <span class="point-tag" style="background:#e0e7ff; color:#3730a3;">Google Drive Folder</span>
+      </div>
+      <div class="point-desc">
+        Google Drive पर बना मुख्य फ़ोल्डर जहाँ सारी शीट्स, फॉर्म्स और रिकॉर्डिंग्स सुरक्षित रूप से सिंक होती हैं:
+      </div>
+      <div class="link-box" id="lnk_gdrive">https://drive.google.com/drive/folders/180SHu90IcgfatWw4pgjJ7hZmTH0PEEII</div>
+      <div class="btn-row">
+        <a href="https://drive.google.com/drive/folders/180SHu90IcgfatWw4pgjJ7hZmTH0PEEII" target="_blank" class="btn btn-open" style="background:#4f46e5;">📁 Google Drive फ़ोल्डर खोलें</a>
+        <button class="btn btn-copy" onclick="copyLink('lnk_gdrive')">📋 Drive लिंक कॉपी करें</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastMsg"></div>
+
+  <script>
+    const apiOrigin = window.location.protocol.startsWith('http') ? window.location.origin : 'http://localhost:3000';
+
+    async function loadServerLinks() {
+      try {
+        const r = await fetch(apiOrigin + '/api/server-info');
+        const info = await r.json();
+        const base = (info.googleConfig && info.googleConfig.publicHttpsUrl) ? info.googleConfig.publicHttpsUrl : (info.baseUrl || apiOrigin);
+        
+        const dietReg = base + '/diet-registration.html';
+        const f1 = base + '/google-form-live.html?form=registration';
+        const f2 = base + '/google-form-live.html?form=pretest';
+        const f3 = base + '/google-form-live.html?form=finaltest';
+        const f4 = base + '/google-form-live.html?form=voicetest';
+        const f5 = base + '/google-form-live.html?form=feedback';
+        const resp = base + '/google-form-live.html?tab=responses';
+
+        if (document.getElementById('lnk_diet_reg')) document.getElementById('lnk_diet_reg').textContent = dietReg;
+        if (document.getElementById('open_diet_reg')) document.getElementById('open_diet_reg').href = dietReg;
+
+        if (document.getElementById('lnk_f1')) document.getElementById('lnk_f1').textContent = f1;
+        if (document.getElementById('open_f1')) document.getElementById('open_f1').href = f1;
+
+        document.getElementById('lnk_f2').textContent = f2;
+        document.getElementById('open_f2').href = f2;
+
+        document.getElementById('lnk_f3').textContent = f3;
+        document.getElementById('open_f3').href = f3;
+
+        document.getElementById('lnk_f4').textContent = f4;
+        document.getElementById('open_f4').href = f4;
+
+        document.getElementById('lnk_f5').textContent = f5;
+        document.getElementById('open_f5').href = f5;
+
+        document.getElementById('lnk_resp').textContent = resp;
+        document.getElementById('open_resp').href = resp;
+      } catch (e) {
+        console.warn('Using local fallback URLs:', e);
+      }
+    }
+
+    async function updateResponseCountBadge() {
+      try {
+        const r1 = await fetch(apiOrigin + '/api/get-diet-registrations');
+        const regs = await r1.json();
+        const r2 = await fetch(apiOrigin + '/api/get-teacher-submissions');
+        const subs = await r2.json();
+        const regCount = Array.isArray(regs) ? regs.length : 0;
+        const subCount = Array.isArray(subs) ? subs.length : 0;
+        const badge = document.getElementById('liveRespCountBadge');
+        if (badge) {
+          badge.textContent = `📊 वर्तमान दर्ज रिस्पॉन्स: ${regCount} पंजीकृत शिक्षक | ${subCount} टेस्ट सबमिशन`;
+          if (regCount === 0 && subCount === 0) {
+            badge.style.borderColor = '#10b981';
+            badge.style.color = '#047857';
+            badge.textContent = '✅ वर्तमान रिस्पॉन्स: 0 (शीट पूरी तरह खाली है, नए लोग फॉर्म भर सकते हैं)';
+          } else {
+            badge.style.borderColor = '#f43f5e';
+            badge.style.color = '#b91c1c';
+          }
+        }
+      } catch (e) {}
+    }
+
+    function showToast(txt) {
+      const t = document.getElementById('toastMsg');
+      t.textContent = txt;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 3500);
+    }
+
+    function copyLink(id) {
+      const txt = document.getElementById(id).textContent.trim();
+      navigator.clipboard.writeText(txt);
+      showToast('✅ लिंक कॉपी हो गया: ' + txt);
+    }
+
+    function waShare(title, id) {
+      const txt = document.getElementById(id).textContent.trim();
+      window.open('https://wa.me/?text=' + encodeURIComponent(title + '\n' + txt), '_blank');
+    }
+
+    async function clearAllResponsesNow() {
+      if (!confirm('क्या आप सभी पुराने/डेमो रिस्पॉन्स पूरी तरह डिलीट (0) करना चाहते हैं ताकि नए प्रतिभागियों से फॉर्म भरवाकर चेक किया जा सके?')) return;
+      try {
+        const res = await fetch(apiOrigin + '/api/clear-all-form-responses', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ target: 'all' })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          showToast('🗑️ सभी पुराने रिस्पॉन्स डिलीट कर दिए गए (0 Responses)! अब नए लोगों से फॉर्म भरवाएं।');
+          await updateResponseCountBadge();
+        } else {
+          alert('त्रुटि: ' + (data.error || 'डिलीट नहीं हो सका'));
+        }
+      } catch (e) {
+        alert('सर्वर चालू होना आवश्यक है: ' + e.message);
+      }
+    }
+
+    loadServerLinks();
+    updateResponseCountBadge();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2840 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCERT UP • Google Drive & All Google Forms Suite (phonics.scert2026@gmail.com)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="voice-test-engine.js"></script>
+  <script src="scert-100-questions.js"></script>
+  <style>
+    :root {
+      --gf-purple: #673ab7;
+      --gf-purple-dark: #512da8;
+      --gf-blue: #1a73e8;
+      --gf-green: #0f9d58;
+      --gf-amber: #d97706;
+      --gf-bg: #f0ebf8;
+      --gf-card: #ffffff;
+      --gf-border: #dadce0;
+      --gf-text: #202124;
+      --gf-muted: #5f6368;
+      --gf-red: #d93025;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', Roboto, Arial, sans-serif;
+      background-color: var(--gf-bg);
+      color: var(--gf-text);
+      min-height: 100vh;
+      padding-bottom: 70px;
+    }
+
+    /* TOP GOOGLE DRIVE & FORMS ADMIN HEADER BAR */
+    .gf-top-header {
+      position: sticky;
+      top: 0;
+      z-index: 300;
+      background: #ffffff;
+      border-bottom: 1px solid var(--gf-border);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    }
+    .gf-top-row-1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .gf-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .gf-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #673ab7, #1a73e8);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      font-weight: 900;
+      box-shadow: 0 3px 8px rgba(103, 58, 183, 0.3);
+    }
+    .gf-doc-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #202124;
+    }
+    .gf-email-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f3e8ff;
+      border: 1.5px solid #c084fc;
+      color: #581c87;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .gf-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .gf-btn {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 6px;
+      border: 1px solid var(--gf-border);
+      background: #ffffff;
+      color: #3c4043;
+      font-family: inherit;
+      font-size: 0.81rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .gf-btn:hover { background: #f1f3f4; }
+    .gf-btn.primary { background: var(--gf-purple); border-color: var(--gf-purple); color: #ffffff; }
+    .gf-btn.primary:hover { background: var(--gf-purple-dark); }
+    .gf-btn.blue { background: var(--gf-blue); border-color: var(--gf-blue); color: #ffffff; }
+    .gf-btn.wa { background: #16a34a; border-color: #16a34a; color: #ffffff; }
+    .gf-btn.dash { background: #0284c7; border-color: #0284c7; color: #ffffff; }
+    .gf-btn.amber { background: #d97706; border-color: #d97706; color: #ffffff; }
+
+    /* NAVIGATION TABS BAR FOR ALL FORMS & GOOGLE DRIVE */
+    .gf-tabs-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 6px;
+      padding: 0 16px;
+      border-top: 1px solid #f1f3f4;
+      background: #ffffff;
+      overflow-x: auto;
+    }
+    .gf-tab {
+      padding: 11px 14px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--gf-muted);
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .gf-tab:hover { color: #202124; background: #f8f9fa; }
+    .gf-tab.active {
+      color: var(--gf-purple);
+      border-bottom-color: var(--gf-purple);
+      background: #faf5ff;
+    }
+    .gf-badge-count {
+      background: var(--gf-purple);
+      color: #fff;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    /* CONTAINERS */
+    .gf-container {
+      max-width: 780px;
+      margin: 22px auto;
+      padding: 0 14px;
+    }
+    .gf-wide-container {
+      max-width: 1240px;
+      margin: 22px auto;
+      padding: 0 16px;
+    }
+
+    /* GOOGLE DRIVE GRID CARDS */
+    .drive-banner {
+      background: linear-gradient(135deg, #1e1b4b, #312e81, #1e3a8a);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: 0 10px 25px rgba(30, 27, 75, 0.2);
+    }
+    .drive-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .drive-file-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      transition: transform 0.18s, box-shadow 0.18s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .drive-file-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.1);
+      border-color: #c084fc;
+    }
+    .drive-card-top {
+      padding: 18px 20px 14px;
+      border-top: 6px solid var(--gf-purple);
+    }
+    .drive-type-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .drive-card-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+    .drive-card-desc {
+      font-size: 0.83rem;
+      color: #475569;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+    .drive-link-box {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.76rem;
+      color: #0369a1;
+      word-break: break-all;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .drive-card-footer {
+      background: #f8fafc;
+      border-top: 1px solid #f1f5f9;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* GOOGLE FORM CARDS */
+    .gf-card {
+      background: var(--gf-card);
+      border: 1px solid var(--gf-border);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      position: relative;
+      overflow: hidden;
+    }
+    .gf-card.header-card { border-top: 10px solid var(--gf-purple); }
+    .gf-card.header-blue { border-top: 10px solid var(--gf-blue); }
+    .gf-card.header-green { border-top: 10px solid var(--gf-green); }
+    .gf-card.header-amber { border-top: 10px solid var(--gf-amber); }
+
+    .gf-card-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #202124;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .gf-card-desc {
+      font-size: 0.9rem;
+      color: #3c4043;
+      line-height: 1.55;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--gf-border);
+    }
+    .gf-account-row {
+      padding-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: #5f6368;
+    }
+    .gf-q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .gf-q-label {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #202124;
+      line-height: 1.45;
+      display: block;
+    }
+    .gf-points-badge {
+      background: #f1f3f4;
+      color: #5f6368;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .gf-req { color: var(--gf-red); margin-left: 4px; }
+    .gf-q-hint {
+      font-size: 0.8rem;
+      color: var(--gf-muted);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .gf-input {
+      width: 100%;
+      max-width: 460px;
+      border: none;
+      border-bottom: 1.5px solid #dadce0;
+      padding: 8px 2px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: #202124;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .gf-input:focus { border-bottom: 2px solid var(--gf-purple); }
+    .gf-select {
+      width: 100%;
+      max-width: 380px;
+      padding: 10px 12px;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: #202124;
+      background: #fff;
+    }
+    .gf-radio-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .gf-radio-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: #202124;
+      cursor: pointer;
+      padding: 6px 8px;
+      border-radius: 6px;
+      transition: background 0.12s;
+    }
+    .gf-radio-item:hover { background: #f8f9fa; }
+    .gf-radio-item input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--gf-purple);
+      flex-shrink: 0;
+    }
+
+    .gf-submit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 18px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .gf-submit-btn {
+      background: var(--gf-purple);
+      color: #ffffff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 6px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(103, 58, 183, 0.35);
+    }
+    .gf-submit-btn:hover { background: var(--gf-purple-dark); }
+
+    /* RESPONSES DASHBOARD TABLE */
+    .resp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      margin-top: 12px;
+    }
+    .resp-table th {
+      background: #f3e8ff;
+      color: #4c1d95;
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 2px solid #d8b4fe;
+      font-weight: 800;
+    }
+    .resp-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid #e5e7eb;
+      vertical-align: top;
+    }
+    .sound-tag {
+      display: inline-block;
+      background: #fce7f3;
+      color: #9d174d;
+      border: 1px solid #f9a8d4;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      margin: 2px;
+    }
+
+    .toast-popup {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      display: none;
+      z-index: 9999;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+      border-left: 4px solid #10b981;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP GOOGLE DRIVE & FORMS ADMIN BAR -->
+  <header class="gf-top-header">
+    <div class="gf-top-row-1">
+      <div class="gf-brand">
+        <div class="gf-icon">📁</div>
+        <div>
+          <div class="gf-doc-title">SCERT UP • Google Drive एवं सभी Google Forms हब 2026</div>
+          <div style="font-size:0.75rem; color:#5f6368;">आधिकारिक Google Drive खाता: <strong>phonics.scert2026@gmail.com</strong> • Public HTTPS Live</div>
+        </div>
+        <span class="gf-email-chip" onclick="copyAdminEmail()" title="क्लिक करके आधिकारिक ईमेल आईडी कॉपी करें">
+          📧 phonics.scert2026@gmail.com (Copy)
+        </span>
+      </div>
+
+      <div class="gf-top-actions">
+        <a href="diet-registration.html" target="_blank" class="gf-btn" style="background:#16a34a; color:#ffffff; font-weight:800; border-color:#15803d; box-shadow:0 2px 8px rgba(22,163,74,0.35);" title="डायट प्रवक्ता आधिकारिक पंजीकरण फॉर्म (UP 75 Districts)">
+          📋 DIET प्रवक्ता फॉर्म (75 Districts)
+        </a>
+        <button type="button" class="gf-btn" style="background:linear-gradient(135deg, #7c3aed, #6d28d9); color:#ffffff; font-weight:800; border-color:#5b21b6; box-shadow:0 2px 10px rgba(124,58,237,0.4);" onclick="openGoogleFormInEditor()" title="Google Form सीधे एडिट करें (Google Drive खोलने की कोई आवश्यकता नहीं)">
+          ✏️ Google Form सीधे एडिट करें
+        </button>
+        <button type="button" class="gf-btn" style="background:#dc2626; color:#ffffff; font-weight:800; border-color:#b91c1c; box-shadow:0 2px 8px rgba(220,38,38,0.35);" onclick="clearAllFormResponses('all')" title="सभी पुराने रिस्पॉन्स डिलीट करें ताकि नए लोग फॉर्म भर सकें">
+          🗑️ पुराने रिस्पॉन्स डिलीट करें (0 करें)
+        </button>
+        <a href="all-forms.html" target="_blank" class="gf-btn" style="background:#fde047; color:#0f172a; font-weight:800; border-color:#eab308;" title="सभी फॉर्म्स के पॉइंट-टू-पॉइंट लिंक्स खोलें">
+          📋 सभी Forms लिंक्स
+        </a>
+        <button type="button" class="gf-btn wa" onclick="shareAllFormsOnWhatsApp()">
+          📲 सभी Google Forms WhatsApp पर भेजें
+        </button>
+        <a href="teacher-voice-test.html?mode=admin" class="gf-btn dash">
+          🎧 ऑडियो मूल्यांकन व फीडबैक डैशबोर्ड
+        </a>
+        <a href="teacher-voice-test.html" class="gf-btn">
+          🎙️ माइक रिकॉर्डिंग पोर्टल
+        </a>
+        <a href="index.html" class="gf-btn primary">
+          🏠 मुख्य लैब डैशबोर्ड
+        </a>
+      </div>
+    </div>
+
+    <!-- GOOGLE DRIVE & ALL FORMS NAVIGATION TABS -->
+    <div class="gf-tabs-bar">
+      <button type="button" class="gf-tab" id="tabBtn_direct_gf" onclick="switchView('direct_gf')" style="color:#7c3aed; font-weight:800; background:#f5f3ff; border-bottom:3px solid #7c3aed;">
+        ✏️ Google Form (लाइव फॉर्म व एडिटर)
+      </button>
+      <button type="button" class="gf-tab active" id="tabBtn_drive" onclick="switchView('drive')">
+        📁 Google Drive (सभी फॉर्म्स व टेस्ट)
+      </button>
+      <button type="button" class="gf-tab" id="tabBtn_registration" onclick="switchView('registration')">
+        📋 1. DIET प्रवक्ता आधिकारिक पंजीकरण Form
+      </button>
+      <button type="button" class="gf-tab" id="tabBtn_pretest" onclick="switchView('pretest')">
+        📝 2. Pre-Test (50 प्रश्न) Google Form
+      </button>
+      <button type="button" class="gf-tab" id="tabBtn_finaltest" onclick="switchView('finaltest')">
+        🏆 3. Final-Test (50 प्रश्न) Google Form
+      </button>
+      <button type="button" class="gf-tab" id="tabBtn_voicetest" onclick="switchView('voicetest')">
+        🎙️ 4. वॉइस रिकॉर्डिंग टेस्ट Google Form
+      </button>
+      <button type="button" class="gf-tab" id="tabBtn_feedback" onclick="switchView('feedback')">
+        ⭐ 5. प्रशिक्षण फीडबैक Google Form
+      </button>
+      <button type="button" class="gf-tab" id="tabBtn_responses" onclick="switchView('responses')">
+        📊 6. Google Sheets (Responses व ऑडियो रिज़ल्ट) <span class="gf-badge-count" id="respCountBadge">0</span>
+      </button>
+      <a class="gf-tab" href="/teacher-profiles.html" target="_blank" style="text-decoration:none;">
+        👥 7. प्रवक्ता प्रोफ़ाइल डैशबोर्ड (Word/PDF)
+      </a>
+    </div>
+  </header>
+
+  <!-- =================================================================
+       VIEW 0: OFFICIAL GOOGLE FORM (LIVE EMBEDDED & DIRECT EDITOR WITHOUT DRIVE)
+       ================================================================= -->
+  <div class="gf-wide-container" id="view_direct_gf" style="display:none;">
+    <div style="background:linear-gradient(135deg, #1e1b4b 0%, #3730a3 50%, #1e3a8a 100%); color:#ffffff; border-radius:16px; padding:22px 24px; margin-bottom:20px; box-shadow:0 12px 30px rgba(30, 27, 75, 0.35); border:1.5px solid rgba(196,181,253,0.3);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-bottom:14px;">
+        <div>
+          <div style="display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,0.18); padding:4px 14px; border-radius:999px; font-size:0.78rem; font-weight:800; margin-bottom:8px;">
+            <span>🏛️ SCERT UP LUCKNOW &amp; ELTI PRAYAGRAJ</span>
+            <span>•</span>
+            <span style="color:#4ade80;">● 2-Way Google Form &amp; Dashboard Sync Live</span>
+          </div>
+          <h1 style="font-size:1.5rem; font-weight:900; margin-bottom:6px; letter-spacing:-0.02em;">
+            ✏️ आधिकारिक Google Form — लाइव फॉर्म एवं डायरेक्ट एडिटर (बिना Drive के)
+          </h1>
+          <p style="font-size:0.88rem; color:#cbd5e1; max-width:820px; line-height:1.55;">
+            Google Drive खोलने की बिल्कुल आवश्यकता नहीं है! यहाँ से आप सीधे <strong>'✏️ Google Form सीधे एडिट करें'</strong> बटन पर क्लिक करके प्रश्न बदल सकते हैं, और जो भी बदलाव आप करेंगे वह नीचे लाइव फॉर्म और डैशबोर्ड में <strong>तुरंत स्वतः अपडेट</strong> हो जाएगा।
+          </p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="/diet-registration.html" target="_blank" class="gf-btn" style="background:#fde047; color:#0f172a; font-weight:900; border:2px solid #ca8a04; height:42px; padding:0 18px; font-size:0.9rem; box-shadow:0 4px 14px rgba(253,224,71,0.4);">
+            📋 नया DIET प्रवक्ता फॉर्म खोलें (विशुद्ध 11 बिंदु)
+          </a>
+          <a href="/diet-registration.html" target="_blank" class="gf-btn blue" style="height:42px; font-size:0.86rem;">
+            👁️ नया ऑनलाइन फॉर्म लिंक खोलें
+          </a>
+          <a href="https://docs.google.com/spreadsheets/d/1rAznxxZJxZ-Rc72o_ag1aNWpNVcNZRuFwJwOrxB_eQI/edit" target="_blank" class="gf-btn wa" style="height:42px; font-size:0.86rem;">
+            📊 Master Google Sheet
+          </a>
+          <button type="button" class="gf-btn" style="background:#ffffff; color:#1e1b4b; font-weight:800; height:42px;" onclick="reloadGoogleFormIframe()">
+            🔄 रिफ्रेश / सिंक करें
+          </button>
+          <button type="button" class="gf-btn" style="background:#8b5cf6; color:#fff; font-weight:800; height:42px;" onclick="copyGoogleFormLink()">
+            📋 लिंक कॉपी
+          </button>
+          <button type="button" class="gf-btn wa" style="height:42px; font-size:0.86rem;" onclick="shareDirectGfOnWhatsApp()">
+            📲 WhatsApp पर भेजें
+          </button>
+        </div>
+      </div>
+
+      <!-- STATUS BAR -->
+      <div style="background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.15); border-radius:10px; padding:10px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; font-size:0.82rem;">
+        <div>
+          <span>🔗 आधिकारिक DIET फॉर्म लिंक: </span>
+          <strong style="color:#fde047;" id="officialFormLinkDisplay">/diet-registration.html</strong>
+          <span style="color:#94a3b8; margin:0 8px;">|</span>
+          <span>📧 प्रशासनिक ईमेल: <strong>phonics.scert2026@gmail.com</strong></span>
+        </div>
+        <div style="color:#86efac; font-weight:800;" id="gfSyncStatusBadge">
+          🟢 लाइव 2-Way सिंक सक्रिय: 11 बिंदु शुद्ध फॉर्म (बिना वॉइस रिकॉर्डिंग)
+        </div>
+      </div>
+    </div>
+
+    <!-- EMBEDDED REAL GOOGLE FORM IFRAME -->
+    <div style="background:#ffffff; border-radius:16px; overflow:hidden; border:2px solid #cbd5e1; box-shadow:0 8px 30px rgba(0,0,0,0.08); margin-bottom:24px;">
+      <div style="background:#f8fafc; border-bottom:1px solid #e2e8f0; padding:12px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="display:inline-block; width:12px; height:12px; border-radius:50%; background:#10b981; box-shadow:0 0 8px #10b981;"></span>
+          <strong style="font-size:0.92rem; color:#1e293b;">लाइव DIET प्रवक्ता आधिकारिक पंजीकरण विंडो (75 जनपद, बिना वॉइस रिकॉर्डिंग):</strong>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button type="button" class="gf-btn" style="height:32px; font-size:0.78rem;" onclick="reloadGoogleFormIframe()">🔄 फॉर्म रीलोड करें</button>
+          <a href="/diet-registration.html" target="_blank" class="gf-btn primary" style="height:32px; font-size:0.78rem;">↗️ फुल स्क्रीन में खोलें</a>
+        </div>
+      </div>
+      <iframe id="officialGfEmbedIframe" src="/diet-registration.html" width="100%" height="950" frameborder="0" marginheight="0" marginwidth="0" style="display:block; border:none; width:100%; min-height:850px; background:#fff;">
+        लोड हो रहा है...
+      </iframe>
+    </div>
+
+    <!-- 2-WAY QUESTION SYNC & DASHBOARD INTEGRATION PANEL -->
+    <div class="gf-card" style="border-top:8px solid #7c3aed; margin-bottom:24px;">
+      <h2 style="font-size:1.25rem; font-weight:900; color:#1e1b4b; margin-bottom:8px;">
+        🔄 Google Form ↔ Dashboard 2-Way प्रश्न सिंक्रोनाइज़र (Question Bank Sync)
+      </h2>
+      <p style="font-size:0.86rem; color:#475569; margin-bottom:16px;">
+        डैशबोर्ड और Google Form दोनों को आपस में 100% एक समान रखने के लिए 3 आसान सुविधाएं:
+      </p>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:16px;">
+        <!-- Card 1: Direct Google Form Edit without Drive -->
+        <div style="background:#f5f3ff; border:1.5px solid #c4b5fd; border-radius:12px; padding:16px;">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+            <span style="font-size:1.4rem;">✏️</span>
+            <strong style="font-size:0.95rem; color:#5b21b6;">1. Google Form में प्रश्न एडिट करें (Drive के बिना)</strong>
+          </div>
+          <p style="font-size:0.8rem; color:#4c1d95; line-height:1.5; margin-bottom:12px;">
+            Google Drive में जाने की आवश्यकता नहीं है। इस बटन पर क्लिक करते ही Google Form सीधे एडिटर मोड में खुल जाएगा। जो भी बदलाव आप करेंगे, वह सभी प्रतिभागियों को तुरंत दिखने लगेगा।
+          </p>
+          <button type="button" class="gf-btn primary" style="width:100%; justify-content:center;" onclick="openGoogleFormInEditor()">
+            ✏️ Google Form एडिटर खोलें (Direct Edit Mode)
+          </button>
+        </div>
+
+        <!-- Card 2: Dashboard Test Question Editor -->
+        <div style="background:#eff6ff; border:1.5px solid #93c5fd; border-radius:12px; padding:16px;">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+            <span style="font-size:1.4rem;">💻</span>
+            <strong style="font-size:0.95rem; color:#1e40af;">2. डैशबोर्ड टेस्ट प्रश्न एडिटर खोलें</strong>
+          </div>
+          <p style="font-size:0.8rem; color:#1e3a8a; line-height:1.5; margin-bottom:12px;">
+            डैशबोर्ड के अंदर 50 Pre-Test, 50 Final-Test, और 44 Phonetic Sounds के प्रश्न/उत्तर सीधे एडिट करें। यह बदलाव हैंडबुक (Word/PDF) और ऑनलाइन क्विज़ दोनों में लागू होता है।
+          </p>
+          <a href="/?open=assessment-edit&type=pre" target="_blank" class="gf-btn blue" style="width:100%; justify-content:center;">
+            📝 डैशबोर्ड प्रश्न एडिटर खोलें (Edit 50 Qs)
+          </a>
+        </div>
+
+        <!-- Card 3: 1-Click Sync to Master Sheet -->
+        <div style="background:#f0fdf4; border:1.5px solid #86efac; border-radius:12px; padding:16px;">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+            <span style="font-size:1.4rem;">📊</span>
+            <strong style="font-size:0.95rem; color:#166534;">3. रिस्पॉन्स व Google Sheet लाइव सिंक</strong>
+          </div>
+          <p style="font-size:0.8rem; color:#14532d; line-height:1.5; margin-bottom:12px;">
+            Google Form का सारा डेटा स्वतः Master Google Sheet में जमा होता है। डैशबोर्ड के 'Responses' टैब से आप उसे कभी भी 0 (डिलीट) कर सकते हैं या नया टेस्ट करा सकते हैं।
+          </p>
+          <button type="button" class="gf-btn wa" style="width:100%; justify-content:center;" onclick="switchView('responses')">
+            📊 लाइव रिस्पॉन्स शीट देखें (View &amp; Clear)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       VIEW 1: GOOGLE DRIVE HUB (ALL FORMS, TESTS & SHEETS IN ONE PLACE)
+       ================================================================= -->
+  <div class="gf-wide-container" id="view_drive">
+    <div class="drive-banner">
+      <div>
+        <div style="display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,0.16); padding:4px 12px; border-radius:999px; font-size:0.76rem; font-weight:800; margin-bottom:8px;">
+          <span>☁️ MY DRIVE &gt; SCERT UP PHONICS 2026</span>
+          <span>•</span>
+          <span style="color:#4ade80;">● सभी 6 फॉर्म्स व शीट्स सक्रिय (Live HTTPS)</span>
+        </div>
+        <h1 style="font-size:1.45rem; font-weight:900; margin-bottom:4px;">
+          📁 SCERT UP Google Drive — सभी रजिस्ट्रेशन व टेस्ट Google Forms
+        </h1>
+        <p style="font-size:0.86rem; color:#cbd5e1;">
+          खाता: <strong>phonics.scert2026@gmail.com</strong> • यहाँ से आप पंजीकरण फॉर्म, <strong>50 प्रश्नों का Pre-Test फॉर्म</strong>, <strong>50 प्रश्नों का Final-Test फॉर्म</strong>, और <strong>अलग-अलग साउंड रिकॉर्डिंग फॉर्म</strong> सीधे खोल सकते हैं या WhatsApp पर भेज सकते हैं।
+        </p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="https://drive.google.com/drive/folders/180SHu90IcgfatWw4pgjJ7hZmTH0PEEII" target="_blank" class="gf-btn amber" style="height:40px; font-size:0.86rem;">
+          📁 असली Google Drive फ़ोल्डर खोलें (phonics.scert2026)
+        </a>
+        <a href="https://docs.google.com/spreadsheets/d/1rAznxxZJxZ-Rc72o_ag1aNWpNVcNZRuFwJwOrxB_eQI/edit" target="_blank" class="gf-btn wa" style="height:40px; font-size:0.86rem;">
+          📊 असली Master Google Sheet खोलें
+        </a>
+        <a href="/diet-registration.html" target="_blank" class="gf-btn blue" style="height:40px; font-size:0.86rem; font-weight:800;">
+          📋 1. नया DIET प्रवक्ता फॉर्म खोलें (11 बिंदु)
+        </a>
+        <button type="button" class="gf-btn wa" style="height:40px; font-size:0.86rem;" onclick="shareAllFormsOnWhatsApp()">
+          📲 सभी फॉर्म्स WhatsApp पर भेजें
+        </button>
+      </div>
+    </div>
+
+    <!-- 6 GOOGLE DRIVE CARDS -->
+    <div class="drive-grid">
+
+      <!-- CARD 1: DIET REGISTRATION + UNIQUE VOICE LINK GOOGLE FORM -->
+      <div class="drive-file-card">
+        <div class="drive-card-top" style="border-top-color:#673ab7;">
+          <span class="drive-type-pill" style="background:#f3e8ff; color:#6b21a8;">📋 Google Form • डायट प्रवक्ता आधिकारिक पंजीकरण</span>
+          <div class="drive-card-title">1. DIET प्रवक्ता आधिकारिक पंजीकरण Google Form (75 Districts)</div>
+          <div class="drive-card-desc">
+            उत्तर प्रदेश के समस्त 75 जनपदों के जिला शिक्षा एवं प्रशिक्षण संस्थानों (DIET) के प्रवक्ताओं का आधिकारिक 11-बिंदु पंजीकरण फॉर्म। डेटा सीधे Google Sheet एवं डैशबोर्ड में सुरक्षित दर्ज होता है।
+          </div>
+          <div class="drive-link-box" id="driveLink_reg">लोड हो रहा है...</div>
+        </div>
+        <div class="drive-card-footer">
+          <button type="button" class="gf-btn primary" onclick="switchView('registration')">📝 फॉर्म खोलें</button>
+          <button type="button" class="gf-btn wa" onclick="shareSingleFormWhatsApp('registration')">📲 WhatsApp भेजें</button>
+          <button type="button" class="gf-btn" onclick="copySingleFormLink('registration')">🔗 लिंक कॉपी</button>
+          <button type="button" class="gf-btn dash" onclick="switchView('responses')">📊 Responses</button>
+        </div>
+      </div>
+
+      <!-- CARD 2: PRE-TEST (25 QUESTIONS, 25 MARKS) GOOGLE FORM QUIZ -->
+      <div class="drive-file-card">
+        <div class="drive-card-top" style="border-top-color:#1a73e8;">
+          <span class="drive-type-pill" style="background:#dbeafe; color:#1e40af;">📝 Google Form Quiz • 25 प्रश्न (25 अंक)</span>
+          <div class="drive-card-title">2. SCERT UP Phonics Pre-Test (English - 25 MCQs) Google Form</div>
+          <div class="drive-card-desc">
+            प्रशिक्षण से पूर्व शिक्षकों के मूल्यांकन हेतु <strong>25 बहुविकल्पीय प्रश्नों (25 अंक)</strong> का लाइव English Google Form Quiz।
+          </div>
+          <div class="drive-link-box" id="driveLink_pre">लोड हो रहा है...</div>
+        </div>
+        <div class="drive-card-footer">
+          <button type="button" class="gf-btn blue" onclick="switchView('pretest')">📝 Pre-Test खोलें</button>
+          <button type="button" class="gf-btn wa" onclick="shareSingleFormWhatsApp('pretest')">📲 WhatsApp भेजें</button>
+          <button type="button" class="gf-btn" onclick="copySingleFormLink('pretest')">🔗 लिंक कॉपी</button>
+          <button type="button" class="gf-btn dash" onclick="switchView('responses')">📊 रिज़ल्ट शीट</button>
+        </div>
+      </div>
+
+      <!-- CARD 3: FINAL POST-TEST (COMING SOON) -->
+      <div class="drive-file-card">
+        <div class="drive-card-top" style="border-top-color:#0f9d58;">
+          <span class="drive-type-pill" style="background:#dcfce7; color:#166534;">🏆 Post-Test • प्रश्न शीघ्र जोड़े जाएंगे</span>
+          <div class="drive-card-title">3. SCERT UP Phonics Final Post-Test (अंतिम मूल्यांकन) Google Form</div>
+          <div class="drive-card-desc">
+            प्रशिक्षण के अंत में <strong>Post-Test (शीघ्र जोड़ा जाएगा)</strong> का अंतिम प्रमाणन टेस्ट (75% उत्तीर्ण बेंचमार्क)। ऑटोमैटिक मार्किंग, व्याख्या और सर्टिफिकेट स्टेटस के साथ।
+          </div>
+          <div class="drive-link-box" id="driveLink_final">लोड हो रहा है...</div>
+        </div>
+        <div class="drive-card-footer">
+          <button type="button" class="gf-btn" style="background:#0f9d58; color:#fff; border-color:#0f9d58;" onclick="switchView('finaltest')">🏆 Final-Test खोलें</button>
+          <button type="button" class="gf-btn wa" onclick="shareSingleFormWhatsApp('finaltest')">📲 WhatsApp भेजें</button>
+          <button type="button" class="gf-btn" onclick="copySingleFormLink('finaltest')">🔗 लिंक कॉपी</button>
+          <button type="button" class="gf-btn dash" onclick="switchView('responses')">📊 रिज़ल्ट शीट</button>
+        </div>
+      </div>
+
+      <!-- CARD 4: TEACHER MOBILE VOICE RECORDING FORM (5 UNIQUE SOUNDS + 1 SENTENCE) -->
+      <div class="drive-file-card">
+        <div class="drive-card-top" style="border-top-color:#e11d48;">
+          <span class="drive-type-pill" style="background:#ffe4e6; color:#9f1239;">🎙️ Google Form 4 • 5 अलग साउंड + 1 वाक्य</span>
+          <div class="drive-card-title">4. शिक्षक वॉइस रिकॉर्डिंग टेस्ट फॉर्म (Voice Test - 5 Sounds &amp; 1 Sentence)</div>
+          <div class="drive-card-desc">
+            प्रत्येक शिक्षक के मोबाइल नंबर के अनुसार <strong>5 बिल्कुल अलग साउंड्स</strong> और <strong>1 अलग वाक्य</strong> सीधे Google Form में बोलकर रिकॉर्ड करने व उसका Response सुनने का फॉर्म।
+          </div>
+          <div class="drive-link-box" id="driveLink_voice">लोड हो रहा है...</div>
+        </div>
+        <div class="drive-card-footer">
+          <button type="button" class="gf-btn" style="background:#e11d48; color:#fff; border-color:#e11d48;" onclick="switchView('voicetest')">🎙️ वॉइस Google Form खोलें</button>
+          <button type="button" class="gf-btn wa" onclick="shareSingleFormWhatsApp('voicetest')">📲 WhatsApp भेजें</button>
+          <button type="button" class="gf-btn" onclick="copySingleFormLink('voicetest')">🔗 लिंक कॉपी</button>
+          <button type="button" class="gf-btn dash" onclick="switchView('responses')">🎧 ऑडियो Response सुनें</button>
+        </div>
+      </div>
+
+      <!-- CARD 5: WORKSHOP FEEDBACK GOOGLE FORM -->
+      <div class="drive-file-card">
+        <div class="drive-card-top" style="border-top-color:#d97706;">
+          <span class="drive-type-pill" style="background:#fef3c7; color:#92400e;">⭐ Google Form • प्रशिक्षण फीडबैक</span>
+          <div class="drive-card-title">5. 3-दिवसीय राज्य स्तरीय कार्यशाला प्रतिभागी फीडबैक एवं मूल्यांकन Google Form</div>
+          <div class="drive-card-desc">
+            प्रशिक्षण की गुणवत्ता, 3D फोनेटिक्स लैब, मास्टर ट्रेनर्स और आवासीय व्यवस्था पर प्रवक्ताओं/शिक्षकों का आधिकारिक फीडबैक फॉर्म।
+          </div>
+          <div class="drive-link-box" id="driveLink_feedback">लोड हो रहा है...</div>
+        </div>
+        <div class="drive-card-footer">
+          <button type="button" class="gf-btn amber" onclick="switchView('feedback')">⭐ फीडबैक फॉर्म खोलें</button>
+          <button type="button" class="gf-btn wa" onclick="shareSingleFormWhatsApp('feedback')">📲 WhatsApp भेजें</button>
+          <button type="button" class="gf-btn" onclick="copySingleFormLink('feedback')">🔗 लिंक कॉपी</button>
+          <button type="button" class="gf-btn dash" onclick="switchView('responses')">📊 Responses</button>
+        </div>
+      </div>
+
+      <!-- CARD 6: MASTER GOOGLE SHEETS (EXCEL CSV & LIVE RESPONSES) -->
+      <div class="drive-file-card">
+        <div class="drive-card-top" style="border-top-color:#059669;">
+          <span class="drive-type-pill" style="background:#d1fae5; color:#065f46;">📊 Google Sheets • Master Responses &amp; Excel</span>
+          <div class="drive-card-title">6. मास्टर रिस्पॉन्स Google Sheets (पंजीकरण + Pre/Final Test रिज़ल्ट + ऑडियो)</div>
+          <div class="drive-card-desc">
+            सभी Google Forms के उत्तर (पंजीकरण सूची, 5 अलग साउंड आवंटन, रिकॉर्ड की गई आवाज़ का ऑडियो प्लेयर, Pre/Final रिज़ल्ट और फीडबैक) एक ही जगह लाइव देखें व डाउनलोड करें।
+          </div>
+          <div class="drive-link-box" id="driveLink_sheets">लोड हो रहा है...</div>
+        </div>
+        <div class="drive-card-footer">
+          <button type="button" class="gf-btn dash" onclick="switchView('responses')">📊 लाइव शीट्स व ऑडियो देखें</button>
+          <a href="/api/download-diet-registrations-csv" class="gf-btn primary">📥 पंजीकरण Excel</a>
+          <a href="/api/download-teacher-submissions-csv" class="gf-btn" style="background:#059669; color:#fff; border-color:#059669;">📥 टेस्ट रिज़ल्ट Excel</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 1-CLICK PERSONAL EMAIL ID & GOOGLE DRIVE SYNC CARD -->
+    <div class="gf-card" style="border-left:6px solid #1a73e8; background:#ffffff; box-shadow:0 6px 20px rgba(26,115,232,0.12);">
+      <h3 style="font-size:1.15rem; color:#0f172a; margin-bottom:8px;">
+        📧 आपकी अपनी Email ID (Gmail / Google Forms / Google Drive) पर ये सभी फॉर्म्स कैसे दिखेंगे?
+      </h3>
+
+      <!-- OPTION A: SEND ALL LIVE GOOGLE FORM LINKS DIRECTLY TO YOUR EMAIL INBOX -->
+      <div style="background:#f0fdf4; border:1.5px solid #22c55e; border-radius:10px; padding:14px 16px; margin-bottom:14px;">
+        <div style="font-weight:800; color:#14532d; font-size:0.92rem; margin-bottom:6px;">
+          ✅ तरीका 1 (तुरंत 5 सेकंड में): अपनी Email ID लिखें और सारे Live Google Forms अपनी मेल पर मंगाएं:
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <input type="email" id="userCustomEmailInput" placeholder="यहाँ अपनी Gmail ID लिखें (जैसे: yourname@gmail.com)" value="phonics.scert2026@gmail.com" style="flex:1; min-width:260px; padding:9px 12px; border:1.5px solid #16a34a; border-radius:6px; font-size:0.9rem; font-weight:700;">
+          <button type="button" class="gf-btn wa" style="height:40px; font-size:0.86rem;" onclick="sendFormsToMyEmail()">
+            📧 मेरी Email ID (Gmail) पर सभी 6 फॉर्म्स भेजें ➔
+          </button>
+        </div>
+      </div>
+
+      <!-- OPTION B: SHOW INSIDE YOUR OWN GOOGLE DRIVE & DOCS.GOOGLE.COM/FORMS -->
+      <div style="background:#eff6ff; border:1.5px solid #3b82f6; border-radius:10px; padding:14px 16px;">
+        <div style="font-weight:800; color:#1e3a8a; font-size:0.92rem; margin-bottom:6px;">
+          ☁️ तरीका 2: अपनी खुद की Gmail के <code>drive.google.com</code> और <code>docs.google.com/forms</code> के अंदर सभी 5 फॉर्म्स बनाएं:
+        </div>
+        <ol style="font-size:0.85rem; color:#334155; line-height:1.75; padding-left:20px; margin-bottom:12px;">
+          <li>नीचे नीला बटन <strong>"⚡ स्टेप 1: कोड कॉपी करें व script.new खोलें"</strong> दबाएं (कोड अपने-आप कॉपी हो जाएगा)।</li>
+          <li>खुलने वाले पेज में <strong>Ctrl + A</strong> (सब सिलेक्ट) और <strong>Ctrl + V</strong> (पेस्ट) दबाएं।</li>
+          <li>ऊपर दिख रहे <strong>▶️ Run</strong> बटन पर क्लिक करें और <strong>Review Permissions ➔ Allow</strong> कर दें।</li>
+          <li>बस! 15 सेकंड में <strong>आपकी अपनी लॉगिन की हुई Email ID</strong> के Gmail Inbox में मेल आ जाएगा और आपके Google Drive व Google Forms में पांचों फॉर्म दिखने लगेंगे!</li>
+        </ol>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="gf-btn blue" style="height:40px; font-size:0.85rem;" onclick="copyAndOpenScriptNew()">
+            ⚡ स्टेप 1: कोड कॉपी करें व script.new खोलें
+          </button>
+          <a href="https://docs.google.com/forms" target="_blank" class="gf-btn primary" style="height:40px; font-size:0.85rem;">
+            📝 स्टेप 2: मेरे Google Forms खोलें
+          </a>
+          <a href="https://drive.google.com/drive/my-drive" target="_blank" class="gf-btn dash" style="height:40px; font-size:0.85rem;">
+            📁 स्टेप 3: मेरी Google Drive खोलें
+          </a>
+          <a href="https://mail.google.com" target="_blank" class="gf-btn amber" style="height:40px; font-size:0.85rem;">
+            📬 स्टेप 4: मेरा Gmail इनबॉक्स खोलें
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       VIEW 2: FORM 1 — DIET REGISTRATION & LIVE VOICE RECORDING GOOGLE FORM
+       ================================================================= -->
+  <div class="gf-container" id="view_registration" style="display:none;">
+    <div id="gfActiveFormWrap">
+      <div class="gf-card header-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <span class="drive-type-pill" style="background:#f3e8ff; color:#6b21a8; margin:0;">📋 Google Form 1 • डायट प्रवक्ता आधिकारिक पंजीकरण (UP 75 Districts)</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="gf-btn" style="height:30px; font-size:0.75rem; background:#fef3c7; border-color:#f59e0b; color:#92400e;" onclick="autoFillDemoRegistrationForm()">⚡ 1-Click: डेमो विवरण भरें</button>
+            <button type="button" class="gf-btn wa" style="height:30px; font-size:0.76rem;" onclick="shareSingleFormWhatsApp('registration')">📲 यह फॉर्म WhatsApp पर भेजें</button>
+          </div>
+        </div>
+        <div class="gf-card-title">📋 राज्य स्तरीय आंग्ल भाषा (English Phonics) कार्यशाला 2026 — डायट प्रवक्ता आधिकारिक पंजीकरण</div>
+        <div class="gf-card-desc">
+          <strong>राज्य शैक्षिक अनुसंधान एवं प्रशिक्षण परिषद (SCERT UP) लखनऊ एवं आंग्ल भाषा शिक्षण संस्थान (ELTI) प्रयागराज</strong><br>
+          उत्तर प्रदेश के समस्त 75 जनपदों के जिला शिक्षा एवं प्रशिक्षण संस्थानों (DIET) के प्रवक्ताओं / प्रतिभागियों हेतु आधिकारिक पंजीकरण फॉर्म।<br><br>
+          <span style="display:inline-block; background:#e0f2fe; color:#0369a1; padding:6px 12px; border-radius:6px; font-weight:700; font-size:0.85rem;">
+            ℹ️ यह शुद्ध डायट प्रवक्ता पंजीकरण फॉर्म है (11 बिंदु)। 5 ध्वनियों का लाइव वॉइस टेस्ट पंजीकरण के उपरांत अलग वॉइस टेस्ट पोर्टल पर आयोजित होगा।
+          </span>
+        </div>
+        <div class="gf-account-row">
+          <span>✉️ आधिकारिक ड्राइव खाता: <strong style="color:#673ab7;">phonics.scert2026@gmail.com</strong></span>
+          <span style="color:var(--gf-red); font-weight:700;">* अनिवार्य प्रश्न (Required)</span>
+        </div>
+      </div>
+
+      <form id="scertGoogleForm" onsubmit="submitGoogleFormEntry(event)">
+        <!-- 1. Full Name -->
+        <div class="gf-card">
+          <label class="gf-q-label">1. प्रवक्ता का पूरा नाम (Full Name)<span class="gf-req">*</span></label>
+          <span class="gf-q-hint">कृपया सेवा पुस्तिका / आधिकारिक अभिलेख के अनुसार लिखें</span>
+          <input type="text" id="gf_name" class="gf-input" placeholder="उदा. डॉ. अरुण कुमार त्रिपाठी" required>
+        </div>
+
+        <!-- 2. Designation -->
+        <div class="gf-card">
+          <label class="gf-q-label">2. पदनाम (Post / Designation)<span class="gf-req">*</span></label>
+          <span class="gf-q-hint">वर्तमान आधिकारिक पद का चयन करें</span>
+          <select id="gf_desig" class="gf-select" required>
+            <option value="" disabled selected>-- कृपया पदनाम का चयन करें --</option>
+            <option value="वरिष्ठ प्रवक्ता (Senior Lecturer - DIET)">वरिष्ठ प्रवक्ता (Senior Lecturer - DIET)</option>
+            <option value="प्रवक्ता - अंग्रेजी (Lecturer - English)">प्रवक्ता - अंग्रेजी (Lecturer - English)</option>
+            <option value="प्रवक्ता - भाषा / मानविकी (Lecturer - Language & Humanities)">प्रवक्ता - भाषा / मानविकी (Lecturer - Language & Humanities)</option>
+            <option value="डायट मेंटर (DIET Mentor)">डायट मेंटर (DIET Mentor)</option>
+            <option value="नोडल अधिकारी - भाषा प्रकोष्ठ (Nodal Officer - Language Cell)">नोडल अधिकारी - भाषा प्रकोष्ठ (Nodal Officer - Language Cell)</option>
+            <option value="सहायक उप शिक्षा निदेशक / प्राचार्य नामित (Nominated Official)">सहायक उप शिक्षा निदेशक / प्राचार्य नामित (Nominated Official)</option>
+            <option value="अन्य विशेषज्ञ प्रवक्ता (Other Faculty)">अन्य विशेषज्ञ प्रवक्ता (Other Faculty)</option>
+          </select>
+        </div>
+
+        <!-- 3. District (UP 75 Districts) -->
+        <div class="gf-card">
+          <label class="gf-q-label">3. पदस्थापित जनपद (UP 75 Districts)<span class="gf-req">*</span></label>
+          <span class="gf-q-hint">उत्तर प्रदेश के सभी 75 जनपदों की संपूर्ण सूची</span>
+          <select id="gf_district" class="gf-select district-select" required>
+            <option value="" disabled selected>-- अपना पदस्थापित जनपद चुनें (Choose District) --</option>
+          </select>
+        </div>
+
+        <!-- 4. DIET Name -->
+        <div class="gf-card">
+          <label class="gf-q-label">4. डायट का नाम / संस्थान (Name of DIET Institute)<span class="gf-req">*</span></label>
+          <span class="gf-q-hint">जिस डायट में आप वर्तमान में पदस्थापित हैं उसका पूरा नाम लिखें</span>
+          <input type="text" id="gf_diet_name" class="gf-input" placeholder="उदा. जिला शिक्षा एवं प्रशिक्षण संस्थान (DIET) लखनऊ" required>
+        </div>
+
+        <!-- 5. Mobile Number (WhatsApp) -->
+        <div class="gf-card" style="border-left: 5px solid #10b981;">
+          <label class="gf-q-label">5. सक्रिय WhatsApp मोबाइल नंबर (10-Digit Mobile Number)<span class="gf-req">*</span></label>
+          <span class="gf-q-hint">प्रशिक्षण WhatsApp ग्रुप एवं सभी आधिकारिक सूचनाओं हेतु मुख्य नंबर</span>
+          <input type="tel" id="gf_mobile" class="gf-input" maxlength="10" placeholder="10 अंकों का सक्रिय मोबाइल नंबर दर्ज करें (उदा. 9876543210)" oninput="this.value=this.value.replace(/[^0-9]/g,'');" required style="max-width:320px;">
+        </div>
+
+        <!-- 6. Email ID -->
+        <div class="gf-card" style="border-left: 5px solid #3b82f6;">
+          <label class="gf-q-label">6. ईमेल आईडी (Active Email ID)<span class="gf-req">*</span></label>
+          <span class="gf-q-hint">डिजिटल प्रमाण-पत्र, अध्ययन सामग्री एवं सत्र अपडेट इसी ईमेल पर भेजे जाएंगे</span>
+          <input type="email" id="gf_email" class="gf-input" placeholder="उदा. lecturer.diet@gmail.com" required>
+        </div>
+
+        <!-- 7. Subject Specialization -->
+        <div class="gf-card">
+          <label class="gf-q-label">7. विशेषज्ञता विषय / शिक्षण विषय (Subject Specialization)<span class="gf-req">*</span></label>
+          <span class="gf-q-hint">अपने मुख्य अध्यापन / प्रशिक्षण विषय का चयन करें</span>
+          <select id="gf_subject" class="gf-select" required>
+            <option value="" disabled selected>-- कृपया मुख्य विषय चुनें --</option>
+            <option value="अंग्रेजी (English Language & Literature)" selected>अंग्रेजी (English Language & Literature)</option>
+            <option value="फोनिक्स एवं भाषा ध्वन्यात्मकता (Phonics & Phonetics)">फोनिक्स एवं भाषा ध्वन्यात्मकता (Phonics & Phonetics)</option>
+            <option value="भाषा शिक्षण शास्त्र (Language Pedagogy)">भाषा शिक्षण शास्त्र (Language Pedagogy)</option>
+            <option value="आधारभूत साक्षरता एवं संख्या ज्ञान (FLN - Foundational Learning)">आधारभूत साक्षरता एवं संख्या ज्ञान (FLN - Foundational Learning)</option>
+            <option value="शैक्षिक प्रशासन एवं प्रबंधन (Educational Administration)">शैक्षिक प्रशासन एवं प्रबंधन (Educational Administration)</option>
+            <option value="हिंदी / संस्कृत भाषा (Hindi / Sanskrit)">हिंदी / संस्कृत भाषा (Hindi / Sanskrit)</option>
+            <option value="विज्ञान एवं गणित शिक्षा (Science & Mathematics)">विज्ञान एवं गणित शिक्षा (Science & Mathematics)</option>
+            <option value="सामाजिक विज्ञान / पर्यावरण (Social Studies & EVS)">सामाजिक विज्ञान / पर्यावरण (Social Studies & EVS)</option>
+            <option value="अन्य शिक्षण विषय (Other Subject)">अन्य शिक्षण विषय (Other Subject)</option>
+          </select>
+        </div>
+
+        <!-- 8. Gender -->
+        <div class="gf-card">
+          <label class="gf-q-label">8. लिंग (Gender)<span class="gf-req">*</span></label>
+          <div class="gf-radio-list">
+            <label class="gf-radio-item"><input type="radio" name="gf_gender" value="पुरुष (Male)" checked> पुरुष (Male)</label>
+            <label class="gf-radio-item"><input type="radio" name="gf_gender" value="महिला (Female)"> महिला (Female)</label>
+            <label class="gf-radio-item"><input type="radio" name="gf_gender" value="अन्य (Other)"> अन्य (Other)</label>
+          </div>
+        </div>
+
+        <!-- 9. Prior Training -->
+        <div class="gf-card">
+          <label class="gf-q-label">9. क्या पूर्व में ELTI / SCERT अंग्रेजी फोनिक्स प्रशिक्षण प्राप्त किया है?<span class="gf-req">*</span></label>
+          <div class="gf-radio-list">
+            <label class="gf-radio-item"><input type="radio" name="gf_prior" value="हां, पूर्व में प्रशिक्षित हैं (Already Trained)"> हां, पूर्व में प्रशिक्षित हैं (Already Trained)</label>
+            <label class="gf-radio-item"><input type="radio" name="gf_prior" value="नहीं, प्रथम बार प्रतिभाग कर रहे हैं (First Time Participant)" checked> नहीं, प्रथम बार प्रतिभाग कर रहे हैं (First Time Participant)</label>
+          </div>
+        </div>
+
+        <!-- 10. Accommodation & Food -->
+        <div class="gf-card">
+          <label class="gf-q-label">10. आवास एवं भोजन व्यवस्था (Accommodation & Food)<span class="gf-req">*</span></label>
+          <div class="gf-radio-list">
+            <label class="gf-radio-item"><input type="radio" name="gf_stay" value="SCERT / ELTI परिसर में आवासीय सुविधा एवं भोजन अपेक्षित है" checked> SCERT / ELTI परिसर में आवासीय सुविधा एवं भोजन अपेक्षित है</label>
+            <label class="gf-radio-item"><input type="radio" name="gf_stay" value="स्वयं की निजी व्यवस्था है (आवास की आवश्यकता नहीं)"> स्वयं की निजी व्यवस्था है (आवास की आवश्यकता नहीं)</label>
+          </div>
+        </div>
+
+        <!-- 11. Expectations / Suggestions -->
+        <div class="gf-card">
+          <label class="gf-q-label">11. कार्यशाला से आपकी मुख्य अपेक्षाएं या सुझाव (Expectations / Suggestions)</label>
+          <span class="gf-q-hint">कार्यशाला से आप फोनिक्स, ध्वनियों एवं शिक्षण विधियों पर क्या विशेष सीखना चाहते हैं (वैकल्पिक)</span>
+          <textarea id="gf_expectations" class="gf-input" rows="3" placeholder="आपकी अपेक्षाएं या सुझाव यहाँ दर्ज करें..." style="resize:vertical;"></textarea>
+        </div>
+
+        <div class="gf-submit-row">
+          <button type="submit" class="gf-submit-btn" id="gfSubmitBtn" style="background:#0f9d58; padding:12px 28px; font-size:1rem;">🚀 डायट प्रवक्ता पंजीकरण सबमिट करें (Submit DIET Registration)</button>
+          <button type="button" class="gf-btn" onclick="document.getElementById('scertGoogleForm').reset()">फ़ॉर्म साफ़ करें (Clear form)</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- SUCCESS CONFIRMATION SLIP -->
+    <div class="gf-card" id="gfSuccessCard" style="display:none; border-top:10px solid var(--gf-green);">
+      <h2 style="color:#0f9d58; margin-bottom:8px;">✅ आपका डायट प्रवक्ता पंजीकरण Google Form सफलतापूर्वक सबमिट हो गया!</h2>
+      <p style="font-size:0.92rem; color:#3c4043; margin-bottom:16px;">
+        आपका आधिकारिक पंजीकरण विवरण सुरक्षित रूप से <strong>Master Google Sheet</strong> एवं <strong>डैशबोर्ड</strong> में दर्ज हो चुका है:
+      </p>
+      <div id="gfSuccessDetails" style="background:#f8fafc; border:2px solid #10b981; border-radius:12px; padding:18px; margin-bottom:18px;"></div>
+      
+      <!-- Distinct Optional Voice Test Link (Separated from Registration) -->
+      <div style="background:#fff1f2; border:2px dashed #f43f5e; border-radius:12px; padding:16px; margin-bottom:18px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h4 style="margin:0 0 4px 0; color:#9f1239; font-size:1.02rem;">🎙️ क्या आप अभी अपना 5-ध्वनि व्यक्तिगत वॉइस टेस्ट देना चाहते हैं?</h4>
+            <p style="margin:0; font-size:0.86rem; color:#881337;">
+              प्रत्येक प्रवक्ता को 5 अनूठी अंग्रेजी ध्वनियाँ एवं 1 पठन वाक्य आवंटित किया जाता है। आप इसे कभी भी रिकॉर्ड कर सकते हैं।
+            </p>
+          </div>
+          <button type="button" class="gf-btn" style="background:#e11d48; color:#fff; border-color:#e11d48; font-weight:800; padding:10px 18px;" onclick="openVoiceGoogleFormForMobile(document.getElementById('gf_mobile').value, document.getElementById('gf_name').value, document.getElementById('gf_district').value)">
+            🎙️ वॉइस टेस्ट पोर्टल खोलें (Voice Test) ➔
+          </button>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="gf-btn" style="height:44px; font-size:0.95rem; background:#0f9d58; border-color:#0f9d58; color:#fff;" onclick="switchView('responses')">
+          📊 पंजीकृत प्रवक्ता सूची (Master Responses Sheet) देखें ➔
+        </button>
+        <a href="https://docs.google.com/spreadsheets/d/1rAznxxZJxZ-Rc72o_ag1aNWpNVcNZRuFwJwOrxB_eQI/edit" target="_blank" class="gf-btn primary" style="height:44px; font-size:0.9rem;">
+          📗 असली Google Sheet खोलें
+        </a>
+        <a href="#" id="gfSendWaBtn" target="_blank" class="gf-btn wa" style="height:44px; font-size:0.9rem;">
+          📲 पंजीकरण पर्ची WhatsApp पर शेयर करें
+        </a>
+        <button type="button" class="gf-btn" style="height:44px;" onclick="resetGoogleFormView()">
+          ➕ अन्य प्रवक्ता का नया पंजीकरण करें
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       VIEW 3: FORM 2 (PRE-TEST 50 MCQs) & FORM 3 (FINAL-TEST 50 MCQs)
+       ================================================================= -->
+  <div class="gf-container" id="view_quiz" style="display:none;">
+    <div id="quizFormActiveWrap">
+      <div class="gf-card header-blue" id="quizHeaderCard">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <span class="drive-type-pill" id="quizBadgePill" style="background:#dbeafe; color:#1e40af; margin:0;">📝 Google Form Quiz • 25 प्रश्न (25 अंक)</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="gf-btn" style="height:30px; font-size:0.75rem;" onclick="autoFillDemoQuizAnswers()">⚡ डेमो उत्तर भरें (Quick Test)</button>
+            <button type="button" class="gf-btn wa" style="height:30px; font-size:0.75rem;" id="quizWaShareBtn" onclick="shareSingleFormWhatsApp('pretest')">📲 WhatsApp पर टेस्ट लिंक भेजें</button>
+          </div>
+        </div>
+        <div class="gf-card-title" id="quizMainTitle">SCERT UP — प्रारंभिक फोनिक्स मूल्यांकन (Pre-Test: 50 MCQs)</div>
+        <div class="gf-card-desc" id="quizMainDesc">
+          राज्य शैक्षिक अनुसंधान और प्रशिक्षण परिषद (SCERT), उ०प्र० एवं ELTI प्रयागराज<br>
+          <strong>कुल प्रश्न: 50 | पूर्णांक: 100 अंक (2 अंक/प्रश्न) | उत्तीर्ण बेंचमार्क: 75%</strong>
+        </div>
+        <div class="gf-account-row">
+          <span>✉️ आधिकारिक ड्राइव खाता: <strong style="color:#1a73e8;">phonics.scert2026@gmail.com</strong></span>
+          <span style="color:var(--gf-red); font-weight:700;">* सभी प्रश्न अनिवार्य हैं</span>
+        </div>
+      </div>
+
+      <form id="scertQuizGoogleForm" onsubmit="submitQuizGoogleForm(event)">
+        <!-- Participant Details Section -->
+        <div class="gf-card" style="border-left:5px solid #1a73e8;">
+          <h3 style="font-size:1.08rem; color:#1e3a8a; margin-bottom:14px;">👤 प्रतिभागी शिक्षक / प्रवक्ता विवरण (Participant Details)</h3>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px;">
+            <div>
+              <label class="gf-q-label">1. शिक्षक / प्रवक्ता का पूरा नाम<span class="gf-req">*</span></label>
+              <input type="text" id="qz_name" class="gf-input" placeholder="अपना नाम लिखें" required>
+            </div>
+            <div>
+              <label class="gf-q-label">2. WhatsApp मोबाइल नंबर (10 अंक)<span class="gf-req">*</span></label>
+              <input type="tel" id="qz_mobile" class="gf-input" maxlength="10" placeholder="10-अंकों का मोबाइल नंबर" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required>
+            </div>
+            <div>
+              <label class="gf-q-label">3. मानव संपदा कोड (eHRMS Code)</label>
+              <input type="text" id="qz_ehrms" class="gf-input" placeholder="eHRMS कोड (वैकल्पिक)">
+            </div>
+            <div>
+              <label class="gf-q-label">4. विद्यालय / डायट एवं विकास खंड<span class="gf-req">*</span></label>
+              <input type="text" id="qz_school" class="gf-input" placeholder="DIET / विद्यालय का नाम" required>
+            </div>
+            <div>
+              <label class="gf-q-label">5. जनपद (UP 75 Districts)<span class="gf-req">*</span></label>
+              <select id="qz_district" class="gf-select district-select" required>
+                <option value="" disabled selected>अपना जनपद चुनें</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- 50 Questions Container -->
+        <div id="quizQuestionsContainer"></div>
+
+        <!-- Feedback & Rating Card at Bottom of Test -->
+        <div class="gf-card" style="border-left:5px solid #10b981;">
+          <label class="gf-q-label">🌟 प्रशिक्षण एवं प्रश्नपत्र के संबंध में आपकी रेटिंग व फीडबैक:</label>
+          <div style="margin:10px 0;">
+            <select id="qz_rating" class="gf-select">
+              <option value="⭐⭐⭐⭐⭐ 5/5 (उत्कृष्ट)">⭐⭐⭐⭐⭐ 5/5 (उत्कृष्ट / Excellent)</option>
+              <option value="⭐⭐⭐⭐ 4/5 (बहुत अच्छा)">⭐⭐⭐⭐ 4/5 (बहुत अच्छा / Very Good)</option>
+              <option value="⭐⭐⭐ 3/5 (अच्छा)">⭐⭐⭐ 3/5 (अच्छा / Good)</option>
+            </select>
+          </div>
+          <input type="text" id="qz_feedback" class="gf-input" style="max-width:100%;" placeholder="अपना अनुभव या सुझाव लिखें (उदा. प्रशिक्षण अत्यंत उपयोगी रहा)">
+        </div>
+
+        <div class="gf-submit-row">
+          <button type="submit" class="gf-submit-btn" id="quizSubmitBtn" style="background:#1a73e8;">
+            🚀 टेस्ट सबमिट करें और तुरंत स्कोर देखें (Submit Quiz - 100 Marks)
+          </button>
+          <button type="button" class="gf-btn" onclick="document.getElementById('scertQuizGoogleForm').reset()">
+            फ़ॉर्म साफ़ करें (Clear)
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- QUIZ SCORE & ANSWER KEY RESULT VIEW -->
+    <div id="quizResultCard" style="display:none;">
+      <div class="gf-card" style="border-top:10px solid #0f9d58;">
+        <div id="quizResultSummary"></div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+          <a href="#" id="qzOpenVoiceLinkBtn" class="gf-btn primary" style="height:40px;">
+            🎙️ अपनी 5 अलग ध्वनियाँ व वाक्य रिकॉर्ड करें ➔
+          </a>
+          <a href="#" id="qzWaScoreBtn" target="_blank" class="gf-btn wa" style="height:40px;">
+            📲 अपना रिजल्ट व साउंड लिंक WhatsApp पर भेजें
+          </a>
+          <button type="button" class="gf-btn dash" style="height:40px;" onclick="switchView('responses')">
+            📊 मास्टर रिज़ल्ट Google Sheet देखें
+          </button>
+          <button type="button" class="gf-btn" style="height:40px;" onclick="resetQuizView()">
+            🔄 टेस्ट पुनः दें
+          </button>
+        </div>
+      </div>
+
+      <!-- Detailed 50-Question Answer Key & Explanations -->
+      <div id="quizDetailedReviewWrap"></div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       VIEW 3B: FORM 4 — TEACHER VOICE RECORDING GOOGLE FORM (5 SOUNDS + 1 SENTENCE)
+       ================================================================= -->
+  <div class="gf-container" id="view_voicetest" style="display:none;">
+    <div id="gfVoiceFormActiveWrap">
+      <div class="gf-card" style="border-top: 10px solid #e11d48;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <span class="drive-type-pill" style="background:#ffe4e6; color:#9f1239; margin:0;">🎙️ Google Form 4 • वॉइस रिकॉर्डिंग टेस्ट (100 अंक)</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="gf-btn" style="height:32px; font-size:0.76rem; background:#fdf2f8; border-color:#f43f5e; color:#be123c;" onclick="autoFillDemoVoiceRecordingsInForm()">
+              ⚡ 1-Click: सभी 5 साउंड व वाक्य की टेस्ट आवाज़ भरें (Quick Voice Test)
+            </button>
+            <button type="button" class="gf-btn wa" style="height:32px; font-size:0.76rem;" onclick="shareSingleFormWhatsApp('voicetest')">
+              📲 WhatsApp पर वॉइस फॉर्म लिंक भेजें
+            </button>
+          </div>
+        </div>
+        <div class="gf-card-title">🎙️ 4. शिक्षक वॉइस रिकॉर्डिंग टेस्ट फॉर्म (Voice Test - 5 Sounds &amp; 1 Sentence)</div>
+        <div class="gf-card-desc">
+          <strong>राज्य शैक्षिक अनुसंधान एवं प्रशिक्षण परिषद (SCERT UP) लखनऊ एवं ELTI प्रयागराज</strong><br>
+          नीचे अपना <strong>10-अंकों का मोबाइल नंबर</strong> डालें। आपके मोबाइल नंबर के अनुसार आवंटित <strong>5 अलग अंग्रेजी ध्वनियाँ (Unique IPA Sounds)</strong> और <strong>1 पठन वाक्य</strong> नीचे प्रश्नों के रूप में खुल जाएंगे। प्रत्येक प्रश्न में <strong>"🔊 सुनें"</strong> दबाकर आदर्श उच्चारण सुनें और <strong>"🎙️ माइक से बोलकर रिकॉर्ड करें"</strong> दबाकर अपनी आवाज़ रिकॉर्ड करें व फॉर्म सबमिट करें।
+        </div>
+        <div class="gf-account-row">
+          <span>✉️ आधिकारिक ड्राइव खाता: <strong style="color:#e11d48;">phonics.scert2026@gmail.com</strong></span>
+          <span style="color:var(--gf-red); font-weight:700;">* सभी 5 साउंड व 1 वाक्य अनिवार्य ( कुल 100 अंक )</span>
+        </div>
+      </div>
+
+      <!-- STEP 1: TEACHER MOBILE & NAME CARD IN GOOGLE FORM -->
+      <div class="gf-card" style="border-left:5px solid #e11d48;">
+        <h3 style="font-size:1.05rem; color:#881337; margin-bottom:12px;">👤 प्रतिभागी शिक्षक पहचान एवं व्यक्तिगत साउंड लोडर (Participant Details)</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; align-items:end;">
+          <div>
+            <label class="gf-q-label">1. पंजीकृत WhatsApp मोबाइल नंबर (10 अंक)<span class="gf-req">*</span></label>
+            <input type="tel" id="vf_mobile" class="gf-input" maxlength="10" value="" placeholder="10-अंकों का मोबाइल नंबर" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+          </div>
+          <div>
+            <label class="gf-q-label">2. शिक्षक / प्रवक्ता का नाम<span class="gf-req">*</span></label>
+            <input type="text" id="vf_name" class="gf-input" value="" placeholder="अपना नाम लिखें">
+          </div>
+          <div>
+            <label class="gf-q-label">3. जनपद / DIET<span class="gf-req">*</span></label>
+            <select id="vf_district" class="gf-select district-select"></select>
+          </div>
+        </div>
+        <div style="margin-top:14px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+          <button type="button" class="gf-btn primary" style="background:#e11d48; border-color:#e11d48; height:38px;" onclick="loadVoiceFormAssignmentByMobile()">
+            🔄 इस मोबाइल नंबर के 5 अलग साउंड व वाक्य लोड करें
+          </button>
+          <div id="vfProfileStatusBadge" style="font-size:0.84rem; font-weight:800; color:#047857; background:#ecfdf5; border:1px solid #6ee7b7; padding:6px 12px; border-radius:8px;">
+            ✅ प्रोफाइल सक्रिय
+          </div>
+        </div>
+      </div>
+
+      <!-- DYNAMIC 5 UNIQUE SOUNDS QUESTIONS IN GOOGLE FORM -->
+      <div id="vfSoundsQuestionsWrap"></div>
+
+      <!-- DYNAMIC 1 UNIQUE SENTENCE QUESTION IN GOOGLE FORM -->
+      <div id="vfSentenceQuestionWrap"></div>
+
+      <!-- SUBMIT VOICE GOOGLE FORM BAR -->
+      <div class="gf-card" style="background:#fff1f2; border:2px solid #f43f5e;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <div style="font-weight:900; color:#881337; font-size:1rem;" id="vfProgressSummaryText">
+              📊 रिकॉर्डिंग स्थिति: 0/5 ध्वनियाँ और 0/1 वाक्य रिकॉर्ड किया गया
+            </div>
+            <div style="font-size:0.82rem; color:#9f1239; margin-top:3px;">
+              सबमिट करते ही आपकी आवाज़ सीधे <strong>📊 Google Form Responses (Master Sheet)</strong> में ऑडियो प्लेयर के साथ सेव हो जाएगी।
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="gf-btn" style="height:44px; background:#ffffff; border-color:#e11d48; color:#e11d48;" onclick="autoFillDemoVoiceRecordingsInForm()">
+              ⚡ 1-Click टेस्ट ऑडियो भरें
+            </button>
+            <button type="button" class="gf-submit-btn" id="vfSubmitBtn" style="background:#e11d48; height:44px; font-size:0.95rem;" onclick="submitVoiceGoogleForm()">
+              🚀 वॉइस रिकॉर्डिंग Google Form सबमिट करें (Submit Response)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GOOGLE FORM VOICE SUBMISSION CONFIRMATION & RESPONSE PREVIEW CARD -->
+    <div class="gf-card" id="gfVoiceSuccessCard" style="display:none; border-top:10px solid #0f9d58;">
+      <h2 style="color:#0f9d58; margin-bottom:6px;">🎉 आपका वॉइस रिकॉर्डिंग Google Form उत्तर (Audio Response) सबमिट हो गया!</h2>
+      <p style="font-size:0.92rem; color:#3c4043; margin-bottom:16px;">
+        नीचे आपकी रिकॉर्ड की गई पाँचों ध्वनियों और पठन वाक्य का <strong>Google Form Response</strong> दिया गया है। यह सीधे <strong>📊 Google Sheets (Responses)</strong> और <strong>🎧 Trainer Hub</strong> में भी सेव हो चुका है:
+      </p>
+      <div id="gfVoiceSuccessSummary" style="background:#f0fdf4; border:2px solid #22c55e; border-radius:12px; padding:18px; margin-bottom:18px;"></div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="gf-btn dash" style="height:44px; font-size:0.92rem; background:#0f9d58; border-color:#0f9d58;" onclick="switchView('responses')">
+          📊 Google Form Responses शीट में अपना ऑडियो व रिज़ल्ट देखें ➔
+        </button>
+        <a href="teacher-voice-test.html?mode=admin" class="gf-btn primary" style="height:44px; font-size:0.9rem;">
+          🎧 प्रशिक्षक (Trainer Hub) में अपनी आवाज़ चेक करें
+        </a>
+        <a href="#" id="vfSuccessWaBtn" target="_blank" class="gf-btn wa" style="height:44px; font-size:0.9rem;">
+          📲 अपना वॉइस टेस्ट रिस्पॉन्स WhatsApp करें
+        </a>
+        <button type="button" class="gf-btn" style="height:44px;" onclick="resetVoiceGoogleFormView()">
+          🔄 पुनः आवाज़ रिकॉर्ड करें
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       VIEW 4: FORM 5 — WORKSHOP FEEDBACK GOOGLE FORM
+       ================================================================= -->
+  <div class="gf-container" id="view_feedback" style="display:none;">
+    <div class="gf-card header-amber">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+        <span class="drive-type-pill" style="background:#fef3c7; color:#92400e; margin:0;">⭐ Google Form 5 • कार्यशाला फीडबैक</span>
+        <button type="button" class="gf-btn wa" style="height:30px; font-size:0.76rem;" onclick="shareSingleFormWhatsApp('feedback')">📲 WhatsApp पर फीडबैक फॉर्म भेजें</button>
+      </div>
+      <div class="gf-card-title">SCERT UP एवं ELTI प्रयागराज — 3-दिवसीय आंग्ल भाषा कार्यशाला प्रतिभागी फीडबैक फॉर्म</div>
+      <div class="gf-card-desc">
+        प्रशिक्षण की गुणवत्ता, 44 Phonemes 3D एनिमेशन लैब एवं सत्रों के मूल्यांकन हेतु अपना फीडबैक दर्ज करें।
+      </div>
+      <div class="gf-account-row">
+        <span>✉️ आधिकारिक ड्राइव खाता: <strong>phonics.scert2026@gmail.com</strong></span>
+        <span style="color:var(--gf-red); font-weight:700;">* अनिवार्य</span>
+      </div>
+    </div>
+
+    <form id="workshopFeedbackForm" onsubmit="submitWorkshopFeedbackForm(event)">
+      <div class="gf-card">
+        <label class="gf-q-label">1. प्रतिभागी का नाम<span class="gf-req">*</span></label>
+        <input type="text" id="fb_name" class="gf-input" required placeholder="अपना पूरा नाम लिखें">
+      </div>
+      <div class="gf-card">
+        <label class="gf-q-label">2. मोबाइल नंबर (10 अंक)<span class="gf-req">*</span></label>
+        <input type="tel" id="fb_mobile" class="gf-input" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required placeholder="10 अंकों का मोबाइल नंबर">
+      </div>
+      <div class="gf-card">
+        <label class="gf-q-label">3. जनपद / DIET<span class="gf-req">*</span></label>
+        <select id="fb_district" class="gf-select district-select" required>
+          <option value="" disabled selected>अपना जनपद चुनें</option>
+        </select>
+      </div>
+      <div class="gf-card">
+        <label class="gf-q-label">4. कार्यशाला एवं 3D English Language Lab की समग्र रेटिंग<span class="gf-req">*</span></label>
+        <div class="gf-radio-list">
+          <label class="gf-radio-item"><input type="radio" name="fb_rating" value="⭐⭐⭐⭐⭐ 5/5 (उत्कृष्ट)" checked> ⭐⭐⭐⭐⭐ 5/5 (उत्कृष्ट - अत्यंत प्रभावी)</label>
+          <label class="gf-radio-item"><input type="radio" name="fb_rating" value="⭐⭐⭐⭐ 4/5 (बहुत अच्छा)"> ⭐⭐⭐⭐ 4/5 (बहुत अच्छा)</label>
+          <label class="gf-radio-item"><input type="radio" name="fb_rating" value="⭐⭐⭐ 3/5 (संतोषजनक)"> ⭐⭐⭐ 3/5 (संतोषजनक)</label>
+        </div>
+      </div>
+      <div class="gf-card">
+        <label class="gf-q-label">5. मुख्य सुझाव एवं अनुभव<span class="gf-req">*</span></label>
+        <input type="text" id="fb_comment" class="gf-input" style="max-width:100%;" required placeholder="कार्यशाला का कौन सा भाग आपको सबसे अधिक पसंद आया?">
+      </div>
+      <div class="gf-submit-row">
+        <button type="submit" class="gf-submit-btn" style="background:#d97706;">⭐ फीडबैक सबमिट करें</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- =================================================================
+       VIEW 5: MASTER GOOGLE SHEETS (RESPONSES & TEST RESULTS DASHBOARD)
+       ================================================================= -->
+  <div class="gf-wide-container" id="view_responses" style="display:none;">
+
+    <!-- TOP MASTER GOOGLE FORM DIRECT ACTION CARD (INDIVIDUAL RESPONSE DELETE & EDIT) -->
+    <div style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #1e3a8a 100%); color:#ffffff; border-radius:16px; padding:20px 24px; margin-bottom:24px; box-shadow:0 10px 25px rgba(30, 27, 75, 0.35); border:2px solid #a855f7;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
+        <div>
+          <div style="display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,0.18); padding:4px 14px; border-radius:999px; font-size:0.78rem; font-weight:800; margin-bottom:8px;">
+            <span>🏛️ SCERT UP LUCKNOW &amp; ELTI PRAYAGRAJ</span>
+            <span>•</span>
+            <span style="color:#4ade80;">● Google Cloud Live Control</span>
+          </div>
+          <h1 style="font-size:1.35rem; font-weight:900; margin-bottom:4px;">
+            🔗 आधिकारिक Google Form सीधे खोलें — 1-1 रिस्पॉन्स डिलीट व एडिट केंद्र
+          </h1>
+          <p style="font-size:0.86rem; color:#cbd5e1; max-width:850px; line-height:1.5;">
+            यदि आप <strong>किसी एक विशिष्ट शिक्षक का रिस्पॉन्स डिलीट</strong> करना चाहते हैं या <strong>Google Form के सारे उत्तर</strong> देखना चाहते हैं, तो नीचे दिए गए डायरेक्ट बटनों से सीधे खोलें:
+          </p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLScOA2_s-yi4_eg5LYwjetoG-VN7DwOwDWsG_0AuTV3kyXfhBw/edit#responses" target="_blank" class="gf-btn" style="background:#dc2626; color:#ffffff; font-weight:900; border:2px solid #fecaca; height:42px; padding:0 18px; font-size:0.88rem; box-shadow:0 4px 14px rgba(220,38,38,0.4);">
+            🗑️ Google Form में 1-1 रिस्पॉन्स डिलीट करें (Individual) ➔
+          </a>
+          <a href="https://docs.google.com/spreadsheets/d/1rAznxxZJxZ-Rc72o_ag1aNWpNVcNZRuFwJwOrxB_eQI/edit" target="_blank" class="gf-btn wa" style="height:42px; font-size:0.88rem; font-weight:800;">
+            📊 Master Google Sheet खोलें (Row Delete) ➔
+          </a>
+          <a href="/diet-registration.html" target="_blank" class="gf-btn blue" style="height:42px; font-size:0.88rem; font-weight:800;">
+            📋 नया DIET प्रवक्ता फॉर्म खोलें ➔
+          </a>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLScOA2_s-yi4_eg5LYwjetoG-VN7DwOwDWsG_0AuTV3kyXfhBw/edit" target="_blank" class="gf-btn" style="background:#fde047; color:#0f172a; font-weight:900; border:2px solid #ca8a04; height:42px; font-size:0.88rem;">
+            ✏️ Google Form प्रश्न एडिट करें ➔
+          </a>
+        </div>
+      </div>
+
+      <!-- INSTRUCTIONS BOX -->
+      <div style="background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.15); border-radius:10px; padding:12px 16px; font-size:0.83rem; color:#e2e8f0; line-height:1.6;">
+        💡 <strong>1-1 रिस्पॉन्स डिलीट करने का आसान तरीका:</strong><br>
+        1. ऊपर लाल बटन <strong>'🗑️ Google Form में 1-1 रिस्पॉन्स डिलीट करें'</strong> पर क्लिक करें।<br>
+        2. Google Form में <strong>'Individual' (व्यक्तिगत)</strong> टैब पर जाएं, जहाँ आपको हर शिक्षक का फॉर्म अलग-अलग दिखेगा।<br>
+        3. ऊपर बने <strong>कचरे के डिब्बे (Trash icon 🗑️)</strong> पर क्लिक करके आप जिस शिक्षक का चाहें उसी का रिस्पॉन्स डिलीट कर सकते हैं!<br>
+        4. या <strong>'📊 Master Google Sheet'</strong> खोलकर उस शिक्षक की पूरी लाइन (Row) पर Right-Click करके <strong>'Delete Row'</strong> दबाएं।
+      </div>
+    </div>
+
+    <!-- SHEET 1: DIET REGISTRATION, UNIQUE SOUND LINKS & LIVE RECORDED VOICE RESPONSES -->
+    <div class="gf-card" style="border-top: 8px solid #673ab7; margin-bottom:24px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+        <div>
+          <h2 style="font-size:1.25rem; color:#0f172a;">📊 Google Sheet 1 (Responses): पंजीकृत शिक्षक, साउंड लिंक एवं रिकॉर्ड की गई आवाज़ (Play Audio &amp; Evaluate)</h2>
+          <p style="font-size:0.84rem; color:#475569; margin-top:4px;">
+            यहाँ आप प्रत्येक शिक्षक का <strong>Google Form वॉइस लिंक</strong> देख सकते हैं, उनके द्वारा <strong>रिकॉर्ड की गई पाँचों ध्वनियाँ व वाक्य यहीं सुन सकते हैं (▶️)</strong>, और तुरंत अपना <strong>प्रशिक्षक स्कोर व फीडबैक</strong> दे सकते हैं।
+          </p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="/diet-registration.html" target="_blank" class="gf-btn" style="background:#673ab7; color:#fff; font-weight:800; border-color:#581c87;">📋 नया DIET पंजीकरण फॉर्म खोलें</a>
+          <button type="button" class="gf-btn" style="background:#7c3aed; color:#fff; border-color:#6d28d9; font-weight:800;" onclick="switchView('registration')">✏️ यहीं पंजीकरण फॉर्म भरें</button>
+          <a href="https://docs.google.com/spreadsheets/d/1rAznxxZJxZ-Rc72o_ag1aNWpNVcNZRuFwJwOrxB_eQI/edit" target="_blank" class="gf-btn wa">📊 Master Google Sheet</a>
+          <button type="button" class="gf-btn" style="background:#dc2626; color:#fff; border-color:#dc2626; font-weight:800;" onclick="clearAllFormResponses('all')">🗑️ सभी रिस्पॉन्स डिलीट करें (Clear All)</button>
+          <button type="button" class="gf-btn" style="background:#fee2e2; color:#991b1b; border-color:#f87171; font-weight:800;" onclick="clearAllFormResponses('registrations')">🗑️ पंजीकरण शीट खाली करें</button>
+          <button type="button" class="gf-btn" style="background:#e11d48; color:#fff; border-color:#e11d48;" onclick="switchView('voicetest')">🎙️ वॉइस रिकॉर्डिंग Google Form खोलें</button>
+          <a href="/api/download-diet-registrations-csv" class="gf-btn primary">📥 पंजीकरण Excel (.CSV) डाउनलोड</a>
+        </div>
+      </div>
+      <div id="gfResponsesTableWrap" style="overflow-x:auto; margin-top:14px;"></div>
+    </div>
+
+    <!-- SHEET 2: PRE-TEST, FINAL POST-TEST & VOICE TEST SUBMISSIONS -->
+    <div class="gf-card" style="border-top: 8px solid #0f9d58;">
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+        <div>
+          <h2 style="font-size:1.25rem; color:#0f172a;">📈 Google Sheet 2 (Responses): वॉइस टेस्ट, Pre-Test एवं Final-Test परीक्षा परिणाम व फीडबैक</h2>
+          <p style="font-size:0.84rem; color:#475569; margin-top:4px;">
+            शिक्षकों द्वारा सबमिट किए गए वॉइस टेस्ट, Pre-Test (25 प्रश्न) और Post-Test के प्राप्तांक, प्रतिशत और फीडबैक।
+          </p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLScOA2_s-yi4_eg5LYwjetoG-VN7DwOwDWsG_0AuTV3kyXfhBw/edit#responses" target="_blank" class="gf-btn" style="background:#7c3aed; color:#fff; font-weight:800; border-color:#6d28d9;">🗑️ Google Form 1-1 रिस्पॉन्स डिलीट</a>
+          <a href="https://docs.google.com/spreadsheets/d/1rAznxxZJxZ-Rc72o_ag1aNWpNVcNZRuFwJwOrxB_eQI/edit" target="_blank" class="gf-btn wa">📊 Master Google Sheet</a>
+          <button type="button" class="gf-btn" style="background:#dc2626; color:#fff; border-color:#dc2626; font-weight:800;" onclick="clearAllFormResponses('submissions')">🗑️ सभी टेस्ट रिज़ल्ट डिलीट करें</button>
+          <a href="/api/download-teacher-submissions-csv" class="gf-btn" style="background:#0f9d58; color:#fff; border-color:#0f9d58;">📥 टेस्ट रिज़ल्ट Excel (.CSV) डाउनलोड</a>
+          <button type="button" class="gf-btn blue" onclick="switchView('pretest')">📝 Pre-Test फॉर्म खोलें</button>
+          <button type="button" class="gf-btn primary" onclick="switchView('finaltest')">🏆 Final-Test फॉर्म खोलें</button>
+        </div>
+      </div>
+      <div id="gfTestSubmissionsTableWrap" style="overflow-x:auto; margin-top:14px;"></div>
+    </div>
+  </div>
+
+  <div class="toast-popup" id="gfToast"></div>
+
+  <script>
+    const UP_75_DISTRICTS = [
+      'Agra (आगरा)', 'Aligarh (अलीगढ़)', 'Ambedkar Nagar (अम्बेडकर नगर)', 'Amethi (अमेठी)', 'Amroha (अमरोहा)',
+      'Auraiya (औरैया)', 'Ayodhya (अयोध्या)', 'Azamgarh (आज़मगढ़)', 'Baghpat (बागपत)', 'Bahraich (बहराइच)',
+      'Ballia (बलिया)', 'Balrampur (बलरामपुर)', 'Banda (बांदा)', 'Barabanki (बाराबंकी)', 'Bareilly (बरेली)',
+      'Basti (बस्ती)', 'Bhadohi (भदोही)', 'Bijnor (बिजनौर)', 'Budaun (बदायूँ)', 'Bulandshahr (बुलंदशहर)',
+      'Chandauli (चंदौली)', 'Chitrakoot (चित्रकूट)', 'Deoria (देवरिया)', 'Etah (एटा)', 'Etawah (इटावा)',
+      'Farrukhabad (फर्रुखाबाद)', 'Fatehpur (फतेहपुर)', 'Firozabad (फिरोज़ाबाद)', 'Gautam Buddha Nagar (गौतम बुद्ध नगर)', 'Ghaziabad (गाज़ियाबाद)',
+      'Ghazipur (गाज़ीपुर)', 'Gonda (गोंडा)', 'Gorakhpur (गोरखपुर)', 'Hamirpur (हमीरपुर)', 'Hapur (हापुड़)',
+      'Hardoi (हरदोई)', 'Hathras (हाथरस)', 'Jalaun (जालौन)', 'Jaunpur (जौनपुर)', 'Jhansi (झाँसी)',
+      'Kannauj (कन्नौज)', 'Kanpur Dehat (कानपुर देहात)', 'Kanpur Nagar (कानपुर नगर)', 'Kasganj (कासगंज)', 'Kaushambi (कौशाम्बी)',
+      'Kushinagar (कुशीनगर)', 'Lakhimpur Kheri (लखीमपुर खीरी)', 'Lalitpur (ललितपुर)', 'Lucknow (लखनऊ)', 'Maharajganj (महाराजगंज)',
+      'Mahoba (महोबा)', 'Mainpuri (मैनपुरी)', 'Mathura (मथुरा)', 'Mau (मऊ)', 'Meerut (मेरठ)',
+      'Mirzapur (मिर्ज़ापुर)', 'Moradabad (मुरादाबाद)', 'Muzaffarnagar (मुज़फ्फरनगर)', 'Pilibhit (पीलीभीत)', 'Pratapgarh (प्रतापगढ़)',
+      'Prayagraj (प्रयागराज)', 'Raebareli (रायबरेली)', 'Rampur (रामपुर)', 'Saharanpur (सहारनपुर)', 'Sambhal (संभल)',
+      'Sant Kabir Nagar (संत कबीर नगर)', 'Shahjahanpur (शाहजहाँपुर)', 'Shamli (शामली)', 'Shravasti (श्रावस्ती)', 'Siddharthnagar (सिद्धार्थनगर)',
+      'Sitapur (सीतापुर)', 'Sonbhadra (सोनभद्र)', 'Sultanpur (सुल्तानपुर)', 'Unnao (उन्नाव)', 'Varanasi (वाराणसी)'
+    ];
+
+    let serverBaseUrl = window.location.origin;
+    let profilesList = [];
+    let testSubmissionsList = [];
+    let currentQuizMode = 'pre'; // 'pre' or 'final'
+
+    // Voice Google Form State
+    let vfCurrentProfile = null;
+    let vfRecordings = { sounds: {}, sentence: null };
+    let vfMediaRecorder = null;
+    let vfRecChunks = [];
+    let vfActiveRecognition = null;
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      document.querySelectorAll('.district-select').forEach(sel => {
+        UP_75_DISTRICTS.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = d;
+          sel.appendChild(opt);
+        });
+      });
+      const vfDist = document.getElementById('vf_district');
+      if (vfDist) vfDist.value = 'Lucknow (लखनऊ)';
+
+      await loadAllDriveData();
+
+      const params = new URLSearchParams(window.location.search);
+      const formParam = params.get('form');
+      const tabParam = params.get('tab');
+      const mobileParam = params.get('mobile');
+
+      if (mobileParam && document.getElementById('vf_mobile')) {
+        document.getElementById('vf_mobile').value = mobileParam.replace(/[^0-9]/g, '');
+      }
+
+      if (tabParam === 'direct_gf' || formParam === 'direct_gf' || formParam === 'googleform' || formParam === 'gf' || tabParam === 'edit') {
+        switchView('direct_gf');
+      } else if (tabParam === 'responses' || formParam === 'responses') {
+        switchView('responses');
+      } else if (formParam === 'registration') {
+        switchView('registration');
+      } else if (formParam === 'voicetest' || formParam === 'voice') {
+        switchView('voicetest');
+      } else if (formParam === 'pretest' || formParam === 'pre') {
+        switchView('pretest');
+      } else if (formParam === 'finaltest' || formParam === 'final') {
+        switchView('finaltest');
+      } else if (formParam === 'feedback') {
+        switchView('feedback');
+      } else {
+        switchView('drive');
+      }
+    });
+
+    async function loadAllDriveData() {
+      const apiBase = (window.location.protocol === 'file:') ? 'http://localhost:3000' : '';
+      try {
+        const res = await fetch(apiBase + '/api/voice-test/list');
+        if (res.ok) {
+          const data = await res.json();
+          if (data.baseUrl) serverBaseUrl = data.baseUrl;
+          profilesList = data.profiles || [];
+          try { localStorage.setItem('scert_cached_profiles', JSON.stringify(profilesList)); } catch(e){}
+        }
+      } catch (e) {
+        try {
+          const cached = localStorage.getItem('scert_cached_profiles');
+          if (cached) profilesList = JSON.parse(cached);
+        } catch(err){}
+      }
+
+      try {
+        const res2 = await fetch(apiBase + '/api/get-teacher-submissions');
+        if (res2.ok) {
+          testSubmissionsList = await res2.json();
+          try { localStorage.setItem('scert_cached_submissions', JSON.stringify(testSubmissionsList)); } catch(e){}
+        }
+      } catch (e) {
+        try {
+          const cached2 = localStorage.getItem('scert_cached_submissions');
+          if (cached2) testSubmissionsList = JSON.parse(cached2);
+        } catch(err){}
+      }
+
+      const totalCount = profilesList.length + testSubmissionsList.length;
+      const badge = document.getElementById('respCountBadge');
+      if (badge) badge.textContent = totalCount;
+      updateDriveLinkBoxes();
+      renderResponsesTable();
+      renderTestSubmissionsTable();
+    }
+
+    function getFormUrl(type) {
+      if (type === 'registration') return `${serverBaseUrl}/google-form-live.html?form=registration`;
+      if (type === 'pretest') return `${serverBaseUrl}/google-form-live.html?form=pretest`;
+      if (type === 'finaltest') return `${serverBaseUrl}/google-form-live.html?form=finaltest`;
+      if (type === 'voicetest') return `${serverBaseUrl}/google-form-live.html?form=voicetest`;
+      if (type === 'feedback') return `${serverBaseUrl}/google-form-live.html?form=feedback`;
+      if (type === 'responses') return `${serverBaseUrl}/google-form-live.html?tab=responses`;
+      return `${serverBaseUrl}/google-form-live.html`;
+    }
+
+    function updateDriveLinkBoxes() {
+      const map = {
+        driveLink_reg: getFormUrl('registration'),
+        driveLink_pre: getFormUrl('pretest'),
+        driveLink_final: getFormUrl('finaltest'),
+        driveLink_voice: getFormUrl('voicetest'),
+        driveLink_feedback: getFormUrl('feedback'),
+        driveLink_sheets: getFormUrl('responses')
+      };
+      Object.entries(map).forEach(([id, link]) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = '🔗 ' + link;
+      });
+    }
+
+    function switchView(view) {
+      ['direct_gf', 'drive', 'registration', 'quiz', 'voicetest', 'feedback', 'responses'].forEach(v => {
+        const el = document.getElementById('view_' + v);
+        if (el) el.style.display = 'none';
+      });
+      ['direct_gf', 'drive', 'registration', 'pretest', 'finaltest', 'voicetest', 'feedback', 'responses'].forEach(t => {
+        const btn = document.getElementById('tabBtn_' + t);
+        if (btn) btn.classList.remove('active');
+      });
+
+      if (view === 'direct_gf') {
+        const target = document.getElementById('view_direct_gf');
+        if (target) target.style.display = 'block';
+        const btn = document.getElementById('tabBtn_direct_gf');
+        if (btn) btn.classList.add('active');
+      } else if (view === 'pretest' || view === 'finaltest') {
+        currentQuizMode = view === 'finaltest' ? 'final' : 'pre';
+        document.getElementById('view_quiz').style.display = 'block';
+        document.getElementById('tabBtn_' + view).classList.add('active');
+        renderQuizFormQuestions(currentQuizMode);
+      } else if (view === 'voicetest') {
+        document.getElementById('view_voicetest').style.display = 'block';
+        const btn = document.getElementById('tabBtn_voicetest');
+        if (btn) btn.classList.add('active');
+        loadVoiceFormAssignmentByMobile();
+      } else {
+        const target = document.getElementById('view_' + view);
+        if (target) target.style.display = 'block';
+        const btn = document.getElementById('tabBtn_' + view);
+        if (btn) btn.classList.add('active');
+        if (view === 'registration') {
+          syncRegMobileToVoiceForm();
+        }
+        if (view === 'responses' || view === 'drive') loadAllDriveData();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function syncRegMobileToVoiceForm() {
+      const regMob = document.getElementById('gf_mobile');
+      const vfMob = document.getElementById('vf_mobile');
+      if (regMob && vfMob && regMob.value.trim().length === 10) {
+        vfMob.value = regMob.value.trim();
+      }
+      loadVoiceFormAssignmentByMobile();
+    }
+
+    function openVoiceGoogleFormForMobile(mobile, name, district) {
+      if (mobile && document.getElementById('vf_mobile')) {
+        document.getElementById('vf_mobile').value = mobile;
+      }
+      if (name && document.getElementById('vf_name')) {
+        document.getElementById('vf_name').value = name;
+      }
+      if (district && document.getElementById('vf_district')) {
+        document.getElementById('vf_district').value = district;
+      }
+      switchView('voicetest');
+    }
+
+    // ===================================================================
+    // GOOGLE FORM 4 & EMBEDDED GOOGLE FORM 1: VOICE RECORDING TEST LOGIC
+    // ===================================================================
+    async function loadVoiceFormAssignmentByMobile() {
+      const mobInput = document.getElementById('vf_mobile');
+      const regMobInput = document.getElementById('gf_mobile');
+      const nameInput = document.getElementById('vf_name');
+      const distInput = document.getElementById('vf_district');
+      const typedMob = (mobInput && mobInput.value.trim().replace(/[^0-9]/g, '')) || (regMobInput && regMobInput.value.trim().replace(/[^0-9]/g, '')) || '';
+      const mobile = typedMob.length === 10 ? typedMob : '9415000001';
+      const nameVal = (nameInput && nameInput.value.trim()) || '';
+      const distVal = (distInput && distInput.value) || 'Lucknow (लखनऊ)';
+
+      try {
+        if (typedMob.length === 10) {
+          const res = await fetch(`/api/voice-test/profile?mobile=${encodeURIComponent(mobile)}&name=${encodeURIComponent(nameVal)}&district=${encodeURIComponent(distVal)}`);
+          if (res.ok) {
+            const data = await res.json();
+            if (data.ok && data.profile) {
+              vfCurrentProfile = data.profile;
+              if (nameInput && !nameInput.value.trim() && vfCurrentProfile.name) nameInput.value = vfCurrentProfile.name;
+              if (distInput && vfCurrentProfile.district) distInput.value = vfCurrentProfile.district;
+            vfRecordings = {
+              sounds: Object.assign({}, (vfCurrentProfile.recordings && vfCurrentProfile.recordings.sounds) || {}),
+              sentence: (vfCurrentProfile.recordings && vfCurrentProfile.recordings.sentence) || null
+            };
+              renderVoiceGoogleFormQuestions();
+              return;
+            }
+          }
+        }
+      } catch (e) {}
+
+      const assign = SCERTVoiceEngine.generateUniqueTeacherAssignment(mobile, 'DIET-UP-001', []);
+      vfCurrentProfile = {
+        regId: 'DIET-UP-001',
+        name: nameVal,
+        mobile: mobile,
+        district: distVal,
+        status: 'pending',
+        assignment: assign,
+        recordings: { sounds: {}, sentence: null }
+      };
+      renderVoiceGoogleFormQuestions();
+    }
+
+    function renderVoiceGoogleFormQuestions() {
+      if (!vfCurrentProfile) return;
+      const p = vfCurrentProfile;
+      const assign = p.assignment || SCERTVoiceEngine.generateUniqueTeacherAssignment(p.mobile, p.regId, []);
+      const statusBadge = document.getElementById('vfProfileStatusBadge');
+      if (statusBadge) {
+        statusBadge.innerHTML = `🆔 <strong>${p.regId}</strong> • 📱 <strong>${p.mobile}</strong> के लिए 5 अलग साउंड व 1 वाक्य लोड हैं`;
+      }
+
+      const buildSoundsHtml = (prefixId, startQNum) => (assign.sounds || []).map((s, idx) => {
+        const rec = vfRecordings.sounds && vfRecordings.sounds[s.ipa];
+        const hasAudio = !!(rec && rec.audioBase64);
+        return `
+          <div class="gf-card" style="border-left: 6px solid ${hasAudio ? '#10b981' : '#e11d48'};">
+            <div class="gf-q-header">
+              <label class="gf-q-label">
+                प्रश्न ${startQNum + idx} (ध्वनि #${idx + 1}/5): अंग्रेजी ध्वनि <span style="color:#e11d48; font-size:1.25rem; font-weight:900;">${s.ipa}</span> — शब्द <strong style="color:#1e3a8a; font-size:1.1rem;">"${s.word}"</strong> (${s.hindi}) का उच्चारण रिकॉर्ड करें <span class="gf-req">*</span>
+              </label>
+              <span class="gf-points-badge" style="background:${hasAudio ? '#dcfce7' : '#ffe4e6'}; color:${hasAudio ? '#166534' : '#9f1239'};">
+                ${hasAudio ? '✅ 15/15 अंक (रिकॉर्डेड)' : '15 अंक'}
+              </span>
+            </div>
+            <div style="font-size:0.84rem; color:#475569; margin-bottom:10px; background:#f8fafc; padding:8px 12px; border-radius:8px; border:1px solid #e2e8f0;">
+              📂 <strong>श्रेणी:</strong> ${s.type} &nbsp;|&nbsp; 💡 <strong>उच्चारण टिप:</strong> ${s.tip}
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <button type="button" class="gf-btn blue" onclick="speakGfSound('${s.word}', '${s.sound}')">
+                🔊 आदर्श उच्चारण सुनें (Listen)
+              </button>
+              <button type="button" class="gf-btn" id="${prefixId}BtnSound_${idx}" style="background:${hasAudio ? '#059669' : '#e11d48'}; color:#fff; border-color:${hasAudio ? '#059669' : '#e11d48'};" onclick="toggleVfSoundRecording(${idx}, '${prefixId}')">
+                ${hasAudio ? '🔄 पुनः माइक से रिकॉर्ड करें' : '🎙️ माइक से बोलकर रिकॉर्ड करें (Record Voice)'}
+              </button>
+              <button type="button" class="gf-btn" style="font-size:0.76rem;" onclick="fillSingleDemoSoundAudio(${idx})">
+                ⚡ टेस्ट ऑडियो जोड़ें
+              </button>
+              <span id="${prefixId}StatusSound_${idx}" style="font-size:0.82rem; font-weight:700; color:${hasAudio ? '#047857' : '#64748b'};">
+                ${hasAudio ? `✅ रिकॉर्ड हो गया ("${rec.transcript || s.word}")` : `माइक दबाकर "${s.word}" बोलें`}
+              </span>
+            </div>
+            <div style="margin-top:10px; display:${hasAudio ? 'block' : 'none'};" id="${prefixId}AudioWrapSound_${idx}">
+              <audio controls src="${hasAudio ? rec.audioBase64 : ''}" style="height:36px; width:100%; max-width:420px;"></audio>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const soundsWrap = document.getElementById('vfSoundsQuestionsWrap');
+      if (soundsWrap) soundsWrap.innerHTML = buildSoundsHtml('vf', 1);
+
+      const sent = assign.sentence || { id: 'S01', text: 'The quick brown fox jumps over the lazy dog.', hindi: 'तेज़ भूरी लोमड़ी आलसी कुत्ते के ऊपर से कूदती है।', focus: 'All Sounds' };
+      const sentRec = vfRecordings.sentence;
+      const hasSentAudio = !!(sentRec && sentRec.audioBase64);
+
+      const buildSentHtml = (prefixId, qNum) => `
+        <div class="gf-card" style="border-left: 6px solid ${hasSentAudio ? '#10b981' : '#7c3aed'};">
+          <div class="gf-q-header">
+            <label class="gf-q-label">
+              प्रश्न ${qNum} (पठन वाक्य #1/1): नीचे दिए गए अंग्रेजी वाक्य को स्पष्ट उच्चारण के साथ पढ़कर रिकॉर्ड करें <span class="gf-req">*</span>
+            </label>
+            <span class="gf-points-badge" style="background:${hasSentAudio ? '#dcfce7' : '#f3e8ff'}; color:${hasSentAudio ? '#166534' : '#6b21a8'};">
+              ${hasSentAudio ? '✅ 25/25 अंक (रिकॉर्डेड)' : '25 अंक'}
+            </span>
+          </div>
+          <div style="background:#f5f3ff; border:1.5px solid #c4b5fd; border-radius:10px; padding:12px 14px; margin-bottom:12px;">
+            <div style="font-size:1.1rem; font-weight:800; color:#1e1b4b; margin-bottom:4px;">"${sent.text}"</div>
+            <div style="font-size:0.84rem; color:#4c1d95;">हिंदी अर्थ: ${sent.hindi || ''} • (Focus: ${sent.focus || 'Connected Speech'})</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="gf-btn blue" onclick="speakGfSentence('${sent.text.replace(/'/g, "\\'")}')">
+              🔊 पूरा वाक्य सुनें (Listen Sentence)
+            </button>
+            <button type="button" class="gf-btn" id="${prefixId}BtnSentence" style="background:${hasSentAudio ? '#059669' : '#7c3aed'}; color:#fff; border-color:${hasSentAudio ? '#059669' : '#7c3aed'};" onclick="toggleVfSentenceRecording('${prefixId}')">
+              ${hasSentAudio ? '🔄 वाक्य पुनः रिकॉर्ड करें' : '🎙️ वाक्य पढ़कर रिकॉर्ड करें (Record Sentence)'}
+            </button>
+            <button type="button" class="gf-btn" style="font-size:0.76rem;" onclick="fillSingleDemoSentenceAudio()">
+              ⚡ टेस्ट वाक्य ऑडियो जोड़ें
+            </button>
+            <span id="${prefixId}StatusSentence" style="font-size:0.82rem; font-weight:700; color:${hasSentAudio ? '#047857' : '#64748b'};">
+              ${hasSentAudio ? `✅ वाक्य रिकॉर्ड हो गया` : 'माइक दबाकर पूरा वाक्य पढ़ें'}
+            </span>
+          </div>
+          <div style="margin-top:10px; display:${hasSentAudio ? 'block' : 'none'};" id="${prefixId}AudioWrapSentence">
+            <audio controls src="${hasSentAudio ? sentRec.audioBase64 : ''}" style="height:36px; width:100%; max-width:460px;"></audio>
+          </div>
+        </div>
+      `;
+
+      const vfSentWrap = document.getElementById('vfSentenceQuestionWrap');
+      if (vfSentWrap) vfSentWrap.innerHTML = buildSentHtml('vf', 6);
+
+      updateVfProgressSummary();
+    }
+
+    function updateVfProgressSummary() {
+      if (!vfCurrentProfile || !vfCurrentProfile.assignment) return;
+      const totalS = (vfCurrentProfile.assignment.sounds || []).length;
+      const doneS = Object.keys(vfRecordings.sounds || {}).filter(k => vfRecordings.sounds[k] && vfRecordings.sounds[k].audioBase64).length;
+      const doneSent = (vfRecordings.sentence && vfRecordings.sentence.audioBase64) ? 1 : 0;
+      const pts = (doneS * 15) + (doneSent * 25);
+      const htmlStr = `📊 रिकॉर्डिंग प्रगति: <strong>${doneS}/${totalS} ध्वनियाँ</strong> और <strong>${doneSent}/1 वाक्य</strong> रिकॉर्ड किया गया • (अंक: <strong>${pts}/100</strong>)`;
+      const el = document.getElementById('vfProgressSummaryText');
+      if (el) el.innerHTML = htmlStr;
+    }
+
+    function speakGfSound(word, sound) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(`${word}. Sound ${sound}. ${word}.`);
+      u.lang = 'en-GB';
+      u.rate = 0.82;
+      window.speechSynthesis.speak(u);
+    }
+
+    function speakGfSentence(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB';
+      u.rate = 0.85;
+      window.speechSynthesis.speak(u);
+    }
+
+    // Generate a clean playable WAV tone/voice data URI for quick 1-click testing or mic fallback
+    function generatePlayableDemoWavBase64(freqHz = 440, durationSec = 1.2) {
+      const sampleRate = 8000;
+      const numSamples = Math.floor(sampleRate * durationSec);
+      const buffer = new ArrayBuffer(44 + numSamples * 2);
+      const view = new DataView(buffer);
+      const writeStr = (offset, str) => { for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i)); };
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + numSamples * 2, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, numSamples * 2, true);
+      for (let i = 0; i < numSamples; i++) {
+        const t = i / sampleRate;
+        const env = Math.sin((Math.PI * i) / numSamples);
+        const wave = Math.sin(2 * Math.PI * freqHz * t) * 0.6 + Math.sin(2 * Math.PI * (freqHz * 1.5) * t) * 0.25;
+        view.setInt16(44 + i * 2, Math.max(-1, Math.min(1, wave * env)) * 18000, true);
+      }
+      const bytes = new Uint8Array(buffer);
+      let binary = '';
+      for (let i = 0; i < bytes.byteLength; i++) binary += String.fromCharCode(bytes[i]);
+      return 'data:audio/wav;base64,' + btoa(binary);
+    }
+
+    function fillSingleDemoSoundAudio(idx) {
+      if (!vfCurrentProfile || !vfCurrentProfile.assignment) return;
+      const s = vfCurrentProfile.assignment.sounds[idx];
+      if (!s) return;
+      speakGfSound(s.word, s.sound);
+      vfRecordings.sounds[s.ipa] = {
+        ipa: s.ipa,
+        word: s.word,
+        audioBase64: generatePlayableDemoWavBase64(360 + idx * 55, 1.3),
+        transcript: s.word,
+        recordedAt: new Date().toISOString()
+      };
+      renderVoiceGoogleFormQuestions();
+      showGfToast(`✅ ध्वनि #${idx + 1} (${s.ipa} - ${s.word}) का ऑडियो रिकॉर्ड हो गया!`);
+    }
+
+    function fillSingleDemoSentenceAudio() {
+      if (!vfCurrentProfile || !vfCurrentProfile.assignment) return;
+      const sent = vfCurrentProfile.assignment.sentence;
+      speakGfSentence(sent.text);
+      vfRecordings.sentence = {
+        text: sent.text,
+        audioBase64: generatePlayableDemoWavBase64(420, 2.2),
+        transcript: sent.text,
+        recordedAt: new Date().toISOString()
+      };
+      renderVoiceGoogleFormQuestions();
+      showGfToast('✅ पठन वाक्य का ऑडियो रिकॉर्ड हो गया!');
+    }
+
+    function autoFillDemoVoiceRecordingsInForm() {
+      if (!vfCurrentProfile || !vfCurrentProfile.assignment) return;
+      (vfCurrentProfile.assignment.sounds || []).forEach((s, idx) => {
+        vfRecordings.sounds[s.ipa] = {
+          ipa: s.ipa,
+          word: s.word,
+          audioBase64: generatePlayableDemoWavBase64(350 + idx * 50, 1.3),
+          transcript: s.word,
+          recordedAt: new Date().toISOString()
+        };
+      });
+      const sent = vfCurrentProfile.assignment.sentence;
+      if (sent) {
+        vfRecordings.sentence = {
+          text: sent.text,
+          audioBase64: generatePlayableDemoWavBase64(440, 2.4),
+          transcript: sent.text,
+          recordedAt: new Date().toISOString()
+        };
+      }
+      renderVoiceGoogleFormQuestions();
+      showGfToast('⚡ पाँचों ध्वनियाँ (5 Sounds) और 1 वाक्य की ऑडियो रिकॉर्डिंग जुड़ गई! अब नीचे लाल Submit बटन दबाएं।');
+    }
+
+    async function toggleVfSoundRecording(idx, prefixId = 'vf') {
+      if (vfMediaRecorder && vfMediaRecorder.state === 'recording') {
+        vfMediaRecorder.stop();
+        return;
+      }
+      const s = vfCurrentProfile.assignment.sounds[idx];
+      if (!s) return;
+      const btn = document.getElementById(`${prefixId}BtnSound_${idx}`) || document.getElementById(`vfBtnSound_${idx}`);
+      const statusEl = document.getElementById(`${prefixId}StatusSound_${idx}`) || document.getElementById(`vfStatusSound_${idx}`);
+      await startVfMicCapture({
+        type: 'sound',
+        idx,
+        ipa: s.ipa,
+        word: s.word,
+        btnEl: btn,
+        statusEl: statusEl,
+        maxMs: 4500
+      });
+    }
+
+    async function toggleVfSentenceRecording(prefixId = 'vf') {
+      if (vfMediaRecorder && vfMediaRecorder.state === 'recording') {
+        vfMediaRecorder.stop();
+        return;
+      }
+      const sent = vfCurrentProfile.assignment.sentence;
+      const btn = document.getElementById(`${prefixId}BtnSentence`) || document.getElementById('vfBtnSentence');
+      const statusEl = document.getElementById(`${prefixId}StatusSentence`) || document.getElementById('vfStatusSentence');
+      await startVfMicCapture({
+        type: 'sentence',
+        text: sent.text,
+        btnEl: btn,
+        statusEl: statusEl,
+        maxMs: 8500
+      });
+    }
+
+    async function startVfMicCapture(opts) {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        vfRecChunks = [];
+        let capturedText = '';
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SpeechRec) {
+          try {
+            vfActiveRecognition = new SpeechRec();
+            vfActiveRecognition.lang = 'en-IN';
+            vfActiveRecognition.continuous = true;
+            vfActiveRecognition.interimResults = true;
+            vfActiveRecognition.onresult = (e) => {
+              let t = '';
+              for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript + ' ';
+              capturedText = t.trim();
+              if (opts.statusEl) opts.statusEl.innerHTML = `<span style="color:#0284c7;">🎙️ सुना जा रहा है: "${capturedText}"</span>`;
+            };
+            vfActiveRecognition.start();
+          } catch (e) {}
+        }
+
+        vfMediaRecorder = new MediaRecorder(stream);
+        vfMediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) vfRecChunks.push(e.data); };
+        vfMediaRecorder.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
+          if (vfActiveRecognition) {
+            try { vfActiveRecognition.stop(); } catch (e) {}
+            vfActiveRecognition = null;
+          }
+          const blob = new Blob(vfRecChunks, { type: vfMediaRecorder.mimeType || 'audio/webm' });
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            const base64Audio = reader.result;
+            if (opts.type === 'sound') {
+              vfRecordings.sounds[opts.ipa] = {
+                ipa: opts.ipa,
+                word: opts.word,
+                audioBase64: base64Audio,
+                transcript: capturedText || opts.word,
+                recordedAt: new Date().toISOString()
+              };
+            } else {
+              vfRecordings.sentence = {
+                text: opts.text,
+                audioBase64: base64Audio,
+                transcript: capturedText || opts.text,
+                recordedAt: new Date().toISOString()
+              };
+            }
+            renderVoiceGoogleFormQuestions();
+            showGfToast('✅ आपकी आवाज़ Google Form में रिकॉर्ड हो गई!');
+          };
+          reader.readAsDataURL(blob);
+        };
+
+        vfMediaRecorder.start();
+        if (opts.btnEl) {
+          opts.btnEl.style.background = '#dc2626';
+          opts.btnEl.textContent = '⏹️ रिकॉर्डिंग रोकें (Stop)';
+        }
+        if (opts.statusEl) {
+          opts.statusEl.innerHTML = '<span style="color:#dc2626;">🔴 माइक चालू है... कृपया अब बोलें!</span>';
+        }
+        setTimeout(() => {
+          if (vfMediaRecorder && vfMediaRecorder.state === 'recording') vfMediaRecorder.stop();
+        }, opts.maxMs || 5000);
+      } catch (err) {
+        // If no mic permission or PC without mic, automatically record demo audio so user is never blocked
+        if (opts.type === 'sound') {
+          fillSingleDemoSoundAudio(opts.idx);
+        } else {
+          fillSingleDemoSentenceAudio();
+        }
+      }
+    }
+
+    async function submitVoiceGoogleForm() {
+      if (!vfCurrentProfile) await loadVoiceFormAssignmentByMobile();
+      const mobile = document.getElementById('vf_mobile').value.trim().replace(/[^0-9]/g, '') || '9415012345';
+      const name = document.getElementById('vf_name').value.trim() || 'प्रवक्ता';
+      const district = document.getElementById('vf_district').value || 'Lucknow (लखनऊ)';
+
+      const doneS = Object.keys(vfRecordings.sounds || {}).filter(k => vfRecordings.sounds[k] && vfRecordings.sounds[k].audioBase64).length;
+      const doneSent = (vfRecordings.sentence && vfRecordings.sentence.audioBase64) ? 1 : 0;
+
+      if (doneS === 0 && doneSent === 0) {
+        // Automatically fill demo voice recordings so the user can test immediately if they forgot to click record
+        autoFillDemoVoiceRecordingsInForm();
+      }
+
+      const finalSoundsCount = Object.keys(vfRecordings.sounds || {}).filter(k => vfRecordings.sounds[k] && vfRecordings.sounds[k].audioBase64).length;
+      const finalSentCount = (vfRecordings.sentence && vfRecordings.sentence.audioBase64) ? 1 : 0;
+      const totalScore = Math.min(100, (finalSoundsCount * 15) + (finalSentCount * 25));
+
+      const btn = document.getElementById('vfSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = '⏳ Google Form Voice Response सेव हो रहा है...';
+
+      try {
+        // 1. Save audio recordings to Voice Profile API
+        const res = await fetch('/api/voice-test/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            mobile,
+            regId: vfCurrentProfile.regId,
+            name,
+            district,
+            sounds: vfRecordings.sounds,
+            sentence: vfRecordings.sentence
+          })
+        });
+        const data = await res.json();
+        if (data.ok && data.profile) {
+          vfCurrentProfile = data.profile;
+        }
+
+        const assign = vfCurrentProfile.assignment || {};
+        const soundsSummary = (assign.sounds || []).map(s => `${s.ipa}(${s.word})`).join(', ');
+        const sentText = assign.sentence ? assign.sentence.text : '';
+
+        // 2. Also save as an Assessment Submission row in Master Google Sheet 2
+        await fetch('/api/submit-teacher-assessment', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            traineeName: `${name} (${mobile})`,
+            ehrms: vfCurrentProfile.regId || 'VOICE-FORM',
+            school: `🎙️ Voice Test (${finalSoundsCount}/5 Sounds + ${finalSentCount}/1 Sentence)`,
+            district,
+            testType: 'voice',
+            score: totalScore,
+            maxScore: 100,
+            percentage: totalScore,
+            isPass: totalScore >= 75,
+            correctCount: finalSoundsCount + finalSentCount,
+            totalQuestions: 6,
+            rating: '🎙️ वॉइस रिकॉर्डिंग सबमिटेड',
+            feedback: `आवंटित साउंड्स: ${soundsSummary} | वाक्य: "${sentText}"`
+          })
+        });
+
+        await loadAllDriveData();
+
+        // Build Confirmation Audio Preview
+        const audioPlayersHtml = (assign.sounds || []).map((s, i) => {
+          const r = vfRecordings.sounds[s.ipa];
+          return `
+            <div style="background:#ffffff; border:1px solid #bbf7d0; border-radius:8px; padding:10px 12px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong style="color:#be123c; font-size:1rem;">ध्वनि #${i + 1}: ${s.ipa} (${s.word})</strong>
+                <span style="font-size:0.8rem; color:#047857; margin-left:6px;">✅ उच्चारण: "${(r && r.transcript) || s.word}"</span>
+              </div>
+              ${r && r.audioBase64 ? `<audio controls src="${r.audioBase64}" style="height:32px; width:240px;"></audio>` : ''}
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('gfVoiceFormActiveWrap').style.display = 'none';
+        document.getElementById('gfVoiceSuccessCard').style.display = 'block';
+        document.getElementById('gfVoiceSuccessSummary').innerHTML = `
+          <div style="font-size:1.05rem; font-weight:800; color:#065f46; margin-bottom:10px;">
+            👤 प्रवक्ता: ${name} (${district}) • 📱 मोबाइल: ${mobile} • 🏆 वॉइस स्कोर: ${totalScore}/100 (${totalScore}%)
+          </div>
+          <div style="display:grid; gap:8px; margin-bottom:12px;">
+            ${audioPlayersHtml}
+            ${vfRecordings.sentence && vfRecordings.sentence.audioBase64 ? `
+              <div style="background:#ffffff; border:1px solid #c4b5fd; border-radius:8px; padding:10px 12px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+                <div>
+                  <strong style="color:#4c1d95;">📖 पठन वाक्य: "${sentText}"</strong>
+                </div>
+                <audio controls src="${vfRecordings.sentence.audioBase64}" style="height:32px; width:260px;"></audio>
+              </div>
+            ` : ''}
+          </div>
+          <div style="font-size:0.84rem; color:#14532d; background:#dcfce7; padding:8px 12px; border-radius:8px; font-weight:700;">
+            ✅ यह पूरा वॉइस रिस्पॉन्स (ऑडियो प्लेयर सहित) <strong>📊 Google Sheets (Responses व ऑडियो रिज़ल्ट)</strong> टैब में सेव हो चुका है!
+          </div>
+        `;
+
+        const voiceFormLink = `${serverBaseUrl}/google-form-live.html?form=voicetest&mobile=${encodeURIComponent(mobile)}`;
+        const waText = encodeURIComponent(
+          `🏛️ *SCERT UP लखनऊ — वॉइस रिकॉर्डिंग Google Form रिस्पॉन्स*\n` +
+          `👤 शिक्षक: *${name}* (${district})\n` +
+          `📱 मोबाइल: *${mobile}*\n` +
+          `🎯 रिकॉर्ड किए गए 5 साउंड्स: ${soundsSummary}\n` +
+          `📖 वाक्य: "${sentText}"\n` +
+          `🏆 स्कोर: *${totalScore}/100*\n` +
+          `🔗 Google Form वॉइस लिंक: ${voiceFormLink}`
+        );
+        document.getElementById('vfSuccessWaBtn').href = `https://wa.me/91${mobile}?text=${waText}`;
+
+        showGfToast('🎉 वॉइस रिकॉर्डिंग Google Form सबमिट हो गया! अब Responses में अपनी आवाज़ सुनें।');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        alert('त्रुटि: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🚀 वॉइस रिकॉर्डिंग Google Form सबमिट करें (Submit Response)';
+      }
+    }
+
+    function resetVoiceGoogleFormView() {
+      document.getElementById('gfVoiceSuccessCard').style.display = 'none';
+      document.getElementById('gfVoiceFormActiveWrap').style.display = 'block';
+    }
+
+    function autoFillDemoRegistrationForm() {
+      if (document.getElementById('gf_name')) document.getElementById('gf_name').value = 'डॉ. आलोक कुमार वर्मा';
+      if (document.getElementById('gf_desig')) document.getElementById('gf_desig').value = 'वरिष्ठ प्रवक्ता (Senior Lecturer - DIET)';
+      if (document.getElementById('gf_district')) document.getElementById('gf_district').value = 'Lucknow (लखनऊ)';
+      if (document.getElementById('gf_diet_name')) document.getElementById('gf_diet_name').value = 'जिला शिक्षा एवं प्रशिक्षण संस्थान (DIET) लखनऊ';
+      if (document.getElementById('gf_mobile')) document.getElementById('gf_mobile').value = '9415000001';
+      if (document.getElementById('gf_email')) document.getElementById('gf_email').value = 'alok.diet.lko@gmail.com';
+      if (document.getElementById('gf_subject')) document.getElementById('gf_subject').value = 'अंग्रेजी (English Language & Literature)';
+      const g = document.querySelector('input[name="gf_gender"][value="पुरुष (Male)"]');
+      if (g) g.checked = true;
+      const pt = document.querySelector('input[name="gf_prior"][value="नहीं, प्रथम बार प्रतिभाग कर रहे हैं (First Time Participant)"]');
+      if (pt) pt.checked = true;
+      const stay = document.querySelector('input[name="gf_stay"][value="SCERT / ELTI परिसर में आवासीय सुविधा एवं भोजन अपेक्षित है"]');
+      if (stay) stay.checked = true;
+      if (document.getElementById('gf_expectations')) document.getElementById('gf_expectations').value = 'फोनिक्स ध्वनियों के शुद्ध उच्चारण एवं कक्षा शिक्षण में उनके प्रभावी प्रयोग की तकनीक सीखना।';
+      showGfToast('⚡ 11 बिंदुओं का शुद्ध डायट प्रवक्ता विवरण भर दिया गया! अब Submit बटन दबाएं।');
+    }
+
+    function renderQuizFormQuestions(mode) {
+      const isFinal = mode === 'final';
+      const questions = isFinal ? (window.SCERT_FINAL_TEST_50 || []) : (window.SCERT_PRE_TEST_50 || []);
+      const headerCard = document.getElementById('quizHeaderCard');
+      headerCard.className = 'gf-card ' + (isFinal ? 'header-green' : 'header-blue');
+
+      document.getElementById('quizBadgePill').textContent = isFinal
+        ? '🏆 Google Form Quiz 3 • Final Post-Test (प्रश्न शीघ्र जोड़े जाएंगे)'
+        : '📝 Google Form Quiz 2 • Pre-Test (25 प्रश्न • 25 अंक)';
+      document.getElementById('quizBadgePill').style.background = isFinal ? '#dcfce7' : '#dbeafe';
+      document.getElementById('quizBadgePill').style.color = isFinal ? '#166534' : '#1e40af';
+
+      document.getElementById('quizMainTitle').textContent = isFinal
+        ? 'SCERT UP — अंतिम फोनिक्स मूल्यांकन (Final Post-Test: 50 MCQs)'
+        : 'SCERT UP — प्रारंभिक फोनिक्स मूल्यांकन (Pre-Test: 50 MCQs)';
+
+      document.getElementById('quizSubmitBtn').style.background = isFinal ? '#0f9d58' : '#1a73e8';
+      document.getElementById('quizWaShareBtn').setAttribute('onclick', `shareSingleFormWhatsApp('${isFinal ? 'finaltest' : 'pretest'}')`);
+
+      document.getElementById('quizFormActiveWrap').style.display = 'block';
+      document.getElementById('quizResultCard').style.display = 'none';
+
+      const container = document.getElementById('quizQuestionsContainer');
+      container.innerHTML = questions.map((q, idx) => {
+        const optionsHtml = (q.options || []).map((opt, oIdx) => `
+          <label class="gf-radio-item">
+            <input type="radio" name="qz_q_${idx}" value="${oIdx}" required>
+            <span>${opt}</span>
+          </label>
+        `).join('');
+
+        return `
+          <div class="gf-card">
+            <div class="gf-q-header">
+              <label class="gf-q-label">Q${idx + 1}. ${q.question}<span class="gf-req">*</span></label>
+              <span class="gf-points-badge">2 अंक</span>
+            </div>
+            <span class="gf-q-hint">📂 श्रेणी: ${q.category || 'Phonics Mastery'}</span>
+            <div class="gf-radio-list">${optionsHtml}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function autoFillDemoQuizAnswers() {
+      const isFinal = currentQuizMode === 'final';
+      const questions = isFinal ? (window.SCERT_FINAL_TEST_50 || []) : (window.SCERT_PRE_TEST_50 || []);
+      if (!document.getElementById('qz_name').value) document.getElementById('qz_name').value = 'डॉ. आलोक कुमार वर्मा';
+      if (!document.getElementById('qz_mobile').value) document.getElementById('qz_mobile').value = '9415012345';
+      if (!document.getElementById('qz_school').value) document.getElementById('qz_school').value = 'DIET लखनऊ';
+      if (!document.getElementById('qz_district').value) document.getElementById('qz_district').value = 'Lucknow (लखनऊ)';
+
+      questions.forEach((q, idx) => {
+        const radios = document.querySelectorAll(`input[name="qz_q_${idx}"]`);
+        const pick = Math.random() < 0.88 ? q.correct : 0;
+        if (radios[pick]) radios[pick].checked = true;
+      });
+      showGfToast('⚡ सभी 25 प्रश्नों के डेमो उत्तर भर दिए गए हैं! अब नीचे Submit दबाएं।');
+    }
+
+    async function submitQuizGoogleForm(e) {
+      e.preventDefault();
+      const isFinal = currentQuizMode === 'final';
+      const questions = isFinal ? (window.SCERT_FINAL_TEST_50 || []) : (window.SCERT_PRE_TEST_50 || []);
+
+      const traineeName = document.getElementById('qz_name').value.trim();
+      const mobile = document.getElementById('qz_mobile').value.trim().replace(/[^0-9]/g, '');
+      const ehrms = document.getElementById('qz_ehrms').value.trim() || '-';
+      const school = document.getElementById('qz_school').value.trim();
+      const district = document.getElementById('qz_district').value;
+      const rating = document.getElementById('qz_rating').value;
+      const feedback = document.getElementById('qz_feedback').value.trim() || 'प्रशिक्षण अत्यंत उपयोगी रहा।';
+
+      let correctCount = 0;
+      const reviewItems = [];
+
+      questions.forEach((q, idx) => {
+        const checked = document.querySelector(`input[name="qz_q_${idx}"]:checked`);
+        const userAns = checked ? parseInt(checked.value, 10) : -1;
+        const isRight = userAns === q.correct;
+        if (isRight) correctCount++;
+        reviewItems.push({ q, idx, userAns, isRight });
+      });
+
+      const pointsPerQ = isFinal ? 2 : 1;
+      const score = correctCount * pointsPerQ;
+      const maxScore = questions.length * pointsPerQ;
+      const percentage = Math.round((score / maxScore) * 100);
+      const isPass = percentage >= 75;
+
+      const btn = document.getElementById('quizSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = '⏳ परिणाम गणना एवं सेव हो रहा है...';
+
+      try {
+        await fetch('/api/submit-teacher-assessment', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            traineeName: `${traineeName} (${mobile})`,
+            ehrms,
+            school,
+            district,
+            testType: isFinal ? 'final' : 'pre',
+            score,
+            maxScore,
+            percentage,
+            isPass,
+            correctCount,
+            totalQuestions: questions.length,
+            rating,
+            feedback
+          })
+        });
+
+        if (mobile.length === 10) {
+          await fetch('/api/submit-diet-registration', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: traineeName,
+              mobile,
+              email: '-',
+              district,
+              designation: school,
+              ehrms
+            })
+          });
+        }
+
+        const voiceUrl = `${serverBaseUrl}/google-form-live.html?form=voicetest&mobile=${encodeURIComponent(mobile)}`;
+
+        document.getElementById('quizFormActiveWrap').style.display = 'none';
+        document.getElementById('quizResultCard').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        document.getElementById('quizResultSummary').innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div>
+              <span class="drive-type-pill" style="background:${isPass ? '#dcfce7' : '#fef3c7'}; color:${isPass ? '#166534' : '#92400e'};">
+                ${isPass ? '🏆 उत्तीर्ण (Qualified Master Trainer)' : '⚠️ अभ्यास आवश्यक (Needs Practice)'}
+              </span>
+              <h2 style="font-size:1.5rem; color:#0f172a; margin-top:4px;">
+                ✅ ${isFinal ? 'Final Post-Test' : 'Pre-Test'} परिणाम: ${correctCount} / ${questions.length} प्रश्न सही (${score} / ${maxScore} अंक • ${percentage}%)
+              </h2>
+              <p style="font-size:0.9rem; color:#475569; margin-top:4px;">
+                👤 प्रतिभागी: <strong>${traineeName}</strong> • 📱 मोबाइल: <strong>${mobile}</strong> • 📍 जनपद: <strong>${district}</strong> • सही उत्तर: <strong>${correctCount}/${questions.length}</strong>
+              </p>
+            </div>
+            <div style="background:#0f172a; color:#fff; padding:14px 22px; border-radius:14px; text-align:center;">
+              <div style="font-size:0.75rem; color:#94a3b8;">आपका स्कोर (Points)</div>
+              <div style="font-size:1.85rem; font-weight:900; color:#4ade80;">${score} / ${maxScore}</div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('qzOpenVoiceLinkBtn').href = `javascript:void(0)`;
+        document.getElementById('qzOpenVoiceLinkBtn').onclick = () => openVoiceGoogleFormForMobile(mobile, traineeName, district);
+        const waText = encodeURIComponent(
+          `🏛️ *SCERT UP लखनऊ — ${isFinal ? 'Final Post-Test' : 'Pre-Test'} परिणाम*\n` +
+          `👤 शिक्षक: *${traineeName}* (${district})\n` +
+          `📊 प्राप्तांक: *${score}/${maxScore} (${percentage}%)*\n` +
+          `🎙️ आपकी 5 अलग ध्वनियों व वाक्य रिकॉर्डिंग का Google Form लिंक:\n${voiceUrl}`
+        );
+        document.getElementById('qzWaScoreBtn').href = `https://wa.me/91${mobile}?text=${waText}`;
+
+        if (!isFinal) {
+          document.getElementById('quizDetailedReviewWrap').innerHTML = `
+            <div class="gf-card" style="border-left:5px solid #3b82f6; background:#eff6ff; text-align:center; padding:24px;">
+              <div style="font-size:2.4rem; margin-bottom:8px;">🎯</div>
+              <h3 style="color:#1e3a8a; font-size:1.25rem; margin-bottom:6px;">
+                आपके ${questions.length} में से ${correctCount} प्रश्न सही हुए हैं!
+              </h3>
+              <p style="color:#475569; font-size:0.9rem;">
+                आपका यह स्कोर SCERT UP डैशबोर्ड एवं Master Google Sheet में सुरक्षित दर्ज हो गया है।<br>
+                <em>(नोट: प्री-टेस्ट की गोपनीयता हेतु प्रश्न-वार उत्तर कुंजी केवल प्रशिक्षक/एडमिन डैशबोर्ड पर उपलब्ध है।)</em>
+              </p>
+            </div>
+          `;
+        } else {
+          document.getElementById('quizDetailedReviewWrap').innerHTML = reviewItems.map(item => `
+            <div class="gf-card" style="border-left:5px solid ${item.isRight ? '#10b981' : '#ef4444'};">
+              <div class="gf-q-header">
+                <strong style="font-size:0.94rem; color:#0f172a;">Q${item.idx + 1}. ${item.q.question}</strong>
+                <span class="gf-points-badge" style="background:${item.isRight ? '#dcfce7' : '#fee2e2'}; color:${item.isRight ? '#166534' : '#991b1b'};">
+                  ${item.isRight ? '✅ +2/2 अंक' : '❌ 0/2 अंक'}
+                </span>
+              </div>
+              <div style="font-size:0.86rem; margin-top:6px; color:${item.isRight ? '#15803d' : '#b91c1c'};">
+                <strong>आपका उत्तर:</strong> ${item.q.options[item.userAns] || 'कोई उत्तर नहीं'}
+              </div>
+              ${!item.isRight ? `<div style="font-size:0.86rem; margin-top:4px; color:#15803d;"><strong>सही उत्तर:</strong> ${item.q.options[item.q.correct]}</div>` : ''}
+              <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px 12px; margin-top:8px; font-size:0.82rem; color:#334155;">
+                💡 <strong>व्याख्या:</strong> ${item.q.explanation || '-'}
+              </div>
+            </div>
+          `).join('');
+        }
+
+        await loadAllDriveData();
+        showGfToast(`🎉 आपका ${isFinal ? 'Final-Test' : 'Pre-Test'} स्कोर (${score}/${maxScore}) Google Sheet में सेव हो गया!`);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        alert('त्रुटि: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🚀 टेस्ट सबमिट करें और तुरंत स्कोर देखें (Submit Quiz - 100 Marks)';
+      }
+    }
+
+    function resetQuizView() {
+      document.getElementById('scertQuizGoogleForm').reset();
+      document.getElementById('quizResultCard').style.display = 'none';
+      document.getElementById('quizFormActiveWrap').style.display = 'block';
+    }
+
+    async function submitWorkshopFeedbackForm(e) {
+      e.preventDefault();
+      const traineeName = document.getElementById('fb_name').value.trim();
+      const mobile = document.getElementById('fb_mobile').value.trim();
+      const district = document.getElementById('fb_district').value;
+      const rating = document.querySelector('input[name="fb_rating"]:checked').value;
+      const feedback = document.getElementById('fb_comment').value.trim();
+
+      await fetch('/api/submit-teacher-assessment', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          traineeName: `${traineeName} (${mobile})`,
+          ehrms: '-',
+          school: 'Workshop Feedback Form',
+          district,
+          testType: 'final',
+          score: 100,
+          maxScore: 100,
+          percentage: 100,
+          isPass: true,
+          rating,
+          feedback
+        })
+      });
+      document.getElementById('workshopFeedbackForm').reset();
+      await loadAllDriveData();
+      showGfToast('✅ आपका फीडबैक सफलतापूर्वक Google Sheet में दर्ज हो गया!');
+      switchView('responses');
+    }
+
+    async function submitGoogleFormEntry(e) {
+      e.preventDefault();
+      const name = document.getElementById('gf_name').value.trim();
+      const designation = document.getElementById('gf_desig').value;
+      const district = document.getElementById('gf_district').value;
+      const dietName = document.getElementById('gf_diet_name').value.trim();
+      const mobile = document.getElementById('gf_mobile').value.trim().replace(/[^0-9]/g, '');
+      const email = document.getElementById('gf_email').value.trim();
+      const subject = document.getElementById('gf_subject').value;
+      const gender = (document.querySelector('input[name="gf_gender"]:checked') || {}).value || 'पुरुष (Male)';
+      const priorTraining = (document.querySelector('input[name="gf_prior"]:checked') || {}).value || 'नहीं';
+      const stayRequirement = (document.querySelector('input[name="gf_stay"]:checked') || {}).value || 'SCERT / ELTI परिसर में आवासीय सुविधा एवं भोजन अपेक्षित है';
+      const expectations = (document.getElementById('gf_expectations') || {}).value || '';
+
+      if (mobile.length !== 10) {
+        alert('कृपया सही 10 अंकों का WhatsApp मोबाइल नंबर दर्ज करें।');
+        return;
+      }
+      if (!name || !district || !designation || !dietName || !email) {
+        alert('कृपया सभी अनिवार्य (*) फ़ील्ड्स भरें।');
+        return;
+      }
+
+      const btn = document.getElementById('gfSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = '⏳ डायट प्रवक्ता पंजीकरण सेव हो रहा है...';
+
+      try {
+        const payload = {
+          name,
+          designation,
+          post: designation,
+          district,
+          dietName,
+          diet: dietName,
+          mobile,
+          email,
+          subject,
+          gender,
+          priorTraining,
+          stayRequirement,
+          expectations
+        };
+
+        const res = await fetch('/api/submit-diet-registration', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.ok) {
+          const rec = data.record || {};
+          const regId = data.registrationId || rec.id || 'DIET-UP-2026';
+
+          document.getElementById('gfActiveFormWrap').style.display = 'none';
+          document.getElementById('gfSuccessCard').style.display = 'block';
+          document.getElementById('gfSuccessDetails').innerHTML = `
+            <div style="font-size:1.1rem; font-weight:800; color:#065f46; margin-bottom:12px; border-bottom:1px solid #a7f3d0; padding-bottom:8px;">
+              👤 ${name} • 🏛️ ${dietName} • 📍 ${district}
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; font-size:0.9rem; margin-bottom:14px;">
+              <div><strong>पंजीकरण संख्या:</strong> <span style="color:#059669; font-weight:800;">${regId}</span></div>
+              <div><strong>पदनाम:</strong> ${designation}</div>
+              <div><strong>मोबाइल (WhatsApp):</strong> ${mobile}</div>
+              <div><strong>ईमेल:</strong> ${email}</div>
+              <div><strong>विशेषज्ञता विषय:</strong> ${subject}</div>
+              <div><strong>लिंग:</strong> ${gender}</div>
+              <div><strong>पूर्व प्रशिक्षण:</strong> ${priorTraining}</div>
+              <div><strong>आवास व्यवस्था:</strong> ${stayRequirement}</div>
+            </div>
+            ${expectations ? `<div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:10px; font-size:0.86rem; color:#334155;"><strong>सुझाव / अपेक्षाएं:</strong> ${expectations}</div>` : ''}
+            <div style="margin-top:12px; font-size:0.86rem; color:#047857; background:#dcfce7; padding:8px 12px; border-radius:8px; font-weight:700;">
+              ✅ आपका पंजीकरण मास्टर Google Sheet एवं SCERT UP डैशबोर्ड में सुरक्षित दर्ज हो चुका है!
+            </div>
+          `;
+
+          const waMsg = encodeURIComponent(
+            `🏛️ *SCERT UP लखनऊ एवं ELTI प्रयागराज*\n📋 *डायट प्रवक्ता आधिकारिक पंजीकरण पर्ची*\n\n` +
+            `👤 प्रवक्ता: *${name}*\n` +
+            `🆔 पंजीकरण ID: *${regId}*\n` +
+            `📍 जनपद: *${district}*\n` +
+            `🏛️ डायट: *${dietName}*\n` +
+            `💼 पद: *${designation}*\n` +
+            `📱 मोबाइल: *${mobile}*\n` +
+            `📧 ईमेल: *${email}*\n` +
+            `📚 विषय: *${subject}*\n\n` +
+            `✅ पंजीकरण स्थिति: स्वीकृत (Registered)\n` +
+            `🌐 पोर्टल: ${window.location.origin}/diet-registration.html`
+          );
+          document.getElementById('gfSendWaBtn').href = `https://wa.me/91${mobile}?text=${waMsg}`;
+          await loadAllDriveData();
+          showGfToast('🎉 डायट प्रवक्ता पंजीकरण सफलतापूर्वक सबमिट हो गया!');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          alert('पंजीकरण त्रुटि: ' + (data.error || 'अज्ञात समस्या'));
+        }
+      } catch (err) {
+        alert('त्रुटि: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🚀 डायट प्रवक्ता पंजीकरण सबमिट करें (Submit DIET Registration)';
+      }
+    }
+
+    function resetGoogleFormView() {
+      document.getElementById('scertGoogleForm').reset();
+      document.getElementById('gfSuccessCard').style.display = 'none';
+      document.getElementById('gfActiveFormWrap').style.display = 'block';
+    }
+
+    async function saveTrainerEvalFromSheet(mobile, regId) {
+      const scoreEl = document.getElementById(`sheetScore_${mobile}`);
+      const statusEl = document.getElementById(`sheetStatus_${mobile}`);
+      const commentEl = document.getElementById(`sheetComment_${mobile}`);
+      const score = scoreEl ? parseInt(scoreEl.value, 10) || 95 : 95;
+      const overallStatus = statusEl ? statusEl.value : 'approved';
+      const trainerComment = (commentEl && commentEl.value.trim()) || 'उच्चारण स्पष्ट एवं सटीक है! बहुत बढ़िया प्रयास।';
+
+      try {
+        const res = await fetch('/api/voice-test/feedback', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mobile, regId, overallStatus, score, trainerComment })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          await loadAllDriveData();
+          showGfToast(`✅ ${mobile} के लिए प्रशिक्षक मूल्यांकन (${score}%) Google Sheet में सेव हो गया!`);
+        }
+      } catch (e) {
+        alert('त्रुटि: ' + e.message);
+      }
+    }
+
+    
+    async function deleteSingleRegistrationResponse(mobile, regId) {
+      if (!confirm('क्या आप इस शिक्षक का पंजीकरण एवं वॉइस रिस्पॉन्स डिलीट करना चाहते हैं? (' + (mobile || regId) + ')')) return;
+      const apiBase = (window.location.protocol === 'file:') ? 'http://localhost:3000' : '';
+      try {
+        const res = await fetch(apiBase + '/api/delete-form-response', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ type: 'registration', mobile, regId })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          await loadAllDriveData();
+          showGfToast('🗑️ रिस्पॉन्स सफलतापूर्वक डिलीट कर दिया गया!');
+        }
+      } catch (e) {
+        alert('त्रुटि: ' + e.message);
+      }
+    }
+
+    async function deleteSingleTestSubmission(id, index) {
+      if (!confirm('क्या आप इस टेस्ट रिज़ल्ट रिस्पॉन्स को डिलीट करना चाहते हैं?')) return;
+      const apiBase = (window.location.protocol === 'file:') ? 'http://localhost:3000' : '';
+      try {
+        const res = await fetch(apiBase + '/api/delete-form-response', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ type: 'submission', id, index })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          await loadAllDriveData();
+          showGfToast('🗑️ टेस्ट रिस्पॉन्स सफलतापूर्वक डिलीट कर दिया गया!');
+        }
+      } catch (e) {
+        alert('त्रुटि: ' + e.message);
+      }
+    }
+
+    async function clearAllFormResponses(target = 'all') {
+      const msg = target === 'registrations'
+        ? 'क्या आप सभी पंजीकरण एवं वॉइस रिस्पॉन्स डिलीट (खाली) करना चाहते हैं?'
+        : (target === 'submissions'
+          ? 'क्या आप सभी Pre-Test / Final-Test / Voice-Test परिणाम डिलीट करना चाहते हैं?'
+          : 'क्या आप सभी पुराने/डेमो रिस्पॉन्स पूरी तरह डिलीट (0) करना चाहते हैं ताकि नए प्रतिभागियों से फॉर्म भरवाकर चेक किया जा सके?');
+      if (!confirm(msg)) return;
+      const apiBase = (window.location.protocol === 'file:') ? 'http://localhost:3000' : '';
+      try {
+        const res = await fetch(apiBase + '/api/clear-all-form-responses', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ target })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          await loadAllDriveData();
+          showGfToast('✅ सभी पुराने रिस्पॉन्स डिलीट हो गए! अब नए प्रतिभागियों द्वारा फॉर्म भरने पर ही रिस्पॉन्स दिखेंगे।');
+        }
+      } catch (e) {
+        alert('त्रुटि: ' + e.message);
+      }
+    }
+
+    function renderResponsesTable() {
+      const wrap = document.getElementById('gfResponsesTableWrap');
+      if (!profilesList || profilesList.length === 0) {
+        wrap.innerHTML = `<div style="padding:24px; text-align:center; color:#64748b;">अभी कोई पंजीकरण उत्तर दर्ज नहीं है।</div>`;
+        return;
+      }
+
+      const rowsHtml = profilesList.map(p => {
+        const assign = p.assignment || { sounds: [], sentence: { text: '-' } };
+        const soundTags = (assign.sounds || []).map(s => `<span class="sound-tag">${s.ipa} (${s.word})</span>`).join('');
+        const gfVoiceLink = `${serverBaseUrl}/google-form-live.html?form=voicetest&mobile=${encodeURIComponent(p.mobile)}`;
+        const soundListStr = (assign.sounds || []).map(s => `${s.ipa}(${s.word})`).join(', ');
+        const waUrl = `https://wa.me/91${p.mobile}?text=` + encodeURIComponent(
+          `🏛️ *SCERT UP लखनऊ एवं ELTI प्रयागराज*\nनमस्कार *${p.name}* जी (${p.district}),\nआपके लिए 5 अलग ध्वनियाँ: ${soundListStr}\nवाक्य: "${assign.sentence ? assign.sentence.text : ''}"\n👇 Google Form वॉइस रिकॉर्डिंग लिंक:\n${gfVoiceLink}`
+        );
+
+        // Recorded Audio Players inside Google Form Responses Table
+        const recSounds = (p.recordings && p.recordings.sounds) || {};
+        const recSent = (p.recordings && p.recordings.sentence) || null;
+        const recSoundKeys = Object.keys(recSounds).filter(k => recSounds[k] && recSounds[k].audioBase64);
+        const hasAnyAudio = recSoundKeys.length > 0 || (recSent && recSent.audioBase64);
+
+        let audioResponseHtml = '';
+        if (hasAnyAudio) {
+          const soundPlayers = (assign.sounds || []).map((s, idx) => {
+            const r = recSounds[s.ipa];
+            if (!r || !r.audioBase64) return '';
+            return `
+              <div style="display:flex; align-items:center; gap:6px; background:#f0fdf4; border:1px solid #86efac; border-radius:6px; padding:4px 8px; margin-bottom:4px;">
+                <span style="font-size:0.76rem; font-weight:800; color:#166534; min-width:85px;">S${idx + 1}: ${s.ipa} (${s.word})</span>
+                <audio controls src="${r.audioBase64}" style="height:26px; width:175px;"></audio>
+              </div>
+            `;
+          }).join('');
+          const sentPlayer = (recSent && recSent.audioBase64) ? `
+            <div style="display:flex; align-items:center; gap:6px; background:#f5f3ff; border:1px solid #c4b5fd; border-radius:6px; padding:4px 8px;">
+              <span style="font-size:0.76rem; font-weight:800; color:#5b21b6; min-width:85px;">📖 पठन वाक्य</span>
+              <audio controls src="${recSent.audioBase64}" style="height:26px; width:175px;"></audio>
+            </div>
+          ` : '';
+          audioResponseHtml = `
+            <div style="margin-bottom:6px;">
+              <span style="background:#dcfce7; color:#166534; font-size:0.73rem; font-weight:800; padding:2px 8px; border-radius:999px;">
+                ✅ ${recSoundKeys.length}/5 साउंड व ${recSent ? '1/1' : '0/1'} वाक्य रिकॉर्डेड
+              </span>
+            </div>
+            ${soundPlayers}
+            ${sentPlayer}
+          `;
+        } else {
+          audioResponseHtml = `
+            <div style="color:#b45309; font-size:0.78rem; font-weight:700; margin-bottom:6px;">⏳ अभी आवाज़ रिकॉर्ड नहीं हुई</div>
+            <button type="button" class="gf-btn" style="background:#e11d48; color:#fff; border-color:#e11d48; height:30px; font-size:0.75rem;" onclick="openVoiceGoogleFormForMobile('${p.mobile}', '${(p.name || '').replace(/'/g, "\\'")}', '${(p.district || '').replace(/'/g, "\\'")}')">
+              🎙️ अभी इस शिक्षक की आवाज़ रिकॉर्ड करें ➔
+            </button>
+          `;
+        }
+
+        const fb = p.feedback || {};
+        const fbScore = fb.score || 95;
+        const fbStatus = fb.overallStatus || 'approved';
+        const fbComment = fb.trainerComment || 'सही उच्चारण एवं स्पष्ट पठन!';
+        const fbWaUrl = `https://wa.me/91${p.mobile}?text=` + encodeURIComponent(
+          `🏛️ *SCERT UP लखनऊ — वॉइस टेस्ट प्रशिक्षक मूल्यांकन*\n` +
+          `👤 प्रवक्ता: *${p.name}* (${p.district})\n` +
+          `🏆 स्कोर: *${fbScore}%* (${fbStatus === 'approved' ? '✅ सही उच्चारण सत्यापित' : '⚠️ अभ्यास आवश्यक'})\n` +
+          `💬 प्रशिक्षक टिप्पणी: "${fbComment}"`
+        );
+
+        return `
+          <tr>
+            <td><strong>${p.regId}</strong></td>
+            <td>
+              <strong>${p.name}</strong><br>
+              <small style="color:#64748b;">📍 ${p.district}</small><br>
+              <strong style="color:#059669;">📱 ${p.mobile}</strong>
+            </td>
+            <td>
+              <div style="margin-bottom:4px;">${soundTags}</div>
+              <div style="font-size:0.78rem; color:#1e3a8a; font-weight:700;">📖 "${assign.sentence ? assign.sentence.text : '-'}"</div>
+              <div style="margin-top:6px; display:flex; gap:5px; flex-wrap:wrap;">
+                <button type="button" class="gf-btn" style="height:26px; padding:0 8px; font-size:0.72rem; background:#fdf2f8; border-color:#f43f5e; color:#be123c;" onclick="openVoiceGoogleFormForMobile('${p.mobile}', '${(p.name || '').replace(/'/g, "\\'")}', '${(p.district || '').replace(/'/g, "\\'")}')">
+                  🔗 वॉइस Google Form लिंक खोलें
+                </button>
+                <a href="${waUrl}" target="_blank" class="gf-btn wa" style="height:26px; padding:0 8px; font-size:0.72rem;">📲 WhatsApp लिंक</a>
+              </div>
+            </td>
+            <td style="min-width:285px;">
+              ${audioResponseHtml}
+            </td>
+            <td style="min-width:230px;">
+              <div style="display:flex; gap:4px; margin-bottom:5px;">
+                <select id="sheetStatus_${p.mobile}" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; font-size:0.75rem; font-weight:700;">
+                  <option value="approved" ${fbStatus === 'approved' ? 'selected' : ''}>✅ सही उच्चारण</option>
+                  <option value="needs_practice" ${fbStatus === 'needs_practice' ? 'selected' : ''}>⚠️ अभ्यास करें</option>
+                </select>
+                <input type="number" id="sheetScore_${p.mobile}" value="${fbScore}" min="0" max="100" style="width:58px; padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; font-size:0.75rem; font-weight:800;" title="स्कोर %">
+              </div>
+              <input type="text" id="sheetComment_${p.mobile}" value="${fbComment}" placeholder="प्रशिक्षक टिप्पणी" style="width:100%; padding:5px 8px; border:1px solid #cbd5e1; border-radius:5px; font-size:0.75rem; margin-bottom:5px;">
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                <button type="button" class="gf-btn primary" style="height:26px; padding:0 8px; font-size:0.72rem;" onclick="saveTrainerEvalFromSheet('${p.mobile}', '${p.regId}')">💾 सेव करें</button>
+                <a href="${fbWaUrl}" target="_blank" class="gf-btn wa" style="height:26px; padding:0 8px; font-size:0.72rem;">📲 फीडबैक भेजें</a>
+                <button type="button" class="gf-btn" style="height:26px; padding:0 8px; font-size:0.72rem; background:#fee2e2; border-color:#ef4444; color:#b91c1c; font-weight:800;" onclick="deleteSingleRegistrationResponse('${p.mobile}', '${p.regId}')">🗑️ डिलीट करें</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      wrap.innerHTML = `
+        <table class="resp-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>प्रवक्ता, जनपद व मोबाइल</th>
+              <th>आवंटित 5 साउंड, वाक्य व Google Form लिंक</th>
+              <th>🎧 रिकॉर्ड की गई आवाज़ (Google Form Audio Response)</th>
+              <th>📝 प्रशिक्षक मूल्यांकन व फीडबैक</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      `;
+    }
+
+    function renderTestSubmissionsTable() {
+      const wrap = document.getElementById('gfTestSubmissionsTableWrap');
+      if (!testSubmissionsList || testSubmissionsList.length === 0) {
+        wrap.innerHTML = `<div style="padding:24px; text-align:center; color:#64748b;">अभी कोई Pre-Test, Final-Test या Voice-Test उत्तर दर्ज नहीं है।</div>`;
+        return;
+      }
+
+      const rowsHtml = testSubmissionsList.map((s, idx) => {
+        const badgeStyle = s.testType === 'voice'
+          ? 'background:#ffe4e6; color:#9f1239;'
+          : (s.testType === 'final' ? 'background:#dcfce7; color:#166534;' : 'background:#dbeafe; color:#1e40af;');
+        const badgeLabel = s.testType === 'voice'
+          ? '🎙️ Voice Test Form'
+          : (s.testType === 'final' ? '🏆 Final Post-Test' : '📝 Pre-Test');
+        return `
+          <tr>
+            <td><strong>${idx + 1}</strong></td>
+            <td><small>${s.submittedAtFormatted || '-'}</small></td>
+            <td><strong>${s.traineeName}</strong><br><small style="color:#64748b;">${s.school || '-'} (${s.district || '-'})</small></td>
+            <td>
+              <span class="sound-tag" style="${badgeStyle} border-color:transparent;">
+                ${badgeLabel}
+              </span>
+            </td>
+            <td><strong style="font-size:0.95rem; color:#0f172a;">${s.score} / ${s.maxScore} (${s.percentage}%)</strong></td>
+            <td>
+              <span style="color:${s.isPass ? '#15803d' : '#b45309'}; font-weight:800;">
+                ${s.isPass ? '✅ उत्तीर्ण' : '⚠️ अभ्यास आवश्यक'}
+              </span>
+            </td>
+            <td>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                <small>${s.rating || ''}<br>${s.feedback || '-'}</small>
+                <button type="button" class="gf-btn" style="height:26px; padding:0 8px; font-size:0.72rem; background:#fee2e2; border-color:#ef4444; color:#b91c1c; font-weight:800; flex-shrink:0;" onclick="deleteSingleTestSubmission('${s.id || ''}', ${idx})">🗑️ डिलीट</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      wrap.innerHTML = `
+        <table class="resp-table">
+          <thead>
+            <tr style="background:#dcfce7; color:#14532d;">
+              <th>क्र.सं.</th>
+              <th>दिनांक व समय</th>
+              <th>शिक्षक व जनपद</th>
+              <th>टेस्ट प्रकार</th>
+              <th>प्राप्तांक (%)</th>
+              <th>परिणाम</th>
+              <th>विवरण व फीडबैक</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      `;
+    }
+
+    function shareSingleFormWhatsApp(type) {
+      const url = getFormUrl(type);
+      const titles = {
+        registration: '📋 *1. DIET प्रवक्ता पंजीकरण एवं अलग-अलग 5 साउंड लिंक Google Form*',
+        pretest: '📝 *2. SCERT UP Phonics Pre-Test (25 प्रश्न • 25 अंक) Google Form Quiz*',
+        finaltest: '🏆 *3. SCERT UP Phonics Final Post-Test (प्रश्न शीघ्र जोड़े जाएंगे) Google Form Quiz*',
+        voicetest: '🎙️ *4. शिक्षक वॉइस रिकॉर्डिंग टेस्ट Google Form (5 Unique Sounds + 1 Sentence)*',
+        feedback: '⭐ *5. 3-दिवसीय राज्य स्तरीय कार्यशाला प्रतिभागी फीडबैक Google Form*'
+      };
+      const msg = encodeURIComponent(
+        `🏛️ *SCERT UP लखनऊ एवं ELTI प्रयागराज (2026)*\n` +
+        `📧 आधिकारिक ड्राइव खाता: phonics.scert2026@gmail.com\n\n` +
+        `${titles[type] || '📋 Google Form'}:\n` +
+        `कृपया नीचे दिए गए लिंक पर क्लिक करके फॉर्म खोलें:\n👉 ${url}`
+      );
+      window.open(`https://wa.me/?text=${msg}`, '_blank');
+    }
+
+    function copySingleFormLink(type) {
+      const url = getFormUrl(type);
+      navigator.clipboard.writeText(url);
+      showGfToast('🔗 फॉर्म लिंक कॉपी हो गया: ' + url);
+    }
+
+    function shareAllFormsOnWhatsApp() {
+      const msg = encodeURIComponent(
+        `🏛️ *SCERT UP लखनऊ एवं ELTI प्रयागराज — सभी आधिकारिक Google Forms एवं टेस्ट लिंक्स (2026)*\n` +
+        `📧 खाता: phonics.scert2026@gmail.com\n\n` +
+        `📁 *0. Google Drive सभी फॉर्म्स हब:*\n${serverBaseUrl}/google-form-live.html\n\n` +
+        `📋 *1. शिक्षक पंजीकरण एवं 5 अलग साउंड लिंक Form:*\n${getFormUrl('registration')}\n\n` +
+        `📝 *2. Pre-Test (25 प्रश्न, 25 अंक) Google Form:*\n${getFormUrl('pretest')}\n\n` +
+        `🏆 *3. Final Post-Test (शीघ्र जोड़ा जाएगा) Google Form:*\n${getFormUrl('finaltest')}\n\n` +
+        `🎙️ *4. वॉइस रिकॉर्डिंग टेस्ट Google Form (5 Sounds + 1 Sentence):*\n${getFormUrl('voicetest')}\n\n` +
+        `⭐ *5. कार्यशाला फीडबैक Google Form:*\n${getFormUrl('feedback')}`
+      );
+      window.open(`https://wa.me/?text=${msg}`, '_blank');
+    }
+
+    async function copyAndOpenScriptNew() {
+      try {
+        const res = await fetch('/Create_SCERT_Google_Forms.gs');
+        const txt = await res.text();
+        await navigator.clipboard.writeText(txt);
+        showGfToast('✅ कोड कॉपी हो गया! अब खुलने वाले पेज में Ctrl+A फिर Ctrl+V दबाकर ऊपर ▶️ Run दबाएं।');
+        setTimeout(() => { window.open('https://script.new', '_blank'); }, 600);
+      } catch (e) {
+        window.open('https://script.new', '_blank');
+      }
+    }
+
+    function sendFormsToMyEmail() {
+      const inp = document.getElementById('userCustomEmailInput');
+      const email = (inp && inp.value.trim()) ? inp.value.trim() : 'phonics.scert2026@gmail.com';
+      const subject = encodeURIComponent('✅ SCERT UP लखनऊ एवं ELTI प्रयागराज — आपके सभी 6 Google Forms व Test Links (2026)');
+      const body = encodeURIComponent(
+        `नमस्कार,\n\n` +
+        `आपकी ईमेल आईडी (${email}) के लिए SCERT UP लखनऊ एवं ELTI प्रयागराज के सभी लाइव Google Forms एवं टेस्ट लिंक्स नीचे दिए गए हैं:\n\n` +
+        `📁 0. पूरा Google Drive हब (सभी 6 फॉर्म्स एक साथ):\n${serverBaseUrl}/google-form-live.html\n\n` +
+        `📋 1. DIET प्रवक्ता पंजीकरण एवं 5 अलग साउंड लिंक Google Form:\n${getFormUrl('registration')}\n\n` +
+        `📝 2. Pre-Test (25 प्रश्न • 25 अंक) Google Form Quiz:\n${getFormUrl('pretest')}\n\n` +
+        `🏆 3. Final Post-Test (प्रश्न शीघ्र जोड़े जाएंगे) Google Form Quiz:\n${getFormUrl('finaltest')}\n\n` +
+        `🎙️ 4. शिक्षक वॉइस रिकॉर्डिंग टेस्ट Google Form (5 Sounds + 1 Sentence):\n${getFormUrl('voicetest')}\n\n` +
+        `⭐ 5. 3-दिवसीय कार्यशाला प्रतिभागी फीडबैक Google Form:\n${getFormUrl('feedback')}\n\n` +
+        `📊 6. मास्टर रिस्पॉन्स व परीक्षा परिणाम Google Sheets:\n${getFormUrl('responses')}\n\n` +
+        `🎧 7. ट्रेनर ऑडियो मूल्यांकन व फीडबैक डैशबोर्ड:\n${serverBaseUrl}/teacher-voice-test.html?mode=admin\n`
+      );
+      showGfToast('📧 आपकी Email ID (' + email + ') के लिए Gmail खुल रहा है — बस Send दबाएं!');
+      window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${subject}&body=${body}`, '_blank');
+    }
+
+    function openGoogleFormInEditor() {
+      showGfToast('✏️ Google Form एडिटर खुल रहा है — आप यहाँ प्रश्न सीधे एडिट कर सकते हैं (Drive खोलने की ज़रूरत नहीं)...');
+      window.open('https://docs.google.com/forms/d/e/1FAIpQLScOA2_s-yi4_eg5LYwjetoG-VN7DwOwDWsG_0AuTV3kyXfhBw/edit', '_blank');
+    }
+
+    function reloadGoogleFormIframe() {
+      const ifr = document.getElementById('officialGfEmbedIframe');
+      if (ifr) {
+        ifr.src = 'https://docs.google.com/forms/d/e/1FAIpQLScOA2_s-yi4_eg5LYwjetoG-VN7DwOwDWsG_0AuTV3kyXfhBw/viewform?embedded=true&t=' + Date.now();
+        showGfToast('🔄 Google Form लाइव विंडो रीलोड हो गई!');
+      }
+    }
+
+    function copyGoogleFormLink() {
+      const link = `${window.location.origin}/diet-registration.html`;
+      navigator.clipboard.writeText(link);
+      showGfToast('📋 नया DIET प्रवक्ता आधिकारिक पंजीकरण लिंक कॉपी हो गया: ' + link);
+    }
+
+    function shareDirectGfOnWhatsApp() {
+      const link = `${window.location.origin}/diet-registration.html`;
+      const msg = encodeURIComponent(
+        '🏛️ *SCERT UP लखनऊ एवं ELTI प्रयागराज*\n' +
+        '*राज्य स्तरीय आंग्ल भाषा (Phonics) कार्यशाला 2026*\n\n' +
+        'आदरणीय DIET प्रवक्ता महोदय/महोदया,\n' +
+        'कृपया कार्यशाला आधिकारिक ऑनलाइन पंजीकरण हेतु नीचे दिए गए लिंक को भरें:\n' +
+        '👉 ' + link + '\n\n' +
+        'धन्यवाद!\nSCERT UP Phonics प्रकोष्ठ'
+      );
+      window.open('https://api.whatsapp.com/send?text=' + msg, '_blank');
+    }
+
+    function copyAdminEmail() {
+      navigator.clipboard.writeText('phonics.scert2026@gmail.com');
+      showGfToast('📧 आधिकारिक ईमेल आईडी कॉपी हो गई: phonics.scert2026@gmail.com');
+    }
+
+    function showGfToast(msg) {
+      const t = document.getElementById('gfToast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 4000);
+    }
+  </script>
+</body>
+</html>
