@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>44 IPA Sounds Listen & Record Test — SCERT UP Phonics 2026</title>
+<style>
+  body { font-family: 'Segoe UI', 'Noto Sans Devanagari', Arial, sans-serif; background: linear-gradient(135deg, #dbeafe 0%, #fef9c3 50%, #dcfce7 100%); min-height: 100vh; margin: 0; padding: 14px; color: #0f172a; }
+  .wrap { max-width: 1020px; margin: 0 auto; }
+  .hdr { background: linear-gradient(135deg, #0f296e 0%, #2563eb 55%, #7e22ce 100%); color: #fff; padding: 20px 22px; border-radius: 16px; margin-bottom: 14px; border: 2px solid #fde047; box-shadow: 0 10px 25px rgba(30,58,138,0.25); }
+  .hdr h1 { margin: 0 0 6px; font-size: 1.4rem; color: #fde047; text-shadow: 0 2px 4px rgba(0,0,0,0.25); }
+  .hdr p { margin: 0; font-size: 0.92rem; color: #e0f2fe; }
+  .bar { background: rgba(255,255,255,0.95); border: 2px solid #60a5fa; border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+  .btn { padding: 8px 14px; border-radius: 8px; border: none; font-weight: 800; cursor: pointer; font-size: 0.86rem; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .btn-blue { background: linear-gradient(135deg, #2563eb, #1e40af); color: #fff; }
+  .btn-green { background: linear-gradient(135deg, #10b981, #047857); color: #fff; }
+  .btn-red { background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff; }
+  .btn-wa { background: linear-gradient(135deg, #22c55e, #15803d); color: #fff; }
+  .btn-amber { background: linear-gradient(135deg, #f59e0b, #b45309); color: #fff; }
+  .id-card { background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%); border: 2.5px solid #3b82f6; border-radius: 14px; padding: 16px; margin-bottom: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 12px; box-shadow: 0 6px 18px rgba(37,99,235,0.12); }
+  .id-card label { display: block; font-size: 0.82rem; font-weight: 800; color: #1e3a8a; margin-bottom: 4px; }
+  .id-card input, .id-card select { width: 100%; padding: 9px; border: 1.5px solid #93c5fd; border-radius: 8px; box-sizing: border-box; font-size: 0.92rem; background: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 12px; }
+  .scard { background: #fff; border: 2px solid #cbd5e1; border-top: 6px solid #2563eb; border-radius: 14px; padding: 13px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); transition: 0.15s; }
+  .scard.cat-long { border-top-color: #7e22ce; background: linear-gradient(180deg, #faf5ff 0%, #ffffff 35%); }
+  .scard.cat-diph { border-top-color: #d97706; background: linear-gradient(180deg, #fffbeb 0%, #ffffff 35%); }
+  .scard.cat-cons { border-top-color: #0d9488; background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 35%); }
+  .scard.cat-short { border-top-color: #2563eb; background: linear-gradient(180deg, #eff6ff 0%, #ffffff 35%); }
+  .scard.done { border-color: #16a34a !important; border-top-color: #16a34a !important; background: #f0fdf4 !important; }
+  .scard-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .ipa { font-size: 1.35rem; font-weight: 900; color: #1e3a8a; }
+  .type-pill { font-size: 0.72rem; background: #e0f2fe; color: #0369a1; padding: 2px 7px; border-radius: 10px; font-weight: 800; }
+  .word { font-size: 1rem; font-weight: 800; color: #0f172a; margin-bottom: 4px; }
+  .tip { font-size: 0.78rem; color: #475569; margin-bottom: 8px; min-height: 30px; }
+  .actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .sbtn { padding: 6px 10px; border-radius: 7px; border: none; font-weight: 800; font-size: 0.8rem; cursor: pointer; }
+  .sbtn-listen { background: #e0f2fe; color: #0369a1; }
+  .sbtn-rec { background: #dc2626; color: #fff; }
+  .sbtn-rec.recording { background: #7f1d1d; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.6; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <h1>🔊 SCERT UP 44 IPA Sounds — सुनें, बोलें व रिकॉर्ड करें (Live Test)</h1>
+    <p>पहले <b>🔊 सुनें</b> दबाकर मानक उच्चारण सुनें, फिर <b>🎙️ बोलें/रिकॉर्ड करें</b> दबाकर अपनी आवाज़ रिकॉर्ड करें और अंत में <b>✅ सबमिट करें</b>!</p>
+  </div>
+
+  <div class="bar">
+    <div>
+      <button type="button" class="btn btn-blue" onclick="showView('test')">🎙️ 44-ध्वनि टेस्ट दें</button>
+      <button type="button" class="btn btn-amber" onclick="showView('resp')">📊 प्राप्त रिस्पॉन्स सुनें (0)</button>
+      <a class="btn btn-blue" style="background:#4f46e5;" href="https://lbsirphonicslab.web.app/teacher-profiles.html">👤 टीचर प्रोफाइल</a>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <span id="prog-badge" style="background:#fef3c7;color:#92400e;padding:6px 12px;border-radius:16px;font-weight:900;font-size:0.86rem;">रिकॉर्डेड: 0 / 44</span>
+      
+    </div>
+  </div>
+
+  <div id="view-test" style="display:block;">
+    <div class="id-card">
+      <div>
+        <label>पंजीकृत सूची से अपना नाम चुनें *</label>
+        <select id="t-select" onchange="pickTeacher()">
+          <option value="">-- सूची से अपना नाम चुनें --</option>
+          <option value="9565241277" data-name="VINOD KUMAR RAWAT" data-dist="Muzaffarnagar">VINOD KUMAR RAWAT (Muzaffarnagar - 9565241277)</option><option value="8881206957" data-name="AARTI" data-dist="Saharanpur">AARTI (Saharanpur - 8881206957)</option><option value="8923407907" data-name="Chhavi Tomar" data-dist="Ghaziabad">Chhavi Tomar (Ghaziabad - 8923407907)</option><option value="9453389647" data-name="Amit Kumar" data-dist="Sitapur">Amit Kumar (Sitapur - 9453389647)</option><option value="9936713364" data-name="DR. SANDEEP KUMAR TIWARI" data-dist="Kaushambi">DR. SANDEEP KUMAR TIWARI (Kaushambi - 9936713364)</option><option value="8543034600" data-name="AMBARISH MISHRA" data-dist="Shravasti">AMBARISH MISHRA (Shravasti - 8543034600)</option><option value="9119696198" data-name="SHYAM SINGH" data-dist="Unnao">SHYAM SINGH (Unnao - 9119696198)</option><option value="6307265631" data-name="Dr Amit Kumar Dubey" data-dist="Varanasi">Dr Amit Kumar Dubey (Varanasi - 6307265631)</option><option value="6290551318" data-name="Mainak Bandyopadhyay" data-dist="Chandauli">Mainak Bandyopadhyay (Chandauli - 6290551318)</option><option value="9110042883" data-name="Pranav Anand" data-dist="Ayodhya">Pranav Anand (Ayodhya - 9110042883)</option><option value="9897167239" data-name="Noel Fredrick Nelson" data-dist="Aligarh">Noel Fredrick Nelson (Aligarh - 9897167239)</option><option value="8868030050" data-name="Kaushal Dutt" data-dist="Kasganj">Kaushal Dutt (Kasganj - 8868030050)</option><option value="8384802758" data-name="Yashveer singh" data-dist="Agra">Yashveer singh (Agra - 8384802758)</option><option value="8953388473" data-name="Mangal Das" data-dist="Kanpur Dehat">Mangal Das (Kanpur Dehat - 8953388473)</option><option value="7376202096" data-name="Neha Jaiswal" data-dist="Gonda">Neha Jaiswal (Gonda - 7376202096)</option><option value="9528336191" data-name="Neeraj Kumar" data-dist="Mainpuri">Neeraj Kumar (Mainpuri - 9528336191)</option><option value="9193031119" data-name="Mukesh Kumar" data-dist="Bijnor">Mukesh Kumar (Bijnor - 9193031119)</option><option value="9452674347" data-name="Ajay Kumar Singh" data-dist="Ballia">Ajay Kumar Singh (Ballia - 9452674347)</option><option value="9559803738" data-name="Arun Kumar" data-dist="Kanpur Nagar">Arun Kumar (Kanpur Nagar - 9559803738)</option><option value="9453088025" data-name="SHAISTA IQBAL" data-dist="Fatehpur">SHAISTA IQBAL (Fatehpur - 9453088025)</option><option value="9997672669" data-name="Vinod Kumar" data-dist="Bareilly">Vinod Kumar (Bareilly - 9997672669)</option><option value="7007408869" data-name="Shiv Kumar Pandey" data-dist="Ghazipur">Shiv Kumar Pandey (Ghazipur - 7007408869)</option><option value="7017040515" data-name="Rajkishor Singh Yadav" data-dist="Hathras">Rajkishor Singh Yadav (Hathras - 7017040515)</option><option value="7985643831" data-name="Huma Parveen teacher" data-dist="Raebareli">Huma Parveen teacher (Raebareli - 7985643831)</option><option value="9519839803" data-name="Daya Nand Sharma" data-dist="Lakhimpur Kheri">Daya Nand Sharma (Lakhimpur Kheri - 9519839803)</option><option value="7417260482" data-name="Rashid Ali" data-dist="Moradabad">Rashid Ali (Moradabad - 7417260482)</option><option value="9450876828" data-name="SHIV SAGAR" data-dist="Hamirpur">SHIV SAGAR (Hamirpur - 9450876828)</option><option value="9026378955" data-name="Om Prakash" data-dist="Ambedkar Nagar">Om Prakash (Ambedkar Nagar - 9026378955)</option><option value="8475920606" data-name="Hanuman prasad" data-dist="Mathura">Hanuman prasad (Mathura - 8475920606)</option><option value="9453500045" data-name="Ram Brckha Maurya" data-dist="Bhadohi">Ram Brckha Maurya (Bhadohi - 9453500045)</option><option value="8318295932" data-name="Dr Satish Chand Tiwari" data-dist="Pratapgarh">Dr Satish Chand Tiwari (Pratapgarh - 8318295932)</option><option value="8004710146" data-name="Manju Lata Yadav" data-dist="Jaunpur">Manju Lata Yadav (Jaunpur - 8004710146)</option><option value="9559994462" data-name="Ved Prakash Chaurasia" data-dist="Balrampur">Ved Prakash Chaurasia (Balrampur - 9559994462)</option><option value="9450109472" data-name="Anjali Mishra" data-dist="Kannauj">Anjali Mishra (Kannauj - 9450109472)</option><option value="9794311854" data-name="Lal bahadur" data-dist="Bahraich">Lal bahadur (Bahraich - 9794311854)</option><option value="8307228599" data-name="Ram Naresh" data-dist="Auraiya">Ram Naresh (Auraiya - 8307228599)</option><option value="8193812645" data-name="Mahesh Kumar" data-dist="Rampur">Mahesh Kumar (Rampur - 8193812645)</option><option value="9639686991" data-name="Sunil Kumar  A.T" data-dist="Budaun">Sunil Kumar  A.T (Budaun - 9639686991)</option><option value="9454128067" data-name="Munish Mohammad" data-dist="Hardoi">Munish Mohammad (Hardoi - 9454128067)</option><option value="9058916009" data-name="Kamlesh Kumar" data-dist="Jhansi">Kamlesh Kumar (Jhansi - 9058916009)</option><option value="" data-name="Dr Vineeta Tiwari" data-dist="Lucknow">Dr Vineeta Tiwari (Lucknow - -)</option><option value="7522898039" data-name="Satendra Kumar" data-dist="Jalaun">Satendra Kumar (Jalaun - 7522898039)</option><option value="9452869682" data-name="Dr Bhavna Mishra" data-dist="Azamgarh">Dr Bhavna Mishra (Azamgarh - 9452869682)</option><option value="6386452617" data-name="RITESH YADAV" data-dist="Siddharthnagar">RITESH YADAV (Siddharthnagar - 6386452617)</option><option value="9456285481" data-name="Tarannum jahan" data-dist="Bulandshahr">Tarannum jahan (Bulandshahr - 9456285481)</option>
+          <option value="__CUSTOM__">✏️ अन्य / नया या ट्रायल नाम टाइप करें</option>
+        </select>
+        <div id="custom-name-wrap" style="display:none;margin-top:8px;">
+          <input type="text" id="t-name" placeholder="अपना नाम / ट्रायल नाम टाइप करें...">
+        </div>
+      </div>
+      <div>
+        <label>10-अंकीय मोबाइल नंबर *</label>
+        <input type="text" id="t-mob" placeholder="10 अंकों का मोबाइल नंबर...">
+      </div>
+      <div>
+        <label>जनपद चुनें (UP 75 Districts) *</label>
+        <select id="t-dist">
+          <option value="">-- अपना जनपद चुनें (75 Districts) --</option>
+          <option value="Agra (आगरा)">Agra (आगरा)</option><option value="Aligarh (अलीगढ़)">Aligarh (अलीगढ़)</option><option value="Ambedkar Nagar (अम्बेडकर नगर)">Ambedkar Nagar (अम्बेडकर नगर)</option><option value="Amethi (अमेठी)">Amethi (अमेठी)</option><option value="Amroha (अमरोहा)">Amroha (अमरोहा)</option><option value="Auraiya (औरैया)">Auraiya (औरैया)</option><option value="Ayodhya (अयोध्या)">Ayodhya (अयोध्या)</option><option value="Azamgarh (आजमगढ़)">Azamgarh (आजमगढ़)</option><option value="Baghpat (बागपत)">Baghpat (बागपत)</option><option value="Bahraich (बहराइच)">Bahraich (बहराइच)</option><option value="Ballia (बलिया)">Ballia (बलिया)</option><option value="Balrampur (बलरामपुर)">Balrampur (बलरामपुर)</option><option value="Banda (बांदा)">Banda (बांदा)</option><option value="Barabanki (बाराबंकी)">Barabanki (बाराबंकी)</option><option value="Bareilly (बरेली)">Bareilly (बरेली)</option><option value="Basti (बस्ती)">Basti (बस्ती)</option><option value="Bhadohi (भदोही)">Bhadohi (भदोही)</option><option value="Bijnor (बिजनौर)">Bijnor (बिजनौर)</option><option value="Budaun (बदायूँ)">Budaun (बदायूँ)</option><option value="Bulandshahr (बुलन्दशहर)">Bulandshahr (बुलन्दशहर)</option><option value="Chandauli (चंदौली)">Chandauli (चंदौली)</option><option value="Chitrakoot (चित्रकूट)">Chitrakoot (चित्रकूट)</option><option value="Deoria (देवरिया)">Deoria (देवरिया)</option><option value="Etah (एटा)">Etah (एटा)</option><option value="Etawah (इटावा)">Etawah (इटावा)</option><option value="Farrukhabad (फर्रुखाबाद)">Farrukhabad (फर्रुखाबाद)</option><option value="Fatehpur (फतेहपुर)">Fatehpur (फतेहपुर)</option><option value="Firozabad (फिरोजाबाद)">Firozabad (फिरोजाबाद)</option><option value="Gautam Buddha Nagar (गौतम बुद्ध नगर)">Gautam Buddha Nagar (गौतम बुद्ध नगर)</option><option value="Ghaziabad (गाजियाबाद)">Ghaziabad (गाजियाबाद)</option><option value="Ghazipur (गाजीपुर)">Ghazipur (गाजीपुर)</option><option value="Gonda (गोंडा)">Gonda (गोंडा)</option><option value="Gorakhpur (गोरखपुर)">Gorakhpur (गोरखपुर)</option><option value="Hamirpur (हमीरपुर)">Hamirpur (हमीरपुर)</option><option value="Hapur (हापुड़)">Hapur (हापुड़)</option><option value="Hardoi (हरदोई)">Hardoi (हरदोई)</option><option value="Hathras (हाथरस)">Hathras (हाथरस)</option><option value="Jalaun (जालौन)">Jalaun (जालौन)</option><option value="Jaunpur (जौनपुर)">Jaunpur (जौनपुर)</option><option value="Jhansi (झांसी)">Jhansi (झांसी)</option><option value="Kannauj (कन्नौज)">Kannauj (कन्नौज)</option><option value="Kanpur Dehat (कानपुर देहात)">Kanpur Dehat (कानपुर देहात)</option><option value="Kanpur Nagar (कानपुर नगर)">Kanpur Nagar (कानपुर नगर)</option><option value="Kasganj (कासगंज)">Kasganj (कासगंज)</option><option value="Kaushambi (कौशाम्बी)">Kaushambi (कौशाम्बी)</option><option value="Kheri (लखीमपुर खीरी)">Kheri (लखीमपुर खीरी)</option><option value="Kushinagar (कुशीनगर)">Kushinagar (कुशीनगर)</option><option value="Lalitpur (ललितपुर)">Lalitpur (ललितपुर)</option><option value="Lucknow (लखनऊ)">Lucknow (लखनऊ)</option><option value="Maharajganj (महाराजगंज)">Maharajganj (महाराजगंज)</option><option value="Mahoba (महोबा)">Mahoba (महोबा)</option><option value="Mainpuri (मैनपुरी)">Mainpuri (मैनपुरी)</option><option value="Mathura (मथुरा)">Mathura (मथुरा)</option><option value="Mau (मऊ)">Mau (मऊ)</option><option value="Meerut (मेरठ)">Meerut (मेरठ)</option><option value="Mirzapur (मिर्जापुर)">Mirzapur (मिर्जापुर)</option><option value="Moradabad (मुरादाबाद)">Moradabad (मुरादाबाद)</option><option value="Muzaffarnagar (मुजफ्फरनगर)">Muzaffarnagar (मुजफ्फरनगर)</option><option value="Pilibhit (पीलीभीत)">Pilibhit (पीलीभीत)</option><option value="Pratapgarh (प्रतापगढ़)">Pratapgarh (प्रतापगढ़)</option><option value="Prayagraj (प्रयागराज)">Prayagraj (प्रयागराज)</option><option value="Raebareli (रायबरेली)">Raebareli (रायबरेली)</option><option value="Rampur (रामपुर)">Rampur (रामपुर)</option><option value="Saharanpur (सहारनपुर)">Saharanpur (सहारनपुर)</option><option value="Sambhal (सम्भल)">Sambhal (सम्भल)</option><option value="Sant Kabir Nagar (संत कबीर नगर)">Sant Kabir Nagar (संत कबीर नगर)</option><option value="Shahjahanpur (शाहजहाँपुर)">Shahjahanpur (शाहजहाँपुर)</option><option value="Shamli (शामली)">Shamli (शामली)</option><option value="Shravasti (श्रावस्ती)">Shravasti (श्रावस्ती)</option><option value="Siddharthnagar (सिद्धार्थनगर)">Siddharthnagar (सिद्धार्थनगर)</option><option value="Sitapur (सीतापुर)">Sitapur (सीतापुर)</option><option value="Sonbhadra (सोनभद्र)">Sonbhadra (सोनभद्र)</option><option value="Sultanpur (सुलतानपुर)">Sultanpur (सुलतानपुर)</option><option value="Unnao (उन्नाव)">Unnao (उन्नाव)</option><option value="Varanasi (वाराणसी)">Varanasi (वाराणसी)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid" id="sounds-grid"></div>
+
+    <div style="background:#fff;border:2px solid #7e22ce;border-radius:12px;padding:14px;margin-top:16px;">
+      <h2 style="margin:0 0 10px;color:#581c87;font-size:1.1rem;">📖 4 पठन वाक्य (4 Reading Sentences — पहले सुनें फिर बोलें व रिकॉर्ड करें)</h2>
+      <div id="sentences-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;"></div>
+    </div>
+
+    <div class="bar" style="margin-top:16px;justify-content:center;">
+      <button type="button" class="btn btn-green" id="btn-submit-44" style="font-size:1.05rem;padding:12px 30px;" onclick="submit44Sounds()">✅ सभी रिकॉर्डेड ध्वनियाँ व 4 वाक्य सबमिट करें (Submit)</button>
+    </div>
+  </div>
+
+  <div id="view-resp" style="display:none;">
+    <div style="background:#fff;padding:20px;border-radius:10px;text-align:center;color:#64748b;">अभी तक किसी शिक्षक ने 44-ध्वनि व 4-वाक्य टेस्ट सबमिट नहीं किया है।</div>
+  </div>
+</div>
+
+<script>
+const SOUNDS = [{"idx":0,"ipa":"/æ/","word":"cat","sound":"a","type":"Short Vowel","hindi":"ऐ (कैट)","tip":"मुँह थोड़ा चौड़ा खोलें और जीभ नीचे आगे रखें।"},{"idx":1,"ipa":"/e/","word":"bed","sound":"e","type":"Short Vowel","hindi":"ए (बेड)","tip":"होंठ सहज रखें, जीभ का मध्य भाग थोड़ा ऊपर उठाएं।"},{"idx":2,"ipa":"/ɪ/","word":"sit","sound":"i","type":"Short Vowel","hindi":"इ (सिट)","tip":"छोटी और तेज़ \"इ\" ध्वनि बोलें, होंठ ढीले रखें।"},{"idx":3,"ipa":"/ɒ/","word":"hot","sound":"o","type":"Short Vowel","hindi":"ऑ (हॉट)","tip":"मुँह गोल और खुला रखें, छोटी \"ऑ\" ध्वनि निकालें।"},{"idx":4,"ipa":"/ʌ/","word":"cup","sound":"u","type":"Short Vowel","hindi":"अ (कप)","tip":"मुँह के मध्य भाग से छोटी और स्पष्ट \"अ\" ध्वनि बोलें।"},{"idx":5,"ipa":"/ʊ/","word":"book","sound":"oo","type":"Short Vowel","hindi":"उ (बुक)","tip":"होंठ हल्के गोल करें और छोटी \"उ\" ध्वनि बोलें।"},{"idx":6,"ipa":"/ə/","word":"teacher","sound":"er","type":"Schwa Vowel","hindi":"अ (टीच-अ)","tip":"सबसे कोमल और बिना ज़ोर वाली हल्की \"अ\" (Schwa) ध्वनि।"},{"idx":7,"ipa":"/iː/","word":"sheep","sound":"ee","type":"Long Vowel","hindi":"ई: (शीप)","tip":"होंठ मुस्कान की तरह फैलाएं और लंबी \"ई...\" ध्वनि खींचें।"},{"idx":8,"ipa":"/ɑː/","word":"father","sound":"a","type":"Long Vowel","hindi":"आ: (फाद-अ)","tip":"मुँह पूरा खोलें और गले से गहरी लंबी \"आ...\" ध्वनि बोलें।"},{"idx":9,"ipa":"/ɔː/","word":"door","sound":"oo","type":"Long Vowel","hindi":"ऑ: (डॉ:)","tip":"होंठ गोल करके लंबी \"ऑ...\" ध्वनि का उच्चारण करें।"},{"idx":10,"ipa":"/uː/","word":"moon","sound":"oo","type":"Long Vowel","hindi":"ऊ: (मून)","tip":"होंठ आगे गोल सिकोड़ें और लंबी \"ऊ...\" ध्वनि निकालें।"},{"idx":11,"ipa":"/ɜː/","word":"bird","sound":"ir","type":"Long Vowel","hindi":"अ: (ब:ड)","tip":"जीभ बीच में रखें, बिना \"र\" को कड़ा किए लंबी \"अ...\" बोलें।"},{"idx":12,"ipa":"/eɪ/","word":"face","sound":"a","type":"Diphthong","hindi":"एइ (फेस)","tip":"ध्वनि को \"ए\" से शुरू करके कोमल \"इ\" की ओर ले जाएं।"},{"idx":13,"ipa":"/aɪ/","word":"price","sound":"i","type":"Diphthong","hindi":"आइ (प्राइस)","tip":"मुँह खोलकर \"आ\" से शुरू करें और \"इ\" पर समाप्त करें।"},{"idx":14,"ipa":"/ɔɪ/","word":"boy","sound":"oy","type":"Diphthong","hindi":"ऑइ (बॉय)","tip":"गोल होंठ से \"ऑ\" बोलें और तुरंत \"इ\" की ओर फिसलें।"},{"idx":15,"ipa":"/aʊ/","word":"mouth","sound":"ou","type":"Diphthong","hindi":"आउ (माउथ)","tip":"\"आ\" से शुरू करके होंठ गोल करते हुए \"उ\" पर ले जाएं।"},{"idx":16,"ipa":"/əʊ/","word":"goat","sound":"oa","type":"Diphthong","hindi":"अउ/ओ (गोट)","tip":"हल्के \"अ\" से शुरू कर होंठ गोल करते हुए \"उ\" तक जाएं।"},{"idx":17,"ipa":"/ɪə/","word":"near","sound":"ear","type":"Diphthong","hindi":"इअ (निअ)","tip":"\"इ\" से शुरू करके कोमल \"अ\" (Schwa) पर छोड़ें।"},{"idx":18,"ipa":"/eə/","word":"square","sound":"are","type":"Diphthong","hindi":"एअ (स्क्वेअ)","tip":"\"ए\" से शुरू करके हल्के \"अ\" की ओर ग्लाइड करें।"},{"idx":19,"ipa":"/ʊə/","word":"cure","sound":"ure","type":"Diphthong","hindi":"उअ (क्युअ)","tip":"\"उ\" से शुरू करके सहज \"अ\" पर समाप्त करें।"},{"idx":20,"ipa":"/p/","word":"pen","sound":"p","type":"Consonant","hindi":"प् (पेन)","tip":"दोनों होंठ बंद कर हवा के हल्के झटके से खोलें (अघोष)।"},{"idx":21,"ipa":"/b/","word":"ball","sound":"b","type":"Consonant","hindi":"ब् (बॉल)","tip":"दोनों होंठ मिलाकर गले में कंपन के साथ \"ब्\" बोलें।"},{"idx":22,"ipa":"/t/","word":"tea","sound":"t","type":"Consonant","hindi":"ट् (टी)","tip":"जीभ की नोक ऊपर के मसूड़े (Alveolar ridge) से छुआकर छोड़ें।"},{"idx":23,"ipa":"/d/","word":"dog","sound":"d","type":"Consonant","hindi":"ड् (डॉग)","tip":"जीभ मसूड़े से लगाकर गले के कंपन के साथ \"ड्\" बोलें।"},{"idx":24,"ipa":"/k/","word":"kite","sound":"k","type":"Consonant","hindi":"क् (काइट)","tip":"जीभ का पिछला भाग कोमल तालु (Velum) से स्पर्श कर हवा छोड़ें।"},{"idx":25,"ipa":"/g/","word":"girl","sound":"g","type":"Consonant","hindi":"ग् (गर्ल)","tip":"जीभ का पिछला भाग तालु से लगाकर कंपन सहित \"ग्\" बोलें।"},{"idx":26,"ipa":"/tʃ/","word":"chair","sound":"ch","type":"Consonant","hindi":"च् (चेअ)","tip":"जीभ तालु से लगाकर हल्के घर्षण के साथ \"च्\" बोलें।"},{"idx":27,"ipa":"/dʒ/","word":"judge","sound":"j","type":"Consonant","hindi":"ज् (जज)","tip":"गले के कंपन और तालु स्पर्श के साथ स्पष्ट \"ज्\" बोलें।"},{"idx":28,"ipa":"/f/","word":"fish","sound":"f","type":"Consonant","hindi":"फ् (फ़िश)","tip":"ऊपरी दांत निचले होंठ पर रखकर हवा बाहर निकालें (फ़)।"},{"idx":29,"ipa":"/v/","word":"van","sound":"v","type":"Consonant","hindi":"व् (वैन)","tip":"ऊपरी दांत निचले होंठ से छुआकर कंपन सहित \"व्\" बोलें।"},{"idx":30,"ipa":"/θ/","word":"think","sound":"th","type":"Consonant","hindi":"थ् (थिंक)","tip":"जीभ की नोक दोनों दांतों के बीच रखकर हवा फूँकें।"},{"idx":31,"ipa":"/ð/","word":"this","sound":"th","type":"Consonant","hindi":"द् (दिस)","tip":"जीभ दांतों के बीच रखकर गले के कंपन से नरम \"द्\" बोलें।"},{"idx":32,"ipa":"/s/","word":"sun","sound":"s","type":"Consonant","hindi":"स् (सन)","tip":"दांत पास लाकर पतली सीटी जैसी हवा से \"स्\" बोलें।"},{"idx":33,"ipa":"/z/","word":"zoo","sound":"z","type":"Consonant","hindi":"ज़् (ज़ू)","tip":"गले में भँवरे जैसी गुंजन (Buzz) के साथ \"ज़्\" बोलें।"},{"idx":34,"ipa":"/ʃ/","word":"shoe","sound":"sh","type":"Consonant","hindi":"श् (शू)","tip":"होंठ थोड़े गोल आगे कर तालु से हवा निकालते हुए \"श्\" बोलें।"},{"idx":35,"ipa":"/ʒ/","word":"vision","sound":"si","type":"Consonant","hindi":"झ़् (विज़न)","tip":"\"श्\" की मुद्रा में गले में कंपन जोड़कर कोमल \"झ़्\" बोलें।"},{"idx":36,"ipa":"/h/","word":"hat","sound":"h","type":"Consonant","hindi":"ह् (हैट)","tip":"कंठ से खुली सांस बाहर छोड़ते हुए हल्का \"ह्\" बोलें।"},{"idx":37,"ipa":"/m/","word":"man","sound":"m","type":"Consonant","hindi":"म् (मैन)","tip":"दोनों होंठ बंद कर नाक से गुंजन करते हुए \"म्\" बोलें।"},{"idx":38,"ipa":"/n/","word":"night","sound":"n","type":"Consonant","hindi":"न् (नाइट)","tip":"जीभ मसूड़े से लगाकर नाक से ध्वनि निकालें \"न्\"।"},{"idx":39,"ipa":"/ŋ/","word":"sing","sound":"ng","type":"Consonant","hindi":"ङ् (सिंग)","tip":"अंत में \"ग\" को अलग न बोलें, नाक से अनुनासिक \"ङ्\" निकालें।"},{"idx":40,"ipa":"/l/","word":"light","sound":"l","type":"Consonant","hindi":"ल् (लाइट)","tip":"जीभ की नोक ऊपर मसूड़े पर टिकाकर बगल से आवाज़ निकालें।"},{"idx":41,"ipa":"/r/","word":"red","sound":"r","type":"Consonant","hindi":"र् (रेड)","tip":"जीभ की नोक बिना छुए थोड़ा पीछे मोड़कर कोमल \"र्\" बोलें।"},{"idx":42,"ipa":"/j/","word":"yes","sound":"y","type":"Consonant","hindi":"य् (येस)","tip":"जीभ तालु के पास लाकर तुरंत \"य्\" से स्वर की ओर बढ़ें।"},{"idx":43,"ipa":"/w/","word":"water","sound":"w","type":"Consonant","hindi":"व्व (वॉटर)","tip":"होंठ पूरी तरह गोल (\"ऊ\" जैसे) करके तुरंत खोलते हुए \"व्व\" बोलें।"}];
+const SENTENCES = [{"id":"S01","text":"The quick brown fox jumps over the lazy sleeping dog.","focus":"/æ/, /ɒ/, /ʌ/, /z/","hindi":"तेज़ भूरी लोमड़ी आलसी सोते हुए कुत्ते के ऊपर से कूदती है।"},{"id":"S02","text":"She sells sea shells on the shining sea shore every morning.","focus":"/ʃ/, /s/, /iː/, /ɔː/","hindi":"वह हर सुबह चमकते समुद्र तट पर समुद्री सीपियाँ बेचती है।"},{"id":"S03","text":"Thirty-three thirsty thieves thought about their Thursday bath.","focus":"/θ/, /ð/, /ɜː/, /ɑː/","hindi":"तैंतीस प्यासे चोरों ने अपने गुरुवार के स्नान के बारे में सोचा।"},{"id":"S04","text":"Very fine vines grow near the old village valley in winter.","focus":"/v/, /w/, /aɪ/, /ɪə/","hindi":"सर्दियों में पुरानी घाटी के पास बहुत अच्छी बेलें उगती हैं।"}];
+const recordedMap = {};
+const sentRecordedMap = {};
+let activeRecorder = null;
+let activeIdx = null;
+
+function showView(v) {
+  document.getElementById('view-test').style.display = v === 'test' ? 'block' : 'none';
+  document.getElementById('view-resp').style.display = v === 'resp' ? 'block' : 'none';
+}
+
+function autoFillByTypedName() {
+  const typed = (document.getElementById('t-name').value || '').trim().toLowerCase();
+  if (!typed) return;
+  const sel = document.getElementById('t-select');
+  for (let i = 1; i < sel.options.length; i++) {
+    const opt = sel.options[i];
+    if ((opt.getAttribute('data-name') || '').trim().toLowerCase() === typed) {
+      sel.selectedIndex = i;
+      pickTeacher();
+      break;
+    }
+  }
+}
+
+function pickTeacher() {
+  const sel = document.getElementById('t-select');
+  const opt = sel.options[sel.selectedIndex];
+  const wrap = document.getElementById('custom-name-wrap');
+  if (!sel.value) {
+    if (wrap) wrap.style.display = 'none';
+    document.getElementById('t-name').value = '';
+    return;
+  }
+  if (sel.value === '__CUSTOM__') {
+    if (wrap) wrap.style.display = 'block';
+    document.getElementById('t-name').value = '';
+    document.getElementById('t-mob').value = '';
+    document.getElementById('t-dist').selectedIndex = 0;
+    document.getElementById('t-name').focus();
+    return;
+  }
+  if (wrap) wrap.style.display = 'none';
+  document.getElementById('t-mob').value = sel.value;
+  document.getElementById('t-name').value = opt.getAttribute('data-name') || '';
+  const rawDist = (opt.getAttribute('data-dist') || '').toLowerCase().trim();
+  const distSel = document.getElementById('t-dist');
+  if (rawDist && distSel) {
+    for (let i = 0; i < distSel.options.length; i++) {
+      const ov = distSel.options[i].value.toLowerCase();
+      if (ov && (ov === rawDist || ov.indexOf(rawDist) !== -1 || rawDist.indexOf(ov.split(' (')[0]) !== -1)) {
+        distSel.selectedIndex = i;
+        break;
+      }
+    }
+  }
+}
+
+function speakSound(word) {
+  if (!('speechSynthesis' in window)) {
+    alert('इस ब्राउज़र में स्पीच सपोर्ट उपलब्ध नहीं है।');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(word);
+  u.lang = 'en-GB';
+  u.rate = 0.8;
+  window.speechSynthesis.speak(u);
+}
+
+function ensureTeacherIdentity() {
+  const name = document.getElementById('t-name').value.trim();
+  const mob = document.getElementById('t-mob').value.replace(/[^0-9]/g, '');
+  if (!name || mob.length < 10) {
+    alert('⚠️ रिकॉर्डिंग शुरू करने से पहले ऊपर अपना पूरा नाम और 10-अंकीय मोबाइल नंबर जरूर भरें (या सूची से चुनें)!');
+    if (!name) document.getElementById('t-name').focus();
+    else document.getElementById('t-mob').focus();
+    return false;
+  }
+  return true;
+}
+
+function updateProgressBadge() {
+  document.getElementById('prog-badge').textContent =
+    'ध्वनियाँ: ' + Object.keys(recordedMap).length + '/44 | वाक्य: ' + Object.keys(sentRecordedMap).length + '/4';
+}
+
+async function toggleRecord(idx, kind) {
+  if (!ensureTeacherIdentity()) return;
+  const isSent = kind === 'sentence';
+  const btnId = (isSent ? 'srec-btn-' : 'rec-btn-') + idx;
+  const btn = document.getElementById(btnId);
+  if (activeRecorder && activeRecorder.state === 'recording') {
+    activeRecorder.stop();
+    if (activeIdx === btnId) return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const chunks = [];
+    const rec = new MediaRecorder(stream);
+    activeRecorder = rec;
+    activeIdx = btnId;
+    btn.classList.add('recording');
+    btn.textContent = '⏹️ रोकें';
+
+    rec.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+    rec.onstop = () => {
+      stream.getTracks().forEach(t => t.stop());
+      btn.classList.remove('recording');
+      btn.textContent = '🎙️ फिर बोलें';
+      const blob = new Blob(chunks, { type: rec.mimeType || 'audio/webm' });
+      const reader = new FileReader();
+      reader.onload = ev => {
+        if (isSent) {
+          sentRecordedMap[idx] = ev.target.result;
+          document.getElementById('sentcard-' + idx).classList.add('done');
+          const aud = document.getElementById('saud-' + idx);
+          aud.src = ev.target.result;
+          aud.style.display = 'block';
+        } else {
+          recordedMap[idx] = ev.target.result;
+          document.getElementById('scard-' + idx).classList.add('done');
+          const aud = document.getElementById('aud-' + idx);
+          aud.src = ev.target.result;
+          aud.style.display = 'block';
+        }
+        updateProgressBadge();
+      };
+      reader.readAsDataURL(blob);
+    };
+    rec.start();
+  } catch (err) {
+    alert('माइक्रोफोन की अनुमति दें: ' + err.message);
+  }
+}
+
+function renderGrid() {
+  document.getElementById('sounds-grid').innerHTML = SOUNDS.map(s => {
+    const catCls = s.type.includes('Long') ? 'cat-long' : (s.type.includes('Diphthong') ? 'cat-diph' : (s.type.includes('Consonant') ? 'cat-cons' : 'cat-short'));
+    return '<div class="scard ' + catCls + '" id="scard-' + s.idx + '">' +
+      '<div class="scard-top"><span class="ipa">#' + (s.idx + 1) + ' ' + s.ipa + '</span><span class="type-pill">' + s.type + '</span></div>' +
+      '<div class="word">शब्द: <b>' + s.word + '</b> <small style="color:#0369a1;">(' + s.hindi + ')</small></div>' +
+      '<div class="tip">' + s.tip + '</div>' +
+      '<div class="actions">' +
+        '<button type="button" class="sbtn sbtn-listen" onclick="speakSound(\'' + s.word + '\')">🔊 पहले सुनें</button>' +
+        '<button type="button" class="sbtn sbtn-rec" id="rec-btn-' + s.idx + '" onclick="toggleRecord(' + s.idx + ', \'sound\')">🎙️ बोलें / रिकॉर्ड करें</button>' +
+      '</div>' +
+      '<audio id="aud-' + s.idx + '" controls style="display:none;width:100%;height:30px;margin-top:8px;"></audio>' +
+    '</div>';
+  }).join('');
+
+  document.getElementById('sentences-grid').innerHTML = SENTENCES.map((st, idx) =>
+    '<div class="scard" id="sentcard-' + idx + '">' +
+      '<div class="scard-top"><span class="ipa" style="font-size:1rem;color:#581c87;">📖 वाक्य #' + (idx + 1) + '</span><span class="type-pill">' + st.focus + '</span></div>' +
+      '<div class="word" style="font-size:0.95rem;">' + st.text + '</div>' +
+      '<div class="tip">' + st.hindi + '</div>' +
+      '<div class="actions">' +
+        '<button type="button" class="sbtn sbtn-listen" onclick="speakSound(\'' + st.text.replace(/'/g, '') + '\')">🔊 वाक्य सुनें</button>' +
+        '<button type="button" class="sbtn sbtn-rec" id="srec-btn-' + idx + '" onclick="toggleRecord(' + idx + ', \'sentence\')">🎙️ बोलें / रिकॉर्ड करें</button>' +
+      '</div>' +
+      '<audio id="saud-' + idx + '" controls style="display:none;width:100%;height:30px;margin-top:8px;"></audio>' +
+    '</div>'
+  ).join('');
+}
+
+function submit44Sounds() {
+  if (!ensureTeacherIdentity()) return;
+  const name = document.getElementById('t-name').value.trim();
+  const mobile = document.getElementById('t-mob').value.trim();
+  const district = document.getElementById('t-dist').value.trim();
+  const count = Object.keys(recordedMap).length + Object.keys(sentRecordedMap).length;
+  if (count === 0) {
+    alert('कृपया कम से कम 1 ध्वनि या वाक्य रिकॉर्ड करें!');
+    return;
+  }
+  const btn = document.getElementById('btn-submit-44');
+  btn.disabled = true;
+  btn.textContent = '⏳ सबमिट हो रहा है...';
+
+  fetch('/api/submit-44-sounds', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, mobile, district, recordings: recordedMap, sentenceRecordings: sentRecordedMap })
+  }).then(r => r.json()).then(res => {
+    btn.disabled = false;
+    btn.textContent = '✅ सभी रिकॉर्डेड ध्वनियाँ व 4 वाक्य सबमिट करें (Submit)';
+    if (res.ok) {
+      alert('✅ ' + res.message);
+      location.reload();
+    } else {
+      alert('⚠️ ' + (res.message || 'Error'));
+    }
+  }).catch(err => {
+    btn.disabled = false;
+    btn.textContent = '✅ सभी रिकॉर्डेड ध्वनियाँ सबमिट करें (Submit)';
+    alert('Error: ' + err.message);
+  });
+}
+
+function toggleLink(enable) {
+  fetch('/api/toggle-44-sounds', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ enabled: enable })
+  }).then(r => r.json()).then(() => location.reload());
+}
+
+function share44Link() {
+  const link = window.location.origin + '/44-sounds-test';
+  const msg = '🔊 *SCERT UP Phonics 2026 — 44 IPA ध्वनियाँ उच्चारण टेस्ट*\n\nकृपया इस लिंक को खोलकर प्रत्येक ध्वनि को पहले सुनें और फिर बोलकर रिकॉर्ड करके सबमिट करें:\n' + link;
+  window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(msg), '_blank');
+}
+
+renderGrid();
+</script>
+</body>
+</html>

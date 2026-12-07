@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+  <meta charset="utf-8">
+  <title>समय-सारिणी: 3-दिवसीय मास्टर ट्रेनर्स प्रशिक्षण कार्यशाला - SCERT लखनऊ एवं ELTI प्रयागराज</title>
+  <!--[if gte mso 9]>
+  <xml>
+    <w:WordDocument>
+      <w:View>Print</w:View>
+      <w:Zoom>100</w:Zoom>
+      <w:DoNotOptimizeForBrowser/>
+    </w:WordDocument>
+  </xml>
+  <![endif]-->
+  <style>
+    @page Section1 {
+      size: 595.35pt 841.95pt; /* A4 Portrait: 210mm x 297mm */
+      margin: 18.0pt 18.0pt 18.0pt 18.0pt;
+      mso-header-margin: 0pt;
+      mso-footer-margin: 0pt;
+      mso-page-orientation: portrait;
+    }
+    div.Section1 { page: Section1; }
+
+    body {
+      font-family: 'Segoe UI', Calibri, Arial, 'Nirmala UI', sans-serif;
+      font-size: 9.5pt;
+      line-height: 1.35;
+      color: #0f172a;
+      background: #ffffff;
+      margin: 0;
+      padding: 0;
+    }
+
+    .page-break {
+      page-break-before: always;
+      mso-break-type: section-break;
+    }
+
+    /* OUTER ROYAL BORDER CONTAINER - FITS EXACTLY 1 PAGE PER DAY */
+    table.royal-page-frame {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border: 4pt double #78350f; /* Regal Double Border */
+      background: #ffffff;
+      margin-bottom: 0;
+    }
+
+    td.royal-page-inner {
+      border: 1.5pt solid #d97706; /* Golden Inner Frame */
+      padding: 10pt 12pt;
+      background: #fffdfa;
+      vertical-align: top;
+    }
+
+    /* TOP CORNER ORNAMENTS BAR */
+    table.corner-bar {
+      width: 100%;
+      border-collapse: collapse;
+      border: none;
+      margin-bottom: 4pt;
+    }
+    table.corner-bar td {
+      border: none;
+      padding: 0;
+      font-size: 11pt;
+      color: #b45309;
+      font-weight: bold;
+    }
+
+    /* HEADER BANNER */
+    .header-box {
+      text-align: center;
+      background: #fffbeb;
+      border: 1.5pt solid #b45309;
+      padding: 8pt 10pt 6pt;
+      border-radius: 6pt;
+      margin-bottom: 6pt;
+    }
+    .header-dept {
+      color: #78350f;
+      font-size: 11pt;
+      font-weight: 800;
+      margin: 0 0 2pt 0;
+      letter-spacing: 0.3pt;
+    }
+    .header-subdept {
+      color: #0369a1;
+      font-size: 10pt;
+      font-weight: 700;
+      margin: 0 0 3pt 0;
+    }
+    .header-maintitle {
+      color: #991b1b;
+      font-size: 15pt;
+      font-weight: 900;
+      margin: 3pt 0;
+      letter-spacing: 0.5pt;
+    }
+    .header-workshop {
+      color: #1e3a8a;
+      font-size: 10pt;
+      font-weight: 800;
+      margin: 2pt 0 0;
+    }
+
+    /* DAY BANNER STRIP */
+    .day-banner-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 6pt;
+    }
+    .day-banner-cell {
+      background: #78350f;
+      color: #ffffff;
+      text-align: center;
+      padding: 5pt 8pt;
+      border: 1pt solid #451a03;
+      border-radius: 4pt;
+    }
+    .day-badge-text {
+      font-size: 11.5pt;
+      font-weight: 900;
+      color: #fef08a;
+      display: block;
+      margin-bottom: 2pt;
+    }
+    .day-focus-text {
+      font-size: 8.5pt;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* SCHEDULE DATA TABLE */
+    table.schedule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 2pt;
+      margin-bottom: 6pt;
+      font-size: 8.8pt;
+    }
+    table.schedule-table th {
+      background-color: #78350f;
+      color: #ffffff;
+      border: 1pt solid #451a03;
+      padding: 5pt 4pt;
+      font-size: 8.8pt;
+      font-weight: 800;
+      text-align: center;
+    }
+    table.schedule-table td {
+      border: 0.8pt solid #d97706;
+      padding: 5pt 4pt;
+      vertical-align: top;
+      background: #ffffff;
+    }
+
+    /* SPECIAL ROWS: BREAKS & LUNCH */
+    tr.tea-break-row td {
+      background-color: #f8fafc !important;
+      color: #475569;
+      text-align: center;
+      font-weight: bold;
+      padding: 4pt;
+      font-size: 8.5pt;
+      border: 0.8pt dashed #94a3b8;
+    }
+    tr.lunch-break-row td {
+      background-color: #fef2f2 !important;
+      color: #991b1b;
+      text-align: center;
+      font-weight: 800;
+      padding: 5pt;
+      font-size: 9pt;
+      border: 1pt solid #ef4444;
+    }
+    tr.wrapup-row td {
+      background-color: #f0fdf4 !important;
+      color: #166534;
+      text-align: center;
+      font-weight: 800;
+      padding: 4pt;
+      font-size: 8.5pt;
+      border: 0.8pt dashed #22c55e;
+    }
+
+    /* FOOTER STRIP */
+    .footer-bar {
+      border-top: 1.5pt solid #b45309;
+      padding-top: 4pt;
+      margin-top: 4pt;
+      font-size: 8pt;
+      color: #78350f;
+    }
+    .footer-bar table {
+      width: 100%;
+      border-collapse: collapse;
+      border: none;
+    }
+    .footer-bar td {
+      border: none;
+      padding: 0;
+      font-size: 8pt;
+    }
+  </style>
+</head>
+<body>
+<div class="Section1">
+
+  <!-- ===================================================================
+       PAGE 1 / 3: DAY 1 TRAINING SCHEDULE
+       =================================================================== -->
+  <table class="royal-page-frame" cellpadding="0" cellspacing="0">
+    <tr>
+      <td class="royal-page-inner">
+
+        <!-- TOP CORNER ORNAMENTS -->
+        <table class="corner-bar">
+          <tr>
+            <td style="text-align:left;">❖ ⚜️ ❖</td>
+            <td style="text-align:center; font-size:8.5pt; color:#92400e; font-weight:700; letter-spacing:1pt;">
+              आधिकारिक प्रशिक्षण समय-सारणी • कार्यशाला 2026
+            </td>
+            <td style="text-align:right;">❖ ⚜️ ❖</td>
+          </tr>
+        </table>
+
+        <!-- OFFICIAL SCERT / ELTI HEADER -->
+        <div class="header-box">
+          <div class="header-dept">राज्य शैक्षिक अनुसंधान एवं प्रशिक्षण परिषद (SCERT), उत्तर प्रदेश, लखनऊ</div>
+          <div class="header-subdept">आंग्ल भाषा शिक्षण संस्थान (ELTI), प्रयागराज, उ.प्र.</div>
+          <div class="header-maintitle">समय-सारणी (Minute-to-Minute Training Schedule)</div>
+          <div class="header-workshop">प्राथमिक विद्यालयों के 200 मास्टर ट्रेनर्स हेतु 3-दिवसीय विशेष अंग्रेजी उच्चारण प्रशिक्षण कार्यशाला</div>
+        </div>
+
+        <!-- DAY BANNER STRIP -->
+        <table class="day-banner-table">
+          <tr>
+            <td class="day-banner-cell">
+              <span class="day-badge-text">📜 दिवस 1: वाक-अंग तंत्र, ध्वनि उत्पत्ति एवं 44 ध्वनियों का आधारभूत शिक्षण (दिवस 1 / 3)</span>
+              <span class="day-focus-text">🎯 मुख्य पाठ्य सामग्री: ELTI पुस्तिका: पृष्ठ 30 से 37 (वाक-अंग, सघोष/अघोष, 44 ध्वनि वृक्ष एवं कार्डिनल स्वर)</span>
+            </td>
+          </tr>
+        </table>
+
+        <!-- SCHEDULE TABLE (4 SESSIONS + TEA BREAKS + 1 HR LUNCH) -->
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th style="width:13.5%;">समय व स्लॉट</th>
+              <th style="width:14%;">सत्र व संदर्भदाता</th>
+              <th style="width:23.5%;">व्याख्यान व विषय</th>
+              <th style="width:24%;">व्यावहारिक गतिविधि</th>
+              <th style="width:17%;">लेखन कार्य</th>
+              <th style="width:8%;">ELTI पृष्ठ</th>
+            </tr>
+          </thead>
+          <tbody>
+    
+            <tr style="background:#ffffff;">
+              <td style="text-align:center;">
+                <strong style="color:#0f172a; font-size:9.2pt;">09:30 AM – 11:00 AM</strong><br>
+                <span style="font-size:7.8pt; color:#64748b;">(90 मिनट)</span><br>
+                <span style="font-size:7.8pt; color:#b45309; font-weight:800; display:inline-block; margin-top:2pt; background:#fef3c7; padding:1pt 4pt; border-radius:3pt;">
+                  लंच से पहले (सत्र 1)
+                </span>
+              </td>
+              <td>
+                <strong style="color:#78350f; font-size:9pt;">सत्र 1</strong><br>
+                <span style="font-size:8pt; color:#0369a1; font-weight:600;">संदर्भदाता 1 (Resource Person 1)</span>
+              </td>
+              <td>
+                <div style="font-weight:800; color:#991b1b; font-size:8.8pt; margin-bottom:2pt;">
+                  प्रशिक्षण अभिविन्यास, 50 प्रश्नों का प्री-टेस्ट एवं वाक-अंगों के 3 तंत्र
+                </div>
+                <div style="font-size:8.2pt; color:#1e293b; line-height:1.25;">
+                  वाक-अंगों के तीन प्रमुख तंत्र: श्वसन तंत्र (Respiratory System - Lungs), स्वरयंत्र तंत्र (Phonatory System - Vocal Cords), एवं उच्चारण तंत्र (Articulatory System)। सघोष (Voiced) व अघोष (Voiceless) ध्वनियों का वैज्ञानिक विश्लेषण। 3D पोस्टर 1 'Organs of Speech' का परिचय।
+                </div>
+              </td>
+              <td>
+                <div style="font-weight:800; color:#047857; font-size:8.5pt; margin-bottom:2pt;">
+                  🎯 व्यावहारिक गतिविधि:
+                </div>
+                <div style="font-size:8.2pt; color:#1e293b; line-height:1.25;">
+                  कंठ कंपन परीक्षण (Throat Vibration Activity): सभी प्रतिभागी गले पर उंगलियां रखकर /z/ (कंपन-सघोष) और /s/ (अकंपित-अघोष), /v/ vs /f/, /b/ vs /p/ का अंतर प्रत्यक्ष अनुभव करेंगे।
+                </div>
+              </td>
+              <td>
+                <div style="font-weight:800; color:#4338ca; font-size:8.5pt; margin-bottom:2pt;">
+                  ✍️ लेखन कार्य:
+                </div>
+                <div style="font-size:8.2pt; color:#1e293b; line-height:1.25;">
+                  कार्यपुस्तिका में मानव मुख-आरेख बनाना तथा सक्रिय (Active) व निष्क्रिय (Passive) वाक-अंगों को नामांकित करना।
+                </div>
+              </td>
+              <td style="text-align:center; font-weight:800; color:#b45309; font-size:8.5pt;">
+                ELTI पुस्तिका पृष्ठ 30 एवं 31 (The Pronunciation of English, Organs & Voicing)
+              </td>
+            </tr>
+      
+            <tr class="tea-break-row">
+              <td colspan="6">
+                ☕ <strong>प्रातःकालीन चाय विराम (Morning Tea Break):</strong> 11:00 AM – 11:15 AM (15 मिनट)
+              </td>
+            </tr>
+        
+            <tr style="background:#fffdf5;">
+              <td style="text-align:center;">
+                <strong style="color:#0f172a; font-size:9.2pt;">11:15 AM – 01:00 PM</strong><br>
+                <span style="font-size:7.8pt; color:#64748b;">(105 मिनट)</span><br>
+                <span style="font-size:7.8pt; color:#b45309; font-weight:800; display:inline-block; margin-top:2pt; background:#fef3c7; padding:1pt 4pt; border-radius:3pt;">
+                  लंच से पहले (सत्र 2)
+                </span>
+              </td>
+              <td>
+                <strong style="color:#78350f; font-size:9pt;">सत्र 2</strong><br>
+                <span style="font-size:8pt; color:#0369a1; font-weight:600;">संदर्भदाता 2 (Resource Person 2)</span>
+              </td>
+              <td>
+                <div style="font-weight:800; color:#991b1b; font-size:8.8pt; margin-bottom:2pt;">
+                  मुख व नासा विवर, कोमल तालु, जीभ के 5 भाग एवं वायु-प्रवाह तंत्र
+                </div>
+                <div style="font-size:8.2pt; color:#1e293b; line-height:1.25;">
+                  मुख विवर (Oral Cavity) और नासा विवर (Nasal Cavity)। कोमल तालु (Soft Palate/Velum) का ऊपर उठना (Oral sounds) व नीचे झुकना (Nasal sounds)। जीभ के 5 भाग (Tip, Blade, Front, Back, Root) एवं फुफ्फुसीय बहिर्गामी वायुधारा (Pulmonic Egressive Air-stream)।
+                </div>
+              </td>
+              <td>
+                <div style="font-weight:800; color:#047857; font-size:8.5pt; margin-bottom:2pt;">
+                  🎯 व्यावहारिक गतिविधि:
+                </div>
+                <div style="font-size:8.2pt; color:#1e293b; line-height:1.25;">
+                  दर्पण उच्चारण अभ्यास (Mirror Articulation Activity): छोटे आईने में देखकर जीभ के विभिन्न भागों को तालु के अलग-अलग हिस्सों (Alveolar Ridge, Hard Palate, Soft Palate) से स्पर्श कराकर ध्वनियों का उच्चारण करना।
+                </div>
+              </td>
+              <td>
+                <div style="font-weight:800; color:#4338ca; font-size:8.5pt; margin-bottom:2pt;">
+                  ✍️ लेखन कार्य:
+                </div>
+                <div style="font-size:8.2pt; color:#1e293b; line-height:1.25;">
+                  नासिक्य ध्वनियों (/m/, /n/, /ŋ/) एवं मौखिक ध्वनियों के वायु प्रवाह का तुलनात्मक प्रवाह-चित्र (Flowchart) बनाना।
+                </div>
+              </td>
+              <td style="text-align:center; font-weight:800; color:#b45309; font-size:8.5pt;">
+                ELTI पुस्तिका पृष्ठ 32 एवं 33 (Cavities, Palate, Tongue Parts & Air-Stream)
+              </td>
+            </tr>
+      
+            <tr class="lunch-break-row">
+              <td colspan="6">
+                🍱 <strong>दोपहर का भोजन अवकाश (Lunch Break):</strong> 01:00 PM – 02:00 PM (1 घंटा पूर्ण विश्राम एवं नेटवर्किंग)
+              </td>
+            </tr>
+        
+            <tr style="background:#ffffff;">
+              <td style="text-align:center;">
+                <strong style="color:#0f172a; font-size:9.2pt;">02:00 PM – 03:00 PM</strong><br>
+                <span style="font-size:7.8pt; color:#64748b;">(60 मिनट)</span><br>
+                <span style="font-size:7.8pt; color:#b45309; font-weight:800; display:inline-block; margin-top:2pt; background:#fef3c7; padding:1pt 4pt; border-radius:3pt;">
+                  लंच के बाद (सत्र 3)
+                </span>
+              </td>
+              <td>
+                <strong style="color:#78350f; font-size:9pt;">सत्र 3</strong><br>
+                <span style="font-size:8pt; color:#0369a1; font-weight:600;">संदर्भदाता 3 (Resource Person 3)</span>
+              </td>
+              <td>
+                <div style="font-weight:800; color:#991b1b; font-size:8.8pt; margin-bottom:2pt;">
+                  44 ध्वनियों का वृक्ष-चित्र, 20 स्वर, 24 व्यंजन एवं थ्री-टर्म लेबल
+                </div>
+                <div style="font-size:8.2pt; color:#1e293b; line-height:1.25;">
+                  अंग्रेजी वर्णमाला के 26 अक्षर बनाम 44 ध्वनियाँ। 44 ध्वनियों का जादुई वृक्ष (3D Poster 2)। 20 स्वर (12 शुद्ध स्वर + 8 द्विस्वर) और 24 व्यंजन। थ्री-टर्म लेबल के 3 मापदंड: 1. जीभ का उठा भाग, 2. जीभ की ऊँचाई, 3. होंठों की बनावट।
+                </div>
+              </td>
+              <td>
+                <div style="font-weight:800; color:#047857; font-size:8.5pt; margin-bottom:2pt;">
+                  🎯 व्यावहारिक गतिविधि:
+                </div>
+                <div style="font-size:8.2pt; color:#1e293b; line-height:1.25;">
+                  ध्वनि कार्ड छँटाई खेल (Sound Card Sorting Game): 4-4 शिक्षकों के 8 समूह बनाकर 44 ध्वनि कार्ड्स को Vowel और Consonant बास्केट में तीव्र गति से छांटने का रोचक खेल।
+                </div>
+              </td>
+              <td>
+                <div style="font-weight:800; color:#4338ca; font-size:8.5pt; margin-bottom:2pt;">
+                  ✍️ लेखन कार्य:
+                </div>
+                <div style="font-size:8.2pt; color:#1e293b; line-height:1.25;">
+                  प्रमुख स्वरों (/i:/ see, /æ/ cat, /a:/ car, /u:/ too) के वैज्ञानिक थ्री-टर्म लेबल लिखना।
+                </div>
+              </td>
+              <td style="text-align:center; font-weight:800; color:#b45309; font-size:8.5pt;">
+                ELTI पुस्तिका पृष्ठ 34 एवं 35 (Tree Diagram & Three-Term Labels)
+              </td>
+            </tr>
+      
+            <tr class="tea-break-row">
+              <td colspan="6">
+                ☕ <strong>सायंकालीन चाय विराम (Evening Tea Break):</strong> 03:00 PM – 03:15 PM (15 मिनट)
+              </td>
+            </tr>
+        
+            <tr style="background:#fffdf5;">
+              <td style="text-align:center;">
+                <strong style="color:#0f172a; font-size:9.2pt;">03:15 PM – 05:00 PM</strong><br>
+                <span style="font-size:7.8pt; color:#64748b;">(105 मिनट)</span><br>
+                <span style="font-size:7.8pt; color:#b45309; font-weight:800; display:inline-block; margin-top:2pt; background:#fef3c7; padding:1pt 4pt; border-radius:3pt;">
+                  लंच के बाद (सत्र 4)
+                </span>
+              </td>
+              <td>
+                <strong style="color:#78350f; font-size:9pt;">सत्र 4</strong><br>
+                <span style="font-size:8pt; color:#0369a1; font-weight:600;">संदर्भदाता 4 (Resource Person 4)</span>
+              </td>
+              <td>
+                <div style="font-weight:800; color:#991b1b; font-size:8.8pt; margin-bottom:2pt;">
+                  डैनियल जोन्स कार्डिनल स्वर स्केल एवं 8 द्विस्वर (ग्लाइड्स)
+                </div>
+                <div style="font-size:8.2pt; color:#1e293b; line-height:1.25;">
+                  डैनियल जोन्स के 8 प्राथमिक कार्डिनल स्वर (1 [i] से 8 [u])। वोवेल ट्रेपेज़ॉइड। 8 डिफ्थॉन्ग्स (ग्लाइड्स) का वर्गीकरण: 3 सेंट्रिंग डिफ्थॉन्ग (/ɪə/, /eə/, /ʊə/) एवं 5 क्लोज़िंग डिफ्थॉन्ग (/eɪ/, /aɪ/, /ɔɪ/, /əʊ/, /aʊ/)।
+                </div>
+              </td>
+              <td>
+                <div style="font-weight:800; color:#047857; font-size:8.5pt; margin-bottom:2pt;">
+                  🎯 व्यावहारिक गतिविधि:
+                </div>
+                <div style="font-size:8.2pt; color:#1e293b; line-height:1.25;">
+                  ग्लाइडिंग वोवेल ड्रिल (Gliding Vocal Slide): हाथ के इशारे से फिसलपट्टी बनाकर स्वर के एक बिंदु से दूसरे बिंदु तक फिसलने का अभ्यास (/aɪ/ my, /aʊ/ cow, /ɔɪ/ boy)।
+                </div>
+              </td>
+              <td>
+                <div style="font-weight:800; color:#4338ca; font-size:8.5pt; margin-bottom:2pt;">
+                  ✍️ लेखन कार्य:
+                </div>
+                <div style="font-size:8.2pt; color:#1e293b; line-height:1.25;">
+                  8 डिफ्थॉन्ग्स के न्यूनतम 3-3 प्राथमिक स्तरीय शब्दों की सूची तैयार करना + दिवस 1 का दैनिक डायरी लेखन।
+                </div>
+              </td>
+              <td style="text-align:center; font-weight:800; color:#b45309; font-size:8.5pt;">
+                ELTI पुस्तिका पृष्ठ 36 एवं 37 (Cardinal Vowels & Diphthongs Table)
+              </td>
+            </tr>
+      
+            <tr class="wrapup-row">
+              <td colspan="6">
+                🏁 <strong>दैनिक समीक्षा, प्रश्नोत्तरी एवं विसर्जन (Daily Wrap-up):</strong> 04:45 PM – 05:00 PM | कक्षा विसर्जन: 05:00 PM
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- FOOTER BAR -->
+        <div class="footer-bar">
+          <table>
+            <tr>
+              <td style="text-align:left; font-weight:700;">
+                🏛️ SCERT लखनऊ • ELTI प्रयागराज | 200 मास्टर ट्रेनर्स विशेष प्रशिक्षण
+              </td>
+              <td style="text-align:center; font-weight:800; color:#b45309;">
+                [ पृष्ठ संख्या: दिवस 1 / 3 ]
+              </td>
+              <td style="text-align:right; font-weight:700;">
+                ❖ समय-सारणी का शत-प्रतिशत अनुपालन अनिवार्य है ❖
+              </td>
+            </tr>
+          </table>
+        </div>
+
+      </td>
+    </tr>
+  </table>
+    
+<br clear="all" class="page-break" style="page-break-before:always; mso-break-type:section-break;">
+
+  <!-- ===================================================================
+       PAGE 2 / 3: DAY 2 TRAINING SCHEDULE
+       =================================================================== -->
+  <table class="royal-page-frame" cellpadding="0" cellspacing="0">
+    <tr>
+      <td class="royal-page-inner">
+
+        <!-- TOP CORNER ORNAMENTS -->
+        <table class="corner-bar">
+          <tr>
+            <td style="text-align:left;">❖ ⚜️ ❖</td>
+            <td style="text-align:center; font-size:8.5pt; color:#92400e; font-weight:700; letter-spacing:1pt;">
+              आधिकारिक प्रशिक्षण समय-सारणी • कार्यशाला 2026
+            </td>
+            <td style="text-align:right;">❖ ⚜️ ❖</td>
+          </tr>
+        </table>
+
+        <!-- OFFICIAL SCERT / ELTI HEADER -->
+        <div class="header-box">
+          <div class="header-dept">राज्य शैक्षिक अनुसंधान एवं प्रशिक्षण परिषद (SCERT), उत्तर प्रदेश, लखनऊ</div>
+          <div class="header-subdept">आंग्ल भाषा शिक्षण संस्थान (ELTI), प्रयागराज, उ.प्र.</div>
+          <div class="header-maintitle">समय-सारणी (Minute-to-Minute Training Schedule)</div>
+          <div class="header-workshop">प्राथमिक विद्यालयों के 200 मास्टर ट्रेनर्स हेतु 3-दिवसीय विशेष अंग्रेजी उच्चारण प्रशिक्षण कार्यशाला</div>
+        </div>
+
+        <!-- DAY BANNER STRIP -->
+        <table class="day-banner-table">
+          <tr>
+            <td class="day-banner-cell">
+              <span class="day-badge-text">📜 दिवस 2: व्यंजनों का वैज्ञानिक वर्गीकरण, शब्दांश एवं स्वराघात नियम (दिवस 2 / 3)</span>
+              <span class="day-focus-text">🎯 मुख्य पाठ्य सामग्री: ELTI पुस्तिका: पृष्ठ 38 से 46 (व्यंजन अवरोध, स्थान/रीति मैट्रिक्स, शब्दांश रचना, स्वराघात नियम एवं कमजोर रूप)</span>
+            </td>
+          </tr>
+        </table>
+
+        <!-- SCHEDULE TABLE (4 SESSIONS + TEA BREAKS + 1 HR LUNCH) -->
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th style="width:13.5%;">समय व स्लॉट</th>
+              <th style="width:14%;">सत्र व संदर्भदाता</th>
+              <th style="width:23.5%;">व्याख्यान व विषय</th>
+              <th style="width:24%;">व्यावहारिक गतिविधि</th>
+              <th style="width:17%;">लेखन कार्य</th>
+              <th style="width:8%;">ELTI पृष्ठ</th>
+            </tr>
+          </thead>
+          <tbody>
+    
+            <tr style="background:#ffffff;">
+              <td style="text-align:center;">
+                <strong style="color:#0f172a; font-size:9.2pt;">09:30 AM – 11:00 AM</strong><br>
+                <span style="font-size:7.8pt; color:#64748b;">(90 मिनट)</span><br>
+                <span style="font-size:7.8pt; color:#b45309; font-weight:800; display:inline-block; margin-top:2pt; background:#fef3c7; padding:1pt 4pt; border-radius:3pt;">
+                  लंच से पहले (सत्र 1)
+                </span>
+              </td>
+              <td>
+                <strong style="color:#78350f; font-size:9pt;">सत्र 1</strong><br>
+                <span style="font-size:8pt; color:#0369a1; font-weight:600;">संदर्भदाता 1 (Resource Person 1)</span>
+              </td>
+              <td>
+                <div style="font-weight:800; color:#991b1b; font-size:8.8pt; margin-bottom:2pt;">
+                  व्यंजनों में वायु अवरोध (Strictures), स्थान व रीति मैट्रिक्स एवं थ्री-टर्म लेबल
+                </div>
+                <div style="font-size:8.2pt; color:#1e293b; line-height:1.25;">
+                  वायु अवरोध (Strictures) के प्रकार: Plosive (स्फोटक), Fricative (संघर्षी), Affricate (स्पर्श-संघर्षी), Nasal, Lateral, Approximants। उच्चारण स्थान (Bilabial से Glottal तक)। व्यंजनों के संपूर्ण 24 थ्री-टर्म लेबल (/p/ से /j/ तक)।
+                </div>
+              </td>
+              <td>
+                <div style="font-weight:800; color:#047857; font-size:8.5pt; margin-bottom:2pt;">
+                  🎯 व्यावहारिक गतिविधि:
+                </div>
+                <div style="font-size:8.2pt; color:#1e293b; line-height:1.25;">
+                  आवाज़ पहचानो व स्थान बताओ (Place & Manner Miming Game): संदर्भदाता द्वारा ध्वनि बोले जाने पर शिक्षकों द्वारा उचित उच्चारण अंग पर हाथ रखना एवं स्फोटक ध्वनियों में हथेली पर वायु का झोंका महसूस करना।
+                </div>
+              </td>
+              <td>
+                <div style="font-weight:800; color:#4338ca; font-size:8.5pt; margin-bottom:2pt;">
+                  ✍️ लेखन कार्य:
+                </div>
+                <div style="font-size:8.2pt; color:#1e293b; line-height:1.25;">
+                  24 व्यंजनों की 'स्थान बनाम रीति' (Place vs Manner) मैट्रिक्स तालिका को रिक्त स्थानों सहित पूरा करना।
+                </div>
+              </td>
+              <td style="text-align:center; font-weight:800; color:#b45309; font-size:8.5pt;">
+                ELTI पुस्तिका पृष्ठ 38, 39 एवं 40 (Strictures, Chart & Consonants Labels)
+              </td>
+            </tr>
+      
+            <tr class="tea-break-row">
+              <td colspan="6">
+                ☕ <strong>प्रातःकालीन चाय विराम (Morning Tea Break):</strong> 11:00 AM – 11:15 AM (15 मिनट)
+              </td>
+            </tr>
+        
+            <tr style="background:#fffdf5;">
+              <td style="text-align:center;">
+                <strong style="color:#0f172a; font-size:9.2pt;">11:15 AM – 01:00 PM</strong><br>
+                <span style="font-size:7.8pt; color:#64748b;">(105 मिनट)</span><br>
+                <span style="font-size:7.8pt; color:#b45309; font-weight:800; display:inline-block; margin-top:2pt; background:#fef3c7; padding:1pt 4pt; border-radius:3pt;">
+                  लंच से पहले (सत्र 2)
+                </span>
+              </td>
+              <td>
+                <strong style="color:#78350f; font-size:9pt;">सत्र 2</strong><br>
+                <span style="font-size:8pt; color:#0369a1; font-weight:600;">संदर्भदाता 2 (Resource Person 2)</span>
+              </td>
+              <td>
+                <div style="font-weight:800; color:#991b1b; font-size:8.8pt; margin-bottom:2pt;">
+                  सुप्रा-सेगमेंटल तत्व: शब्दांश संरचना एवं व्यंजन गुच्छ (Clusters)
+                </div>
+                <div style="font-size:8.2pt; color:#1e293b; line-height:1.25;">
+                  शब्दांश (Syllable) की आंतरिक संरचना — Onset (आरंभ), Nucleus/Peak (केंद्रीय स्वर), Coda (अंतिम व्यंजन)। संरचनाएं: V, VC, CV, CVC, CCVC, CCCVC। 3D पोस्टर 3 'Syllable Express'। सिलाबिक व्यंजन (/l/, /n/ in *bottle*, *button*)।
+                </div>
+              </td>
+              <td>
+                <div style="font-weight:800; color:#047857; font-size:8.5pt; margin-bottom:2pt;">
+                  🎯 व्यावहारिक गतिविधि:
+                </div>
+                <div style="font-size:8.2pt; color:#1e293b; line-height:1.25;">
+                  ताली बजाओ शब्दांश गिनो (Clapping Syllable Game): Monosyllabic (*cat*), Disyllabic (*doc-tor*), Polysyllabic (*wa-ter-mel-on*) पर तालियां बजाना। प्रारंभिक गुच्छ (`spl-`, `str-`) और अंतिम गुच्छ (`-lpt`, `-ksts`) की रेलगाड़ी बनाना।
+                </div>
+              </td>
+              <td>
+                <div style="font-weight:800; color:#4338ca; font-size:8.5pt; margin-bottom:2pt;">
+                  ✍️ लेखन कार्य:
+                </div>
+                <div style="font-size:8.2pt; color:#1e293b; line-height:1.25;">
+                  15 प्राथमिक स्तरीय शब्दों का शब्दांश विभाजन (Syllabification) एवं CVC पैटर्न अंकन करना।
+                </div>
+              </td>
+              <td style="text-align:center; font-weight:800; color:#b45309; font-size:8.5pt;">
+                ELTI पुस्तिका पृष्ठ 41 एवं 42 (The Syllable Structures & Consonant Clusters)
+              </td>
+            </tr>
+      
+            <tr class="lunch-break-row">
+              <td colspan="6">
+                🍱 <strong>दोपहर का भोजन अवकाश (Lunch Break):</strong> 01:00 PM – 02:00 PM (1 घंटा पूर्ण विश्राम एवं नेटवर्किंग)
+              </td>
+            </tr>
+        
+            <tr style="background:#ffffff;">
+              <td style="text-align:center;">
+                <strong style="color:#0f172a; font-size:9.2pt;">02:00 PM – 03:00 PM</strong><br>
+                <span style="font-size:7.8pt; color:#64748b;">(60 मिनट)</span><br>
+                <span style="font-size:7.8pt; color:#b45309; font-weight:800; display:inline-block; margin-top:2pt; background:#fef3c7; padding:1pt 4pt; border-radius:3pt;">
+                  लंच के बाद (सत्र 3)
+                </span>
+              </td>
+              <td>
+                <strong style="color:#78350f; font-size:9pt;">सत्र 3</strong><br>
+                <span style="font-size:8pt; color:#0369a1; font-weight:600;">संदर्भदाता 3 (Resource Person 3)</span>
+              </td>
+              <td>
+                <div style="font-weight:800; color:#991b1b; font-size:8.8pt; margin-bottom:2pt;">
+                  शब्द स्वराघात: प्रथम व द्वितीय शब्दांश एवं स्वराघात के 5 स्वर्णिम नियम
+                </div>
+                <div style="font-size:8.2pt; color:#1e293b; line-height:1.25;">
+                  शब्द स्वराघात (Word Accent / Stress) की महत्ता, स्वराघात चिन्ह (`ˈ`) का प्रयोग, दो शब्दांश वाले शब्दों में Noun vs Verb नियम (*ˈobject* संज्ञा vs *obˈject* क्रिया, *ˈpresent* vs *preˈsent*)। प्रत्यय (-tion, -ic, -ity) के स्वराघात नियम।
+                </div>
+              </td>
+              <td>
+                <div style="font-weight:800; color:#047857; font-size:8.5pt; margin-bottom:2pt;">
+                  🎯 व्यावहारिक गतिविधि:
+                </div>
+                <div style="font-size:8.2pt; color:#1e293b; line-height:1.25;">
+                  पैर थपथपाओ स्वराघात पाओ (Drum-Beat / Foot-Tap Stress Drill): बल वाले शब्दांश पर जोर से ताली बजाना/पैर पटकना और कमजोर शब्दांश को धीमे बोलना।
+                </div>
+              </td>
+              <td>
+                <div style="font-weight:800; color:#4338ca; font-size:8.5pt; margin-bottom:2pt;">
+                  ✍️ लेखन कार्य:
+                </div>
+                <div style="font-size:8.2pt; color:#1e293b; line-height:1.25;">
+                  20 समरूपी शब्दों (Noun vs Verb) की सूची बनाकर उन पर सही स्वराघात चिन्ह (`ˈ`) लगाना।
+                </div>
+              </td>
+              <td style="text-align:center; font-weight:800; color:#b45309; font-size:8.5pt;">
+                ELTI पुस्तिका पृष्ठ 43 एवं 44 (Word Accent & Five Golden Rules)
+              </td>
+            </tr>
+      
+            <tr class="tea-break-row">
+              <td colspan="6">
+                ☕ <strong>सायंकालीन चाय विराम (Evening Tea Break):</strong> 03:00 PM – 03:15 PM (15 मिनट)
+              </td>
+            </tr>
+        
+            <tr style="background:#fffdf5;">
+              <td style="text-align:center;">
+                <strong style="color:#0f172a; font-size:9.2pt;">03:15 PM – 05:00 PM</strong><br>
+                <span style="font-size:7.8pt; color:#64748b;">(105 मिनट)</span><br>
+                <span style="font-size:7.8pt; color:#b45309; font-weight:800; display:inline-block; margin-top:2pt; background:#fef3c7; padding:1pt 4pt; border-radius:3pt;">
+                  लंच के बाद (सत्र 4)
+                </span>
+              </td>
+              <td>
+                <strong style="color:#78350f; font-size:9pt;">सत्र 4</strong><br>
+                <span style="font-size:8pt; color:#0369a1; font-weight:600;">संदर्भदाता 4 (Resource Person 4)</span>
+              </td>
+              <td>
+                <div style="font-weight:800; color:#991b1b; font-size:8.8pt; margin-bottom:2pt;">
+                  व्युत्पन्न स्वराघात, सम्बद्ध वाक में लय (Rhythm) एवं कमजोर रूप (Weak Forms)
+                </div>
+                <div style="font-size:8.2pt; color:#1e293b; line-height:1.25;">
+                  प्रत्यय जोड़ने पर स्वराघात का खिसकना (*phoˈtograph* -> *phoˈtography* -> *photoˈgraphic*)। अंग्रेजी की समय-बद्ध लय (Stress-Timed Rhythm)। सहायक क्रियाओं व पूर्वसर्गों के कमजोर रूप (Weak Forms: *and* /ənd/, *of* /əv/, *to* /tə/) - भाग 1 व 2।
+                </div>
+              </td>
+              <td>
+                <div style="font-weight:800; color:#047857; font-size:8.5pt; margin-bottom:2pt;">
+                  🎯 व्यावहारिक गतिविधि:
+                </div>
+                <div style="font-size:8.2pt; color:#1e293b; line-height:1.25;">
+                  लयबद्ध वाक्य पठन (Rhythm Sentence Chanting): प्राकृतिक अंग्रेजी उच्चारण में कमजोर रूपों का प्रयोग करते हुए वाक्यों का धाराप्रवाह वाचन ('Fish and chips' -> /fɪʃ ən tʃɪps/)।
+                </div>
+              </td>
+              <td>
+                <div style="font-weight:800; color:#4338ca; font-size:8.5pt; margin-bottom:2pt;">
+                  ✍️ लेखन कार्य:
+                </div>
+                <div style="font-size:8.2pt; color:#1e293b; line-height:1.25;">
+                  10 वाक्यों का सामान्य रूप और कमजोर रूप (Strong vs Weak Transcription) लिखना + दिवस 2 की दैनिक डायरी।
+                </div>
+              </td>
+              <td style="text-align:center; font-weight:800; color:#b45309; font-size:8.5pt;">
+                ELTI पुस्तिका पृष्ठ 45 एवं 46 (Accent Shift, Rhythm & Weak Forms Part 1-2)
+              </td>
+            </tr>
+      
+            <tr class="wrapup-row">
+              <td colspan="6">
+                🏁 <strong>दैनिक समीक्षा, प्रश्नोत्तरी एवं विसर्जन (Daily Wrap-up):</strong> 04:45 PM – 05:00 PM | कक्षा विसर्जन: 05:00 PM
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- FOOTER BAR -->
+        <div class="footer-bar">
+          <table>
+            <tr>
+              <td style="text-align:left; font-weight:700;">
+                🏛️ SCERT लखनऊ • ELTI प्रयागराज | 200 मास्टर ट्रेनर्स विशेष प्रशिक्षण
+              </td>
+              <td style="text-align:center; font-weight:800; color:#b45309;">
+                [ पृष्ठ संख्या: दिवस 2 / 3 ]
+              </td>
+              <td style="text-align:right; font-weight:700;">
+                ❖ समय-सारणी का शत-प्रतिशत अनुपालन अनिवार्य है ❖
+              </td>
+            </tr>
+          </table>
+        </div>
+
+      </td>
+    </tr>
+  </table>
+    
+<br clear="all" class="page-break" style="page-break-before:always; mso-break-type:section-break;">
+
+  <!-- ===================================================================
+       PAGE 3 / 3: DAY 3 TRAINING SCHEDULE
+       =================================================================== -->
+  <table class="royal-page-frame" cellpadding="0" cellspacing="0">
+    <tr>
+      <td class="royal-page-inner">
+
+        <!-- TOP CORNER ORNAMENTS -->
+        <table class="corner-bar">
+          <tr>
+            <td style="text-align:left;">❖ ⚜️ ❖</td>
+            <td style="text-align:center; font-size:8.5pt; color:#92400e; font-weight:700; letter-spacing:1pt;">
+              आधिकारिक प्रशिक्षण समय-सारणी • कार्यशाला 2026
+            </td>
+            <td style="text-align:right;">❖ ⚜️ ❖</td>
+          </tr>
+        </table>
+
+        <!-- OFFICIAL SCERT / ELTI HEADER -->
+        <div class="header-box">
+          <div class="header-dept">राज्य शैक्षिक अनुसंधान एवं प्रशिक्षण परिषद (SCERT), उत्तर प्रदेश, लखनऊ</div>
+          <div class="header-subdept">आंग्ल भाषा शिक्षण संस्थान (ELTI), प्रयागराज, उ.प्र.</div>
+          <div class="header-maintitle">समय-सारणी (Minute-to-Minute Training Schedule)</div>
+          <div class="header-workshop">प्राथमिक विद्यालयों के 200 मास्टर ट्रेनर्स हेतु 3-दिवसीय विशेष अंग्रेजी उच्चारण प्रशिक्षण कार्यशाला</div>
+        </div>
+
+        <!-- DAY BANNER STRIP -->
+        <table class="day-banner-table">
+          <tr>
+            <td class="day-banner-cell">
+              <span class="day-badge-text">📜 दिवस 3: सुर-अनुतान, 78 शब्द लिप्यंतरण लैब, पोस्ट-टेस्ट एवं कार्ययोजना (दिवस 3 / 3)</span>
+              <span class="day-focus-text">🎯 मुख्य पाठ्य सामग्री: ELTI पुस्तिका: पृष्ठ 47 से 50 (सुर-अनुतान, उषा-सुरेश संवाद, 'Little Birdie' कविता, 78 शब्द लैब व 50 पोस्ट-टेस्ट)</span>
+            </td>
+          </tr>
+        </table>
+
+        <!-- SCHEDULE TABLE (4 SESSIONS + TEA BREAKS + 1 HR LUNCH) -->
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th style="width:13.5%;">समय व स्लॉट</th>
+              <th style="width:14%;">सत्र व संदर्भदाता</th>
+              <th style="width:23.5%;">व्याख्यान व विषय</th>
+              <th style="width:24%;">व्यावहारिक गतिविधि</th>
+              <th style="width:17%;">लेखन कार्य</th>
+              <th style="width:8%;">ELTI पृष्ठ</th>
+            </tr>
+          </thead>
+          <tbody>
+    
+            <tr style="background:#ffffff;">
+              <td style="text-align:center;">
+                <strong style="color:#0f172a; font-size:9.2pt;">09:30 AM – 11:00 AM</strong><br>
+                <span style="font-size:7.8pt; color:#64748b;">(90 मिनट)</span><br>
+                <span style="font-size:7.8pt; color:#b45309; font-weight:800; display:inline-block; margin-top:2pt; background:#fef3c7; padding:1pt 4pt; border-radius:3pt;">
+                  लंच से पहले (सत्र 1)
+                </span>
+              </td>
+              <td>
+                <strong style="color:#78350f; font-size:9pt;">सत्र 1</strong><br>
+                <span style="font-size:8pt; color:#0369a1; font-weight:600;">संदर्भदाता 1 (Resource Person 1)</span>
+              </td>
+              <td>
+                <div style="font-weight:800; color:#991b1b; font-size:8.8pt; margin-bottom:2pt;">
+                  स्वर-अनुतान (Intonation) का विज्ञान, 4 प्रकार के टोन एवं अभ्यास संवाद
+                </div>
+                <div style="font-size:8.2pt; color:#1e293b; line-height:1.25;">
+                  स्वर-अनुतान (Intonation) का विज्ञान, टोन-ग्रुप, टॉनिक शब्दांश, 4 प्रकार के टोन — Falling Tone (↘), Rising Tone (↗), Falling-Rising (↘↗), Rising-Falling (↗↘)। 3D पोस्टर 4 'Intonation & Melody'।
+                </div>
+              </td>
+              <td>
+                <div style="font-weight:800; color:#047857; font-size:8.5pt; margin-bottom:2pt;">
+                  🎯 व्यावहारिक गतिविधि:
+                </div>
+                <div style="font-size:8.2pt; color:#1e293b; line-height:1.25;">
+                  उषा एवं सुरेश संवाद अभिनय (Role-Play Dialogue): 15 अगस्त ध्वजारोहण संवाद का सही आरोह-अवरोह टोन के साथ युगल अभिनय (Pair Activity)।
+                </div>
+              </td>
+              <td>
+                <div style="font-weight:800; color:#4338ca; font-size:8.5pt; margin-bottom:2pt;">
+                  ✍️ लेखन कार्य:
+                </div>
+                <div style="font-size:8.2pt; color:#1e293b; line-height:1.25;">
+                  दिए गए 10 वाक्यों में टोन चिन्ह (Rising ↗ या Falling ↘) अंकित करना।
+                </div>
+              </td>
+              <td style="text-align:center; font-weight:800; color:#b45309; font-size:8.5pt;">
+                ELTI पुस्तिका पृष्ठ 47 एवं 48 (Intonation, 4 Tones & Usha-Suresh Dialogue)
+              </td>
+            </tr>
+      
+            <tr class="tea-break-row">
+              <td colspan="6">
+                ☕ <strong>प्रातःकालीन चाय विराम (Morning Tea Break):</strong> 11:00 AM – 11:15 AM (15 मिनट)
+              </td>
+            </tr>
+        
+            <tr style="background:#fffdf5;">
+              <td style="text-align:center;">
+                <strong style="color:#0f172a; font-size:9.2pt;">11:15 AM – 01:00 PM</strong><br>
+                <span style="font-size:7.8pt; color:#64748b;">(105 मिनट)</span><br>
+                <span style="font-size:7.8pt; color:#b45309; font-weight:800; display:inline-block; margin-top:2pt; background:#fef3c7; padding:1pt 4pt; border-radius:3pt;">
+                  लंच से पहले (सत्र 2)
+                </span>
+              </td>
+              <td>
+                <strong style="color:#78350f; font-size:9pt;">सत्र 2</strong><br>
+                <span style="font-size:8pt; color:#0369a1; font-weight:600;">संदर्भदाता 2 (Resource Person 2)</span>
+              </td>
+              <td>
+                <div style="font-weight:800; color:#991b1b; font-size:8.8pt; margin-bottom:2pt;">
+                  कविता 'Little Birdie', सामूहिक गान एवं प्राथमिक ध्वन्यात्मक कविताएं
+                </div>
+                <div style="font-size:8.2pt; color:#1e293b; line-height:1.25;">
+                  प्राथमिक स्तर पर कविता शिक्षण की ध्वन्यात्मक तकनीक — 'Little Birdie' कविता में सुर, ताल, तुकबंदी एवं स्वराघात का शिक्षण। बच्चों में सुनने व बोलने के कौशल का विकास।
+                </div>
+              </td>
+              <td>
+                <div style="font-weight:800; color:#047857; font-size:8.5pt; margin-bottom:2pt;">
+                  🎯 व्यावहारिक गतिविधि:
+                </div>
+                <div style="font-size:8.2pt; color:#1e293b; line-height:1.25;">
+                  सामूहिक कविता गान व एक्शन राइम (Choral Recitation with Actions): हाथ की मुद्राओं के साथ कविता का शुद्ध ब्रिटिश आर.पी. लय में गायन।
+                </div>
+              </td>
+              <td>
+                <div style="font-weight:800; color:#4338ca; font-size:8.5pt; margin-bottom:2pt;">
+                  ✍️ लेखन कार्य:
+                </div>
+                <div style="font-size:8.2pt; color:#1e293b; line-height:1.25;">
+                  कक्षा 1 से 5 के लिए स्वयं एक 4-पंक्ति की ध्वन्यात्मक एक्शन कविता (Phonics Rhyme) की रचना करना।
+                </div>
+              </td>
+              <td style="text-align:center; font-weight:800; color:#b45309; font-size:8.5pt;">
+                ELTI पुस्तिका पृष्ठ 48 (Tennyson's 'Little Birdie' & Review Questions)
+              </td>
+            </tr>
+      
+            <tr class="lunch-break-row">
+              <td colspan="6">
+                🍱 <strong>दोपहर का भोजन अवकाश (Lunch Break):</strong> 01:00 PM – 02:00 PM (1 घंटा पूर्ण विश्राम एवं नेटवर्किंग)
+              </td>
+            </tr>
+        
+            <tr style="background:#ffffff;">
+              <td style="text-align:center;">
+                <strong style="color:#0f172a; font-size:9.2pt;">02:00 PM – 03:00 PM</strong><br>
+                <span style="font-size:7.8pt; color:#64748b;">(60 मिनट)</span><br>
+                <span style="font-size:7.8pt; color:#b45309; font-weight:800; display:inline-block; margin-top:2pt; background:#fef3c7; padding:1pt 4pt; border-radius:3pt;">
+                  लंच के बाद (सत्र 3)
+                </span>
+              </td>
+              <td>
+                <strong style="color:#78350f; font-size:9pt;">सत्र 3</strong><br>
+                <span style="font-size:8pt; color:#0369a1; font-weight:600;">संदर्भदाता 3 (Resource Person 3)</span>
+              </td>
+              <td>
+                <div style="font-weight:800; color:#991b1b; font-size:8.8pt; margin-bottom:2pt;">
+                  78 मानक शब्दों की ध्वन्यात्मक लिप्यंतरण (Transcription) ऑडियो लैब
+                </div>
+                <div style="font-size:8.2pt; color:#1e293b; line-height:1.25;">
+                  आर.पी. ध्वन्यात्मक लिप्यंतरण (Phonemic Transcription) के नियम, स्लैशेस (/.../) का प्रयोग, प्रथम शब्दांश स्वराघात (38 शब्द) एवं द्वितीय व बहु-शब्दांशी (40 शब्द)।
+                </div>
+              </td>
+              <td>
+                <div style="font-weight:800; color:#047857; font-size:8.5pt; margin-bottom:2pt;">
+                  🎯 व्यावहारिक गतिविधि:
+                </div>
+                <div style="font-size:8.2pt; color:#1e293b; line-height:1.25;">
+                  लाइव ऑडियो लैब लिसनिंग व रिपीटिंग: डैशबोर्ड के डिजिटल ऑडियो प्लेयर द्वारा 78 शब्दों का शुद्ध उच्चारण सुनकर दोहराना व उच्चारण सुधारना।
+                </div>
+              </td>
+              <td>
+                <div style="font-weight:800; color:#4338ca; font-size:8.5pt; margin-bottom:2pt;">
+                  ✍️ लेखन कार्य:
+                </div>
+                <div style="font-size:8.2pt; color:#1e293b; line-height:1.25;">
+                  कार्यपुस्तिका में 10 कठिन शब्दों (*committee*, *photograph*, *success*, *education*) का शुद्ध IPA लिप्यंतरण लिखना।
+                </div>
+              </td>
+              <td style="text-align:center; font-weight:800; color:#b45309; font-size:8.5pt;">
+                ELTI पुस्तिका पृष्ठ 49 एवं 50 (Words 1 to 78 with Stress & IPA)
+              </td>
+            </tr>
+      
+            <tr class="tea-break-row">
+              <td colspan="6">
+                ☕ <strong>सायंकालीन चाय विराम (Evening Tea Break):</strong> 03:00 PM – 03:15 PM (15 मिनट)
+              </td>
+            </tr>
+        
+            <tr style="background:#fffdf5;">
+              <td style="text-align:center;">
+                <strong style="color:#0f172a; font-size:9.2pt;">03:15 PM – 05:00 PM</strong><br>
+                <span style="font-size:7.8pt; color:#64748b;">(105 मिनट)</span><br>
+                <span style="font-size:7.8pt; color:#b45309; font-weight:800; display:inline-block; margin-top:2pt; background:#fef3c7; padding:1pt 4pt; border-radius:3pt;">
+                  लंच के बाद (सत्र 4)
+                </span>
+              </td>
+              <td>
+                <strong style="color:#78350f; font-size:9pt;">सत्र 4</strong><br>
+                <span style="font-size:8pt; color:#0369a1; font-weight:600;">संदर्भदाता 4 एवं कोर्स डायरेक्टर (Grand Finale)</span>
+              </td>
+              <td>
+                <div style="font-weight:800; color:#991b1b; font-size:8.8pt; margin-bottom:2pt;">
+                  50 प्रश्नों का फाइनल पोस्ट-टेस्ट, विद्यालय कार्ययोजना एवं समापन
+                </div>
+                <div style="font-size:8.2pt; color:#1e293b; line-height:1.25;">
+                  प्रशिक्षण का सारांश, प्राथमिक कक्षाओं में 4 3D पोस्टर्स का उपयोग, प्रिंट-रिच वातावरण का निर्माण एवं विद्यालय स्तर पर फोनिक्स शिक्षण की कार्ययोजना।
+                </div>
+              </td>
+              <td>
+                <div style="font-weight:800; color:#047857; font-size:8.5pt; margin-bottom:2pt;">
+                  🎯 व्यावहारिक गतिविधि:
+                </div>
+                <div style="font-size:8.2pt; color:#1e293b; line-height:1.25;">
+                  50 प्रश्नों का फाइनल पोस्ट-टेस्ट (Final Post-Test Examination) हल करना तथा प्री-टेस्ट बनाम पोस्ट-टेस्ट की अधिगम उपलब्धि की तुलना।
+                </div>
+              </td>
+              <td>
+                <div style="font-weight:800; color:#4338ca; font-size:8.5pt; margin-bottom:2pt;">
+                  ✍️ लेखन कार्य:
+                </div>
+                <div style="font-size:8.2pt; color:#1e293b; line-height:1.25;">
+                  प्रत्येक प्रतिभागी द्वारा 'मेरी 30-दिवसीय फोनिक्स कक्षा कार्ययोजना' (Action Plan) का आलेखन।
+                </div>
+              </td>
+              <td style="text-align:center; font-weight:800; color:#b45309; font-size:8.5pt;">
+                SCERT फाइनल पोस्ट-टेस्ट (50 MCQs), 4 3D पोस्टर्स क्रियान्वयन एवं प्रमाण-पत्र
+              </td>
+            </tr>
+      
+            <tr class="wrapup-row">
+              <td colspan="6">
+                🏁 <strong>दैनिक समीक्षा, प्रश्नोत्तरी एवं विसर्जन (Daily Wrap-up):</strong> 04:45 PM – 05:00 PM | कक्षा विसर्जन: 05:00 PM
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- FOOTER BAR -->
+        <div class="footer-bar">
+          <table>
+            <tr>
+              <td style="text-align:left; font-weight:700;">
+                🏛️ SCERT लखनऊ • ELTI प्रयागराज | 200 मास्टर ट्रेनर्स विशेष प्रशिक्षण
+              </td>
+              <td style="text-align:center; font-weight:800; color:#b45309;">
+                [ पृष्ठ संख्या: दिवस 3 / 3 ]
+              </td>
+              <td style="text-align:right; font-weight:700;">
+                ❖ समय-सारणी का शत-प्रतिशत अनुपालन अनिवार्य है ❖
+              </td>
+            </tr>
+          </table>
+        </div>
+
+      </td>
+    </tr>
+  </table>
+    
+</div>
+</body>
+</html>

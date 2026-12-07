@@ -1,4 +1,4 @@
-﻿{
+{
   "hosting": {
     "public": ".",
     "cleanUrls": true,
@@ -8,6 +8,7 @@
       "**/node_modules/**",
       "package*.json",
       "README.md",
+      "LICENSE",
       "server.js",
       "voice-test-engine.js",
       "google-sheet-sync.js",
@@ -17,6 +18,60 @@
       "sounds-44-test.js",
       "sound-wall-portal.js",
       "reading-corner.js"
+    ],
+    "rewrites": [
+      {
+        "source": "/elti-handbook",
+        "destination": "/Handbook_on_Phonetics_Nov_2026_Reshu_Mam_Formatted.html"
+      },
+      {
+        "source": "/elti-handbook.html",
+        "destination": "/Handbook_on_Phonetics_Nov_2026_Reshu_Mam_Formatted.html"
+      },
+      {
+        "source": "/handbook",
+        "destination": "/Handbook_on_Phonetics_Nov_2026_Reshu_Mam_Formatted.html"
+      },
+      {
+        "source": "/all-forms",
+        "destination": "/all-forms.html"
+      },
+      {
+        "source": "/forms",
+        "destination": "/all-forms.html"
+      },
+      {
+        "source": "/teacher-card-sample.jpg",
+        "destination": "/assets/teacher-card-sample.jpg"
+      },
+      {
+        "source": "/api/teacher-profiles",
+        "destination": "/api-teacher-profiles.json"
+      },
+      {
+        "source": "/api/get-diet-registrations",
+        "destination": "/diet-registrations.json"
+      },
+      {
+        "source": "/api/get-teacher-submissions",
+        "destination": "/teacher-submissions.json"
+      },
+      {
+        "source": "/api/get-diet-schema",
+        "destination": "/diet-form-schema.json"
+      },
+      {
+        "source": "/api/get-elti-work",
+        "destination": "/elti-saved-work.json"
+      },
+      {
+        "source": "/api/44-sounds-status",
+        "destination": "/44-sounds-config.json"
+      },
+      {
+        "source": "/api/reading-corner/lessons",
+        "destination": "/reading-corner-lessons.json"
+      }
     ]
   }
 }

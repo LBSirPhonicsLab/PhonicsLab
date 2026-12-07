@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<title>75 जनपदवार पंजिका, फ़िल्टर व 5-सदस्यीय ग्रुप — SCERT UP Phonics 2026</title>
+<style>
+  body { font-family: 'Segoe UI', 'Noto Sans Devanagari', Arial, sans-serif; margin: 16px; color: #0f172a; background: #f8fafc; }
+  .hdr { background: linear-gradient(135deg, #0f296e, #1d4ed8); color: #fff; padding: 16px 20px; border-radius: 12px; margin-bottom: 14px; }
+  .hdr h1 { margin: 0 0 4px 0; font-size: 1.35rem; color: #fde047; }
+  .hdr p { margin: 0; font-size: 0.9rem; color: #e0f2fe; }
+  .kpi-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .kpi { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px 14px; min-width: 115px; flex: 1; text-align: center; }
+  .kpi b { display: block; font-size: 1.25rem; color: #1e3a8a; }
+  .kpi span { font-size: 0.76rem; color: #475569; font-weight: 700; }
+  .toolbar { background: #fff; border: 1.5px solid #93c5fd; border-radius: 10px; padding: 12px; margin-bottom: 14px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .btn { padding: 7px 13px; border-radius: 7px; border: none; font-weight: 700; cursor: pointer; text-decoration: none; font-size: 0.83rem; display: inline-flex; align-items: center; gap: 5px; }
+  .btn-blue { background: #1d4ed8; color: #fff; }
+  .btn-green { background: #059669; color: #fff; }
+  .btn-wa { background: #16a34a; color: #fff; }
+  .btn-amber { background: #d97706; color: #fff; }
+  .btn-purple { background: #7e22ce; color: #fff; }
+  .btn-outline { background: #eff6ff; color: #1e3a8a; border: 1.5px solid #3b82f6; }
+  .btn-outline.active { background: #1e3a8a; color: #fff; }
+  select.flt, input.search { padding: 7px 10px; border: 1.5px solid #94a3b8; border-radius: 7px; font-size: 0.85rem; background: #fff; }
+  input.search { min-width: 210px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; font-size: 0.83rem; margin-bottom: 18px; }
+  th, td { border: 1px solid #94a3b8; padding: 6px 7px; text-align: left; vertical-align: middle; }
+  th { background: #1e3a8a; color: #fff; font-weight: 800; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  tr.row-empty td { background: #fefce8; }
+  .c { text-align: center; }
+  .badge-ok { background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 6px; font-weight: 800; font-size: 0.76rem; }
+  .badge-no { background: #fee2e2; color: #991b1b; padding: 2px 7px; border-radius: 6px; font-weight: 800; font-size: 0.76rem; }
+  .badge-wait { background: #fef3c7; color: #92400e; padding: 2px 7px; border-radius: 6px; font-weight: 800; font-size: 0.76rem; }
+  .badge-post { color: #334155; font-weight: 700; font-size: 0.78rem; }
+  .grp-pill { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; padding: 2px 8px; border-radius: 10px; font-weight: 800; font-size: 0.76rem; }
+  .mini-btn { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; border-radius: 5px; padding: 3px 7px; font-size: 0.76rem; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; }
+  .mini-photo { background: #ecfdf5; color: #047857; border-color: #6ee7b7; }
+  .mini-card { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
+  .grp-card { background: #fff; border: 2px solid #7e22ce; border-radius: 10px; margin-bottom: 14px; overflow: hidden; page-break-inside: avoid; }
+  .grp-hdr { background: #6b21a8; color: #fde047; padding: 8px 14px; font-weight: 900; font-size: 0.95rem; }
+  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.65); z-index: 9999; align-items: center; justify-content: center; }
+  .modal-box { background: #fff; border-radius: 14px; padding: 20px; width: 92%; max-width: 460px; box-shadow: 0 20px 45px rgba(0,0,0,0.3); }
+  .modal-box label { display: block; font-size: 0.82rem; font-weight: 700; color: #1e3a8a; margin: 8px 0 3px; }
+  .modal-box input, .modal-box select { width: 100%; padding: 8px; border: 1.5px solid #94a3b8; border-radius: 7px; box-sizing: border-box; font-size: 0.9rem; }
+  .col-bar { background: #fefce8; border: 1.5px solid #facc15; border-radius: 10px; padding: 9px 12px; margin-bottom: 14px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; font-size: 0.82rem; font-weight: 700; }
+  .col-bar label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; background: #fff; padding: 3px 8px; border-radius: 6px; border: 1px solid #cbd5e1; }
+  @page { size: A4 landscape; margin: 8mm; }
+  @media print { .noprint { display: none !important; } body { background: #fff; margin: 0; } table { font-size: 0.76rem; } }
+</style>
+</head>
+<body>
+<div class="hdr">
+  <h1>📍 SCERT UP लखनऊ एवं ELTI प्रयागराज — 75 जनपदवार उपस्थिति, परीक्षा एवं 5-सदस्यीय ग्रुप पंजिका 2026</h1>
+  <p>जनपद, नाम, मोबाइल व ग्रुप फ़िल्टर • फ़िल्टर PDF व WhatsApp ग्रुप शेयर • एडिट एवं टीचर इमेज/फोटो अपलोड</p>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><b>75</b><span>कुल जनपद (UP)</span></div>
+  <div class="kpi"><b style="color:#059669;">45</b><span>सक्रिय जनपद</span></div>
+  <div class="kpi"><b style="color:#dc2626;">30</b><span>रिक्त जनपद</span></div>
+  <div class="kpi"><b>46</b><span>कुल प्रतिभागी</span></div>
+  <div class="kpi"><b style="color:#059669;">44</b><span>Registration</span></div>
+  <div class="kpi"><b style="color:#2563eb;">41</b><span>Pre-Test (25)</span></div>
+  <div class="kpi"><b style="color:#7e22ce;">10</b><span>5-सदस्यीय ग्रुप</span></div>
+</div>
+
+<div class="toolbar noprint">
+  <button class="btn btn-outline active" id="btn-all" onclick="showTab('all')">📍 सभी 75 जनपद</button>
+  <button class="btn btn-outline" id="btn-pending" onclick="showTab('pending')">⚠️ अपूर्ण / रिक्त</button>
+  <button class="btn btn-outline" id="btn-groups" onclick="showTab('groups')">👥 5-सदस्यीय ग्रुप (10)</button>
+
+  <select id="flt-dist" class="flt" onchange="applyFilters()">
+    <option value="">🗺️ सभी 75 जनपद</option>
+    <option value="Agra (आगरा)">Agra (आगरा) (1)</option><option value="Aligarh (अलीगढ़)">Aligarh (अलीगढ़) (1)</option><option value="Ambedkar Nagar (अम्बेडकर नगर)">Ambedkar Nagar (अम्बेडकर नगर) (1)</option><option value="Amethi (अमेठी)">Amethi (अमेठी) (0)</option><option value="Amroha (अमरोहा)">Amroha (अमरोहा) (0)</option><option value="Auraiya (औरैया)">Auraiya (औरैया) (1)</option><option value="Ayodhya (अयोध्या)">Ayodhya (अयोध्या) (1)</option><option value="Azamgarh (आजमगढ़)">Azamgarh (आजमगढ़) (1)</option><option value="Baghpat (बागपत)">Baghpat (बागपत) (0)</option><option value="Bahraich (बहराइच)">Bahraich (बहराइच) (1)</option><option value="Ballia (बलिया)">Ballia (बलिया) (1)</option><option value="Balrampur (बलरामपुर)">Balrampur (बलरामपुर) (2)</option><option value="Banda (बांदा)">Banda (बांदा) (0)</option><option value="Barabanki (बाराबंकी)">Barabanki (बाराबंकी) (0)</option><option value="Bareilly (बरेली)">Bareilly (बरेली) (1)</option><option value="Basti (बस्ती)">Basti (बस्ती) (1)</option><option value="Bhadohi (भदोही)">Bhadohi (भदोही) (1)</option><option value="Bijnor (बिजनौर)">Bijnor (बिजनौर) (1)</option><option value="Budaun (बदायूँ)">Budaun (बदायूँ) (1)</option><option value="Bulandshahr (बुलन्दशहर)">Bulandshahr (बुलन्दशहर) (1)</option><option value="Chandauli (चंदौली)">Chandauli (चंदौली) (1)</option><option value="Chitrakoot (चित्रकूट)">Chitrakoot (चित्रकूट) (0)</option><option value="Deoria (देवरिया)">Deoria (देवरिया) (0)</option><option value="Etah (एटा)">Etah (एटा) (0)</option><option value="Etawah (इटावा)">Etawah (इटावा) (0)</option><option value="Farrukhabad (फर्रुखाबाद)">Farrukhabad (फर्रुखाबाद) (0)</option><option value="Fatehpur (फतेहपुर)">Fatehpur (फतेहपुर) (1)</option><option value="Firozabad (फिरोजाबाद)">Firozabad (फिरोजाबाद) (0)</option><option value="Gautam Buddha Nagar (गौतम बुद्ध नगर)">Gautam Buddha Nagar (गौतम बुद्ध नगर) (0)</option><option value="Ghaziabad (गाजियाबाद)">Ghaziabad (गाजियाबाद) (1)</option><option value="Ghazipur (गाजीपुर)">Ghazipur (गाजीपुर) (1)</option><option value="Gonda (गोंडा)">Gonda (गोंडा) (1)</option><option value="Gorakhpur (गोरखपुर)">Gorakhpur (गोरखपुर) (0)</option><option value="Hamirpur (हमीरपुर)">Hamirpur (हमीरपुर) (1)</option><option value="Hapur (हापुड़)">Hapur (हापुड़) (0)</option><option value="Hardoi (हरदोई)">Hardoi (हरदोई) (1)</option><option value="Hathras (हाथरस)">Hathras (हाथरस) (1)</option><option value="Jalaun (जालौन)">Jalaun (जालौन) (1)</option><option value="Jaunpur (जौनपुर)">Jaunpur (जौनपुर) (1)</option><option value="Jhansi (झांसी)">Jhansi (झांसी) (1)</option><option value="Kannauj (कन्नौज)">Kannauj (कन्नौज) (1)</option><option value="Kanpur Dehat (कानपुर देहात)">Kanpur Dehat (कानपुर देहात) (1)</option><option value="Kanpur Nagar (कानपुर नगर)">Kanpur Nagar (कानपुर नगर) (1)</option><option value="Kasganj (कासगंज)">Kasganj (कासगंज) (1)</option><option value="Kaushambi (कौशाम्बी)">Kaushambi (कौशाम्बी) (1)</option><option value="Kheri (लखीमपुर खीरी)">Kheri (लखीमपुर खीरी) (1)</option><option value="Kushinagar (कुशीनगर)">Kushinagar (कुशीनगर) (0)</option><option value="Lalitpur (ललितपुर)">Lalitpur (ललितपुर) (0)</option><option value="Lucknow (लखनऊ)">Lucknow (लखनऊ) (1)</option><option value="Maharajganj (महाराजगंज)">Maharajganj (महाराजगंज) (0)</option><option value="Mahoba (महोबा)">Mahoba (महोबा) (0)</option><option value="Mainpuri (मैनपुरी)">Mainpuri (मैनपुरी) (1)</option><option value="Mathura (मथुरा)">Mathura (मथुरा) (1)</option><option value="Mau (मऊ)">Mau (मऊ) (0)</option><option value="Meerut (मेरठ)">Meerut (मेरठ) (0)</option><option value="Mirzapur (मिर्जापुर)">Mirzapur (मिर्जापुर) (0)</option><option value="Moradabad (मुरादाबाद)">Moradabad (मुरादाबाद) (1)</option><option value="Muzaffarnagar (मुजफ्फरनगर)">Muzaffarnagar (मुजफ्फरनगर) (1)</option><option value="Pilibhit (पीलीभीत)">Pilibhit (पीलीभीत) (0)</option><option value="Pratapgarh (प्रतापगढ़)">Pratapgarh (प्रतापगढ़) (1)</option><option value="Prayagraj (प्रयागराज)">Prayagraj (प्रयागराज) (0)</option><option value="Raebareli (रायबरेली)">Raebareli (रायबरेली) (1)</option><option value="Rampur (रामपुर)">Rampur (रामपुर) (0)</option><option value="Saharanpur (सहारनपुर)">Saharanpur (सहारनपुर) (1)</option><option value="Sambhal (सम्भल)">Sambhal (सम्भल) (0)</option><option value="Sant Kabir Nagar (संत कबीर नगर)">Sant Kabir Nagar (संत कबीर नगर) (0)</option><option value="Shahjahanpur (शाहजहाँपुर)">Shahjahanpur (शाहजहाँपुर) (0)</option><option value="Shamli (शामली)">Shamli (शामली) (0)</option><option value="Shravasti (श्रावस्ती)">Shravasti (श्रावस्ती) (1)</option><option value="Siddharthnagar (सिद्धार्थनगर)">Siddharthnagar (सिद्धार्थनगर) (1)</option><option value="Sitapur (सीतापुर)">Sitapur (सीतापुर) (1)</option><option value="Sonbhadra (सोनभद्र)">Sonbhadra (सोनभद्र) (0)</option><option value="Sultanpur (सुलतानपुर)">Sultanpur (सुलतानपुर) (0)</option><option value="Unnao (उन्नाव)">Unnao (उन्नाव) (1)</option><option value="Varanasi (वाराणसी)">Varanasi (वाराणसी) (1)</option>
+  </select>
+  <select id="flt-grp" class="flt" onchange="applyFilters()">
+    <option value="">👥 सभी 5-सदस्यीय ग्रुप</option>
+    <option value="1">Group 1 (5 सदस्य)</option><option value="2">Group 2 (5 सदस्य)</option><option value="3">Group 3 (5 सदस्य)</option><option value="4">Group 4 (5 सदस्य)</option><option value="5">Group 5 (5 सदस्य)</option><option value="6">Group 6 (5 सदस्य)</option><option value="7">Group 7 (5 सदस्य)</option><option value="8">Group 8 (5 सदस्य)</option><option value="9">Group 9 (5 सदस्य)</option><option value="10">Group 10 (1 सदस्य)</option>
+  </select>
+  <input type="text" id="flt-search" class="search" placeholder="🔍 नाम या मोबाइल नंबर खोजें..." oninput="applyFilters()">
+
+  <button class="btn btn-amber" onclick="window.print()">🖨️ फ़िल्टर / ग्रुप PDF</button>
+  <a class="btn btn-amber" style="background:#b45309;" href="https://lbsirphonicslab.web.app/district-register-pdf" target="_blank">📑 पूरी पंजिका PDF (75 जनपद + सभी ग्रुप)</a>
+  <button class="btn btn-wa" onclick="shareFilteredWhatsApp()">💬 WhatsApp ग्रुप में भेजें</button>
+  <a class="btn btn-blue" href="https://lbsirphonicslab.web.app/district-register.doc">📄 Word (.doc)</a>
+  <a class="btn btn-green" href="https://lbsirphonicslab.web.app/district-register.csv">📊 Excel (.csv)</a>
+  <a class="btn btn-purple" href="https://lbsirphonicslab.web.app/teacher-profiles.html">👤 टीचर कार्ड पैनल</a>
+  <a class="btn btn-purple" style="background:#be123c;" href="https://lbsirphonicslab.web.app/group-activity-form" target="_blank">🎬 ग्रुप वीडियो व टीचिंग प्लान फॉर्म</a>
+</div>
+<style id="col-hide-style"></style>
+<div class="col-bar noprint">
+  <span style="color:#854d0e;">☑️ ग्रुप PDF / WhatsApp में क्या भेजें (टिक करें):</span>
+  <label><input type="checkbox" id="chk-dist" checked onchange="updateVisibleColumns()"> जनपद</label>
+  <label><input type="checkbox" id="chk-name" checked onchange="updateVisibleColumns()"> नाम</label>
+  <label><input type="checkbox" id="chk-mob" checked onchange="updateVisibleColumns()"> मोबाइल</label>
+  <label><input type="checkbox" id="chk-grp" checked onchange="updateVisibleColumns()"> 5 का ग्रुप</label>
+  <label><input type="checkbox" id="chk-reg" checked onchange="updateVisibleColumns()"> रजिस्ट्रेशन</label>
+  <label><input type="checkbox" id="chk-pre" checked onchange="updateVisibleColumns()"> Pre-Test</label>
+  <label><input type="checkbox" id="chk-post" checked onchange="updateVisibleColumns()"> Post-Test</label>
+  <label><input type="checkbox" id="chk-sign" checked onchange="updateVisibleColumns()"> हस्ताक्षर</label>
+  <button type="button" class="mini-btn" style="background:#7e22ce;color:#fff;border:none;" onclick="setSharePreset(true)">🎯 केवल ग्रुप शेयर (बिना Reg/Pre/Post)</button>
+  <button type="button" class="mini-btn" style="background:#0f766e;color:#fff;border:none;" onclick="setSharePreset(false)">📋 पूरा रिकॉर्ड दिखाएं</button>
+</div>
+
+<div id="tab-districts">
+  <table>
+    <thead>
+      <tr>
+        <th style="width:42px;">क्र.</th>
+        <th>जनपद (75 UP Districts)</th>
+        <th>शिक्षक / प्रवक्ता का नाम</th>
+        <th>मोबाइल नंबर</th>
+        <th>रजिस्ट्रेशन</th>
+        <th>Pre-Test (25)</th>
+        <th>Post-Test</th>
+        <th>5 का ग्रुप</th>
+        <th class="noprint">एडिट / इमेज अपलोड / कार्ड</th><th>हस्ताक्षर</th>
+      </tr>
+    </thead>
+    <tbody id="dist-tbody"><tr class="row-active row-pending" data-dist="Agra (आगरा)" data-group="3" data-name="Yashveer singh" data-mobile="8384802758" data-pre="15/25 (60%)" data-post="शेष" data-search="agra (आगरा) yashveer singh 8384802758 group 3" data-status="pending">
+          <td class="c">1</td>
+          <td><b>Agra (आगरा)</b><br><small style="color:#475569;">Agra</small></td>
+          <td><b>Yashveer singh</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">Lecturer Diet</small></td>
+          <td class="c"><b>8384802758</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 15/25 (60%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 3</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('8384802758','Yashveer singh','Agra (आगरा)','Lecturer Diet','Agra','yashuagra@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('8384802758', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=8384802758" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-active row-pending" data-dist="Aligarh (अलीगढ़)" data-group="3" data-name="Noel Fredrick Nelson" data-mobile="9897167239" data-pre="17/25 (68%)" data-post="शेष" data-search="aligarh (अलीगढ़) noel fredrick nelson 9897167239 group 3" data-status="pending">
+          <td class="c">2</td>
+          <td><b>Aligarh (अलीगढ़)</b><br><small style="color:#475569;">DIET Aligarh</small></td>
+          <td><b>Noel Fredrick Nelson</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">A.T English</small></td>
+          <td class="c"><b>9897167239</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 17/25 (68%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 3</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('9897167239','Noel Fredrick Nelson','Aligarh (अलीगढ़)','A.T English','DIET Aligarh','noelnelson1120@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9897167239', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9897167239" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-active row-pending" data-dist="Ambedkar Nagar (अम्बेडकर नगर)" data-group="6" data-name="Om Prakash" data-mobile="9026378955" data-pre="14/25 (56%)" data-post="शेष" data-search="ambedkar nagar (अम्बेडकर नगर) om prakash 9026378955 group 6" data-status="pending">
+          <td class="c">3</td>
+          <td><b>Ambedkar Nagar (अम्बेडकर नगर)</b><br><small style="color:#475569;">G.I.C Pahitipur, khajoordeeh, Ambedkar Nagar</small></td>
+          <td><b>Om Prakash</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">Lecturer  G.I.C- English</small></td>
+          <td class="c"><b>9026378955</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 14/25 (56%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 6</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('9026378955','Om Prakash','Ambedkar Nagar (अम्बेडकर नगर)','Lecturer  G.I.C- English','G.I.C Pahitipur, khajoordeeh, Ambedkar Nagar','Prakashom05071992@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9026378955', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9026378955" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-empty" data-dist="Amethi (अमेठी)" data-group="0" data-search="amethi (अमेठी)" data-status="empty">
+        <td class="c">4</td>
+        <td><b>Amethi (अमेठी)</b></td>
+        <td style="color:#64748b;font-style:italic;">⏳ कोई ऑनलाइन प्रविष्टि नहीं (ऑफलाइन हेतु खाली)</td>
+        <td class="c" style="color:#94a3b8;">____________</td>
+        <td class="c"><span class="badge-no">❌ नहीं</span></td>
+        <td class="c"><span class="badge-wait">⏳ शेष</span></td>
+        <td class="c">⬜ ______</td>
+        <td class="c">—</td>
+        <td class="c noprint"><button type="button" class="mini-btn" onclick="openEditModal('','','Amethi (अमेठी)','','','')">➕ जोड़ें</button></td><td class="c"></td>
+      </tr><tr class="row-empty" data-dist="Amroha (अमरोहा)" data-group="0" data-search="amroha (अमरोहा)" data-status="empty">
+        <td class="c">5</td>
+        <td><b>Amroha (अमरोहा)</b></td>
+        <td style="color:#64748b;font-style:italic;">⏳ कोई ऑनलाइन प्रविष्टि नहीं (ऑफलाइन हेतु खाली)</td>
+        <td class="c" style="color:#94a3b8;">____________</td>
+        <td class="c"><span class="badge-no">❌ नहीं</span></td>
+        <td class="c"><span class="badge-wait">⏳ शेष</span></td>
+        <td class="c">⬜ ______</td>
+        <td class="c">—</td>
+        <td class="c noprint"><button type="button" class="mini-btn" onclick="openEditModal('','','Amroha (अमरोहा)','','','')">➕ जोड़ें</button></td><td class="c"></td>
+      </tr><tr class="row-active row-pending" data-dist="Auraiya (औरैया)" data-group="8" data-name="Ram Naresh" data-mobile="8307228599" data-pre="शेष" data-post="शेष" data-search="auraiya (औरैया) ram naresh 8307228599 group 8" data-status="pending">
+          <td class="c">6</td>
+          <td><b>Auraiya (औरैया)</b><br><small style="color:#475569;">Auraiya</small></td>
+          <td><b>Ram Naresh</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">Lecturer Diet</small></td>
+          <td class="c"><b>8307228599</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-wait">⏳ शेष</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 8</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('8307228599','Ram Naresh','Auraiya (औरैया)','Lecturer Diet','Auraiya','psnaresh79@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('8307228599', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=8307228599" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-active row-pending" data-dist="Ayodhya (अयोध्या)" data-group="2" data-name="Pranav Anand" data-mobile="9110042883" data-pre="12/25 (48%)" data-post="शेष" data-search="ayodhya (अयोध्या) pranav anand 9110042883 group 2" data-status="pending">
+          <td class="c">7</td>
+          <td><b>Ayodhya (अयोध्या)</b><br><small style="color:#475569;">PM Shri Government Inter College Taksara Milkipur Ayodhya</small></td>
+          <td><b>Pranav Anand</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">Lecturer  G.I.C- English</small></td>
+          <td class="c"><b>9110042883</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 12/25 (48%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 2</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('9110042883','Pranav Anand','Ayodhya (अयोध्या)','Lecturer  G.I.C- English','PM Shri Government Inter College Taksara Milkipur Ayodhya','pranavyuva1213@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9110042883', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9110042883" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-active row-pending" data-dist="Azamgarh (आजमगढ़)" data-group="9" data-name="Dr Bhavna Mishra" data-mobile="9452869682" data-pre="12/25 (48%)" data-post="शेष" data-search="azamgarh (आजमगढ़) dr bhavna mishra 9452869682 group 9" data-status="pending">
+          <td class="c">8</td>
+          <td><b>Azamgarh (आजमगढ़)</b><br><small style="color:#475569;">Azamgarh</small></td>
+          <td><b>Dr Bhavna Mishra</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">Lecturer Diet</small></td>
+          <td class="c"><b>9452869682</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 12/25 (48%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 9</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('9452869682','Dr Bhavna Mishra','Azamgarh (आजमगढ़)','Lecturer Diet','Azamgarh','bhavnamishra5383@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9452869682', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9452869682" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-empty" data-dist="Baghpat (बागपत)" data-group="0" data-search="baghpat (बागपत)" data-status="empty">
+        <td class="c">9</td>
+        <td><b>Baghpat (बागपत)</b></td>
+        <td style="color:#64748b;font-style:italic;">⏳ कोई ऑनलाइन प्रविष्टि नहीं (ऑफलाइन हेतु खाली)</td>
+        <td class="c" style="color:#94a3b8;">____________</td>
+        <td class="c"><span class="badge-no">❌ नहीं</span></td>
+        <td class="c"><span class="badge-wait">⏳ शेष</span></td>
+        <td class="c">⬜ ______</td>
+        <td class="c">—</td>
+        <td class="c noprint"><button type="button" class="mini-btn" onclick="openEditModal('','','Baghpat (बागपत)','','','')">➕ जोड़ें</button></td><td class="c"></td>
+      </tr><tr class="row-active row-pending" data-dist="Bahraich (बहराइच)" data-group="7" data-name="Lal bahadur" data-mobile="9794311854" data-pre="20/25 (80%)" data-post="शेष" data-search="bahraich (बहराइच) lal bahadur 9794311854 group 7" data-status="pending">
+          <td class="c">10</td>
+          <td><b>Bahraich (बहराइच)</b><br><small style="color:#475569;">Govt high school umari kaiserganj bahraich</small></td>
+          <td><b>Lal bahadur</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">A.T English</small></td>
+          <td class="c"><b>9794311854</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 20/25 (80%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 7</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('9794311854','Lal bahadur','Bahraich (बहराइच)','A.T English','Govt high school umari kaiserganj bahraich','gyankumar71@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9794311854', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9794311854" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-active row-pending" data-dist="Ballia (बलिया)" data-group="4" data-name="Ajay Kumar Singh" data-mobile="9452674347" data-pre="15/25 (60%)" data-post="शेष" data-search="ballia (बलिया) ajay kumar singh 9452674347 group 4" data-status="pending">
+          <td class="c">11</td>
+          <td><b>Ballia (बलिया)</b><br><small style="color:#475569;">Pt. DDU GOVT MOD.I C SITHOULI PANDAH</small></td>
+          <td><b>Ajay Kumar Singh</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">A.T English</small></td>
+          <td class="c"><b>9452674347</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 15/25 (60%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 4</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('9452674347','Ajay Kumar Singh','Ballia (बलिया)','A.T English','Pt. DDU GOVT MOD.I C SITHOULI PANDAH','aj22chhawni@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9452674347', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9452674347" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-active row-pending" data-dist="Balrampur (बलरामपुर)" data-group="8" data-name="Mahesh Kumar" data-mobile="8193812645" data-pre="21/25 (84%)" data-post="शेष" data-search="balrampur (बलरामपुर) mahesh kumar 8193812645 group 8" data-status="pending">
+          <td class="c">12.1</td>
+          <td><b>Balrampur (बलरामपुर)</b><br><small style="color:#475569;">DIET Rampur</small></td>
+          <td><b>Mahesh Kumar</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">A.T English</small></td>
+          <td class="c"><b>8193812645</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 21/25 (84%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 8</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('8193812645','Mahesh Kumar','Balrampur (बलरामपुर)','A.T English','DIET Rampur','maheshlodhizx@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('8193812645', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=8193812645" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-active row-pending" data-dist="Balrampur (बलरामपुर)" data-group="7" data-name="Ved Prakash Chaurasia" data-mobile="9559994462" data-pre="13/25 (52%)" data-post="शेष" data-search="balrampur (बलरामपुर) ved prakash chaurasia 9559994462 group 7" data-status="pending">
+          <td class="c">12.2</td>
+          <td><b>Balrampur (बलरामपुर)</b><br><small style="color:#475569;">Balrampur</small></td>
+          <td><b>Ved Prakash Chaurasia</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">Lecturer Diet</small></td>
+          <td class="c"><b>9559994462</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 13/25 (52%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 7</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('9559994462','Ved Prakash Chaurasia','Balrampur (बलरामपुर)','Lecturer Diet','Balrampur','chaurasiavedprakash123@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9559994462', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9559994462" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-empty" data-dist="Banda (बांदा)" data-group="0" data-search="banda (बांदा)" data-status="empty">
+        <td class="c">13</td>
+        <td><b>Banda (बांदा)</b></td>
+        <td style="color:#64748b;font-style:italic;">⏳ कोई ऑनलाइन प्रविष्टि नहीं (ऑफलाइन हेतु खाली)</td>
+        <td class="c" style="color:#94a3b8;">____________</td>
+        <td class="c"><span class="badge-no">❌ नहीं</span></td>
+        <td class="c"><span class="badge-wait">⏳ शेष</span></td>
+        <td class="c">⬜ ______</td>
+        <td class="c">—</td>
+        <td class="c noprint"><button type="button" class="mini-btn" onclick="openEditModal('','','Banda (बांदा)','','','')">➕ जोड़ें</button></td><td class="c"></td>
+      </tr><tr class="row-empty" data-dist="Barabanki (बाराबंकी)" data-group="0" data-search="barabanki (बाराबंकी)" data-status="empty">
+        <td class="c">14</td>
+        <td><b>Barabanki (बाराबंकी)</b></td>
+        <td style="color:#64748b;font-style:italic;">⏳ कोई ऑनलाइन प्रविष्टि नहीं (ऑफलाइन हेतु खाली)</td>
+        <td class="c" style="color:#94a3b8;">____________</td>
+        <td class="c"><span class="badge-no">❌ नहीं</span></td>
+        <td class="c"><span class="badge-wait">⏳ शेष</span></td>
+        <td class="c">⬜ ______</td>
+        <td class="c">—</td>
+        <td class="c noprint"><button type="button" class="mini-btn" onclick="openEditModal('','','Barabanki (बाराबंकी)','','','')">➕ जोड़ें</button></td><td class="c"></td>
+      </tr><tr class="row-active row-pending" data-dist="Bareilly (बरेली)" data-group="5" data-name="Vinod Kumar" data-mobile="9997672669" data-pre="9/25 (36%)" data-post="शेष" data-search="bareilly (बरेली) vinod kumar 9997672669 group 5" data-status="pending">
+          <td class="c">15</td>
+          <td><b>Bareilly (बरेली)</b><br><small style="color:#475569;">Diet Bareilly</small></td>
+          <td><b>Vinod Kumar</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">Lecturer Diet</small></td>
+          <td class="c"><b>9997672669</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 9/25 (36%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 5</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('9997672669','Vinod Kumar','Bareilly (बरेली)','Lecturer Diet','Diet Bareilly','vinodkumar011182@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9997672669', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9997672669" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-active row-pending" data-dist="Basti (बस्ती)" data-group="9" data-name="Chandra Bhan Pandey" data-mobile="6387463586" data-pre="13/25 (52%)" data-post="शेष" data-search="basti (बस्ती) chandra bhan pandey 6387463586 group 9" data-status="pending">
+          <td class="c">16</td>
+          <td><b>Basti (बस्ती)</b><br><small style="color:#475569;">Lecturer Govt Inter college Basti</small></td>
+          <td><b>Chandra Bhan Pandey</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span></td>
+          <td class="c"><b>6387463586</b></td>
+          <td class="c"><span class="badge-no">❌ नहीं</span></td>
+          <td class="c"><span class="badge-ok">✅ 13/25 (52%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 9</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('6387463586','Chandra Bhan Pandey','Basti (बस्ती)','-','Lecturer Govt Inter college Basti','-')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('6387463586', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=6387463586" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-active row-pending" data-dist="Bhadohi (भदोही)" data-group="6" data-name="Ram Brckha Maurya" data-mobile="9453500045" data-pre="13/25 (52%)" data-post="शेष" data-search="bhadohi (भदोही) ram brckha maurya 9453500045 group 6" data-status="pending">
+          <td class="c">17</td>
+          <td><b>Bhadohi (भदोही)</b><br><small style="color:#475569;">Govt Model inter College Sagarraipur deegh Bhadohi</small></td>
+          <td><b>Ram Brckha Maurya</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">Lecturer  G.I.C- English</small></td>
+          <td class="c"><b>9453500045</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 13/25 (52%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 6</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('9453500045','Ram Brckha Maurya','Bhadohi (भदोही)','Lecturer  G.I.C- English','Govt Model inter College Sagarraipur deegh Bhadohi','rbsir517@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9453500045', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9453500045" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-active row-pending" data-dist="Bijnor (बिजनौर)" data-group="4" data-name="Mukesh Kumar" data-mobile="9193031119" data-pre="16/25 (64%)" data-post="शेष" data-search="bijnor (बिजनौर) mukesh kumar 9193031119 group 4" data-status="pending">
+          <td class="c">18</td>
+          <td><b>Bijnor (बिजनौर)</b><br><small style="color:#475569;">Diet Bijnor</small></td>
+          <td><b>Mukesh Kumar</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">Lecturer Diet</small></td>
+          <td class="c"><b>9193031119</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 16/25 (64%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 4</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('9193031119','Mukesh Kumar','Bijnor (बिजनौर)','Lecturer Diet','Diet Bijnor','mukeshrajyan@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9193031119', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9193031119" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-active row-pending" data-dist="Budaun (बदायूँ)" data-group="8" data-name="Sunil Kumar  A.T" data-mobile="9639686991" data-pre="6/25 (24%)" data-post="शेष" data-search="budaun (बदायूँ) sunil kumar  a.t 9639686991 group 8" data-status="pending">
+          <td class="c">19</td>
+          <td><b>Budaun (बदायूँ)</b><br><small style="color:#475569;">GHS. Sohi Badaun</small></td>
+          <td><b>Sunil Kumar  A.T</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">A.T English</small></td>
+          <td class="c"><b>9639686991</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 6/25 (24%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 8</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('9639686991','Sunil Kumar  A.T','Budaun (बदायूँ)','A.T English','GHS. Sohi Badaun','sunilkumar536779@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9639686991', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9639686991" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-active row-pending" data-dist="Bulandshahr (बुलन्दशहर)" data-group="10" data-name="Tarannum jahan" data-mobile="9456285481" data-pre="शेष" data-post="शेष" data-search="bulandshahr (बुलन्दशहर) tarannum jahan 9456285481 group 10" data-status="pending">
+          <td class="c">20</td>
+          <td><b>Bulandshahr (बुलन्दशहर)</b><br><small style="color:#475569;">DIET Bulandshahr</small></td>
+          <td><b>Tarannum jahan</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">Lecturer Diet</small></td>
+          <td class="c"><b>9456285481</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-wait">⏳ शेष</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 10</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('9456285481','Tarannum jahan','Bulandshahr (बुलन्दशहर)','Lecturer Diet','DIET Bulandshahr','tarannumjahan3186@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9456285481', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9456285481" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-active row-pending" data-dist="Chandauli (चंदौली)" data-group="2" data-name="Mainak Bandyopadhyay" data-mobile="6290551318" data-pre="16/25 (64%)" data-post="शेष" data-search="chandauli (चंदौली) mainak bandyopadhyay 6290551318 group 2" data-status="pending">
+          <td class="c">21</td>
+          <td><b>Chandauli (चंदौली)</b><br><small style="color:#475569;">Baba Kinaram Inter College, Ramgarh, Chandauli</small></td>
+          <td><b>Mainak Bandyopadhyay</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">A.T English</small></td>
+          <td class="c"><b>6290551318</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 16/25 (64%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 2</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('6290551318','Mainak Bandyopadhyay','Chandauli (चंदौली)','A.T English','Baba Kinaram Inter College, Ramgarh, Chandauli','mainak.banerjee89@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('6290551318', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=6290551318" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-empty" data-dist="Chitrakoot (चित्रकूट)" data-group="0" data-search="chitrakoot (चित्रकूट)" data-status="empty">
+        <td class="c">22</td>
+        <td><b>Chitrakoot (चित्रकूट)</b></td>
+        <td style="color:#64748b;font-style:italic;">⏳ कोई ऑनलाइन प्रविष्टि नहीं (ऑफलाइन हेतु खाली)</td>
+        <td class="c" style="color:#94a3b8;">____________</td>
+        <td class="c"><span class="badge-no">❌ नहीं</span></td>
+        <td class="c"><span class="badge-wait">⏳ शेष</span></td>
+        <td class="c">⬜ ______</td>
+        <td class="c">—</td>
+        <td class="c noprint"><button type="button" class="mini-btn" onclick="openEditModal('','','Chitrakoot (चित्रकूट)','','','')">➕ जोड़ें</button></td><td class="c"></td>
+      </tr><tr class="row-empty" data-dist="Deoria (देवरिया)" data-group="0" data-search="deoria (देवरिया)" data-status="empty">
+        <td class="c">23</td>
+        <td><b>Deoria (देवरिया)</b></td>
+        <td style="color:#64748b;font-style:italic;">⏳ कोई ऑनलाइन प्रविष्टि नहीं (ऑफलाइन हेतु खाली)</td>
+        <td class="c" style="color:#94a3b8;">____________</td>
+        <td class="c"><span class="badge-no">❌ नहीं</span></td>
+        <td class="c"><span class="badge-wait">⏳ शेष</span></td>
+        <td class="c">⬜ ______</td>
+        <td class="c">—</td>
+        <td class="c noprint"><button type="button" class="mini-btn" onclick="openEditModal('','','Deoria (देवरिया)','','','')">➕ जोड़ें</button></td><td class="c"></td>
+      </tr><tr class="row-empty" data-dist="Etah (एटा)" data-group="0" data-search="etah (एटा)" data-status="empty">
+        <td class="c">24</td>
+        <td><b>Etah (एटा)</b></td>
+        <td style="color:#64748b;font-style:italic;">⏳ कोई ऑनलाइन प्रविष्टि नहीं (ऑफलाइन हेतु खाली)</td>
+        <td class="c" style="color:#94a3b8;">____________</td>
+        <td class="c"><span class="badge-no">❌ नहीं</span></td>
+        <td class="c"><span class="badge-wait">⏳ शेष</span></td>
+        <td class="c">⬜ ______</td>
+        <td class="c">—</td>
+        <td class="c noprint"><button type="button" class="mini-btn" onclick="openEditModal('','','Etah (एटा)','','','')">➕ जोड़ें</button></td><td class="c"></td>
+      </tr><tr class="row-empty" data-dist="Etawah (इटावा)" data-group="0" data-search="etawah (इटावा)" data-status="empty">
+        <td class="c">25</td>
+        <td><b>Etawah (इटावा)</b></td>
+        <td style="color:#64748b;font-style:italic;">⏳ कोई ऑनलाइन प्रविष्टि नहीं (ऑफलाइन हेतु खाली)</td>
+        <td class="c" style="color:#94a3b8;">____________</td>
+        <td class="c"><span class="badge-no">❌ नहीं</span></td>
+        <td class="c"><span class="badge-wait">⏳ शेष</span></td>
+        <td class="c">⬜ ______</td>
+        <td class="c">—</td>
+        <td class="c noprint"><button type="button" class="mini-btn" onclick="openEditModal('','','Etawah (इटावा)','','','')">➕ जोड़ें</button></td><td class="c"></td>
+      </tr><tr class="row-empty" data-dist="Farrukhabad (फर्रुखाबाद)" data-group="0" data-search="farrukhabad (फर्रुखाबाद)" data-status="empty">
+        <td class="c">26</td>
+        <td><b>Farrukhabad (फर्रुखाबाद)</b></td>
+        <td style="color:#64748b;font-style:italic;">⏳ कोई ऑनलाइन प्रविष्टि नहीं (ऑफलाइन हेतु खाली)</td>
+        <td class="c" style="color:#94a3b8;">____________</td>
+        <td class="c"><span class="badge-no">❌ नहीं</span></td>
+        <td class="c"><span class="badge-wait">⏳ शेष</span></td>
+        <td class="c">⬜ ______</td>
+        <td class="c">—</td>
+        <td class="c noprint"><button type="button" class="mini-btn" onclick="openEditModal('','','Farrukhabad (फर्रुखाबाद)','','','')">➕ जोड़ें</button></td><td class="c"></td>
+      </tr><tr class="row-active row-pending" data-dist="Fatehpur (फतेहपुर)" data-group="4" data-name="SHAISTA IQBAL" data-mobile="9453088025" data-pre="8/25 (32%)" data-post="शेष" data-search="fatehpur (फतेहपुर) shaista iqbal 9453088025 group 4" data-status="pending">
+          <td class="c">27</td>
+          <td><b>Fatehpur (फतेहपुर)</b><br><small style="color:#475569;">Fatehpur</small></td>
+          <td><b>SHAISTA IQBAL</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">Lecturer Diet</small></td>
+          <td class="c"><b>9453088025</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 8/25 (32%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 4</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('9453088025','SHAISTA IQBAL','Fatehpur (फतेहपुर)','Lecturer Diet','Fatehpur','shaista.ruby@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9453088025', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9453088025" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-empty" data-dist="Firozabad (फिरोजाबाद)" data-group="0" data-search="firozabad (फिरोजाबाद)" data-status="empty">
+        <td class="c">28</td>
+        <td><b>Firozabad (फिरोजाबाद)</b></td>
+        <td style="color:#64748b;font-style:italic;">⏳ कोई ऑनलाइन प्रविष्टि नहीं (ऑफलाइन हेतु खाली)</td>
+        <td class="c" style="color:#94a3b8;">____________</td>
+        <td class="c"><span class="badge-no">❌ नहीं</span></td>
+        <td class="c"><span class="badge-wait">⏳ शेष</span></td>
+        <td class="c">⬜ ______</td>
+        <td class="c">—</td>
+        <td class="c noprint"><button type="button" class="mini-btn" onclick="openEditModal('','','Firozabad (फिरोजाबाद)','','','')">➕ जोड़ें</button></td><td class="c"></td>
+      </tr><tr class="row-empty" data-dist="Gautam Buddha Nagar (गौतम बुद्ध नगर)" data-group="0" data-search="gautam buddha nagar (गौतम बुद्ध नगर)" data-status="empty">
+        <td class="c">29</td>
+        <td><b>Gautam Buddha Nagar (गौतम बुद्ध नगर)</b></td>
+        <td style="color:#64748b;font-style:italic;">⏳ कोई ऑनलाइन प्रविष्टि नहीं (ऑफलाइन हेतु खाली)</td>
+        <td class="c" style="color:#94a3b8;">____________</td>
+        <td class="c"><span class="badge-no">❌ नहीं</span></td>
+        <td class="c"><span class="badge-wait">⏳ शेष</span></td>
+        <td class="c">⬜ ______</td>
+        <td class="c">—</td>
+        <td class="c noprint"><button type="button" class="mini-btn" onclick="openEditModal('','','Gautam Buddha Nagar (गौतम बुद्ध नगर)','','','')">➕ जोड़ें</button></td><td class="c"></td>
+      </tr><tr class="row-active row-pending" data-dist="Ghaziabad (गाजियाबाद)" data-group="1" data-name="Chhavi Tomar" data-mobile="8923407907" data-pre="18/25 (72%)" data-post="शेष" data-search="ghaziabad (गाजियाबाद) chhavi tomar 8923407907 group 1" data-status="pending">
+          <td class="c">30</td>
+          <td><b>Ghaziabad (गाजियाबाद)</b><br><small style="color:#475569;">Ghaziabad</small></td>
+          <td><b>Chhavi Tomar</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">Lecturer Diet</small></td>
+          <td class="c"><b>8923407907</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 18/25 (72%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 1</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('8923407907','Chhavi Tomar','Ghaziabad (गाजियाबाद)','Lecturer Diet','Ghaziabad','singhchavi8519@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('8923407907', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=8923407907" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-active row-pending" data-dist="Ghazipur (गाजीपुर)" data-group="5" data-name="Shiv Kumar Pandey" data-mobile="7007408869" data-pre="20/25 (80%)" data-post="शेष" data-search="ghazipur (गाजीपुर) shiv kumar pandey 7007408869 group 5" data-status="pending">
+          <td class="c">31</td>
+          <td><b>Ghazipur (गाजीपुर)</b><br><small style="color:#475569;">D.I.E.T. Ghazipur</small></td>
+          <td><b>Shiv Kumar Pandey</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">Lecturer Diet</small></td>
+          <td class="c"><b>7007408869</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 20/25 (80%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 5</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('7007408869','Shiv Kumar Pandey','Ghazipur (गाजीपुर)','Lecturer Diet','D.I.E.T. Ghazipur','shivpandey2219@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('7007408869', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=7007408869" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-active row-pending" data-dist="Gonda (गोंडा)" data-group="3" data-name="Neha Jaiswal" data-mobile="7376202096" data-pre="14/25 (56%)" data-post="शेष" data-search="gonda (गोंडा) neha jaiswal 7376202096 group 3" data-status="pending">
+          <td class="c">32</td>
+          <td><b>Gonda (गोंडा)</b><br><small style="color:#475569;">Government Girls Highschool, Pedaran,Mujehna,Gonda</small></td>
+          <td><b>Neha Jaiswal</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">A.T English</small></td>
+          <td class="c"><b>7376202096</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 14/25 (56%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 3</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('7376202096','Neha Jaiswal','Gonda (गोंडा)','A.T English','Government Girls Highschool, Pedaran,Mujehna,Gonda','nityaneha06@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('7376202096', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=7376202096" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-empty" data-dist="Gorakhpur (गोरखपुर)" data-group="0" data-search="gorakhpur (गोरखपुर)" data-status="empty">
+        <td class="c">33</td>
+        <td><b>Gorakhpur (गोरखपुर)</b></td>
+        <td style="color:#64748b;font-style:italic;">⏳ कोई ऑनलाइन प्रविष्टि नहीं (ऑफलाइन हेतु खाली)</td>
+        <td class="c" style="color:#94a3b8;">____________</td>
+        <td class="c"><span class="badge-no">❌ नहीं</span></td>
+        <td class="c"><span class="badge-wait">⏳ शेष</span></td>
+        <td class="c">⬜ ______</td>
+        <td class="c">—</td>
+        <td class="c noprint"><button type="button" class="mini-btn" onclick="openEditModal('','','Gorakhpur (गोरखपुर)','','','')">➕ जोड़ें</button></td><td class="c"></td>
+      </tr><tr class="row-active row-pending" data-dist="Hamirpur (हमीरपुर)" data-group="6" data-name="SHIV SAGAR" data-mobile="9450876828" data-pre="21/25 (84%)" data-post="शेष" data-search="hamirpur (हमीरपुर) shiv sagar 9450876828 group 6" data-status="pending">
+          <td class="c">34</td>
+          <td><b>Hamirpur (हमीरपुर)</b><br><small style="color:#475569;">Pt DEEN DAYAL UPADHYAY GOVT MODEL INTER COLLEGE KURARA HAMIRPUR</small></td>
+          <td><b>SHIV SAGAR</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">Lecturer  G.I.C- English</small></td>
+          <td class="c"><b>9450876828</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 21/25 (84%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 6</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('9450876828','SHIV SAGAR','Hamirpur (हमीरपुर)','Lecturer  G.I.C- English','Pt DEEN DAYAL UPADHYAY GOVT MODEL INTER COLLEGE KURARA HAMIRPUR','shivsagar061@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9450876828', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9450876828" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-empty" data-dist="Hapur (हापुड़)" data-group="0" data-search="hapur (हापुड़)" data-status="empty">
+        <td class="c">35</td>
+        <td><b>Hapur (हापुड़)</b></td>
+        <td style="color:#64748b;font-style:italic;">⏳ कोई ऑनलाइन प्रविष्टि नहीं (ऑफलाइन हेतु खाली)</td>
+        <td class="c" style="color:#94a3b8;">____________</td>
+        <td class="c"><span class="badge-no">❌ नहीं</span></td>
+        <td class="c"><span class="badge-wait">⏳ शेष</span></td>
+        <td class="c">⬜ ______</td>
+        <td class="c">—</td>
+        <td class="c noprint"><button type="button" class="mini-btn" onclick="openEditModal('','','Hapur (हापुड़)','','','')">➕ जोड़ें</button></td><td class="c"></td>
+      </tr><tr class="row-active row-pending" data-dist="Hardoi (हरदोई)" data-group="8" data-name="Munish Mohammad" data-mobile="9454128067" data-pre="शेष" data-post="शेष" data-search="hardoi (हरदोई) munish mohammad 9454128067 group 8" data-status="pending">
+          <td class="c">36</td>
+          <td><b>Hardoi (हरदोई)</b><br><small style="color:#475569;">District Institute of education and training</small></td>
+          <td><b>Munish Mohammad</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">Lecturer Diet</small></td>
+          <td class="c"><b>9454128067</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-wait">⏳ शेष</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 8</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('9454128067','Munish Mohammad','Hardoi (हरदोई)','Lecturer Diet','District Institute of education and training','munishm288@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9454128067', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9454128067" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-active row-pending" data-dist="Hathras (हाथरस)" data-group="5" data-name="Rajkishor Singh Yadav" data-mobile="7017040515" data-pre="15/25 (60%)" data-post="शेष" data-search="hathras (हाथरस) rajkishor singh yadav 7017040515 group 5" data-status="pending">
+          <td class="c">37</td>
+          <td><b>Hathras (हाथरस)</b><br><small style="color:#475569;">DIET Hathras</small></td>
+          <td><b>Rajkishor Singh Yadav</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">Lecturer Diet</small></td>
+          <td class="c"><b>7017040515</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 15/25 (60%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 5</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('7017040515','Rajkishor Singh Yadav','Hathras (हाथरस)','Lecturer Diet','DIET Hathras','raaj76226@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('7017040515', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=7017040515" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-active row-pending" data-dist="Jalaun (जालौन)" data-group="9" data-name="Satendra Kumar" data-mobile="7522898039" data-pre="19/25 (76%)" data-post="शेष" data-search="jalaun (जालौन) satendra kumar 7522898039 group 9" data-status="pending">
+          <td class="c">38</td>
+          <td><b>Jalaun (जालौन)</b><br><small style="color:#475569;">Pindari</small></td>
+          <td><b>Satendra Kumar</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">A.T English</small></td>
+          <td class="c"><b>7522898039</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 19/25 (76%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 9</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('7522898039','Satendra Kumar','Jalaun (जालौन)','A.T English','Pindari','satendra.714@rediffmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('7522898039', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=7522898039" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-active row-pending" data-dist="Jaunpur (जौनपुर)" data-group="7" data-name="Manju Lata Yadav" data-mobile="8004710146" data-pre="15/25 (60%)" data-post="शेष" data-search="jaunpur (जौनपुर) manju lata yadav 8004710146 group 7" data-status="pending">
+          <td class="c">39</td>
+          <td><b>Jaunpur (जौनपुर)</b><br><small style="color:#475569;">Diet jaunpur</small></td>
+          <td><b>Manju Lata Yadav</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">Lecturer Diet</small></td>
+          <td class="c"><b>8004710146</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 15/25 (60%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 7</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('8004710146','Manju Lata Yadav','Jaunpur (जौनपुर)','Lecturer Diet','Diet jaunpur','ma')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('8004710146', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=8004710146" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-active row-pending" data-dist="Jhansi (झांसी)" data-group="9" data-name="Kamlesh Kumar" data-mobile="9058916009" data-pre="शेष" data-post="शेष" data-search="jhansi (झांसी) kamlesh kumar 9058916009 group 9" data-status="pending">
+          <td class="c">40</td>
+          <td><b>Jhansi (झांसी)</b><br><small style="color:#475569;">Gandhi vidyalaya inter college Mauranipur jhansi</small></td>
+          <td><b>Kamlesh Kumar</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">Lecturer Diet</small></td>
+          <td class="c"><b>9058916009</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-wait">⏳ शेष</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 9</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('9058916009','Kamlesh Kumar','Jhansi (झांसी)','Lecturer Diet','Gandhi vidyalaya inter college Mauranipur jhansi','kamleshkumar040581@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9058916009', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9058916009" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-active row-pending" data-dist="Kannauj (कन्नौज)" data-group="7" data-name="Anjali Mishra" data-mobile="9450109472" data-pre="14/25 (56%)" data-post="शेष" data-search="kannauj (कन्नौज) anjali mishra 9450109472 group 7" data-status="pending">
+          <td class="c">41</td>
+          <td><b>Kannauj (कन्नौज)</b><br><small style="color:#475569;">DIET Chhibramau,Kannauj</small></td>
+          <td><b>Anjali Mishra</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">Lecturer Diet</small></td>
+          <td class="c"><b>9450109472</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 14/25 (56%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 7</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('9450109472','Anjali Mishra','Kannauj (कन्नौज)','Lecturer Diet','DIET Chhibramau,Kannauj','mishraanjali854@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9450109472', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9450109472" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-active row-pending" data-dist="Kanpur Dehat (कानपुर देहात)" data-group="3" data-name="Mangal Das" data-mobile="8953388473" data-pre="19/25 (76%)" data-post="शेष" data-search="kanpur dehat (कानपुर देहात) mangal das 8953388473 group 3" data-status="pending">
+          <td class="c">42</td>
+          <td><b>Kanpur Dehat (कानपुर देहात)</b><br><small style="color:#475569;">Nehru Inter College Gajner</small></td>
+          <td><b>Mangal Das</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">A.T English</small></td>
+          <td class="c"><b>8953388473</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 19/25 (76%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 3</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('8953388473','Mangal Das','Kanpur Dehat (कानपुर देहात)','A.T English','Nehru Inter College Gajner','mangaldas19193@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('8953388473', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=8953388473" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-active row-pending" data-dist="Kanpur Nagar (कानपुर नगर)" data-group="4" data-name="Arun Kumar" data-mobile="9559803738" data-pre="23/25 (92%)" data-post="शेष" data-search="kanpur nagar (कानपुर नगर) arun kumar 9559803738 group 4" data-status="pending">
+          <td class="c">43</td>
+          <td><b>Kanpur Nagar (कानपुर नगर)</b><br><small style="color:#475569;">Narval kanpur Nagar</small></td>
+          <td><b>Arun Kumar</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">A.T English</small></td>
+          <td class="c"><b>9559803738</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 23/25 (92%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 4</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('9559803738','Arun Kumar','Kanpur Nagar (कानपुर नगर)','A.T English','Narval kanpur Nagar','151arunkumar@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9559803738', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9559803738" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-active row-pending" data-dist="Kasganj (कासगंज)" data-group="3" data-name="Kaushal Dutt" data-mobile="8868030050" data-pre="19/25 (76%)" data-post="शेष" data-search="kasganj (कासगंज) kaushal dutt 8868030050 group 3" data-status="pending">
+          <td class="c">44</td>
+          <td><b>Kasganj (कासगंज)</b><br><small style="color:#475569;">PM Sri PS Nadarmai, Kasganj</small></td>
+          <td><b>Kaushal Dutt</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">A.T English</small></td>
+          <td class="c"><b>8868030050</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 19/25 (76%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 3</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('8868030050','Kaushal Dutt','Kasganj (कासगंज)','A.T English','PM Sri PS Nadarmai, Kasganj','kaushaldb2013@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('8868030050', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=8868030050" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-active row-pending" data-dist="Kaushambi (कौशाम्बी)" data-group="1" data-name="DR. SANDEEP KUMAR TIWARI" data-mobile="9936713364" data-pre="15/25 (60%)" data-post="शेष" data-search="kaushambi (कौशाम्बी) dr. sandeep kumar tiwari 9936713364 group 1" data-status="pending">
+          <td class="c">45</td>
+          <td><b>Kaushambi (कौशाम्बी)</b><br><small style="color:#475569;">DIET KAUSHAMBI</small></td>
+          <td><b>DR. SANDEEP KUMAR TIWARI</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">Lecturer Diet</small></td>
+          <td class="c"><b>9936713364</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 15/25 (60%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 1</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('9936713364','DR. SANDEEP KUMAR TIWARI','Kaushambi (कौशाम्बी)','Lecturer Diet','DIET KAUSHAMBI','tiwarisandeep364@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9936713364', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9936713364" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-active row-pending" data-dist="Kheri (लखीमपुर खीरी)" data-group="5" data-name="Daya Nand Sharma" data-mobile="9519839803" data-pre="12/25 (48%)" data-post="शेष" data-search="kheri (लखीमपुर खीरी) daya nand sharma 9519839803 group 5" data-status="pending">
+          <td class="c">46</td>
+          <td><b>Kheri (लखीमपुर खीरी)</b><br><small style="color:#475569;">Government High school Hindolna PHOOLBEHAR Kheri</small></td>
+          <td><b>Daya Nand Sharma</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">A.T English</small></td>
+          <td class="c"><b>9519839803</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 12/25 (48%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 5</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('9519839803','Daya Nand Sharma','Kheri (लखीमपुर खीरी)','A.T English','Government High school Hindolna PHOOLBEHAR Kheri','dayanandsharma84@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9519839803', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9519839803" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-empty" data-dist="Kushinagar (कुशीनगर)" data-group="0" data-search="kushinagar (कुशीनगर)" data-status="empty">
+        <td class="c">47</td>
+        <td><b>Kushinagar (कुशीनगर)</b></td>
+        <td style="color:#64748b;font-style:italic;">⏳ कोई ऑनलाइन प्रविष्टि नहीं (ऑफलाइन हेतु खाली)</td>
+        <td class="c" style="color:#94a3b8;">____________</td>
+        <td class="c"><span class="badge-no">❌ नहीं</span></td>
+        <td class="c"><span class="badge-wait">⏳ शेष</span></td>
+        <td class="c">⬜ ______</td>
+        <td class="c">—</td>
+        <td class="c noprint"><button type="button" class="mini-btn" onclick="openEditModal('','','Kushinagar (कुशीनगर)','','','')">➕ जोड़ें</button></td><td class="c"></td>
+      </tr><tr class="row-empty" data-dist="Lalitpur (ललितपुर)" data-group="0" data-search="lalitpur (ललितपुर)" data-status="empty">
+        <td class="c">48</td>
+        <td><b>Lalitpur (ललितपुर)</b></td>
+        <td style="color:#64748b;font-style:italic;">⏳ कोई ऑनलाइन प्रविष्टि नहीं (ऑफलाइन हेतु खाली)</td>
+        <td class="c" style="color:#94a3b8;">____________</td>
+        <td class="c"><span class="badge-no">❌ नहीं</span></td>
+        <td class="c"><span class="badge-wait">⏳ शेष</span></td>
+        <td class="c">⬜ ______</td>
+        <td class="c">—</td>
+        <td class="c noprint"><button type="button" class="mini-btn" onclick="openEditModal('','','Lalitpur (ललितपुर)','','','')">➕ जोड़ें</button></td><td class="c"></td>
+      </tr><tr class="row-active row-pending" data-dist="Lucknow (लखनऊ)" data-group="8" data-name="Dr Vineeta Tiwari" data-mobile="-" data-pre="17/25 (68%)" data-post="शेष" data-search="lucknow (लखनऊ) dr vineeta tiwari - group 8" data-status="pending">
+          <td class="c">49</td>
+          <td><b>Lucknow (लखनऊ)</b><br><small style="color:#475569;">Lecturer, DIET Lucknow</small></td>
+          <td><b>Dr Vineeta Tiwari</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span></td>
+          <td class="c"><b>-</b></td>
+          <td class="c"><span class="badge-no">❌ नहीं</span></td>
+          <td class="c"><span class="badge-ok">✅ 17/25 (68%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 8</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('NAME_vineeta_tiwari','Dr Vineeta Tiwari','Lucknow (लखनऊ)','-','Lecturer, DIET Lucknow','-')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('NAME_vineeta_tiwari', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=NAME_vineeta_tiwari" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-empty" data-dist="Maharajganj (महाराजगंज)" data-group="0" data-search="maharajganj (महाराजगंज)" data-status="empty">
+        <td class="c">50</td>
+        <td><b>Maharajganj (महाराजगंज)</b></td>
+        <td style="color:#64748b;font-style:italic;">⏳ कोई ऑनलाइन प्रविष्टि नहीं (ऑफलाइन हेतु खाली)</td>
+        <td class="c" style="color:#94a3b8;">____________</td>
+        <td class="c"><span class="badge-no">❌ नहीं</span></td>
+        <td class="c"><span class="badge-wait">⏳ शेष</span></td>
+        <td class="c">⬜ ______</td>
+        <td class="c">—</td>
+        <td class="c noprint"><button type="button" class="mini-btn" onclick="openEditModal('','','Maharajganj (महाराजगंज)','','','')">➕ जोड़ें</button></td><td class="c"></td>
+      </tr><tr class="row-empty" data-dist="Mahoba (महोबा)" data-group="0" data-search="mahoba (महोबा)" data-status="empty">
+        <td class="c">51</td>
+        <td><b>Mahoba (महोबा)</b></td>
+        <td style="color:#64748b;font-style:italic;">⏳ कोई ऑनलाइन प्रविष्टि नहीं (ऑफलाइन हेतु खाली)</td>
+        <td class="c" style="color:#94a3b8;">____________</td>
+        <td class="c"><span class="badge-no">❌ नहीं</span></td>
+        <td class="c"><span class="badge-wait">⏳ शेष</span></td>
+        <td class="c">⬜ ______</td>
+        <td class="c">—</td>
+        <td class="c noprint"><button type="button" class="mini-btn" onclick="openEditModal('','','Mahoba (महोबा)','','','')">➕ जोड़ें</button></td><td class="c"></td>
+      </tr><tr class="row-active row-pending" data-dist="Mainpuri (मैनपुरी)" data-group="4" data-name="Neeraj Kumar" data-mobile="9528336191" data-pre="11/25 (44%)" data-post="शेष" data-search="mainpuri (मैनपुरी) neeraj kumar 9528336191 group 4" data-status="pending">
+          <td class="c">52</td>
+          <td><b>Mainpuri (मैनपुरी)</b><br><small style="color:#475569;">S. K . Inter college Baghera Karhal Mainpuri</small></td>
+          <td><b>Neeraj Kumar</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">A.T English</small></td>
+          <td class="c"><b>9528336191</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 11/25 (44%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 4</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('9528336191','Neeraj Kumar','Mainpuri (मैनपुरी)','A.T English','S. K . Inter college Baghera Karhal Mainpuri','rathaur.pk@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9528336191', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9528336191" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-active row-pending" data-dist="Mathura (मथुरा)" data-group="6" data-name="Hanuman prasad" data-mobile="8475920606" data-pre="18/25 (72%)" data-post="शेष" data-search="mathura (मथुरा) hanuman prasad 8475920606 group 6" data-status="pending">
+          <td class="c">53</td>
+          <td><b>Mathura (मथुरा)</b><br><small style="color:#475569;">Inter College shri dau saray dhanoulti mathura</small></td>
+          <td><b>Hanuman prasad</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">A.T English</small></td>
+          <td class="c"><b>8475920606</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 18/25 (72%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 6</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('8475920606','Hanuman prasad','Mathura (मथुरा)','A.T English','Inter College shri dau saray dhanoulti mathura','pra.hanuman@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('8475920606', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=8475920606" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-empty" data-dist="Mau (मऊ)" data-group="0" data-search="mau (मऊ)" data-status="empty">
+        <td class="c">54</td>
+        <td><b>Mau (मऊ)</b></td>
+        <td style="color:#64748b;font-style:italic;">⏳ कोई ऑनलाइन प्रविष्टि नहीं (ऑफलाइन हेतु खाली)</td>
+        <td class="c" style="color:#94a3b8;">____________</td>
+        <td class="c"><span class="badge-no">❌ नहीं</span></td>
+        <td class="c"><span class="badge-wait">⏳ शेष</span></td>
+        <td class="c">⬜ ______</td>
+        <td class="c">—</td>
+        <td class="c noprint"><button type="button" class="mini-btn" onclick="openEditModal('','','Mau (मऊ)','','','')">➕ जोड़ें</button></td><td class="c"></td>
+      </tr><tr class="row-empty" data-dist="Meerut (मेरठ)" data-group="0" data-search="meerut (मेरठ)" data-status="empty">
+        <td class="c">55</td>
+        <td><b>Meerut (मेरठ)</b></td>
+        <td style="color:#64748b;font-style:italic;">⏳ कोई ऑनलाइन प्रविष्टि नहीं (ऑफलाइन हेतु खाली)</td>
+        <td class="c" style="color:#94a3b8;">____________</td>
+        <td class="c"><span class="badge-no">❌ नहीं</span></td>
+        <td class="c"><span class="badge-wait">⏳ शेष</span></td>
+        <td class="c">⬜ ______</td>
+        <td class="c">—</td>
+        <td class="c noprint"><button type="button" class="mini-btn" onclick="openEditModal('','','Meerut (मेरठ)','','','')">➕ जोड़ें</button></td><td class="c"></td>
+      </tr><tr class="row-empty" data-dist="Mirzapur (मिर्जापुर)" data-group="0" data-search="mirzapur (मिर्जापुर)" data-status="empty">
+        <td class="c">56</td>
+        <td><b>Mirzapur (मिर्जापुर)</b></td>
+        <td style="color:#64748b;font-style:italic;">⏳ कोई ऑनलाइन प्रविष्टि नहीं (ऑफलाइन हेतु खाली)</td>
+        <td class="c" style="color:#94a3b8;">____________</td>
+        <td class="c"><span class="badge-no">❌ नहीं</span></td>
+        <td class="c"><span class="badge-wait">⏳ शेष</span></td>
+        <td class="c">⬜ ______</td>
+        <td class="c">—</td>
+        <td class="c noprint"><button type="button" class="mini-btn" onclick="openEditModal('','','Mirzapur (मिर्जापुर)','','','')">➕ जोड़ें</button></td><td class="c"></td>
+      </tr><tr class="row-active row-pending" data-dist="Moradabad (मुरादाबाद)" data-group="6" data-name="Rashid Ali" data-mobile="7417260482" data-pre="22/25 (88%)" data-post="शेष" data-search="moradabad (मुरादाबाद) rashid ali 7417260482 group 6" data-status="pending">
+          <td class="c">57</td>
+          <td><b>Moradabad (मुरादाबाद)</b><br><small style="color:#475569;">DIET Moradabad</small></td>
+          <td><b>Rashid Ali</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">Lecturer Diet</small></td>
+          <td class="c"><b>7417260482</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 22/25 (88%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 6</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('7417260482','Rashid Ali','Moradabad (मुरादाबाद)','Lecturer Diet','DIET Moradabad','rdali25@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('7417260482', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=7417260482" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-active row-pending" data-dist="Muzaffarnagar (मुजफ्फरनगर)" data-group="1" data-name="VINOD KUMAR RAWAT" data-mobile="9565241277" data-pre="15/25 (60%)" data-post="शेष" data-search="muzaffarnagar (मुजफ्फरनगर) vinod kumar rawat 9565241277 group 1" data-status="pending">
+          <td class="c">58</td>
+          <td><b>Muzaffarnagar (मुजफ्फरनगर)</b><br><small style="color:#475569;">PDDU GOVERNMENT MODEL INTER COLLEGE KASAMPUR KHOLA JANSATH MUZAFFARNAGAR</small></td>
+          <td><b>VINOD KUMAR RAWAT</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">Lecturer  G.I.C- English</small></td>
+          <td class="c"><b>9565241277</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 15/25 (60%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 1</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('9565241277','VINOD KUMAR RAWAT','Muzaffarnagar (मुजफ्फरनगर)','Lecturer  G.I.C- English','PDDU GOVERNMENT MODEL INTER COLLEGE KASAMPUR KHOLA JANSATH MUZAFFARNAGAR','vinodnfoucault@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9565241277', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9565241277" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-empty" data-dist="Pilibhit (पीलीभीत)" data-group="0" data-search="pilibhit (पीलीभीत)" data-status="empty">
+        <td class="c">59</td>
+        <td><b>Pilibhit (पीलीभीत)</b></td>
+        <td style="color:#64748b;font-style:italic;">⏳ कोई ऑनलाइन प्रविष्टि नहीं (ऑफलाइन हेतु खाली)</td>
+        <td class="c" style="color:#94a3b8;">____________</td>
+        <td class="c"><span class="badge-no">❌ नहीं</span></td>
+        <td class="c"><span class="badge-wait">⏳ शेष</span></td>
+        <td class="c">⬜ ______</td>
+        <td class="c">—</td>
+        <td class="c noprint"><button type="button" class="mini-btn" onclick="openEditModal('','','Pilibhit (पीलीभीत)','','','')">➕ जोड़ें</button></td><td class="c"></td>
+      </tr><tr class="row-active row-pending" data-dist="Pratapgarh (प्रतापगढ़)" data-group="7" data-name="Dr Satish Chand Tiwari" data-mobile="8318295932" data-pre="9/25 (36%)" data-post="शेष" data-search="pratapgarh (प्रतापगढ़) dr satish chand tiwari 8318295932 group 7" data-status="pending">
+          <td class="c">60</td>
+          <td><b>Pratapgarh (प्रतापगढ़)</b><br><small style="color:#475569;">DIET Pratapgarh</small></td>
+          <td><b>Dr Satish Chand Tiwari</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">Lecturer Diet</small></td>
+          <td class="c"><b>8318295932</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 9/25 (36%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 7</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('8318295932','Dr Satish Chand Tiwari','Pratapgarh (प्रतापगढ़)','Lecturer Diet','DIET Pratapgarh','satishchandtiwari5.775@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('8318295932', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=8318295932" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-empty" data-dist="Prayagraj (प्रयागराज)" data-group="0" data-search="prayagraj (प्रयागराज)" data-status="empty">
+        <td class="c">61</td>
+        <td><b>Prayagraj (प्रयागराज)</b></td>
+        <td style="color:#64748b;font-style:italic;">⏳ कोई ऑनलाइन प्रविष्टि नहीं (ऑफलाइन हेतु खाली)</td>
+        <td class="c" style="color:#94a3b8;">____________</td>
+        <td class="c"><span class="badge-no">❌ नहीं</span></td>
+        <td class="c"><span class="badge-wait">⏳ शेष</span></td>
+        <td class="c">⬜ ______</td>
+        <td class="c">—</td>
+        <td class="c noprint"><button type="button" class="mini-btn" onclick="openEditModal('','','Prayagraj (प्रयागराज)','','','')">➕ जोड़ें</button></td><td class="c"></td>
+      </tr><tr class="row-active row-pending" data-dist="Raebareli (रायबरेली)" data-group="5" data-name="Huma Parveen teacher" data-mobile="7985643831" data-pre="12/25 (48%)" data-post="शेष" data-search="raebareli (रायबरेली) huma parveen teacher 7985643831 group 5" data-status="pending">
+          <td class="c">62</td>
+          <td><b>Raebareli (रायबरेली)</b><br><small style="color:#475569;">Pt Deen Dayal Upadhyaya Rajkiye Modal inter College Haripur Nihastha Raebareli</small></td>
+          <td><b>Huma Parveen teacher</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">A.T English</small></td>
+          <td class="c"><b>7985643831</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 12/25 (48%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 5</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('7985643831','Huma Parveen teacher','Raebareli (रायबरेली)','A.T English','Pt Deen Dayal Upadhyaya Rajkiye Modal inter College Haripur Nihastha Raebareli','huma84104@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('7985643831', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=7985643831" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-empty" data-dist="Rampur (रामपुर)" data-group="0" data-search="rampur (रामपुर)" data-status="empty">
+        <td class="c">63</td>
+        <td><b>Rampur (रामपुर)</b></td>
+        <td style="color:#64748b;font-style:italic;">⏳ कोई ऑनलाइन प्रविष्टि नहीं (ऑफलाइन हेतु खाली)</td>
+        <td class="c" style="color:#94a3b8;">____________</td>
+        <td class="c"><span class="badge-no">❌ नहीं</span></td>
+        <td class="c"><span class="badge-wait">⏳ शेष</span></td>
+        <td class="c">⬜ ______</td>
+        <td class="c">—</td>
+        <td class="c noprint"><button type="button" class="mini-btn" onclick="openEditModal('','','Rampur (रामपुर)','','','')">➕ जोड़ें</button></td><td class="c"></td>
+      </tr><tr class="row-active row-pending" data-dist="Saharanpur (सहारनपुर)" data-group="1" data-name="AARTI" data-mobile="8881206957" data-pre="21/25 (84%)" data-post="शेष" data-search="saharanpur (सहारनपुर) aarti 8881206957 group 1" data-status="pending">
+          <td class="c">64</td>
+          <td><b>Saharanpur (सहारनपुर)</b><br><small style="color:#475569;">DIET Saharanpur</small></td>
+          <td><b>AARTI</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">Lecturer Diet</small></td>
+          <td class="c"><b>8881206957</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 21/25 (84%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 1</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('8881206957','AARTI','Saharanpur (सहारनपुर)','Lecturer Diet','DIET Saharanpur','Chauhanaartiaarti1986@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('8881206957', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=8881206957" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-empty" data-dist="Sambhal (सम्भल)" data-group="0" data-search="sambhal (सम्भल)" data-status="empty">
+        <td class="c">65</td>
+        <td><b>Sambhal (सम्भल)</b></td>
+        <td style="color:#64748b;font-style:italic;">⏳ कोई ऑनलाइन प्रविष्टि नहीं (ऑफलाइन हेतु खाली)</td>
+        <td class="c" style="color:#94a3b8;">____________</td>
+        <td class="c"><span class="badge-no">❌ नहीं</span></td>
+        <td class="c"><span class="badge-wait">⏳ शेष</span></td>
+        <td class="c">⬜ ______</td>
+        <td class="c">—</td>
+        <td class="c noprint"><button type="button" class="mini-btn" onclick="openEditModal('','','Sambhal (सम्भल)','','','')">➕ जोड़ें</button></td><td class="c"></td>
+      </tr><tr class="row-empty" data-dist="Sant Kabir Nagar (संत कबीर नगर)" data-group="0" data-search="sant kabir nagar (संत कबीर नगर)" data-status="empty">
+        <td class="c">66</td>
+        <td><b>Sant Kabir Nagar (संत कबीर नगर)</b></td>
+        <td style="color:#64748b;font-style:italic;">⏳ कोई ऑनलाइन प्रविष्टि नहीं (ऑफलाइन हेतु खाली)</td>
+        <td class="c" style="color:#94a3b8;">____________</td>
+        <td class="c"><span class="badge-no">❌ नहीं</span></td>
+        <td class="c"><span class="badge-wait">⏳ शेष</span></td>
+        <td class="c">⬜ ______</td>
+        <td class="c">—</td>
+        <td class="c noprint"><button type="button" class="mini-btn" onclick="openEditModal('','','Sant Kabir Nagar (संत कबीर नगर)','','','')">➕ जोड़ें</button></td><td class="c"></td>
+      </tr><tr class="row-empty" data-dist="Shahjahanpur (शाहजहाँपुर)" data-group="0" data-search="shahjahanpur (शाहजहाँपुर)" data-status="empty">
+        <td class="c">67</td>
+        <td><b>Shahjahanpur (शाहजहाँपुर)</b></td>
+        <td style="color:#64748b;font-style:italic;">⏳ कोई ऑनलाइन प्रविष्टि नहीं (ऑफलाइन हेतु खाली)</td>
+        <td class="c" style="color:#94a3b8;">____________</td>
+        <td class="c"><span class="badge-no">❌ नहीं</span></td>
+        <td class="c"><span class="badge-wait">⏳ शेष</span></td>
+        <td class="c">⬜ ______</td>
+        <td class="c">—</td>
+        <td class="c noprint"><button type="button" class="mini-btn" onclick="openEditModal('','','Shahjahanpur (शाहजहाँपुर)','','','')">➕ जोड़ें</button></td><td class="c"></td>
+      </tr><tr class="row-empty" data-dist="Shamli (शामली)" data-group="0" data-search="shamli (शामली)" data-status="empty">
+        <td class="c">68</td>
+        <td><b>Shamli (शामली)</b></td>
+        <td style="color:#64748b;font-style:italic;">⏳ कोई ऑनलाइन प्रविष्टि नहीं (ऑफलाइन हेतु खाली)</td>
+        <td class="c" style="color:#94a3b8;">____________</td>
+        <td class="c"><span class="badge-no">❌ नहीं</span></td>
+        <td class="c"><span class="badge-wait">⏳ शेष</span></td>
+        <td class="c">⬜ ______</td>
+        <td class="c">—</td>
+        <td class="c noprint"><button type="button" class="mini-btn" onclick="openEditModal('','','Shamli (शामली)','','','')">➕ जोड़ें</button></td><td class="c"></td>
+      </tr><tr class="row-active row-pending" data-dist="Shravasti (श्रावस्ती)" data-group="2" data-name="AMBARISH MISHRA" data-mobile="8543034600" data-pre="11/25 (44%)" data-post="शेष" data-search="shravasti (श्रावस्ती) ambarish mishra 8543034600 group 2" data-status="pending">
+          <td class="c">69</td>
+          <td><b>Shravasti (श्रावस्ती)</b><br><small style="color:#475569;">RAJKIYA HIGH SCHOOL LAKHAHI BENINAGAR</small></td>
+          <td><b>AMBARISH MISHRA</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">A.T English</small></td>
+          <td class="c"><b>8543034600</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 11/25 (44%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 2</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('8543034600','AMBARISH MISHRA','Shravasti (श्रावस्ती)','A.T English','RAJKIYA HIGH SCHOOL LAKHAHI BENINAGAR','amishrasr@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('8543034600', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=8543034600" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-active row-pending" data-dist="Siddharthnagar (सिद्धार्थनगर)" data-group="9" data-name="RITESH YADAV" data-mobile="6386452617" data-pre="शेष" data-post="शेष" data-search="siddharthnagar (सिद्धार्थनगर) ritesh yadav 6386452617 group 9" data-status="pending">
+          <td class="c">70</td>
+          <td><b>Siddharthnagar (सिद्धार्थनगर)</b><br><small style="color:#475569;">GIC PACHMOHANI SIDDHARTHA NAGAR</small></td>
+          <td><b>RITESH YADAV</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">Lecturer  G.I.C- English</small></td>
+          <td class="c"><b>6386452617</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-wait">⏳ शेष</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 9</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('6386452617','RITESH YADAV','Siddharthnagar (सिद्धार्थनगर)','Lecturer  G.I.C- English','GIC PACHMOHANI SIDDHARTHA NAGAR','rityad786@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('6386452617', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=6386452617" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-active row-pending" data-dist="Sitapur (सीतापुर)" data-group="1" data-name="Amit Kumar" data-mobile="9453389647" data-pre="15/25 (60%)" data-post="शेष" data-search="sitapur (सीतापुर) amit kumar 9453389647 group 1" data-status="pending">
+          <td class="c">71</td>
+          <td><b>Sitapur (सीतापुर)</b><br><small style="color:#475569;">District Institute of Education and Training, Khairabad-Sitapur</small></td>
+          <td><b>Amit Kumar</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">Lecturer Diet</small></td>
+          <td class="c"><b>9453389647</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 15/25 (60%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 1</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('9453389647','Amit Kumar','Sitapur (सीतापुर)','Lecturer Diet','District Institute of Education and Training, Khairabad-Sitapur','amitkumar.dietsitapur@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9453389647', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9453389647" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-empty" data-dist="Sonbhadra (सोनभद्र)" data-group="0" data-search="sonbhadra (सोनभद्र)" data-status="empty">
+        <td class="c">72</td>
+        <td><b>Sonbhadra (सोनभद्र)</b></td>
+        <td style="color:#64748b;font-style:italic;">⏳ कोई ऑनलाइन प्रविष्टि नहीं (ऑफलाइन हेतु खाली)</td>
+        <td class="c" style="color:#94a3b8;">____________</td>
+        <td class="c"><span class="badge-no">❌ नहीं</span></td>
+        <td class="c"><span class="badge-wait">⏳ शेष</span></td>
+        <td class="c">⬜ ______</td>
+        <td class="c">—</td>
+        <td class="c noprint"><button type="button" class="mini-btn" onclick="openEditModal('','','Sonbhadra (सोनभद्र)','','','')">➕ जोड़ें</button></td><td class="c"></td>
+      </tr><tr class="row-empty" data-dist="Sultanpur (सुलतानपुर)" data-group="0" data-search="sultanpur (सुलतानपुर)" data-status="empty">
+        <td class="c">73</td>
+        <td><b>Sultanpur (सुलतानपुर)</b></td>
+        <td style="color:#64748b;font-style:italic;">⏳ कोई ऑनलाइन प्रविष्टि नहीं (ऑफलाइन हेतु खाली)</td>
+        <td class="c" style="color:#94a3b8;">____________</td>
+        <td class="c"><span class="badge-no">❌ नहीं</span></td>
+        <td class="c"><span class="badge-wait">⏳ शेष</span></td>
+        <td class="c">⬜ ______</td>
+        <td class="c">—</td>
+        <td class="c noprint"><button type="button" class="mini-btn" onclick="openEditModal('','','Sultanpur (सुलतानपुर)','','','')">➕ जोड़ें</button></td><td class="c"></td>
+      </tr><tr class="row-active row-pending" data-dist="Unnao (उन्नाव)" data-group="2" data-name="SHYAM SINGH" data-mobile="9119696198" data-pre="17/25 (68%)" data-post="शेष" data-search="unnao (उन्नाव) shyam singh 9119696198 group 2" data-status="pending">
+          <td class="c">74</td>
+          <td><b>Unnao (उन्नाव)</b><br><small style="color:#475569;">District Institute of Education and Training Unnao</small></td>
+          <td><b>SHYAM SINGH</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">Lecturer Diet</small></td>
+          <td class="c"><b>9119696198</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 17/25 (68%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 2</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('9119696198','SHYAM SINGH','Unnao (उन्नाव)','Lecturer Diet','District Institute of Education and Training Unnao','shyamsingh101080@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9119696198', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9119696198" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr><tr class="row-active row-pending" data-dist="Varanasi (वाराणसी)" data-group="2" data-name="Dr Amit Kumar Dubey" data-mobile="6307265631" data-pre="16/25 (64%)" data-post="शेष" data-search="varanasi (वाराणसी) dr amit kumar dubey 6307265631 group 2" data-status="pending">
+          <td class="c">75</td>
+          <td><b>Varanasi (वाराणसी)</b><br><small style="color:#475569;">DIET Varanasi</small></td>
+          <td><b>Dr Amit Kumar Dubey</b> <span style="color:#0369a1;font-size:0.75rem;font-weight:700;">🎨 दृश्य</span><br><small style="color:#0369a1;">Lecturer Diet</small></td>
+          <td class="c"><b>6307265631</b></td>
+          <td class="c"><span class="badge-ok">✅ हाँ</span></td>
+          <td class="c"><span class="badge-ok">✅ 16/25 (64%)</span></td>
+          <td class="c"><span class="badge-post">⬜ ______</span></td>
+          <td class="c"><span class="grp-pill">Group 2</span></td>
+          <td class="c noprint" style="white-space:nowrap;">
+            <button type="button" class="mini-btn" onclick="openEditModal('6307265631','Dr Amit Kumar Dubey','Varanasi (वाराणसी)','Lecturer Diet','DIET Varanasi','akdcuj@gmail.com')" title="विवरण एडिट करें">✏️ एडिट</button>
+            <label class="mini-btn mini-photo" title="टीचर द्वारा बनाई गई इमेज / फोटो कार्ड पर अपलोड करें">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('6307265631', this)"></label>
+            <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=6307265631" target="_blank">🪪 कार्ड</a>
+          </td><td class="c" style="min-width:65px;">⬜</td>
+        </tr></tbody>
+  </table>
+</div>
+
+<div id="tab-groups" style="display:none;">
+  <h2 style="color:#581c87;margin:10px 0;">👥 5-सदस्यीय प्रशिक्षण ग्रुप (5-Member Groups — कुल 10 ग्रुप)</h2>
+  <div class="grp-card" data-group-card="1">
+      <div class="grp-hdr" style="display:flex;justify-content:space-between;align-items:center;">
+        <span>👥 Group 1 (5-सदस्यीय समूह — कुल सदस्य: 5)</span>
+        <span class="noprint" style="display:flex;gap:6px;">
+          <button type="button" class="mini-btn" style="background:#fde047;color:#0f172a;border:none;" onclick="printSingleGroup(1)">🖨️ ग्रुप PDF</button>
+          <button type="button" class="mini-btn" style="background:#16a34a;color:#fff;border:none;" onclick="shareGroupWhatsApp(1)">💬 WhatsApp ग्रुप</button>
+        </span>
+      </div>
+      <table>
+        <thead><tr>
+          <th style="width:45px;">क्र.</th><th>शिक्षक / प्रवक्ता का नाम</th><th>मोबाइल नंबर</th><th>जनपद (District)</th>
+          <th>रजिस्ट्रेशन</th><th>Pre-Test (25)</th><th>Post-Test</th><th class="noprint">इमेज / कार्ड</th><th>हस्ताक्षर</th>
+        </tr></thead>
+        <tbody><tr>
+        <td class="c">1</td>
+        <td><b>VINOD KUMAR RAWAT</b></td>
+        <td class="c">9565241277</td>
+        <td>Muzaffarnagar (मुजफ्फरनगर)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 15/25 (60%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9565241277', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9565241277" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr><tr>
+        <td class="c">2</td>
+        <td><b>AARTI</b></td>
+        <td class="c">8881206957</td>
+        <td>Saharanpur (सहारनपुर)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 21/25 (84%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('8881206957', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=8881206957" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr><tr>
+        <td class="c">3</td>
+        <td><b>Chhavi Tomar</b></td>
+        <td class="c">8923407907</td>
+        <td>Ghaziabad (गाजियाबाद)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 18/25 (72%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('8923407907', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=8923407907" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr><tr>
+        <td class="c">4</td>
+        <td><b>Amit Kumar</b></td>
+        <td class="c">9453389647</td>
+        <td>Sitapur (सीतापुर)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 15/25 (60%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9453389647', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9453389647" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr><tr>
+        <td class="c">5</td>
+        <td><b>DR. SANDEEP KUMAR TIWARI</b></td>
+        <td class="c">9936713364</td>
+        <td>Kaushambi (कौशाम्बी)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 15/25 (60%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9936713364', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9936713364" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr></tbody>
+      </table>
+    </div><div class="grp-card" data-group-card="2">
+      <div class="grp-hdr" style="display:flex;justify-content:space-between;align-items:center;">
+        <span>👥 Group 2 (5-सदस्यीय समूह — कुल सदस्य: 5)</span>
+        <span class="noprint" style="display:flex;gap:6px;">
+          <button type="button" class="mini-btn" style="background:#fde047;color:#0f172a;border:none;" onclick="printSingleGroup(2)">🖨️ ग्रुप PDF</button>
+          <button type="button" class="mini-btn" style="background:#16a34a;color:#fff;border:none;" onclick="shareGroupWhatsApp(2)">💬 WhatsApp ग्रुप</button>
+        </span>
+      </div>
+      <table>
+        <thead><tr>
+          <th style="width:45px;">क्र.</th><th>शिक्षक / प्रवक्ता का नाम</th><th>मोबाइल नंबर</th><th>जनपद (District)</th>
+          <th>रजिस्ट्रेशन</th><th>Pre-Test (25)</th><th>Post-Test</th><th class="noprint">इमेज / कार्ड</th><th>हस्ताक्षर</th>
+        </tr></thead>
+        <tbody><tr>
+        <td class="c">1</td>
+        <td><b>AMBARISH MISHRA</b></td>
+        <td class="c">8543034600</td>
+        <td>Shravasti (श्रावस्ती)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 11/25 (44%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('8543034600', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=8543034600" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr><tr>
+        <td class="c">2</td>
+        <td><b>SHYAM SINGH</b></td>
+        <td class="c">9119696198</td>
+        <td>Unnao (उन्नाव)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 17/25 (68%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9119696198', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9119696198" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr><tr>
+        <td class="c">3</td>
+        <td><b>Dr Amit Kumar Dubey</b></td>
+        <td class="c">6307265631</td>
+        <td>Varanasi (वाराणसी)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 16/25 (64%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('6307265631', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=6307265631" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr><tr>
+        <td class="c">4</td>
+        <td><b>Mainak Bandyopadhyay</b></td>
+        <td class="c">6290551318</td>
+        <td>Chandauli (चंदौली)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 16/25 (64%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('6290551318', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=6290551318" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr><tr>
+        <td class="c">5</td>
+        <td><b>Pranav Anand</b></td>
+        <td class="c">9110042883</td>
+        <td>Ayodhya (अयोध्या)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 12/25 (48%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9110042883', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9110042883" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr></tbody>
+      </table>
+    </div><div class="grp-card" data-group-card="3">
+      <div class="grp-hdr" style="display:flex;justify-content:space-between;align-items:center;">
+        <span>👥 Group 3 (5-सदस्यीय समूह — कुल सदस्य: 5)</span>
+        <span class="noprint" style="display:flex;gap:6px;">
+          <button type="button" class="mini-btn" style="background:#fde047;color:#0f172a;border:none;" onclick="printSingleGroup(3)">🖨️ ग्रुप PDF</button>
+          <button type="button" class="mini-btn" style="background:#16a34a;color:#fff;border:none;" onclick="shareGroupWhatsApp(3)">💬 WhatsApp ग्रुप</button>
+        </span>
+      </div>
+      <table>
+        <thead><tr>
+          <th style="width:45px;">क्र.</th><th>शिक्षक / प्रवक्ता का नाम</th><th>मोबाइल नंबर</th><th>जनपद (District)</th>
+          <th>रजिस्ट्रेशन</th><th>Pre-Test (25)</th><th>Post-Test</th><th class="noprint">इमेज / कार्ड</th><th>हस्ताक्षर</th>
+        </tr></thead>
+        <tbody><tr>
+        <td class="c">1</td>
+        <td><b>Noel Fredrick Nelson</b></td>
+        <td class="c">9897167239</td>
+        <td>Aligarh (अलीगढ़)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 17/25 (68%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9897167239', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9897167239" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr><tr>
+        <td class="c">2</td>
+        <td><b>Kaushal Dutt</b></td>
+        <td class="c">8868030050</td>
+        <td>Kasganj (कासगंज)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 19/25 (76%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('8868030050', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=8868030050" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr><tr>
+        <td class="c">3</td>
+        <td><b>Yashveer singh</b></td>
+        <td class="c">8384802758</td>
+        <td>Agra (आगरा)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 15/25 (60%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('8384802758', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=8384802758" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr><tr>
+        <td class="c">4</td>
+        <td><b>Mangal Das</b></td>
+        <td class="c">8953388473</td>
+        <td>Kanpur Dehat (कानपुर देहात)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 19/25 (76%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('8953388473', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=8953388473" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr><tr>
+        <td class="c">5</td>
+        <td><b>Neha Jaiswal</b></td>
+        <td class="c">7376202096</td>
+        <td>Gonda (गोंडा)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 14/25 (56%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('7376202096', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=7376202096" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr></tbody>
+      </table>
+    </div><div class="grp-card" data-group-card="4">
+      <div class="grp-hdr" style="display:flex;justify-content:space-between;align-items:center;">
+        <span>👥 Group 4 (5-सदस्यीय समूह — कुल सदस्य: 5)</span>
+        <span class="noprint" style="display:flex;gap:6px;">
+          <button type="button" class="mini-btn" style="background:#fde047;color:#0f172a;border:none;" onclick="printSingleGroup(4)">🖨️ ग्रुप PDF</button>
+          <button type="button" class="mini-btn" style="background:#16a34a;color:#fff;border:none;" onclick="shareGroupWhatsApp(4)">💬 WhatsApp ग्रुप</button>
+        </span>
+      </div>
+      <table>
+        <thead><tr>
+          <th style="width:45px;">क्र.</th><th>शिक्षक / प्रवक्ता का नाम</th><th>मोबाइल नंबर</th><th>जनपद (District)</th>
+          <th>रजिस्ट्रेशन</th><th>Pre-Test (25)</th><th>Post-Test</th><th class="noprint">इमेज / कार्ड</th><th>हस्ताक्षर</th>
+        </tr></thead>
+        <tbody><tr>
+        <td class="c">1</td>
+        <td><b>Mukesh Kumar</b></td>
+        <td class="c">9193031119</td>
+        <td>Bijnor (बिजनौर)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 16/25 (64%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9193031119', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9193031119" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr><tr>
+        <td class="c">2</td>
+        <td><b>Neeraj Kumar</b></td>
+        <td class="c">9528336191</td>
+        <td>Mainpuri (मैनपुरी)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 11/25 (44%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9528336191', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9528336191" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr><tr>
+        <td class="c">3</td>
+        <td><b>Ajay Kumar Singh</b></td>
+        <td class="c">9452674347</td>
+        <td>Ballia (बलिया)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 15/25 (60%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9452674347', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9452674347" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr><tr>
+        <td class="c">4</td>
+        <td><b>Arun Kumar</b></td>
+        <td class="c">9559803738</td>
+        <td>Kanpur Nagar (कानपुर नगर)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 23/25 (92%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9559803738', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9559803738" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr><tr>
+        <td class="c">5</td>
+        <td><b>SHAISTA IQBAL</b></td>
+        <td class="c">9453088025</td>
+        <td>Fatehpur (फतेहपुर)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 8/25 (32%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9453088025', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9453088025" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr></tbody>
+      </table>
+    </div><div class="grp-card" data-group-card="5">
+      <div class="grp-hdr" style="display:flex;justify-content:space-between;align-items:center;">
+        <span>👥 Group 5 (5-सदस्यीय समूह — कुल सदस्य: 5)</span>
+        <span class="noprint" style="display:flex;gap:6px;">
+          <button type="button" class="mini-btn" style="background:#fde047;color:#0f172a;border:none;" onclick="printSingleGroup(5)">🖨️ ग्रुप PDF</button>
+          <button type="button" class="mini-btn" style="background:#16a34a;color:#fff;border:none;" onclick="shareGroupWhatsApp(5)">💬 WhatsApp ग्रुप</button>
+        </span>
+      </div>
+      <table>
+        <thead><tr>
+          <th style="width:45px;">क्र.</th><th>शिक्षक / प्रवक्ता का नाम</th><th>मोबाइल नंबर</th><th>जनपद (District)</th>
+          <th>रजिस्ट्रेशन</th><th>Pre-Test (25)</th><th>Post-Test</th><th class="noprint">इमेज / कार्ड</th><th>हस्ताक्षर</th>
+        </tr></thead>
+        <tbody><tr>
+        <td class="c">1</td>
+        <td><b>Vinod Kumar</b></td>
+        <td class="c">9997672669</td>
+        <td>Bareilly (बरेली)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 9/25 (36%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9997672669', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9997672669" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr><tr>
+        <td class="c">2</td>
+        <td><b>Shiv Kumar Pandey</b></td>
+        <td class="c">7007408869</td>
+        <td>Ghazipur (गाजीपुर)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 20/25 (80%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('7007408869', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=7007408869" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr><tr>
+        <td class="c">3</td>
+        <td><b>Rajkishor Singh Yadav</b></td>
+        <td class="c">7017040515</td>
+        <td>Hathras (हाथरस)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 15/25 (60%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('7017040515', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=7017040515" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr><tr>
+        <td class="c">4</td>
+        <td><b>Huma Parveen teacher</b></td>
+        <td class="c">7985643831</td>
+        <td>Raebareli (रायबरेली)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 12/25 (48%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('7985643831', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=7985643831" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr><tr>
+        <td class="c">5</td>
+        <td><b>Daya Nand Sharma</b></td>
+        <td class="c">9519839803</td>
+        <td>Kheri (लखीमपुर खीरी)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 12/25 (48%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9519839803', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9519839803" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr></tbody>
+      </table>
+    </div><div class="grp-card" data-group-card="6">
+      <div class="grp-hdr" style="display:flex;justify-content:space-between;align-items:center;">
+        <span>👥 Group 6 (5-सदस्यीय समूह — कुल सदस्य: 5)</span>
+        <span class="noprint" style="display:flex;gap:6px;">
+          <button type="button" class="mini-btn" style="background:#fde047;color:#0f172a;border:none;" onclick="printSingleGroup(6)">🖨️ ग्रुप PDF</button>
+          <button type="button" class="mini-btn" style="background:#16a34a;color:#fff;border:none;" onclick="shareGroupWhatsApp(6)">💬 WhatsApp ग्रुप</button>
+        </span>
+      </div>
+      <table>
+        <thead><tr>
+          <th style="width:45px;">क्र.</th><th>शिक्षक / प्रवक्ता का नाम</th><th>मोबाइल नंबर</th><th>जनपद (District)</th>
+          <th>रजिस्ट्रेशन</th><th>Pre-Test (25)</th><th>Post-Test</th><th class="noprint">इमेज / कार्ड</th><th>हस्ताक्षर</th>
+        </tr></thead>
+        <tbody><tr>
+        <td class="c">1</td>
+        <td><b>Rashid Ali</b></td>
+        <td class="c">7417260482</td>
+        <td>Moradabad (मुरादाबाद)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 22/25 (88%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('7417260482', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=7417260482" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr><tr>
+        <td class="c">2</td>
+        <td><b>Om Prakash</b></td>
+        <td class="c">9026378955</td>
+        <td>Ambedkar Nagar (अम्बेडकर नगर)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 14/25 (56%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9026378955', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9026378955" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr><tr>
+        <td class="c">3</td>
+        <td><b>SHIV SAGAR</b></td>
+        <td class="c">9450876828</td>
+        <td>Hamirpur (हमीरपुर)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 21/25 (84%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9450876828', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9450876828" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr><tr>
+        <td class="c">4</td>
+        <td><b>Hanuman prasad</b></td>
+        <td class="c">8475920606</td>
+        <td>Mathura (मथुरा)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 18/25 (72%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('8475920606', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=8475920606" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr><tr>
+        <td class="c">5</td>
+        <td><b>Ram Brckha Maurya</b></td>
+        <td class="c">9453500045</td>
+        <td>Bhadohi (भदोही)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 13/25 (52%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9453500045', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9453500045" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr></tbody>
+      </table>
+    </div><div class="grp-card" data-group-card="7">
+      <div class="grp-hdr" style="display:flex;justify-content:space-between;align-items:center;">
+        <span>👥 Group 7 (5-सदस्यीय समूह — कुल सदस्य: 5)</span>
+        <span class="noprint" style="display:flex;gap:6px;">
+          <button type="button" class="mini-btn" style="background:#fde047;color:#0f172a;border:none;" onclick="printSingleGroup(7)">🖨️ ग्रुप PDF</button>
+          <button type="button" class="mini-btn" style="background:#16a34a;color:#fff;border:none;" onclick="shareGroupWhatsApp(7)">💬 WhatsApp ग्रुप</button>
+        </span>
+      </div>
+      <table>
+        <thead><tr>
+          <th style="width:45px;">क्र.</th><th>शिक्षक / प्रवक्ता का नाम</th><th>मोबाइल नंबर</th><th>जनपद (District)</th>
+          <th>रजिस्ट्रेशन</th><th>Pre-Test (25)</th><th>Post-Test</th><th class="noprint">इमेज / कार्ड</th><th>हस्ताक्षर</th>
+        </tr></thead>
+        <tbody><tr>
+        <td class="c">1</td>
+        <td><b>Dr Satish Chand Tiwari</b></td>
+        <td class="c">8318295932</td>
+        <td>Pratapgarh (प्रतापगढ़)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 9/25 (36%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('8318295932', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=8318295932" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr><tr>
+        <td class="c">2</td>
+        <td><b>Manju Lata Yadav</b></td>
+        <td class="c">8004710146</td>
+        <td>Jaunpur (जौनपुर)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 15/25 (60%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('8004710146', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=8004710146" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr><tr>
+        <td class="c">3</td>
+        <td><b>Ved Prakash Chaurasia</b></td>
+        <td class="c">9559994462</td>
+        <td>Balrampur (बलरामपुर)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 13/25 (52%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9559994462', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9559994462" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr><tr>
+        <td class="c">4</td>
+        <td><b>Anjali Mishra</b></td>
+        <td class="c">9450109472</td>
+        <td>Kannauj (कन्नौज)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 14/25 (56%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9450109472', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9450109472" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr><tr>
+        <td class="c">5</td>
+        <td><b>Lal bahadur</b></td>
+        <td class="c">9794311854</td>
+        <td>Bahraich (बहराइच)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 20/25 (80%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9794311854', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9794311854" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr></tbody>
+      </table>
+    </div><div class="grp-card" data-group-card="8">
+      <div class="grp-hdr" style="display:flex;justify-content:space-between;align-items:center;">
+        <span>👥 Group 8 (5-सदस्यीय समूह — कुल सदस्य: 5)</span>
+        <span class="noprint" style="display:flex;gap:6px;">
+          <button type="button" class="mini-btn" style="background:#fde047;color:#0f172a;border:none;" onclick="printSingleGroup(8)">🖨️ ग्रुप PDF</button>
+          <button type="button" class="mini-btn" style="background:#16a34a;color:#fff;border:none;" onclick="shareGroupWhatsApp(8)">💬 WhatsApp ग्रुप</button>
+        </span>
+      </div>
+      <table>
+        <thead><tr>
+          <th style="width:45px;">क्र.</th><th>शिक्षक / प्रवक्ता का नाम</th><th>मोबाइल नंबर</th><th>जनपद (District)</th>
+          <th>रजिस्ट्रेशन</th><th>Pre-Test (25)</th><th>Post-Test</th><th class="noprint">इमेज / कार्ड</th><th>हस्ताक्षर</th>
+        </tr></thead>
+        <tbody><tr>
+        <td class="c">1</td>
+        <td><b>Dr Vineeta Tiwari</b></td>
+        <td class="c">-</td>
+        <td>Lucknow (लखनऊ)</td>
+        <td class="c">❌ नहीं</td>
+        <td class="c">✅ 17/25 (68%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('NAME_vineeta_tiwari', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=NAME_vineeta_tiwari" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr><tr>
+        <td class="c">2</td>
+        <td><b>Ram Naresh</b></td>
+        <td class="c">8307228599</td>
+        <td>Auraiya (औरैया)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">⏳ शेष</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('8307228599', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=8307228599" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr><tr>
+        <td class="c">3</td>
+        <td><b>Mahesh Kumar</b></td>
+        <td class="c">8193812645</td>
+        <td>Balrampur (बलरामपुर)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 21/25 (84%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('8193812645', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=8193812645" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr><tr>
+        <td class="c">4</td>
+        <td><b>Sunil Kumar  A.T</b></td>
+        <td class="c">9639686991</td>
+        <td>Budaun (बदायूँ)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 6/25 (24%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9639686991', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9639686991" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr><tr>
+        <td class="c">5</td>
+        <td><b>Munish Mohammad</b></td>
+        <td class="c">9454128067</td>
+        <td>Hardoi (हरदोई)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">⏳ शेष</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9454128067', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9454128067" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr></tbody>
+      </table>
+    </div><div class="grp-card" data-group-card="9">
+      <div class="grp-hdr" style="display:flex;justify-content:space-between;align-items:center;">
+        <span>👥 Group 9 (5-सदस्यीय समूह — कुल सदस्य: 5)</span>
+        <span class="noprint" style="display:flex;gap:6px;">
+          <button type="button" class="mini-btn" style="background:#fde047;color:#0f172a;border:none;" onclick="printSingleGroup(9)">🖨️ ग्रुप PDF</button>
+          <button type="button" class="mini-btn" style="background:#16a34a;color:#fff;border:none;" onclick="shareGroupWhatsApp(9)">💬 WhatsApp ग्रुप</button>
+        </span>
+      </div>
+      <table>
+        <thead><tr>
+          <th style="width:45px;">क्र.</th><th>शिक्षक / प्रवक्ता का नाम</th><th>मोबाइल नंबर</th><th>जनपद (District)</th>
+          <th>रजिस्ट्रेशन</th><th>Pre-Test (25)</th><th>Post-Test</th><th class="noprint">इमेज / कार्ड</th><th>हस्ताक्षर</th>
+        </tr></thead>
+        <tbody><tr>
+        <td class="c">1</td>
+        <td><b>Chandra Bhan Pandey</b></td>
+        <td class="c">6387463586</td>
+        <td>Basti (बस्ती)</td>
+        <td class="c">❌ नहीं</td>
+        <td class="c">✅ 13/25 (52%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('6387463586', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=6387463586" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr><tr>
+        <td class="c">2</td>
+        <td><b>Kamlesh Kumar</b></td>
+        <td class="c">9058916009</td>
+        <td>Jhansi (झांसी)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">⏳ शेष</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9058916009', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9058916009" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr><tr>
+        <td class="c">3</td>
+        <td><b>Satendra Kumar</b></td>
+        <td class="c">7522898039</td>
+        <td>Jalaun (जालौन)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 19/25 (76%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('7522898039', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=7522898039" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr><tr>
+        <td class="c">4</td>
+        <td><b>Dr Bhavna Mishra</b></td>
+        <td class="c">9452869682</td>
+        <td>Azamgarh (आजमगढ़)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">✅ 12/25 (48%)</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9452869682', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9452869682" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr><tr>
+        <td class="c">5</td>
+        <td><b>RITESH YADAV</b></td>
+        <td class="c">6386452617</td>
+        <td>Siddharthnagar (सिद्धार्थनगर)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">⏳ शेष</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('6386452617', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=6386452617" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr></tbody>
+      </table>
+    </div><div class="grp-card" data-group-card="10">
+      <div class="grp-hdr" style="display:flex;justify-content:space-between;align-items:center;">
+        <span>👥 Group 10 (5-सदस्यीय समूह — कुल सदस्य: 1)</span>
+        <span class="noprint" style="display:flex;gap:6px;">
+          <button type="button" class="mini-btn" style="background:#fde047;color:#0f172a;border:none;" onclick="printSingleGroup(10)">🖨️ ग्रुप PDF</button>
+          <button type="button" class="mini-btn" style="background:#16a34a;color:#fff;border:none;" onclick="shareGroupWhatsApp(10)">💬 WhatsApp ग्रुप</button>
+        </span>
+      </div>
+      <table>
+        <thead><tr>
+          <th style="width:45px;">क्र.</th><th>शिक्षक / प्रवक्ता का नाम</th><th>मोबाइल नंबर</th><th>जनपद (District)</th>
+          <th>रजिस्ट्रेशन</th><th>Pre-Test (25)</th><th>Post-Test</th><th class="noprint">इमेज / कार्ड</th><th>हस्ताक्षर</th>
+        </tr></thead>
+        <tbody><tr>
+        <td class="c">1</td>
+        <td><b>Tarannum jahan</b></td>
+        <td class="c">9456285481</td>
+        <td>Bulandshahr (बुलन्दशहर)</td>
+        <td class="c">✅ हाँ</td>
+        <td class="c">⏳ शेष</td>
+        <td class="c">⬜ ______</td>
+        <td class="c noprint"><label class="mini-btn mini-photo">📷 इमेज<input type="file" accept="image/*" style="display:none;" onchange="uploadTeacherImage('9456285481', this)"></label> <a class="mini-btn mini-card" href="https://lbsirphonicslab.web.app/api/teacher-card?mobile=9456285481" target="_blank">🪪 कार्ड</a></td>
+        <td class="c"></td>
+      </tr></tbody>
+      </table>
+    </div>
+</div>
+
+
+<div id="editModal" class="modal-bg noprint">
+  <div class="modal-box">
+    <h3 style="margin:0 0 10px;color:#1e3a8a;">✏️ टीचर प्रोफ़ाइल एडिट / जोड़ें</h3>
+    <input type="hidden" id="ed-orig-mob">
+    <label>शिक्षक / प्रवक्ता का नाम *</label>
+    <input type="text" id="ed-name">
+    <label>मोबाइल नंबर (10 अंक)</label>
+    <input type="text" id="ed-mob">
+    <label>जनपद (District)</label>
+    <select id="ed-dist"><option value="Agra (आगरा)">Agra (आगरा)</option><option value="Aligarh (अलीगढ़)">Aligarh (अलीगढ़)</option><option value="Ambedkar Nagar (अम्बेडकर नगर)">Ambedkar Nagar (अम्बेडकर नगर)</option><option value="Amethi (अमेठी)">Amethi (अमेठी)</option><option value="Amroha (अमरोहा)">Amroha (अमरोहा)</option><option value="Auraiya (औरैया)">Auraiya (औरैया)</option><option value="Ayodhya (अयोध्या)">Ayodhya (अयोध्या)</option><option value="Azamgarh (आजमगढ़)">Azamgarh (आजमगढ़)</option><option value="Baghpat (बागपत)">Baghpat (बागपत)</option><option value="Bahraich (बहराइच)">Bahraich (बहराइच)</option><option value="Ballia (बलिया)">Ballia (बलिया)</option><option value="Balrampur (बलरामपुर)">Balrampur (बलरामपुर)</option><option value="Banda (बांदा)">Banda (बांदा)</option><option value="Barabanki (बाराबंकी)">Barabanki (बाराबंकी)</option><option value="Bareilly (बरेली)">Bareilly (बरेली)</option><option value="Basti (बस्ती)">Basti (बस्ती)</option><option value="Bhadohi (भदोही)">Bhadohi (भदोही)</option><option value="Bijnor (बिजनौर)">Bijnor (बिजनौर)</option><option value="Budaun (बदायूँ)">Budaun (बदायूँ)</option><option value="Bulandshahr (बुलन्दशहर)">Bulandshahr (बुलन्दशहर)</option><option value="Chandauli (चंदौली)">Chandauli (चंदौली)</option><option value="Chitrakoot (चित्रकूट)">Chitrakoot (चित्रकूट)</option><option value="Deoria (देवरिया)">Deoria (देवरिया)</option><option value="Etah (एटा)">Etah (एटा)</option><option value="Etawah (इटावा)">Etawah (इटावा)</option><option value="Farrukhabad (फर्रुखाबाद)">Farrukhabad (फर्रुखाबाद)</option><option value="Fatehpur (फतेहपुर)">Fatehpur (फतेहपुर)</option><option value="Firozabad (फिरोजाबाद)">Firozabad (फिरोजाबाद)</option><option value="Gautam Buddha Nagar (गौतम बुद्ध नगर)">Gautam Buddha Nagar (गौतम बुद्ध नगर)</option><option value="Ghaziabad (गाजियाबाद)">Ghaziabad (गाजियाबाद)</option><option value="Ghazipur (गाजीपुर)">Ghazipur (गाजीपुर)</option><option value="Gonda (गोंडा)">Gonda (गोंडा)</option><option value="Gorakhpur (गोरखपुर)">Gorakhpur (गोरखपुर)</option><option value="Hamirpur (हमीरपुर)">Hamirpur (हमीरपुर)</option><option value="Hapur (हापुड़)">Hapur (हापुड़)</option><option value="Hardoi (हरदोई)">Hardoi (हरदोई)</option><option value="Hathras (हाथरस)">Hathras (हाथरस)</option><option value="Jalaun (जालौन)">Jalaun (जालौन)</option><option value="Jaunpur (जौनपुर)">Jaunpur (जौनपुर)</option><option value="Jhansi (झांसी)">Jhansi (झांसी)</option><option value="Kannauj (कन्नौज)">Kannauj (कन्नौज)</option><option value="Kanpur Dehat (कानपुर देहात)">Kanpur Dehat (कानपुर देहात)</option><option value="Kanpur Nagar (कानपुर नगर)">Kanpur Nagar (कानपुर नगर)</option><option value="Kasganj (कासगंज)">Kasganj (कासगंज)</option><option value="Kaushambi (कौशाम्बी)">Kaushambi (कौशाम्बी)</option><option value="Kheri (लखीमपुर खीरी)">Kheri (लखीमपुर खीरी)</option><option value="Kushinagar (कुशीनगर)">Kushinagar (कुशीनगर)</option><option value="Lalitpur (ललितपुर)">Lalitpur (ललितपुर)</option><option value="Lucknow (लखनऊ)">Lucknow (लखनऊ)</option><option value="Maharajganj (महाराजगंज)">Maharajganj (महाराजगंज)</option><option value="Mahoba (महोबा)">Mahoba (महोबा)</option><option value="Mainpuri (मैनपुरी)">Mainpuri (मैनपुरी)</option><option value="Mathura (मथुरा)">Mathura (मथुरा)</option><option value="Mau (मऊ)">Mau (मऊ)</option><option value="Meerut (मेरठ)">Meerut (मेरठ)</option><option value="Mirzapur (मिर्जापुर)">Mirzapur (मिर्जापुर)</option><option value="Moradabad (मुरादाबाद)">Moradabad (मुरादाबाद)</option><option value="Muzaffarnagar (मुजफ्फरनगर)">Muzaffarnagar (मुजफ्फरनगर)</option><option value="Pilibhit (पीलीभीत)">Pilibhit (पीलीभीत)</option><option value="Pratapgarh (प्रतापगढ़)">Pratapgarh (प्रतापगढ़)</option><option value="Prayagraj (प्रयागराज)">Prayagraj (प्रयागराज)</option><option value="Raebareli (रायबरेली)">Raebareli (रायबरेली)</option><option value="Rampur (रामपुर)">Rampur (रामपुर)</option><option value="Saharanpur (सहारनपुर)">Saharanpur (सहारनपुर)</option><option value="Sambhal (सम्भल)">Sambhal (सम्भल)</option><option value="Sant Kabir Nagar (संत कबीर नगर)">Sant Kabir Nagar (संत कबीर नगर)</option><option value="Shahjahanpur (शाहजहाँपुर)">Shahjahanpur (शाहजहाँपुर)</option><option value="Shamli (शामली)">Shamli (शामली)</option><option value="Shravasti (श्रावस्ती)">Shravasti (श्रावस्ती)</option><option value="Siddharthnagar (सिद्धार्थनगर)">Siddharthnagar (सिद्धार्थनगर)</option><option value="Sitapur (सीतापुर)">Sitapur (सीतापुर)</option><option value="Sonbhadra (सोनभद्र)">Sonbhadra (सोनभद्र)</option><option value="Sultanpur (सुलतानपुर)">Sultanpur (सुलतानपुर)</option><option value="Unnao (उन्नाव)">Unnao (उन्नाव)</option><option value="Varanasi (वाराणसी)">Varanasi (वाराणसी)</option></select>
+    <label>पदनाम (Designation)</label>
+    <input type="text" id="ed-desig">
+    <label>डायट / संस्थान का नाम</label>
+    <input type="text" id="ed-diet">
+    <label>ईमेल आईडी</label>
+    <input type="text" id="ed-email">
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;">
+      <button type="button" class="btn btn-outline" onclick="closeEditModal()">रद्द करें</button>
+      <button type="button" class="btn btn-green" onclick="saveEditModal()">💾 सेव करें</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentTab = 'all';
+function showTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.toolbar .btn-outline').forEach(b => b.classList.remove('active'));
+  document.getElementById('btn-' + tab).classList.add('active');
+  const distDiv = document.getElementById('tab-districts');
+  const grpDiv = document.getElementById('tab-groups');
+  if (tab === 'groups') {
+    distDiv.style.display = 'none';
+    grpDiv.style.display = 'block';
+    const gVal = document.getElementById('flt-grp').value;
+    document.querySelectorAll('[data-group-card]').forEach(c => {
+      c.style.display = !gVal || c.getAttribute('data-group-card') === gVal ? 'block' : 'none';
+    });
+    return;
+  }
+  distDiv.style.display = 'block';
+  grpDiv.style.display = 'none';
+  applyFilters();
+}
+
+function applyFilters() {
+  const distVal = document.getElementById('flt-dist').value;
+  const grpVal = document.getElementById('flt-grp').value;
+  const q = (document.getElementById('flt-search').value || '').trim().toLowerCase();
+
+  if (currentTab === 'groups') {
+    document.querySelectorAll('[data-group-card]').forEach(c => {
+      c.style.display = !grpVal || c.getAttribute('data-group-card') === grpVal ? 'block' : 'none';
+    });
+    return;
+  }
+
+  document.querySelectorAll('#dist-tbody tr').forEach(tr => {
+    const rDist = tr.getAttribute('data-dist') || '';
+    const rGrp = tr.getAttribute('data-group') || '0';
+    const rSearch = tr.getAttribute('data-search') || '';
+    const rStatus = tr.getAttribute('data-status') || '';
+
+    let ok = true;
+    if (currentTab === 'pending' && rStatus !== 'empty' && rStatus !== 'pending') ok = false;
+    if (distVal && rDist !== distVal) ok = false;
+    if (grpVal && rGrp !== grpVal) ok = false;
+    if (q && !rSearch.includes(q)) ok = false;
+    tr.style.display = ok ? '' : 'none';
+  });
+}
+
+function printSingleGroup(gNo) {
+  document.getElementById('flt-grp').value = String(gNo);
+  showTab('groups');
+  setTimeout(() => window.print(), 200);
+}
+
+function shareGroupWhatsApp(gNo) {
+  document.getElementById('flt-grp').value = String(gNo);
+  document.getElementById('flt-dist').value = '';
+  document.getElementById('flt-search').value = '';
+  currentTab = 'all';
+  applyFilters();
+  shareFilteredWhatsApp();
+}
+
+function updateVisibleColumns() {
+  const show = (id) => { const el = document.getElementById(id); return !el || el.checked; };
+  const rules = [];
+  if (!show('chk-dist')) { rules.push('#tab-districts th:nth-child(2), #tab-districts td:nth-child(2), #tab-groups th:nth-child(4), #tab-groups td:nth-child(4) { display:none; }'); }
+  if (!show('chk-name')) { rules.push('#tab-districts th:nth-child(3), #tab-districts td:nth-child(3), #tab-groups th:nth-child(2), #tab-groups td:nth-child(2) { display:none; }'); }
+  if (!show('chk-mob'))  { rules.push('#tab-districts th:nth-child(4), #tab-districts td:nth-child(4), #tab-groups th:nth-child(3), #tab-groups td:nth-child(3) { display:none; }'); }
+  if (!show('chk-reg'))  { rules.push('#tab-districts th:nth-child(5), #tab-districts td:nth-child(5), #tab-groups th:nth-child(5), #tab-groups td:nth-child(5) { display:none; }'); }
+  if (!show('chk-pre'))  { rules.push('#tab-districts th:nth-child(6), #tab-districts td:nth-child(6), #tab-groups th:nth-child(6), #tab-groups td:nth-child(6) { display:none; }'); }
+  if (!show('chk-post')) { rules.push('#tab-districts th:nth-child(7), #tab-districts td:nth-child(7), #tab-groups th:nth-child(7), #tab-groups td:nth-child(7) { display:none; }'); }
+  if (!show('chk-grp'))  { rules.push('#tab-districts th:nth-child(8), #tab-districts td:nth-child(8) { display:none; }'); }
+  if (!show('chk-sign')) { rules.push('#tab-districts th:nth-child(10), #tab-districts td:nth-child(10), #tab-groups th:nth-child(9), #tab-groups td:nth-child(9) { display:none; }'); }
+  const st = document.getElementById('col-hide-style');
+  if (st) st.textContent = rules.join(' ');
+}
+
+function setSharePreset(onlyGroup) {
+  document.getElementById('chk-dist').checked = true;
+  document.getElementById('chk-name').checked = true;
+  document.getElementById('chk-mob').checked = true;
+  document.getElementById('chk-grp').checked = true;
+  document.getElementById('chk-sign').checked = true;
+  document.getElementById('chk-reg').checked = !onlyGroup;
+  document.getElementById('chk-pre').checked = !onlyGroup;
+  document.getElementById('chk-post').checked = !onlyGroup;
+  updateVisibleColumns();
+}
+
+function shareFilteredWhatsApp() {
+  const show = (id) => { const el = document.getElementById(id); return !el || el.checked; };
+  const lines = [];
+  document.querySelectorAll('#dist-tbody tr.row-active').forEach(tr => {
+    if (tr.style.display !== 'none') {
+      const parts = [];
+      if (show('chk-name')) parts.push(tr.getAttribute('data-name'));
+      if (show('chk-dist')) parts.push('(' + tr.getAttribute('data-dist') + ')');
+      if (show('chk-mob'))  parts.push('📱 ' + tr.getAttribute('data-mobile'));
+      if (show('chk-grp'))  parts.push('Group ' + tr.getAttribute('data-group'));
+      if (show('chk-pre'))  parts.push('Pre: ' + tr.getAttribute('data-pre'));
+      if (show('chk-post')) parts.push('Post: ' + tr.getAttribute('data-post'));
+      lines.push('• ' + parts.join(' | '));
+    }
+  });
+  if (lines.length === 0) {
+    alert('WhatsApp पर भेजने हेतु कोई सक्रिय शिक्षक फ़िल्टर में नहीं मिला।');
+    return;
+  }
+  const msg = '🏛️ *SCERT UP & ELTI Phonics 2026 — प्रतिभागी व ग्रुप सूची*\n\n' + lines.slice(0, 25).join('\n');
+  window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(msg), '_blank');
+}
+
+function openEditModal(mob, name, dist, desig, diet, email) {
+  document.getElementById('ed-orig-mob').value = mob || '';
+  document.getElementById('ed-name').value = name || '';
+  document.getElementById('ed-mob').value = mob && mob !== '-' ? mob : '';
+  document.getElementById('ed-dist').value = dist || '';
+  document.getElementById('ed-desig').value = desig && desig !== '-' ? desig : '';
+  document.getElementById('ed-diet').value = diet && diet !== '-' ? diet : '';
+  document.getElementById('ed-email').value = email && email !== '-' ? email : '';
+  document.getElementById('editModal').style.display = 'flex';
+}
+function closeEditModal() {
+  document.getElementById('editModal').style.display = 'none';
+}
+function saveEditModal() {
+  const payload = {
+    origMobile: document.getElementById('ed-orig-mob').value,
+    name: document.getElementById('ed-name').value,
+    mobile: document.getElementById('ed-mob').value,
+    district: document.getElementById('ed-dist').value,
+    designation: document.getElementById('ed-desig').value,
+    dietName: document.getElementById('ed-diet').value,
+    email: document.getElementById('ed-email').value
+  };
+  fetch('/api/update-teacher-profile', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  }).then(r => r.json()).then(res => {
+    if (res.ok) {
+      alert('✅ ' + res.message);
+      location.reload();
+    } else {
+      alert('⚠️ ' + (res.message || 'Error saving'));
+    }
+  }).catch(err => alert('Error: ' + err.message));
+}
+
+function uploadTeacherImage(mob, input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  if (!mob || mob.startsWith('NAME_')) {
+    alert('⚠️ कृपया पहले इस टीचर का 10-अंकीय मोबाइल नंबर एडिट करके जोड़ें, फिर इमेज अपलोड करें।');
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    fetch('/api/upload-photo', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mobile: mob, image: e.target.result })
+    }).then(r => r.json()).then(res => {
+      if (res.ok) {
+        alert('✅ फोटो/इमेज सीधे टीचर के रिपोर्ट कार्ड में अपलोड हो गई है!');
+        location.reload();
+      } else {
+        alert('⚠️ ' + (res.message || 'अपलोड विफल'));
+      }
+    }).catch(err => alert('Upload error: ' + err.message));
+  };
+  reader.readAsDataURL(file);
+}
+</script>
+</body>
+</html>
