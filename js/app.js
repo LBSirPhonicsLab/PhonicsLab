@@ -8,7 +8,7 @@
 // 1. SOUND FX ENGINE (Web Audio API Synthesizer)
 // ==========================================
 let audioCtx = null;
-let sfxEnabled = true;
+let sfxEnabled = false; // Muted by default to avoid unexpected click/hover tones
 
 function initAudioContext() {
   if (!audioCtx) {

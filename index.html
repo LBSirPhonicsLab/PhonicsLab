@@ -6518,7 +6518,9 @@
       initDietRegistrationDistricts();
       initFloatingPhonicsBg();
       initPortraitSlideshow();
-      initGentleBgMusic();
+      try { localStorage.removeItem('scertBgMusicEnabled'); localStorage.removeItem('scertBgMusicEnabled_v2'); } catch (e) {}
+      updateBgMusicBtn();
+      stopAllSongs();
       initDashboardLights();
       try {
         const modParam = new URLSearchParams(window.location.search).get('module');
@@ -6718,9 +6720,8 @@
       event.target.value = '';
     }
 
-    // Real Hindi Songs Playlist — OFF / MUTED by default (only plays if user clicks Toggle Music)
+    // Hard muted by default on every load
     let bgMusicEnabled = false;
-    try { bgMusicEnabled = localStorage.getItem('scertBgMusicEnabled_v2') === 'true'; } catch (e) { bgMusicEnabled = false; }
     let currentMusicTrackIdx = 0;
     let songSwitchTimer = null;
     let ytSongPlayer = null;
