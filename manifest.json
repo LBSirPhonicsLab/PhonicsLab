@@ -1,0 +1,52 @@
+{
+  "name": "English Phonics Lab v6 — SCERT UP",
+  "short_name": "Phonics Lab",
+  "description": "Interactive 44 IPA Phonemes, English Language Lab, Sound Wall, Reading Corner & SCERT UP Workshop Portal.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1426",
+  "theme_color": "#0f172a",
+  "lang": "en-IN",
+  "categories": ["education", "books", "productivity"],
+  "icons": [
+    {
+      "src": "/assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "44 Sounds Test",
+      "short_name": "44 Sounds",
+      "url": "/44-sounds-test",
+      "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Sound Wall Portal",
+      "short_name": "Sound Wall",
+      "url": "/sound-wall",
+      "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Reading Corner",
+      "short_name": "Reading",
+      "url": "/reading-corner",
+      "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
