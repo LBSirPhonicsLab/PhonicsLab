@@ -1,4 +1,4 @@
-const CACHE_NAME = 'phonics-lab-v6-shell-v4';
+const CACHE_NAME = 'phonics-lab-v6-shell-v5';
 const SHELL_ASSETS = [
   '/',
   '/index.html',

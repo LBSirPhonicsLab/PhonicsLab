@@ -1,7 +1,7 @@
 /* =====================================================================
    English Phonics Lab v6 — Navigation UX, Breadcrumbs & Zero-Lag Polish
-   Smooth page transitions, sticky Home › Lab breadcrumb, browser Back UX,
-   shimmer loading skeletons, and instant-feel feedback.
+   + Borderless Modern Button Aesthetic (NO boring old 1px bordered pills!)
+   + Ultra-Clean Mobile/Tablet Header & Zero Text Clipping
    ===================================================================== */
 
 /* Smooth view transitions */
@@ -15,7 +15,111 @@ body.v6-active #mainDashboardView.active {
   animation: v6ViewFadeIn 220ms var(--v6-ease);
 }
 
-/* Sticky Breadcrumb & Quick-Switch Bar inside #mainDashboardView */
+/* ---------- Borderless Modern Buttons (Soft Tonal + Glass + Elevation) ---------- */
+#v6HomeShell .v6-btn,
+#v6HomeShell .v6-icon-btn,
+#v6HomeShell .v6-chip-btn,
+#v6HomeShell .v6-nav-btn,
+#v6BreadcrumbBar .v6-bc-home,
+body.v6-active #mainDashboardView .module-btn,
+body.v6-active #mainDashboardView .back-to-poster-btn,
+body.v6-active #mainDashboardView .phonetics-tab-btn,
+body.v6-active #mainDashboardView .filter-btn {
+  border: none !important;
+  box-shadow: 0 2px 10px rgba(2, 6, 23, 0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+#v6HomeShell .v6-nav-btn {
+  background: transparent;
+  box-shadow: none;
+}
+
+#v6HomeShell .v6-nav-btn:hover,
+#v6HomeShell .v6-nav-btn[aria-expanded="true"] {
+  background: rgba(148, 163, 184, 0.14);
+}
+
+#v6HomeShell .v6-icon-btn,
+#v6BreadcrumbBar .v6-bc-home {
+  background: rgba(148, 163, 184, 0.14);
+  color: var(--v6-text);
+  box-shadow: none;
+}
+
+html[data-theme="light"] #v6HomeShell .v6-icon-btn,
+html[data-theme="light"] #v6BreadcrumbBar .v6-bc-home {
+  background: rgba(15, 23, 42, 0.06);
+}
+
+#v6HomeShell .v6-icon-btn:hover,
+#v6BreadcrumbBar .v6-bc-home:hover {
+  background: rgba(59, 130, 246, 0.22);
+  transform: translateY(-1px);
+}
+
+#v6HomeShell .v6-install-btn {
+  background: linear-gradient(135deg, #2563eb, #6366f1) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35) !important;
+}
+
+#v6HomeShell .v6-btn-secondary,
+#v6HomeShell .v6-chip-btn {
+  background: rgba(148, 163, 184, 0.14) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="light"] #v6HomeShell .v6-btn-secondary,
+html[data-theme="light"] #v6HomeShell .v6-chip-btn {
+  background: rgba(15, 23, 42, 0.07) !important;
+}
+
+#v6HomeShell .v6-btn-secondary:hover,
+#v6HomeShell .v6-chip-btn:hover {
+  background: rgba(148, 163, 184, 0.24) !important;
+  transform: translateY(-1px);
+}
+
+#v6HomeShell .v6-chip-btn.primary {
+  background: linear-gradient(135deg, #2563eb, #4f46e5) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.32) !important;
+}
+
+/* Soft borderless lab cards with subtle elevation */
+#v6HomeShell .v6-lab-card,
+#v6HomeShell .v6-quick-card,
+#v6HomeShell .v6-hub-card,
+#v6HomeShell .v6-director-card,
+#v6HomeShell .v6-visual-card {
+  border: 1px solid rgba(148, 163, 184, 0.08);
+  box-shadow: 0 8px 26px rgba(2, 6, 23, 0.26);
+}
+
+html[data-theme="light"] #v6HomeShell .v6-lab-card,
+html[data-theme="light"] #v6HomeShell .v6-quick-card,
+html[data-theme="light"] #v6HomeShell .v6-hub-card,
+html[data-theme="light"] #v6HomeShell .v6-director-card,
+html[data-theme="light"] #v6HomeShell .v6-visual-card {
+  border: none;
+  box-shadow: 0 6px 22px rgba(15, 23, 42, 0.07);
+}
+
+/* ---------- Smooth Marquee Helper for Long Labels on Mobile ---------- */
+@keyframes v6SmoothScroll {
+  0%, 15% { transform: translateX(0); }
+  85%, 100% { transform: translateX(calc(-100% + 140px)); }
+}
+
+.v6-scroll-label {
+  display: inline-block;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+/* ---------- Sticky Breadcrumb & Quick-Switch Bar ---------- */
 #v6BreadcrumbBar {
   position: sticky;
   top: 0;
@@ -23,14 +127,14 @@ body.v6-active #mainDashboardView.active {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   padding: 10px 18px;
   background: var(--v6-header-bg);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--v6-border);
   font-family: var(--v6-font);
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
 
 .v6-bc-trail {
@@ -39,62 +143,71 @@ body.v6-active #mainDashboardView.active {
   gap: 8px;
   font-size: 0.84rem;
   color: var(--v6-text-muted);
-  flex-wrap: wrap;
+  min-width: 0;
+  flex: 1;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.v6-bc-trail::-webkit-scrollbar {
+  display: none;
 }
 
 .v6-bc-home {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 5px 10px;
+  padding: 6px 12px;
   border-radius: var(--v6-radius-sm);
-  border: 1px solid var(--v6-border);
-  background: var(--v6-surface);
-  color: var(--v6-text);
   font-family: inherit;
   font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
-  transition: background var(--v6-dur-fast) var(--v6-ease);
-}
-
-.v6-bc-home:hover {
-  background: var(--v6-surface-hover);
+  flex-shrink: 0;
+  transition: background var(--v6-dur-fast) var(--v6-ease), transform var(--v6-dur-fast) var(--v6-ease);
 }
 
 .v6-bc-sep {
   opacity: 0.55;
+  flex-shrink: 0;
 }
 
 .v6-bc-current {
   color: var(--v6-text);
   font-weight: 800;
-  padding: 4px 10px;
+  padding: 5px 12px;
   border-radius: var(--v6-radius-pill);
-  background: rgba(59, 130, 246, 0.14);
-  border: 1px solid rgba(59, 130, 246, 0.3);
+  background: rgba(59, 130, 246, 0.16);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .v6-bc-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 .v6-bc-select {
-  height: 34px;
+  height: 36px;
   padding: 0 10px;
   border-radius: var(--v6-radius-sm);
-  border: 1px solid var(--v6-border-strong);
-  background: var(--v6-surface);
+  border: none;
+  background: rgba(148, 163, 184, 0.16);
   color: var(--v6-text);
   font-family: inherit;
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
+  max-width: 170px;
 }
 
-/* Shimmer Skeleton Loader for heavy lazy content */
+html[data-theme="light"] .v6-bc-select {
+  background: rgba(15, 23, 42, 0.07);
+}
+
+/* Shimmer Skeleton Loader */
 @keyframes v6Shimmer {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
@@ -102,12 +215,7 @@ body.v6-active #mainDashboardView.active {
 
 .v6-skeleton {
   border-radius: var(--v6-radius-md);
-  background: linear-gradient(
-    90deg,
-    var(--v6-surface) 25%,
-    var(--v6-surface-hover) 50%,
-    var(--v6-surface) 75%
-  );
+  background: linear-gradient(90deg, var(--v6-surface) 25%, var(--v6-surface-hover) 50%, var(--v6-surface) 75%);
   background-size: 200% 100%;
   animation: v6Shimmer 1.3s ease-in-out infinite;
   min-height: 24px;
@@ -130,18 +238,71 @@ body.v6-active #mainDashboardView.active {
   display: block;
 }
 
-/* Smooth scrolling & scroll-padding for sticky header */
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 76px;
 }
 
-@media (max-width: 640px) {
+/* ---------- Ultra-Clean Mobile & Tablet Header (ZERO Clipping!) ---------- */
+@media (max-width: 768px) {
+  #v6HomeShell .v6-header {
+    height: 60px;
+  }
+
+  #v6HomeShell .v6-header-inner {
+    gap: 8px;
+  }
+
+  #v6HomeShell .v6-brand {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  #v6HomeShell .v6-brand-text {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  #v6HomeShell .v6-brand-text strong {
+    font-size: 0.92rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Keep ONLY essential actions in mobile header: Search + Menu */
+  #v6HomeShell .v6-header-actions .v6-install-btn,
+  #v6HomeShell .v6-header-actions [onclick="toggleV6Theme()"] {
+    display: none !important;
+  }
+
+  #v6HomeShell .v6-icon-btn {
+    width: 38px;
+    height: 38px;
+    padding: 0 !important;
+  }
+
+  #v6HomeShell .v6-hero h1 {
+    font-size: clamp(1.55rem, 6.2vw, 2.05rem);
+    line-height: 1.2;
+    word-break: break-word;
+  }
+
+  #v6HomeShell .v6-hero-cta .v6-btn {
+    flex: 1 1 auto;
+    min-height: 44px;
+  }
+
+  /* Clean mobile breadcrumb bar */
   #v6BreadcrumbBar {
     padding: 8px 12px;
+    gap: 6px;
   }
+
   .v6-bc-sep-mid,
-  .v6-bc-mid-label {
-    display: none;
+  .v6-bc-mid-label,
+  .v6-bc-select {
+    display: none !important;
   }
 }
