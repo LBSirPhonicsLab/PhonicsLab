@@ -6718,8 +6718,9 @@
       event.target.value = '';
     }
 
-    // Real Hindi Songs Playlist (YouTube IFrame API + Local MP3 Support, switches every 4 seconds)
-    let bgMusicEnabled = localStorage.getItem('scertBgMusicEnabled') !== 'false';
+    // Real Hindi Songs Playlist — OFF / MUTED by default (only plays if user clicks Toggle Music)
+    let bgMusicEnabled = false;
+    try { bgMusicEnabled = localStorage.getItem('scertBgMusicEnabled_v2') === 'true'; } catch (e) { bgMusicEnabled = false; }
     let currentMusicTrackIdx = 0;
     let songSwitchTimer = null;
     let ytSongPlayer = null;
@@ -6827,9 +6828,15 @@
 
     function toggleBgMusic() {
       bgMusicEnabled = !bgMusicEnabled;
-      try { localStorage.setItem('scertBgMusicEnabled', bgMusicEnabled ? 'true' : 'false'); } catch (e) {}
+      try { localStorage.setItem('scertBgMusicEnabled_v2', bgMusicEnabled ? 'true' : 'false'); } catch (e) {}
       updateBgMusicBtn();
       if (bgMusicEnabled) {
+        if (!document.getElementById('ytIframeApiScript')) {
+          const tag = document.createElement('script');
+          tag.id = 'ytIframeApiScript';
+          tag.src = 'https://www.youtube.com/iframe_api';
+          document.head.appendChild(tag);
+        }
         playCurrentSong();
       } else {
         stopAllSongs();
@@ -6845,7 +6852,7 @@
       });
       currentMusicTrackIdx = 0;
       bgMusicEnabled = true;
-      try { localStorage.setItem('scertBgMusicEnabled', 'true'); } catch (e) {}
+      try { localStorage.setItem('scertBgMusicEnabled_v2', 'true'); } catch (e) {}
       playCurrentSong();
       alert('✅ ' + files.length + ' MP3 गाना प्लेलिस्ट में जुड़ गया और चल रहा है!');
       event.target.value = '';
@@ -6891,7 +6898,9 @@
     };
 
     function initGentleBgMusic() {
+      // Strictly muted by default: do NOT load YouTube iframe API or auto-start on click unless user enabled it
       updateBgMusicBtn();
+      if (!bgMusicEnabled) return;
       if (!document.getElementById('ytIframeApiScript')) {
         const tag = document.createElement('script');
         tag.id = 'ytIframeApiScript';
@@ -6900,16 +6909,6 @@
       } else if (window.YT && window.YT.Player) {
         createYtSongIframe();
       }
-
-      const unlockAndStart = () => {
-        if (bgMusicEnabled) {
-          playCurrentSong();
-        }
-        document.removeEventListener('pointerdown', unlockAndStart);
-        document.removeEventListener('keydown', unlockAndStart);
-      };
-      document.addEventListener('pointerdown', unlockAndStart, { once: true });
-      document.addEventListener('keydown', unlockAndStart, { once: true });
     }
 
     let lightsEnabled = localStorage.getItem('scertLightsEnabled') !== 'false';
