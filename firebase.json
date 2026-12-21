@@ -22,6 +22,12 @@
         "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
       }
     ],
+    "redirects": [
+      { "source": "/biodiversity", "destination": "/modules/biodiversity/index.html", "type": 301 },
+      { "source": "/biodiversity/", "destination": "/modules/biodiversity/index.html", "type": 301 },
+      { "source": "/udgam", "destination": "/modules/udgam/index.html", "type": 301 },
+      { "source": "/udgam/", "destination": "/modules/udgam/index.html", "type": 301 }
+    ],
     "rewrites": [
       { "source": "/district-register", "destination": "/pages/district-register.html" },
       { "source": "/district-register.html", "destination": "/pages/district-register.html" },
@@ -68,9 +74,7 @@
       { "source": "/api/get-diet-schema", "destination": "/data/diet-form-schema.json" },
       { "source": "/api/get-elti-work", "destination": "/data/elti-saved-work.json" },
       { "source": "/api/44-sounds-status", "destination": "/data/44-sounds-config.json" },
-      { "source": "/api/reading-corner/lessons", "destination": "/data/reading-corner-lessons.json" },
-      { "source": "/biodiversity", "destination": "/modules/biodiversity/index.html" },
-      { "source": "/udgam", "destination": "/modules/udgam/index.html" }
+      { "source": "/api/reading-corner/lessons", "destination": "/data/reading-corner-lessons.json" }
     ]
   }
 }
