@@ -9,69 +9,66 @@
       "package*.json",
       "README.md",
       "LICENSE",
-      "server.js",
-      "voice-test-engine.js",
-      "google-sheet-sync.js",
-      "teacher-profile-report.js",
-      "district-register.js",
-      "group-activity-form.js",
-      "sounds-44-test.js",
-      "sound-wall-portal.js",
-      "reading-corner.js"
+      "server/**",
+      "archive/**"
+    ],
+    "headers": [
+      {
+        "source": "/sw.js",
+        "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+      },
+      {
+        "source": "/manifest.json",
+        "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+      }
     ],
     "rewrites": [
-      {
-        "source": "/elti-handbook",
-        "destination": "/Handbook_on_Phonetics_Nov_2026_Reshu_Mam_Formatted.html"
-      },
-      {
-        "source": "/elti-handbook.html",
-        "destination": "/Handbook_on_Phonetics_Nov_2026_Reshu_Mam_Formatted.html"
-      },
-      {
-        "source": "/handbook",
-        "destination": "/Handbook_on_Phonetics_Nov_2026_Reshu_Mam_Formatted.html"
-      },
-      {
-        "source": "/all-forms",
-        "destination": "/all-forms.html"
-      },
-      {
-        "source": "/forms",
-        "destination": "/all-forms.html"
-      },
-      {
-        "source": "/teacher-card-sample.jpg",
-        "destination": "/assets/teacher-card-sample.jpg"
-      },
-      {
-        "source": "/api/teacher-profiles",
-        "destination": "/api-teacher-profiles.json"
-      },
-      {
-        "source": "/api/get-diet-registrations",
-        "destination": "/diet-registrations.json"
-      },
-      {
-        "source": "/api/get-teacher-submissions",
-        "destination": "/teacher-submissions.json"
-      },
-      {
-        "source": "/api/get-diet-schema",
-        "destination": "/diet-form-schema.json"
-      },
-      {
-        "source": "/api/get-elti-work",
-        "destination": "/elti-saved-work.json"
-      },
-      {
-        "source": "/api/44-sounds-status",
-        "destination": "/44-sounds-config.json"
-      },
-      {
-        "source": "/api/reading-corner/lessons",
-        "destination": "/reading-corner-lessons.json"
-      }
+      { "source": "/district-register", "destination": "/pages/district-register.html" },
+      { "source": "/district-register.html", "destination": "/pages/district-register.html" },
+      { "source": "/sound-wall", "destination": "/pages/sound-wall.html" },
+      { "source": "/sound-wall.html", "destination": "/pages/sound-wall.html" },
+      { "source": "/reading-corner", "destination": "/pages/reading-corner.html" },
+      { "source": "/reading-corner.html", "destination": "/pages/reading-corner.html" },
+      { "source": "/44-sounds-test", "destination": "/pages/44-sounds-test.html" },
+      { "source": "/44-sounds-test.html", "destination": "/pages/44-sounds-test.html" },
+      { "source": "/teacher-profiles", "destination": "/pages/teacher-profiles.html" },
+      { "source": "/teacher-profiles.html", "destination": "/pages/teacher-profiles.html" },
+      { "source": "/teacher-profile-print", "destination": "/pages/teacher-profile-print.html" },
+      { "source": "/teacher-profile-print.html", "destination": "/pages/teacher-profile-print.html" },
+      { "source": "/diet-registration.html", "destination": "/pages/diet-registration.html" },
+      { "source": "/teacher-voice-test.html", "destination": "/pages/teacher-voice-test.html" },
+      { "source": "/google-form-live.html", "destination": "/pages/google-form-live.html" },
+      { "source": "/all-forms", "destination": "/pages/all-forms.html" },
+      { "source": "/all-forms.html", "destination": "/pages/all-forms.html" },
+      { "source": "/forms", "destination": "/pages/all-forms.html" },
+      { "source": "/pretest-answer-key.html", "destination": "/pages/pretest-answer-key.html" },
+      { "source": "/royal-scroll-schedule.html", "destination": "/pages/royal-scroll-schedule.html" },
+      { "source": "/scert-up-phonics-portal.html", "destination": "/pages/scert-up-phonics-portal.html" },
+      { "source": "/scert-up-phonics-pre-test.html", "destination": "/pages/scert-up-phonics-pre-test.html" },
+      { "source": "/scert-up-phonics-final-test.html", "destination": "/pages/scert-up-phonics-final-test.html" },
+      { "source": "/SCERT_UP_DIET_Lecturer_Registration_Form_English_Printable.html", "destination": "/pages/SCERT_UP_DIET_Lecturer_Registration_Form_English_Printable.html" },
+      { "source": "/SCERT_UP_Pre_Test_50_Questions_English_Printable.html", "destination": "/pages/SCERT_UP_Pre_Test_50_Questions_English_Printable.html" },
+      { "source": "/ELTI_Module_Updated_1.html", "destination": "/pages/ELTI_Module_Updated_1.html" },
+
+      { "source": "/elti-handbook", "destination": "/docs/Handbook_on_Phonetics_Nov_2026_Reshu_Mam_Formatted.html" },
+      { "source": "/elti-handbook.html", "destination": "/docs/Handbook_on_Phonetics_Nov_2026_Reshu_Mam_Formatted.html" },
+      { "source": "/handbook", "destination": "/docs/Handbook_on_Phonetics_Nov_2026_Reshu_Mam_Formatted.html" },
+      { "source": "/ELTI_Handbook_Phonetics_2026.pdf", "destination": "/docs/ELTI_Handbook_Phonetics_2026.pdf" },
+      { "source": "/ELTI_Handbook_Phonetics_Spoken_English_2026.doc", "destination": "/docs/ELTI_Handbook_Phonetics_Spoken_English_2026.doc" },
+      { "source": "/ELTI_Pronunciation_Of_English_Master_Book_SCERT_UP.doc", "destination": "/docs/ELTI_Pronunciation_Of_English_Master_Book_SCERT_UP.doc" },
+      { "source": "/SCERT_UP_ELTI_3Day_Training_Schedule_Border.doc", "destination": "/docs/SCERT_UP_ELTI_3Day_Training_Schedule_Border.doc" },
+
+      { "source": "/teacher-card-sample.jpg", "destination": "/assets/teacher-card-sample.jpg" },
+      { "source": "/style.css", "destination": "/css/legacy-style.css" },
+      { "source": "/app.js", "destination": "/js/app.js" },
+
+      { "source": "/api/teacher-profiles", "destination": "/data/api-teacher-profiles.json" },
+      { "source": "/api/get-diet-registrations", "destination": "/data/diet-registrations.json" },
+      { "source": "/api/get-teacher-submissions", "destination": "/data/teacher-submissions.json" },
+      { "source": "/api/get-diet-schema", "destination": "/data/diet-form-schema.json" },
+      { "source": "/api/get-elti-work", "destination": "/data/elti-saved-work.json" },
+      { "source": "/api/44-sounds-status", "destination": "/data/44-sounds-config.json" },
+      { "source": "/api/reading-corner/lessons", "destination": "/data/reading-corner-lessons.json" }
     ]
   }
 }

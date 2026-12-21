@@ -3,15 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>English Language Lab v5 - Interactive Portal & Dashboard</title>
+  <title>English Phonics Lab v6 — SCERT UP Interactive Portal</title>
+  <meta name="description" content="Interactive English Phonics & Language Lab featuring 44 IPA phonemes, Sound Wall, Reading Corner, speech practice & SCERT UP Workshop Portal.">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700;800&family=Cabinet+Grotesk:wght@800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261104_3d_open">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700;800&family=Cabinet+Grotesk:wght@800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=20261221_v6">
+  <link rel="stylesheet" href="css/legacy-style.css?v=20261221_v6">
+  <link rel="stylesheet" href="css/redesign-v6.css?v=20261221_v6">
   <!-- html2pdf Client Library for High Quality PDF Generation -->
   <script src="assets/html2pdf.bundle.min.js"></script>
-  <script src="phonics-assessment-data.js"></script>
-  <script src="elti-content-data.js"></script>
+  <script src="data/phonics-assessment-data.js"></script>
+  <script src="data/elti-content-data.js"></script>
 
 <style id="waRingAnimationStyles">
   .wa-circle-ring {
@@ -86,6 +92,335 @@
   <!-- SCREEN 1: THE EXACT POSTER PANEL (HOME / LANDING VIEW)   -->
   <!-- ======================================================== -->
   <div id="posterLandingView" class="poster-screen active">
+    <!-- ================= MODERN v6 RESPONSIVE SHELL ================= -->
+    <div id="v6HomeShell">
+      <!-- Sticky Glass Header -->
+      <header class="v6-header">
+        <div class="v6-container v6-header-inner">
+          <a class="v6-brand" onclick="window.scrollTo({top:0, behavior:'smooth'})" role="button" tabindex="0">
+            <img src="assets/icons/icon-192.png" alt="English Phonics Lab Logo">
+            <div class="v6-brand-text">
+              <strong>English Phonics Lab</strong>
+              <span>SCERT UP • v6.0</span>
+            </div>
+          </a>
+
+          <!-- 4 Clean Category Menus -->
+          <nav class="v6-nav" aria-label="Main navigation">
+            <div class="v6-nav-item">
+              <button type="button" class="v6-nav-btn" aria-expanded="false" onclick="toggleV6Dropdown(this, 'v6DropLabs', event)">Labs ▾</button>
+              <div id="v6DropLabs" class="v6-dropdown">
+                <button type="button" class="v6-drop-link" onclick="closeAllV6Dropdowns(); openDashboard('phonetics')"><span class="v6-drop-icon" style="background:rgba(244,63,94,.16)">🗣️</span><span><strong>Phonetics (Core Star)</strong><small>44 IPA Sounds &amp; AI Mic Check</small></span></button>
+                <button type="button" class="v6-drop-link" onclick="closeAllV6Dropdowns(); openDashboard('grammar')"><span class="v6-drop-icon">📘</span><span><strong>Basics of Grammar</strong><small>Parts of Speech &amp; 12 Tenses</small></span></button>
+                <button type="button" class="v6-drop-link" onclick="closeAllV6Dropdowns(); openDashboard('listening')"><span class="v6-drop-icon">🎧</span><span><strong>Listening Lab</strong><small>Waveforms &amp; Ear Training</small></span></button>
+                <button type="button" class="v6-drop-link" onclick="closeAllV6Dropdowns(); openDashboard('speaking')"><span class="v6-drop-icon">🎙️</span><span><strong>Speaking Lab</strong><small>Fluency &amp; Tongue Twisters</small></span></button>
+                <button type="button" class="v6-drop-link" onclick="closeAllV6Dropdowns(); openDashboard('reading')"><span class="v6-drop-icon">📖</span><span><strong>Reading Lab</strong><small>Karaoke Read-Along</small></span></button>
+                <button type="button" class="v6-drop-link" onclick="closeAllV6Dropdowns(); openDashboard('writing')"><span class="v6-drop-icon">✍️</span><span><strong>Writing Studio</strong><small>Essays &amp; Templates</small></span></button>
+                <button type="button" class="v6-drop-link" onclick="closeAllV6Dropdowns(); openDashboard('vocabulary')"><span class="v6-drop-icon">🔤</span><span><strong>Vocabulary Builder</strong><small>520+ Words &amp; Flashcards</small></span></button>
+                <button type="button" class="v6-drop-link" onclick="closeAllV6Dropdowns(); openDashboard('softskills')"><span class="v6-drop-icon">🌟</span><span><strong>Soft Skills &amp; Life Skills</strong><small>Speaking &amp; Etiquette</small></span></button>
+              </div>
+            </div>
+
+            <div class="v6-nav-item">
+              <button type="button" class="v6-nav-btn" aria-expanded="false" onclick="toggleV6Dropdown(this, 'v6DropPortals', event)">Portals ▾</button>
+              <div id="v6DropPortals" class="v6-dropdown">
+                <a class="v6-drop-link" href="/sound-wall" target="_blank"><span class="v6-drop-icon">🧱</span><span><strong>Sound Wall Portal</strong><small>Interactive Sound Wall</small></span></a>
+                <a class="v6-drop-link" href="/reading-corner" target="_blank"><span class="v6-drop-icon">📚</span><span><strong>Reading Corner</strong><small>Stories &amp; Guided Lessons</small></span></a>
+                <a class="v6-drop-link" href="/44-sounds-test" target="_blank"><span class="v6-drop-icon">✅</span><span><strong>44 Sounds Test</strong><small>Self-practice phoneme quiz</small></span></a>
+                <button type="button" class="v6-drop-link" onclick="closeAllV6Dropdowns(); openAnatomyModal()"><span class="v6-drop-icon">🫁</span><span><strong>3D Vocal Tract Guide</strong><small>HD Articulation Anatomy</small></span></button>
+              </div>
+            </div>
+
+            <div class="v6-nav-item">
+              <button type="button" class="v6-nav-btn" aria-expanded="false" onclick="toggleV6Dropdown(this, 'v6DropWorkshop', event)">Workshop ▾</button>
+              <div id="v6DropWorkshop" class="v6-dropdown">
+                <button type="button" class="v6-drop-link" onclick="closeAllV6Dropdowns(); openDietRegistrationModal()"><span class="v6-drop-icon">📋</span><span><strong>DIET पंजीकरण (75 Districts)</strong><small>11-बिंदु आधिकारिक फॉर्म</small></span></button>
+                <button type="button" class="v6-drop-link" onclick="closeAllV6Dropdowns(); openAssessmentModal('pre')"><span class="v6-drop-icon">📝</span><span><strong>25 Pre-Test</strong><small>प्रारंभिक मूल्यांकन</small></span></button>
+                <button type="button" class="v6-drop-link" onclick="closeAllV6Dropdowns(); openAssessmentModal('final')"><span class="v6-drop-icon">🏆</span><span><strong>25 Final Post-Test</strong><small>अंतिम परीक्षा</small></span></button>
+                <a class="v6-drop-link" href="/district-register" target="_blank"><span class="v6-drop-icon">🏛️</span><span><strong>75 जनपद ग्रुप व पंजिका</strong><small>District-wise register</small></span></a>
+                <a class="v6-drop-link" href="/teacher-voice-test.html" target="_blank"><span class="v6-drop-icon">🎤</span><span><strong>शिक्षक वॉइस टेस्ट</strong><small>5-sound voice recording</small></span></a>
+                <button type="button" class="v6-drop-link" onclick="closeAllV6Dropdowns(); openAllFormsModal()"><span class="v6-drop-icon">🌟</span><span><strong>All Forms Hub</strong><small>समस्त Google Forms लिंक</small></span></button>
+              </div>
+            </div>
+
+            <div class="v6-nav-item">
+              <button type="button" class="v6-nav-btn" aria-expanded="false" onclick="toggleV6Dropdown(this, 'v6DropLibrary', event)">Library ▾</button>
+              <div id="v6DropLibrary" class="v6-dropdown">
+                <a class="v6-drop-link" href="/elti-handbook" target="_blank"><span class="v6-drop-icon">📘</span><span><strong>ELTI Handbook (Web)</strong><small>Complete digital reader</small></span></a>
+                <a class="v6-drop-link" href="/ELTI_Handbook_Phonetics_2026.pdf" target="_blank"><span class="v6-drop-icon">📄</span><span><strong>Handbook PDF</strong><small>Printable 34-page PDF</small></span></a>
+                <button type="button" class="v6-drop-link" onclick="closeAllV6Dropdowns(); downloadPhonicsAsWordDoc()"><span class="v6-drop-icon">📥</span><span><strong>Word Book (.doc)</strong><small>Editable MS Word version</small></span></button>
+                <button type="button" class="v6-drop-link" onclick="closeAllV6Dropdowns(); openScheduleEditorModal()"><span class="v6-drop-icon">📜</span><span><strong>3-Day Schedule</strong><small>समय-सारणी व डाउनलोड</small></span></button>
+                <button type="button" class="v6-drop-link" onclick="closeAllV6Dropdowns(); openPostersModal()"><span class="v6-drop-icon">🎨</span><span><strong>3D Posters Gallery</strong><small>HD printable charts</small></span></button>
+                <button type="button" class="v6-drop-link" onclick="closeAllV6Dropdowns(); openWebYoutubeHubModal()"><span class="v6-drop-icon">▶️</span><span><strong>Video &amp; Web Hub</strong><small>Curated phonics playlist</small></span></button>
+              </div>
+            </div>
+          </nav>
+
+          <!-- Clean Right Actions -->
+          <div class="v6-header-actions">
+            <button type="button" class="v6-icon-btn" onclick="openV6Search()" title="Search (Ctrl+K)" aria-label="Search">
+              <span>🔍</span><span class="v6-hide-mobile">Search</span>
+            </button>
+            <button type="button" class="v6-icon-btn" onclick="toggleV6Theme()" title="Toggle Light/Dark theme" aria-label="Toggle theme">
+              <span data-v6-theme-icon>☀️</span>
+            </button>
+            <button type="button" class="v6-icon-btn v6-install-btn" data-pwa-install onclick="triggerPwaInstall()" title="Install as Mobile App">
+              <span>📲</span><span class="v6-hide-mobile">Install App</span>
+            </button>
+            <button type="button" class="v6-icon-btn v6-hide-mobile" onclick="openV6Drawer('v6AdminOverlay')" title="Trainer &amp; Admin Tools">
+              <span>⚙️</span><span>Admin</span>
+            </button>
+            <button type="button" class="v6-icon-btn v6-mobile-menu-btn" onclick="openV6Drawer('v6MobileOverlay')" aria-label="Open menu">
+              <span>☰</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Compact Modern Hero Section -->
+      <section class="v6-hero">
+        <div class="v6-container v6-hero-grid">
+          <div>
+            <span class="v6-eyebrow">✨ SCERT Lucknow • ELTI Prayagraj • 75 DIETs</span>
+            <h1>Master <span class="v6-grad">44 English Sounds</span> &amp; Spoken Fluency</h1>
+            <p class="v6-hero-sub">एक आधुनिक, तेज़ और मोबाइल-रेडी इंटरैक्टिव लैब — ध्वनि विज्ञान (IPA), वॉइस प्रैक्टिस, रीडिंग कॉर्नर, साउंड वॉल और कार्यशाला पोर्टल अब एक ही साफ़-सुथरे प्लेटफॉर्म पर।</p>
+            <div class="v6-hero-cta">
+              <button type="button" class="v6-btn v6-btn-primary" onclick="openDashboard('phonetics')">Explore 44 Sounds →</button>
+              <a class="v6-btn v6-btn-secondary" href="/sound-wall" target="_blank">🧱 Open Sound Wall</a>
+            </div>
+            <div class="v6-director-card" onclick="playLBSirIntro()" role="button" tabindex="0" title="Click to listen welcome message" style="cursor:pointer;">
+              <img src="assets/lbsir.jpg" alt="Course Director">
+              <div>
+                <strong>श्री एल. बी. मौर्य</strong>
+                <span>Course Director • SCERT UP English Phonics Lab (🔊 Listen)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="v6-visual-card">
+            <div class="v6-visual-img-wrap" onclick="openAnatomyModal()">
+              <img src="assets/phonetics_art.jpg" alt="Human Vocal Tract & 44 English Phonemes">
+              <span class="v6-zoom-chip">🔍 Click to Zoom HD</span>
+            </div>
+            <div class="v6-visual-body">
+              <div>
+                <strong>Human Vocal Tract &amp; 44 Phonemes</strong>
+                <small>Tongue, palate, vocal cords &amp; acoustic airflow guide</small>
+              </div>
+              <button type="button" class="v6-chip-btn primary" onclick="openDashboard('phonetics')">Open Studio →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Workshop Strip (4 Crisp Actions) -->
+      <section class="v6-section">
+        <div class="v6-container">
+          <div class="v6-quick-grid">
+            <button type="button" class="v6-quick-card" onclick="openDietRegistrationModal()">
+              <span class="v6-quick-icon" style="background:linear-gradient(135deg,#f97316,#ea580c);">📋</span>
+              <span><strong>DIET पंजीकरण</strong><small>75 जनपद आधिकारिक फॉर्म</small></span>
+            </button>
+            <button type="button" class="v6-quick-card" onclick="openAssessmentModal('pre')">
+              <span class="v6-quick-icon" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8);">📝</span>
+              <span><strong>25 Pre / Post Test</strong><small>ऑनलाइन मूल्यांकन शुरू करें</small></span>
+            </button>
+            <a class="v6-quick-card" href="/district-register" target="_blank">
+              <span class="v6-quick-icon" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9);">🏛️</span>
+              <span><strong>75 जनपद पंजिका</strong><small>District-wise register</small></span>
+            </a>
+            <a class="v6-quick-card" href="/reading-corner" target="_blank">
+              <span class="v6-quick-icon" style="background:linear-gradient(135deg,#10b981,#047857);">📖</span>
+              <span><strong>Reading Corner</strong><small>कहानियाँ व अभ्यास पाठ</small></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core 8 Learning Labs Grid -->
+      <section class="v6-section" id="v6LabsSection">
+        <div class="v6-container">
+          <div class="v6-section-head">
+            <div>
+              <h2>Core 8 Learning Labs</h2>
+              <p>कैटेगरी के अनुसार सीधे अपना लैब चुनें — मोबाइल और डेस्कटॉप दोनों पर आसान एक्सेस</p>
+            </div>
+            <a class="v6-chip-btn" href="/44-sounds-test" target="_blank">✅ Take 44 Sounds Test</a>
+          </div>
+
+          <div class="v6-labs-grid">
+            <button type="button" class="v6-lab-card is-star" style="--v6-lab-color:#f43f5e;" onclick="openDashboard('phonetics')">
+              <div class="v6-lab-top"><span class="v6-lab-icon">🗣️</span><span class="v6-lab-badge">★ 44 Sounds</span></div>
+              <h3>Phonetics</h3>
+              <p>44 English IPA sounds, vocal tract articulation, minimal pairs &amp; AI mic check.</p>
+              <span class="v6-lab-foot">Open Lab →</span>
+            </button>
+            <button type="button" class="v6-lab-card" style="--v6-lab-color:#10b981;" onclick="openDashboard('grammar')">
+              <div class="v6-lab-top"><span class="v6-lab-icon">📘</span><span class="v6-lab-badge">8 Lessons</span></div>
+              <h3>Basics of Grammar</h3>
+              <p>Parts of speech, 12 tenses matrix &amp; clear sentence architecture.</p>
+              <span class="v6-lab-foot">Open Lab →</span>
+            </button>
+            <button type="button" class="v6-lab-card" style="--v6-lab-color:#8b5cf6;" onclick="openDashboard('listening')">
+              <div class="v6-lab-top"><span class="v6-lab-icon">🎧</span><span class="v6-lab-badge">15 Tracks</span></div>
+              <h3>Listening</h3>
+              <p>Acoustic waveforms, intonation lectures &amp; ear training quizzes.</p>
+              <span class="v6-lab-foot">Open Lab →</span>
+            </button>
+            <button type="button" class="v6-lab-card" style="--v6-lab-color:#f97316;" onclick="openDashboard('speaking')">
+              <div class="v6-lab-top"><span class="v6-lab-icon">🎙️</span><span class="v6-lab-badge">Mic Ready</span></div>
+              <h3>Speaking</h3>
+              <p>Fluency drills, tongue twisters &amp; guided dialogue practice.</p>
+              <span class="v6-lab-foot">Open Lab →</span>
+            </button>
+            <button type="button" class="v6-lab-card" style="--v6-lab-color:#06b6d4;" onclick="openDashboard('reading')">
+              <div class="v6-lab-top"><span class="v6-lab-icon">📖</span><span class="v6-lab-badge">Interactive</span></div>
+              <h3>Reading</h3>
+              <p>Comprehension passages, karaoke read-along &amp; speed reading.</p>
+              <span class="v6-lab-foot">Open Lab →</span>
+            </button>
+            <button type="button" class="v6-lab-card" style="--v6-lab-color:#ec4899;" onclick="openDashboard('writing')">
+              <div class="v6-lab-top"><span class="v6-lab-icon">✍️</span><span class="v6-lab-badge">Studio</span></div>
+              <h3>Writing</h3>
+              <p>Essay scaffolding, prose analyzer, vocabulary swaps &amp; email templates.</p>
+              <span class="v6-lab-foot">Open Lab →</span>
+            </button>
+            <button type="button" class="v6-lab-card" style="--v6-lab-color:#84cc16;" onclick="openDashboard('vocabulary')">
+              <div class="v6-lab-top"><span class="v6-lab-icon">🔤</span><span class="v6-lab-badge">520+ Words</span></div>
+              <h3>Vocabulary Builder</h3>
+              <p>3D flashcards, flourishing word tree &amp; root word explorer.</p>
+              <span class="v6-lab-foot">Open Lab →</span>
+            </button>
+            <button type="button" class="v6-lab-card" style="--v6-lab-color:#6366f1;" onclick="openDashboard('softskills')">
+              <div class="v6-lab-top"><span class="v6-lab-icon">🌟</span><span class="v6-lab-badge">Leadership</span></div>
+              <h3>Soft Skills &amp; Life Skills</h3>
+              <p>Public speaking pacing, executive presence &amp; body language.</p>
+              <span class="v6-lab-foot">Open Lab →</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Institutional Hubs -->
+      <section class="v6-section">
+        <div class="v6-container">
+          <div class="v6-hubs-grid">
+            <div class="v6-hub-card">
+              <div class="v6-hub-info">
+                <span class="v6-hub-tag">ELTI प्रयागराज • SCERT UP</span>
+                <h3>Handbook on Phonetics &amp; Spoken English</h3>
+                <p>34-page PDF, 12 Units digital reader और संपादन योग्य MS Word (.doc) हैंडबुक एक जगह।</p>
+                <div class="v6-hub-actions">
+                  <button type="button" class="v6-chip-btn primary" onclick="openEltiHubModal()">Open Handbook Hub</button>
+                  <a class="v6-chip-btn" href="/ELTI_Handbook_Phonetics_2026.pdf" target="_blank">📄 PDF</a>
+                  <a class="v6-chip-btn" href="/elti-handbook" target="_blank">🌐 Web View</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="v6-hub-card">
+              <div class="v6-hub-info">
+                <span class="v6-hub-tag" style="background:rgba(59,130,246,.14); color:#60a5fa;">कार्यशाला 2026 • 75 DIETs</span>
+                <h3>DIET Workshop &amp; Teacher Hub</h3>
+                <p>प्रवक्ता पंजीकरण, शिक्षक प्रोफाइल कार्ड, WhatsApp Hub और सभी Google Forms एक क्लिक पर।</p>
+                <div class="v6-hub-actions">
+                  <button type="button" class="v6-chip-btn primary" onclick="openScertWorkshopModal()">Open Workshop Hub</button>
+                  <a class="v6-chip-btn" href="/teacher-profiles.html" target="_blank">👥 Profiles</a>
+                  <button type="button" class="v6-chip-btn" onclick="openAllFormsModal()">📋 All Forms</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="v6-footer">
+            <div>© 2026 English Phonics Lab v6 • SCERT UP &amp; ELTI Prayagraj</div>
+            <div class="v6-footer-links">
+              <a href="/sound-wall" target="_blank">Sound Wall</a>
+              <a href="/reading-corner" target="_blank">Reading Corner</a>
+              <a href="/44-sounds-test" target="_blank">44 Sounds Test</a>
+              <button type="button" onclick="openV6Drawer('v6AdminOverlay')">Trainer / Admin</button>
+              <button type="button" data-pwa-install onclick="triggerPwaInstall()">📲 Install App</button>
+            </div>
+          </footer>
+        </div>
+      </section>
+
+      <!-- Mobile Bottom App Navigation -->
+      <nav class="v6-bottom-nav" aria-label="Mobile navigation">
+        <button type="button" class="v6-bnav-btn active" onclick="window.scrollTo({top:0, behavior:'smooth'})"><span>🏠</span><span>Home</span></button>
+        <button type="button" class="v6-bnav-btn" onclick="openDashboard('phonetics')"><span>🔊</span><span>44 Sounds</span></button>
+        <button type="button" class="v6-bnav-btn" onclick="document.getElementById('v6LabsSection').scrollIntoView({behavior:'smooth'})"><span>📚</span><span>Labs</span></button>
+        <a class="v6-bnav-btn" href="/reading-corner" target="_blank"><span>📖</span><span>Reading</span></a>
+        <button type="button" class="v6-bnav-btn" onclick="openV6Drawer('v6MobileOverlay')"><span>☰</span><span>More</span></button>
+      </nav>
+    </div>
+
+    <!-- Global Search Modal (Ctrl+K) -->
+    <div id="v6SearchOverlay" class="v6-overlay" onclick="if(event.target===this) closeV6Drawer('v6SearchOverlay')">
+      <div class="v6-search-box" role="dialog" aria-label="Search English Phonics Lab">
+        <div class="v6-search-input-wrap">
+          <span>🔍</span>
+          <input id="v6SearchInput" type="text" placeholder="Search Labs, 44 Sounds, Forms, PDF, Admin tools..." autocomplete="off">
+          <button type="button" class="v6-icon-btn" onclick="closeV6Drawer('v6SearchOverlay')" style="height:30px; padding:0 9px;">Esc</button>
+        </div>
+        <div id="v6SearchResults" class="v6-search-results"></div>
+      </div>
+    </div>
+
+    <!-- Trainer / Admin Drawer -->
+    <div id="v6AdminOverlay" class="v6-overlay" onclick="if(event.target===this) closeV6Drawer('v6AdminOverlay')">
+      <aside class="v6-drawer" role="dialog" aria-label="Trainer and Admin Tools">
+        <div class="v6-drawer-head">
+          <h3>⚙️ Trainer / Admin Center</h3>
+          <button type="button" class="v6-icon-btn" onclick="closeV6Drawer('v6AdminOverlay')" style="height:32px;">✕</button>
+        </div>
+        <div class="v6-drawer-body">
+          <div class="v6-drawer-group">Assessments &amp; Results</div>
+          <button type="button" class="v6-drop-link" onclick="closeV6Drawer('v6AdminOverlay'); openAssessmentEditor('pre')"><span class="v6-drop-icon">✏️</span><span><strong>Test Question Editor</strong><small>प्रश्नों को बदलें या जोड़ें</small></span></button>
+          <a class="v6-drop-link" href="/pretest-answer-key.html" target="_blank"><span class="v6-drop-icon">🔑</span><span><strong>Pre-Test Answer Key</strong><small>25 प्रश्नों की Answer Key सेट करें</small></span></a>
+          <a class="v6-drop-link" href="/teacher-voice-test.html?mode=admin" target="_blank"><span class="v6-drop-icon">🎧</span><span><strong>Trainer Audio Review Hub</strong><small>शिक्षक वॉइस रिकॉर्डिंग मूल्यांकन</small></span></a>
+          <button type="button" class="v6-drop-link" onclick="closeV6Drawer('v6AdminOverlay'); openTeacherSubmissionsModal()"><span class="v6-drop-icon">📈</span><span><strong>Teacher Test Results</strong><small>सबमिट स्कोर व फीडबैक रिकॉर्ड</small></span></button>
+
+          <div class="v6-drawer-group">Forms, Sync &amp; Profiles</div>
+          <a class="v6-drop-link" href="/teacher-profiles.html" target="_blank"><span class="v6-drop-icon">👥</span><span><strong>Teacher 360° Profiles</strong><small>कार्ड और प्रिंटेबल प्रोफाइल</small></span></a>
+          <button type="button" class="v6-drop-link" onclick="closeV6Drawer('v6AdminOverlay'); openDirectGoogleFormModal()"><span class="v6-drop-icon">📋</span><span><strong>Google Form Direct Editor</strong><small>फॉर्म एडिट व 2-Way सिंक</small></span></button>
+          <button type="button" class="v6-drop-link" onclick="closeV6Drawer('v6AdminOverlay'); openGoogleAccountSyncModal()"><span class="v6-drop-icon">☁️</span><span><strong>Google Sheets Sync Center</strong><small>phonics.scert2026@gmail.com</small></span></button>
+          <a class="v6-drop-link" href="/google-form-live.html?tab=responses" target="_blank"><span class="v6-drop-icon">🗑️</span><span><strong>Manage / Reset Responses</strong><small>पुराने रिस्पॉन्स साफ करें</small></span></a>
+
+          <div class="v6-drawer-group">Printable Forms &amp; System</div>
+          <a class="v6-drop-link" href="/SCERT_UP_DIET_Lecturer_Registration_Form_English_Printable.html" target="_blank"><span class="v6-drop-icon">🇬🇧</span><span><strong>DIET Form (English Print)</strong><small>A4 printable &amp; editable</small></span></a>
+          <a class="v6-drop-link" href="/SCERT_UP_Pre_Test_50_Questions_English_Printable.html" target="_blank"><span class="v6-drop-icon">🖨️</span><span><strong>Pre-Test 50 Qs (English Print)</strong><small>A4 printable question paper</small></span></a>
+          <button type="button" class="v6-drop-link" onclick="closeV6Drawer('v6AdminOverlay'); openServerSetupModal()"><span class="v6-drop-icon">🖥️</span><span><strong>Local Server Setup</strong><small>हॉटस्पॉट IP व लोकल लॉन्च</small></span></button>
+          <button type="button" class="v6-drop-link" onclick="closeV6Drawer('v6AdminOverlay'); toggleBgMusic()"><span class="v6-drop-icon">🎵</span><span><strong>Toggle Background Music</strong><small>म्यूज़िक चालू / बंद करें</small></span></button>
+          <button type="button" class="v6-drop-link" onclick="closeV6Drawer('v6AdminOverlay'); toggleDashboardLights()"><span class="v6-drop-icon">💡</span><span><strong>Toggle Studio Lights</strong><small>लाइट इफ़ेक्ट टॉगल करें</small></span></button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="v6MobileOverlay" class="v6-overlay" onclick="if(event.target===this) closeV6Drawer('v6MobileOverlay')">
+      <aside class="v6-drawer" role="dialog" aria-label="Mobile menu">
+        <div class="v6-drawer-head">
+          <h3>English Phonics Lab</h3>
+          <button type="button" class="v6-icon-btn" onclick="closeV6Drawer('v6MobileOverlay')" style="height:32px;">✕</button>
+        </div>
+        <div class="v6-drawer-body">
+          <button type="button" class="v6-drop-link" data-pwa-install onclick="closeV6Drawer('v6MobileOverlay'); triggerPwaInstall()"><span class="v6-drop-icon" style="background:rgba(37,99,235,.2)">📲</span><span><strong>Install App on Mobile</strong><small>होम स्क्रीन पर जोड़ें</small></span></button>
+          <div class="v6-drawer-group">Practice &amp; Portals</div>
+          <a class="v6-drop-link" href="/sound-wall" target="_blank"><span class="v6-drop-icon">🧱</span><span><strong>Sound Wall Portal</strong></span></a>
+          <a class="v6-drop-link" href="/reading-corner" target="_blank"><span class="v6-drop-icon">📚</span><span><strong>Reading Corner</strong></span></a>
+          <a class="v6-drop-link" href="/44-sounds-test" target="_blank"><span class="v6-drop-icon">✅</span><span><strong>44 Sounds Test</strong></span></a>
+          <button type="button" class="v6-drop-link" onclick="closeV6Drawer('v6MobileOverlay'); openAnatomyModal()"><span class="v6-drop-icon">🫁</span><span><strong>3D Vocal Tract Guide</strong></span></button>
+          <div class="v6-drawer-group">Workshop &amp; Library</div>
+          <button type="button" class="v6-drop-link" onclick="closeV6Drawer('v6MobileOverlay'); openDietRegistrationModal()"><span class="v6-drop-icon">📋</span><span><strong>DIET पंजीकरण</strong></span></button>
+          <a class="v6-drop-link" href="/district-register" target="_blank"><span class="v6-drop-icon">🏛️</span><span><strong>75 जनपद पंजिका</strong></span></a>
+          <a class="v6-drop-link" href="/elti-handbook" target="_blank"><span class="v6-drop-icon">📘</span><span><strong>ELTI Handbook (Web)</strong></span></a>
+          <a class="v6-drop-link" href="/ELTI_Handbook_Phonetics_2026.pdf" target="_blank"><span class="v6-drop-icon">📄</span><span><strong>Handbook PDF</strong></span></a>
+          <button type="button" class="v6-drop-link" onclick="closeV6Drawer('v6MobileOverlay'); openV6Drawer('v6AdminOverlay')"><span class="v6-drop-icon">⚙️</span><span><strong>Trainer / Admin Center</strong></span></button>
+        </div>
+      </aside>
+    </div>
+
 
     <!-- Top floating quick-bar -->
     <div class="poster-top-bar">
@@ -2681,7 +3016,9 @@
   </div>
 
   <!-- SCRIPT -->
-  <script src="app.js?v=20261130_newtab_panels"></script>
+  <script src="js/app.js?v=20261221_v6"></script>
+  <script src="js/core/ui-v6.js?v=20261221_v6"></script>
+  <script src="js/core/pwa.js?v=20261221_v6"></script>
 
   <!-- Interactive YouTube Phonics Video Player Modal -->
   <div id="youtubePhonicsModal" class="phonics-video-modal" style="display:none;" onclick="handlePhonicsVideoBackdrop(event)">
