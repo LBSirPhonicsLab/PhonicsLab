@@ -1,0 +1,147 @@
+/* =====================================================================
+   English Phonics Lab v6 — Navigation UX, Breadcrumbs & Zero-Lag Polish
+   Smooth page transitions, sticky Home › Lab breadcrumb, browser Back UX,
+   shimmer loading skeletons, and instant-feel feedback.
+   ===================================================================== */
+
+/* Smooth view transitions */
+@keyframes v6ViewFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+body.v6-active #posterLandingView.active,
+body.v6-active #mainDashboardView.active {
+  animation: v6ViewFadeIn 220ms var(--v6-ease);
+}
+
+/* Sticky Breadcrumb & Quick-Switch Bar inside #mainDashboardView */
+#v6BreadcrumbBar {
+  position: sticky;
+  top: 0;
+  z-index: 950;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 18px;
+  background: var(--v6-header-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--v6-border);
+  font-family: var(--v6-font);
+  flex-wrap: wrap;
+}
+
+.v6-bc-trail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--v6-text-muted);
+  flex-wrap: wrap;
+}
+
+.v6-bc-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--v6-radius-sm);
+  border: 1px solid var(--v6-border);
+  background: var(--v6-surface);
+  color: var(--v6-text);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--v6-dur-fast) var(--v6-ease);
+}
+
+.v6-bc-home:hover {
+  background: var(--v6-surface-hover);
+}
+
+.v6-bc-sep {
+  opacity: 0.55;
+}
+
+.v6-bc-current {
+  color: var(--v6-text);
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: var(--v6-radius-pill);
+  background: rgba(59, 130, 246, 0.14);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.v6-bc-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.v6-bc-select {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: var(--v6-radius-sm);
+  border: 1px solid var(--v6-border-strong);
+  background: var(--v6-surface);
+  color: var(--v6-text);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Shimmer Skeleton Loader for heavy lazy content */
+@keyframes v6Shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.v6-skeleton {
+  border-radius: var(--v6-radius-md);
+  background: linear-gradient(
+    90deg,
+    var(--v6-surface) 25%,
+    var(--v6-surface-hover) 50%,
+    var(--v6-surface) 75%
+  );
+  background-size: 200% 100%;
+  animation: v6Shimmer 1.3s ease-in-out infinite;
+  min-height: 24px;
+}
+
+.v6-loading-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 9999999;
+  background: linear-gradient(90deg, #3b82f6, #f43f5e, #10b981);
+  background-size: 200% 100%;
+  animation: v6Shimmer 1s linear infinite;
+}
+
+.v6-loading-overlay.active {
+  display: block;
+}
+
+/* Smooth scrolling & scroll-padding for sticky header */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
+
+@media (max-width: 640px) {
+  #v6BreadcrumbBar {
+    padding: 8px 12px;
+  }
+  .v6-bc-sep-mid,
+  .v6-bc-mid-label {
+    display: none;
+  }
+}
