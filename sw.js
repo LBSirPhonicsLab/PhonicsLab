@@ -1,43 +1,17 @@
-const CACHE_NAME = 'phonics-lab-v6-shell-v12';
-const SHELL_ASSETS = [
-  '/',
-  '/index.html',
-  '/manifest.json',
-  '/css/tokens.css',
-  '/css/legacy-style.css',
-  '/css/redesign-v6.css',
-  '/css/modern-components.css',
-  '/css/modern-labs.css',
-  '/css/modern-modals.css',
-  '/css/modern-pages.css',
-  '/css/modern-ux.css',
-  '/js/config/ui-config.js',
-  '/js/core/ui-v6.js',
-  '/js/core/nav-ux.js',
-  '/js/core/pwa.js',
-  '/js/app.js',
-  '/data/phonics-assessment-data.js',
-  '/data/elti-content-data.js',
-  '/assets/icons/icon-192.png',
-  '/assets/icons/icon-512.png',
-  '/assets/phonetics_art.jpg',
-  '/assets/lbsir.jpg'
-];
+// English Phonics Lab v6 — Network-First Service Worker (Zero Stale Cache!)
+// Always fetches the latest HTML, CSS, JS, and JSON from Firebase Hosting.
+// Falls back to cache ONLY when the user is offline.
+const CACHE_NAME = 'phonics-lab-v6-network-first-v1';
 
-self.addEventListener('install', (event) => {
+self.addEventListener('install', () => {
   self.skipWaiting();
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) =>
-      Promise.allSettled(SHELL_ASSETS.map((url) => cache.add(url)))
-    )
-  );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
 });
 
@@ -47,15 +21,21 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Skip caching huge docs/PDFs so storage stays light
+  // Never intercept heavy documents or downloads
   if (url.pathname.match(/\.(pdf|doc|docx)$/i) || url.pathname.includes('phonics-notes.html')) {
     return;
   }
 
-  // Network-first for HTML & API JSON
-  if (req.headers.get('accept')?.includes('text/html') || url.pathname.startsWith('/api/')) {
+  // ALWAYS network-first with no-store for HTML, CSS, JS, JSON so updates appear immediately!
+  const isCodeOrData =
+    req.mode === 'navigate' ||
+    req.headers.get('accept')?.includes('text/html') ||
+    url.pathname.match(/\.(html|css|js|json)$/i) ||
+    url.pathname.startsWith('/api/');
+
+  if (isCodeOrData) {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-store' })
         .then((res) => {
           if (res && res.status === 200) {
             const copy = res.clone();
@@ -68,17 +48,17 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first for CSS, JS, images
+  // Images/icons: fast stale-while-revalidate
   event.respondWith(
     caches.match(req).then((cached) => {
-      if (cached) return cached;
-      return fetch(req).then((res) => {
+      const network = fetch(req).then((res) => {
         if (res && res.status === 200) {
           const copy = res.clone();
           caches.open(CACHE_NAME).then((c) => c.put(req, copy));
         }
         return res;
-      });
+      }).catch(() => cached);
+      return cached || network;
     })
   );
 });
