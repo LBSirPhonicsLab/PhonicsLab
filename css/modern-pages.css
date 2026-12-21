@@ -1,0 +1,86 @@
+/* =====================================================================
+   English Phonics Lab v6 — Wave 4: Shared Modern Layer for Standalone Pages
+   Gives all portal/form/test pages cohesive buttons, typography, focus rings,
+   smooth motion, and mobile responsiveness driven by css/tokens.css.
+   ===================================================================== */
+
+button,
+.btn,
+input[type="submit"],
+input[type="button"] {
+  font-family: var(--v6-font);
+  border-radius: var(--v6-btn-radius);
+  min-height: var(--v6-btn-sm-h);
+  transition: transform var(--v6-dur-fast) var(--v6-ease),
+              box-shadow var(--v6-dur-fast) var(--v6-ease),
+              opacity var(--v6-dur-fast) var(--v6-ease);
+}
+
+button:active,
+.btn:active {
+  transform: scale(0.98);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  box-shadow: var(--v6-ring-focus);
+}
+
+input, select, textarea {
+  font-family: var(--v6-font);
+  border-radius: var(--v6-radius-sm);
+}
+
+/* Smooth responsive tables on mobile */
+@media (max-width: 720px) {
+  table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .container,
+  .wrap,
+  .main-wrap,
+  .page-wrap {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+}
+
+/* Optional subtle floating Home button for standalone pages */
+.v6-back-home-fab {
+  position: fixed;
+  bottom: 18px;
+  left: 18px;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: var(--v6-radius-pill);
+  background: rgba(15, 23, 42, 0.9);
+  color: #f8fafc !important;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow: var(--v6-shadow-md);
+  font-family: var(--v6-font);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  backdrop-filter: blur(8px);
+}
+
+.v6-back-home-fab:hover {
+  transform: translateY(-1px);
+  background: rgba(37, 99, 235, 0.92);
+}
+
+@media print {
+  .v6-back-home-fab {
+    display: none !important;
+  }
+}

@@ -1,0 +1,217 @@
+/* =====================================================================
+   English Phonics Lab v6 — Wave 2: Modern Learning Labs System
+   Covers ALL 8 inner labs inside #mainDashboardView using ONLY
+   design tokens (var(--v6-*)) so one variable updates every lab!
+   ===================================================================== */
+
+/* ---------- 1. Dashboard Shell & Responsive Sidebar ---------- */
+body.v6-active #mainDashboardView .dashboard-layout {
+  gap: var(--v6-space-5);
+}
+
+body.v6-active #mainDashboardView .sidebar-modules {
+  background: var(--v6-surface) !important;
+  border: 1px solid var(--v6-border) !important;
+  border-radius: var(--v6-radius-lg) !important;
+  padding: var(--v6-space-3) !important;
+  box-shadow: var(--v6-shadow-sm);
+}
+
+body.v6-active #mainDashboardView .back-to-poster-btn {
+  min-height: var(--v6-btn-sm-h);
+  padding: 0 var(--v6-btn-sm-px) !important;
+  border-radius: var(--v6-btn-radius) !important;
+  background: var(--v6-surface) !important;
+  color: var(--v6-text) !important;
+  border: 1px solid var(--v6-border-strong) !important;
+  font-weight: 700 !important;
+}
+
+body.v6-active #mainDashboardView .back-to-poster-btn:hover {
+  background: var(--v6-surface-hover) !important;
+}
+
+/* ---------- 2. Section Headers & Subtitles ---------- */
+body.v6-active #mainDashboardView .section-header-row {
+  gap: var(--v6-space-3);
+  margin-bottom: var(--v6-space-4);
+  flex-wrap: wrap;
+}
+
+body.v6-active #mainDashboardView .section-title {
+  font-family: var(--v6-font-display) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
+}
+
+body.v6-active #mainDashboardView .section-subtitle {
+  color: var(--v6-text-muted) !important;
+  font-size: var(--v6-text-sm) !important;
+}
+
+/* ---------- 3. Unified Lab Cards across ALL 8 Labs ---------- */
+body.v6-active #mainDashboardView .bench-card,
+body.v6-active #mainDashboardView .grammar-card,
+body.v6-active #mainDashboardView .audio-player-card,
+body.v6-active #mainDashboardView .listening-quiz-card,
+body.v6-active #mainDashboardView .dialogue-card,
+body.v6-active #mainDashboardView .reading-article-card,
+body.v6-active #mainDashboardView .minimal-pairs-card,
+body.v6-active #mainDashboardView .single-sound-studio-card,
+body.v6-active #mainDashboardView .hindi-articulation-card,
+body.v6-active #mainDashboardView .interactive-blender,
+body.v6-active #mainDashboardView .checker-box,
+body.v6-active #mainDashboardView .phoneme-hero-box {
+  border-radius: var(--v6-card-radius) !important;
+  border: 1px solid var(--v6-border) !important;
+  box-shadow: var(--v6-shadow-sm) !important;
+  transition: transform var(--v6-dur-fast) var(--v6-ease),
+              border-color var(--v6-dur-fast) var(--v6-ease),
+              box-shadow var(--v6-dur-fast) var(--v6-ease);
+}
+
+body.v6-active #mainDashboardView .grammar-card:hover,
+body.v6-active #mainDashboardView .bench-card:hover,
+body.v6-active #mainDashboardView .dialogue-card:hover,
+body.v6-active #mainDashboardView .reading-article-card:hover {
+  border-color: var(--v6-border-strong) !important;
+  box-shadow: var(--v6-shadow-md) !important;
+  transform: translateY(-2px);
+}
+
+/* ---------- 4. Phonetics Lab (44 IPA Sound Board & Tabs) ---------- */
+body.v6-active #mainDashboardView .phonetics-tab-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--v6-space-2);
+  padding: 6px;
+  border-radius: var(--v6-radius-md);
+  background: var(--v6-surface);
+  border: 1px solid var(--v6-border);
+}
+
+body.v6-active #mainDashboardView .phonetics-tab-btn,
+body.v6-active #mainDashboardView .filter-btn {
+  min-height: var(--v6-btn-sm-h);
+  padding: 0 var(--v6-btn-sm-px);
+  border-radius: var(--v6-btn-radius);
+  font-size: var(--v6-btn-sm-fs);
+  font-weight: 700;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+body.v6-active #mainDashboardView .phonetics-tab-btn.active,
+body.v6-active #mainDashboardView .filter-btn.active {
+  background: linear-gradient(135deg, var(--v6-accent), var(--v6-accent-hover)) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 16px rgba(244, 63, 94, 0.32);
+}
+
+body.v6-active #mainDashboardView .pair-chip {
+  min-height: var(--v6-btn-sm-h);
+  border-radius: var(--v6-radius-pill) !important;
+  font-weight: 700;
+  transition: transform var(--v6-dur-fast) var(--v6-ease),
+              border-color var(--v6-dur-fast) var(--v6-ease);
+}
+
+body.v6-active #mainDashboardView .pair-chip:hover {
+  transform: translateY(-1px);
+}
+
+/* ---------- 5. Comfortable Modern Action Buttons Everywhere ---------- */
+body.v6-active #mainDashboardView .action-btn,
+body.v6-active #mainDashboardView .action-btn-accent,
+body.v6-active #mainDashboardView .speak-btn-primary,
+body.v6-active #mainDashboardView .checker-mic-btn,
+body.v6-active #mainDashboardView .checker-demo-btn,
+body.v6-active #mainDashboardView .play-btn,
+body.v6-active #mainDashboardView .slow-btn,
+body.v6-active #mainDashboardView .loop-btn,
+body.v6-active #mainDashboardView .next-btn,
+body.v6-active #mainDashboardView .prev-btn,
+body.v6-active #mainDashboardView .save-btn,
+body.v6-active #mainDashboardView .edit-btn,
+body.v6-active #mainDashboardView .reset-btn,
+body.v6-active #mainDashboardView .download-btn,
+body.v6-active #mainDashboardView .print-btn,
+body.v6-active #mainDashboardView .pdf-btn,
+body.v6-active #mainDashboardView .skill-action-btn,
+body.v6-active #mainDashboardView .card-sound-btn,
+body.v6-active #mainDashboardView .sound-mini-btn,
+body.v6-active #mainDashboardView .mini-btn,
+body.v6-active #mainDashboardView .quiz-opt {
+  min-height: var(--v6-btn-sm-h);
+  border-radius: var(--v6-btn-radius) !important;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+body.v6-active #mainDashboardView .quiz-opt {
+  min-height: var(--v6-btn-md-h);
+  padding: 10px 14px !important;
+  text-align: left;
+  transition: transform var(--v6-dur-fast) var(--v6-ease),
+              border-color var(--v6-dur-fast) var(--v6-ease),
+              background-color var(--v6-dur-fast) var(--v6-ease);
+}
+
+body.v6-active #mainDashboardView .quiz-opt:hover {
+  transform: translateX(3px);
+}
+
+/* ---------- 6. Vocabulary 3D Flashcards & Audio Wave ---------- */
+body.v6-active #mainDashboardView .flashcard-3d .card-face {
+  border-radius: var(--v6-radius-lg) !important;
+  box-shadow: var(--v6-shadow-md) !important;
+  border: 1px solid var(--v6-border-strong) !important;
+}
+
+body.v6-active #mainDashboardView .live-waveform-wrapper {
+  border-radius: var(--v6-radius-md) !important;
+  border: 1px solid var(--v6-border) !important;
+  overflow: hidden;
+}
+
+/* ---------- 7. Responsive Mobile Polish for ALL 8 Labs ---------- */
+@media (max-width: 900px) {
+  body.v6-active #mainDashboardView .dashboard-layout {
+    grid-template-columns: 1fr !important;
+    flex-direction: column !important;
+  }
+
+  body.v6-active #mainDashboardView .sidebar-modules {
+    width: 100% !important;
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    padding: 8px !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body.v6-active #mainDashboardView .module-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  body.v6-active #mainDashboardView .interactive-bench-grid,
+  body.v6-active #mainDashboardView .grammar-grid,
+  body.v6-active #mainDashboardView .soft-skills-grid,
+  body.v6-active #mainDashboardView .metrics-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 640px) {
+  body.v6-active #mainDashboardView .sound-board-grid {
+    grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  body.v6-active #mainDashboardView .phonetics-tab-btn,
+  body.v6-active #mainDashboardView .filter-btn {
+    font-size: 0.76rem;
+    padding: 0 10px;
+  }
+}
