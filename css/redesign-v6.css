@@ -1,6 +1,30 @@
 /* English Phonics Lab v6 — Modern Responsive UI Shell */
 
 /* When v6 shell is active on landing page, hide legacy cluttered bar & blank space while preserving all DOM IDs for JS */
+body.v6-active #posterLandingView.active {
+  display: block !important;
+  width: 100% !important;
+}
+
+body.v6-active #posterLandingView:not(.active) {
+  display: none !important;
+}
+
+body.v6-active #mainDashboardView.active {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+}
+
+body.v6-active #mainDashboardView:not(.active) {
+  display: none !important;
+}
+
+body.v6-active #mainDashboardView .dashboard-layout {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
 body.v6-active #posterLandingView {
   background: var(--v6-bg) !important;
   color: var(--v6-text) !important;
@@ -25,6 +49,7 @@ body.v6-active #dietRegDashboardSection {
 
 /* Smooth base */
 #v6HomeShell {
+  width: 100%;
   font-family: var(--v6-font);
   color: var(--v6-text);
   background:

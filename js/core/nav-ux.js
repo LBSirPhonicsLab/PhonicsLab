@@ -95,14 +95,13 @@
   }
 
   function goHomeSmooth() {
-    if (typeof window.backToPoster === 'function') {
-      window.backToPoster();
-    } else {
-      const p = document.getElementById('posterLandingView');
-      const d = document.getElementById('mainDashboardView');
-      if (d) d.classList.remove('active');
-      if (p) p.classList.add('active');
+    if (typeof window.closeDashboardToPoster === 'function') {
+      window.closeDashboardToPoster();
     }
+    const p = document.getElementById('posterLandingView');
+    const d = document.getElementById('mainDashboardView');
+    if (d) { d.classList.remove('active'); d.style.display = 'none'; }
+    if (p) { p.classList.add('active'); p.style.display = 'block'; }
     try {
       if (location.hash) history.pushState({ view: 'home' }, '', location.pathname + location.search);
     } catch (e) {}
@@ -131,6 +130,22 @@
       window.switchModule._v6Wrapped = true;
     }
 
+    if (typeof window.closeDashboardToPoster === 'function' && !window.closeDashboardToPoster._v6Wrapped) {
+      const origClose = window.closeDashboardToPoster;
+      window.closeDashboardToPoster = function () {
+        const res = origClose.apply(this, arguments);
+        const p = document.getElementById('posterLandingView');
+        const d = document.getElementById('mainDashboardView');
+        if (d) { d.classList.remove('active'); d.style.display = 'none'; }
+        if (p) { p.classList.add('active'); p.style.display = 'block'; }
+        try {
+          if (location.hash) history.replaceState({ view: 'home' }, '', location.pathname + location.search);
+        } catch (e) {}
+        return res;
+      };
+      window.closeDashboardToPoster._v6Wrapped = true;
+    }
+
     // Wrap lazy notes loader with top progress bar feedback
     if (typeof window.ensurePhonicsNotesLoaded === 'function' && !window.ensurePhonicsNotesLoaded._v6Wrapped) {
       const origLoad = window.ensurePhonicsNotesLoaded;
@@ -150,8 +165,14 @@
     const m = location.hash.match(/^#lab=([a-z]+)/i);
     if (m && LAB_LABELS[m[1]] && typeof window.openDashboard === 'function') {
       window.openDashboard(m[1]);
-    } else if (typeof window.backToPoster === 'function') {
-      window.backToPoster();
+    } else {
+      if (typeof window.closeDashboardToPoster === 'function') {
+        window.closeDashboardToPoster();
+      }
+      const p = document.getElementById('posterLandingView');
+      const d = document.getElementById('mainDashboardView');
+      if (d) { d.classList.remove('active'); d.style.display = 'none'; }
+      if (p) { p.classList.add('active'); p.style.display = 'block'; }
     }
   });
 
