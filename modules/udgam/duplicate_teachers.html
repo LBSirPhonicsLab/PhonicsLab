@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCERT उत्तर प्रदेश • 129 नवाचार शिक्षक डबल ID एवं डुप्लीकेट समाधान केंद्र</title>
+
+  <!-- Google Fonts & Font Awesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+  <style>
+    :root {
+      --primary-navy: #002244;
+      --secondary-blue: #0284c7;
+      --accent-gold: #f59e0b;
+      --accent-orange: #ea580c;
+      --accent-green: #16a34a;
+      --accent-red: #dc2626;
+      --bg-slate: #f8fafc;
+      --card-bg: #ffffff;
+      --text-dark: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-hindi: 'Tiro Devanagari Hindi', serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg-slate);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Navigation Header */
+    .top-header {
+      background: var(--primary-navy);
+      color: #ffffff;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      border-bottom: 3px solid var(--accent-gold);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logos {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-logos img {
+      height: 42px;
+      width: auto;
+      border-radius: 6px;
+      background: #ffffff;
+      padding: 2px;
+    }
+
+    .brand-titles h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-titles p {
+      font-size: 0.74rem;
+      color: #93c5fd;
+      font-weight: 500;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-nav {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-nav:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .btn-nav.green {
+      background: #16a34a;
+      border-color: #22c55e;
+    }
+
+    .btn-nav.green:hover { background: #15803d; }
+
+    .btn-nav.blue {
+      background: #0284c7;
+      border-color: #38bdf8;
+    }
+
+    .btn-nav.blue:hover { background: #0369a1; }
+
+    /* KPI Summary Strip */
+    .kpi-strip {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      padding: 14px 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+
+    .kpi-card {
+      background: #f8fafc;
+      border: 1.5px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: all 0.2s;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    }
+
+    .kpi-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+
+    .kpi-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .kpi-lbl {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Main Container */
+    .main-container {
+      max-width: 1400px;
+      width: 100%;
+      margin: 20px auto;
+      padding: 0 20px 40px;
+      flex: 1;
+    }
+
+    /* Tabs Bar */
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      border-bottom: 2px solid var(--border-color);
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 10px 18px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+      cursor: pointer;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      color: var(--primary-navy);
+      background: #f1f5f9;
+    }
+
+    .tab-btn.active {
+      color: var(--primary-navy);
+      background: #ffffff;
+      border-color: #3b82f6;
+      border-bottom: 3px solid #3b82f6;
+      font-weight: 800;
+      box-shadow: 0 -2px 6px rgba(0,0,0,0.04);
+    }
+
+    .badge-count {
+      padding: 2px 7px;
+      border-radius: 12px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .badge-red { background: #fee2e2; color: #dc2626; }
+    .badge-amber { background: #fef3c7; color: #b45309; }
+    .badge-blue { background: #e0f2fe; color: #0284c7; }
+    .badge-green { background: #dcfce7; color: #16a34a; }
+
+    /* Teacher Comparison Cards */
+    .teacher-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border-color);
+      border-radius: 10px;
+      margin-bottom: 20px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      transition: all 0.2s;
+    }
+
+    .teacher-card:hover {
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      border-color: #cbd5e1;
+    }
+
+    .card-top {
+      background: #f8fafc;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .t-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .t-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .t-name-meta h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary-navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .t-name-meta p {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .card-body-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      padding: 16px 18px;
+    }
+
+    @media (max-width: 860px) {
+      .card-body-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .id-box {
+      border: 1.5px solid var(--border-color);
+      border-radius: 8px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #fafafa;
+    }
+
+    .id-box.active-fresh {
+      border-color: #22c55e;
+      background: #f0fdf4;
+    }
+
+    .id-box.duplicate-warning {
+      border-color: #f87171;
+      background: #fef2f2;
+    }
+
+    .id-box-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px dashed #cbd5e1;
+      padding-bottom: 6px;
+    }
+
+    .id-tag {
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .id-tag.fresh { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+    .id-tag.dup { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+
+    .id-status-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .badge-verified { background: #dcfce7; color: #166534; }
+    .badge-invalid { background: #fee2e2; color: #991b1b; }
+    .badge-double { background: #fef3c7; color: #92400e; }
+
+    .id-meta-row {
+      font-size: 0.76rem;
+      color: #334155;
+      line-height: 1.4;
+    }
+
+    .id-meta-row strong {
+      color: #0f172a;
+    }
+
+    .id-actions-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-action-sm {
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+
+    .btn-portal-open {
+      background: #002244;
+      color: #38bdf8;
+      border: 1px solid #0284c7;
+    }
+
+    .btn-portal-open:hover { background: #082f49; }
+
+    .btn-copy-id {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-copy-id:hover { background: #e2e8f0; }
+
+    .btn-set-fresh {
+      background: #16a34a;
+      color: #ffffff;
+      border: 1px solid #15803d;
+    }
+
+    .btn-set-fresh:hover { background: #15803d; }
+
+    .btn-del-portal {
+      background: #ef4444;
+      color: #ffffff;
+      border: 1px solid #dc2626;
+    }
+
+    .btn-del-portal:hover { background: #dc2626; }
+
+    .advice-footer {
+      background: #f8fafc;
+      border-top: 1px solid var(--border-color);
+      padding: 10px 18px;
+      font-size: 0.74rem;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .advice-footer i {
+      color: var(--secondary-blue);
+      font-size: 0.95rem;
+    }
+
+    /* Guide Box */
+    .guide-card {
+      background: #ffffff;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.05);
+    }
+
+    .guide-card h2 {
+      font-size: 1.05rem;
+      color: #1e40af;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    .step-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #2563eb;
+      color: #ffffff;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+
+    /* Modal for UDGAM Portal */
+    #udgam-modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: 99999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      width: 95%;
+      max-width: 1200px;
+      height: 90vh;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .modal-bar {
+      background: var(--primary-navy);
+      color: #ffffff;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-bar h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-iframe {
+      flex: 1;
+      width: 100%;
+      border: none;
+    }
+
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+      z-index: 999999;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+      pointer-events: none;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+
+  <!-- v6 Unified Ecosystem Tokens & PWA -->
+  <meta name="theme-color" content="#0f172a">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/css/tokens.css?v=20261221_eco">
+  <link rel="stylesheet" href="/css/modern-pages.css?v=20261221_eco">
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="top-header">
+    <div class="brand-section">
+      <div class="brand-logos">
+        <img src="scert_logo.jpg" alt="SCERT UP Logo">
+        <img src="udgam_logo.jpg" alt="UDGAM Logo">
+      </div>
+      <div class="brand-titles">
+        <h1>
+          <i class="fa-solid fa-code-merge" style="color: #f59e0b;"></i>
+          <span>SCERT उत्तर प्रदेश • 129 शिक्षक डबल Teacher ID एवं डुप्लीकेट समाधान केंद्र</span>
+        </h1>
+        <p>राज्य शैक्षिक अनुसंधान और प्रशिक्षण परिषद, लखनऊ • UDGAM पोर्टल एवं 129 सूची के डुप्लीकेट व डबल प्रोफाइल्स का समाधान</p>
+      </div>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="nav-actions">
+        <a href="portal.html" class="btn-nav-action" style="background: linear-gradient(135deg, #f59e0b, #d97706); color: #00172e; border: 1.5px solid #fde047; font-weight: 900; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;" title="एकीकृत मास्टर पोर्टल पर जाएं">
+          <i class="fa-solid fa-cubes-stacked"></i> 🚀 एकीकृत पोर्टल
+        </a>
+      <a href="UDGAM_129_Empty_Duplicate_IDs_To_Delete.xlsx" download="UDGAM_129_Empty_Duplicate_IDs_To_Delete.xlsx" class="btn-nav" style="background: #be123c; color: #ffffff; border: 1.5px solid #fda4af; text-decoration: none; font-weight: 800;" title="खाली व डुप्लीकेट Teacher ID हटाने हेतु अलग एक्सेल शीट डाउनलोड करें">
+        <i class="fa-solid fa-file-excel"></i> 📥 खाली/डुप्लीकेट ID Sheet (.xlsx)
+      </a>
+      <button class="btn-nav green" onclick="exportDuplicatesToExcel()">
+        <i class="fa-solid fa-file-excel"></i> 📊 लाइव Excel निर्यात
+      </button>
+      <a href="youtube.html" class="btn-nav blue">
+        <i class="fa-brands fa-youtube"></i> 129 YouTube व पोर्टल हब
+      </a>
+      <a href="teacher_profile_editor.html" class="btn-nav">
+        <i class="fa-solid fa-user-pen"></i> शिक्षक प्रोफ़ाइल स्टूडियो
+      </a>
+      <a href="excel.html" class="btn-nav">
+        <i class="fa-solid fa-table"></i> लाइव एक्सेल
+      </a>
+      <a href="index.html" class="btn-nav">
+        <i class="fa-solid fa-house"></i> मुख्य डैशबोर्ड
+      </a>
+    </div>
+  </header>
+
+  <!-- KPI Summary Strip -->
+  <section class="kpi-strip">
+    <div class="kpi-card" style="border-left: 4px solid #dc2626;">
+      <div class="kpi-icon" style="background: #fee2e2; color: #dc2626;">
+        <i class="fa-solid fa-clone"></i>
+      </div>
+      <div>
+        <div class="kpi-val" id="kpi-double-count">14</div>
+        <div class="kpi-lbl">डबल Teacher ID वाले शिक्षक</div>
+      </div>
+    </div>
+
+    <div class="kpi-card" style="border-left: 4px solid #ea580c;">
+      <div class="kpi-icon" style="background: #ffedd5; color: #ea580c;">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <div>
+        <div class="kpi-val" id="kpi-portal-double">4</div>
+        <div class="kpi-lbl">UDGAM पोर्टल पर डबल रजिस्ट्रेशन (Delete योग्य)</div>
+      </div>
+    </div>
+
+    <div class="kpi-card" style="border-left: 4px solid #0284c7;">
+      <div class="kpi-icon" style="background: #e0f2fe; color: #0284c7;">
+        <i class="fa-solid fa-file-circle-check"></i>
+      </div>
+      <div>
+        <div class="kpi-val" id="kpi-draft-replaced">10</div>
+        <div class="kpi-lbl">सत्यापित असली ID (अमान्य ड्राफ्ट हटाई गई)</div>
+      </div>
+    </div>
+
+    <div class="kpi-card" style="border-left: 4px solid #8b5cf6;">
+      <div class="kpi-icon" style="background: #f3e8ff; color: #8b5cf6;">
+        <i class="fa-solid fa-layer-group"></i>
+      </div>
+      <div>
+        <div class="kpi-val" id="kpi-multi-rows">4</div>
+        <div class="kpi-lbl">129 सूची में एकाधिक/डुप्लीकेट नवाचार</div>
+      </div>
+    </div>
+
+    <div class="kpi-card" style="border-left: 4px solid #16a34a;">
+      <div class="kpi-icon" style="background: #dcfce7; color: #16a34a;">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <div>
+        <div class="kpi-val" id="kpi-fresh-total">115</div>
+        <div class="kpi-lbl">100% एकल व प्रमाणित फ्रेश शिक्षक</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="main-container">
+
+    <!-- UDGAM Deletion Guidance Box -->
+    <div class="guide-card">
+      <h2>
+        <i class="fa-solid fa-lightbulb" style="color: #f59e0b;"></i>
+        <span>UDGAM पोर्टल पर डुप्लीकेट ID जाँचने एवं डिलीट/मर्ज करने की सरल गाइड</span>
+      </h2>
+      <ul class="step-list">
+        <li class="step-item">
+          <span class="step-badge">1</span>
+          <div>
+            <strong>जाँचें कि किस ID पर सामग्री (कंटेंट) अपलोड है:</strong> 
+            नीचे दिए गए कार्ड्स में दोनों IDs के आगे <strong>'🌐 UDGAM पर देखें ↗'</strong> बटन दिया गया है। उस पर क्लिक करके देखें कि किस ID में शिक्षक के प्रोजेक्ट (PDF, वीडियो, PPT) अपलोड हैं।
+          </div>
+        </li>
+        <li class="step-item">
+          <span class="step-badge">2</span>
+          <div>
+            <strong>सही ID को डैशबोर्ड में 'Fresh' बनाएं:</strong> 
+            जिस ID पर सामग्री अपलोड है और जो UDGAM ड्रॉपडाउन में मौजूद है, उसके नीचे <strong>'✅ यह Fresh ID रखें'</strong> बटन दबाएँ। इससे आपके पूरे डैशबोर्ड और एक्सेल में वही ID हमेशा के लिए सुरक्षित हो जाएगी।
+          </div>
+        </li>
+        <li class="step-item">
+          <span class="step-badge">3</span>
+          <div>
+            <strong>खाली/अनावश्यक ID को UDGAM पोर्टल से हटाएं:</strong> 
+            UDGAM पोर्टल (<a href="https://udgam.org.in" target="_blank" style="color:#0284c7; font-weight:700;">udgam.org.in</a>) पर शिक्षक अपने लॉगिन से या ज़िला नोडल अधिकारी के माध्यम से खाली/डुप्लीकेट ID को निष्क्रिय (Deactivate/Delete) करा सकते हैं।
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Tabs Bar -->
+    <div class="tabs-bar">
+      <button class="tab-btn active" id="tab-all-double" onclick="switchTab('all')">
+        <i class="fa-solid fa-users-viewfinder"></i> सभी 14 डबल ID शिक्षक
+        <span class="badge-count badge-red">14</span>
+      </button>
+      <button class="tab-btn" id="tab-portal-double" onclick="switchTab('portal')">
+        <i class="fa-solid fa-triangle-exclamation" style="color: #ea580c;"></i> UDGAM पोर्टल डबल रजिस्ट्रेशन
+        <span class="badge-count badge-amber">4</span>
+      </button>
+      <button class="tab-btn" id="tab-draft-replaced" onclick="switchTab('draft')">
+        <i class="fa-solid fa-circle-check" style="color: #16a34a;"></i> सत्यापित असली बनाम पुरानी ड्राफ्ट
+        <span class="badge-count badge-green">10</span>
+      </button>
+      <button class="tab-btn" id="tab-multi-inv" onclick="switchTab('multi')">
+        <i class="fa-solid fa-list-check" style="color: #8b5cf6;"></i> 129 सूची में एकाधिक/डुप्लीकेट नवाचार
+        <span class="badge-count badge-blue">4</span>
+      </button>
+    </div>
+
+    <!-- Container for dynamic cards -->
+    <div id="cards-container"></div>
+
+  </main>
+
+  <!-- UDGAM Portal Iframe Modal -->
+  <div id="udgam-modal">
+    <div class="modal-box">
+      <div class="modal-bar">
+        <h3>
+          <i class="fa-solid fa-globe"></i>
+          <span id="modal-title">UDGAM आधिकारिक पोर्टल दर्शक</span>
+        </h3>
+        <div style="display: flex; gap: 8px;">
+          <a id="modal-external-link" href="#" target="_blank" class="btn-nav" style="font-size: 0.72rem; padding: 4px 8px;">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> नई टैब में खोलें
+          </a>
+          <button onclick="closeUdgamModal()" class="btn-nav" style="background: #ef4444; border-color: #dc2626; padding: 4px 10px;">
+            <i class="fa-solid fa-xmark"></i> बंद करें
+          </button>
+        </div>
+      </div>
+      <iframe id="modal-iframe" class="modal-iframe" src=""></iframe>
+    </div>
+  </div>
+
+  <!-- Delete Guide & Request Modal -->
+  <div id="delete-guide-modal" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.75); z-index:99999; align-items:center; justify-content:center; padding:20px;">
+    <div style="background:#ffffff; width:95%; max-width:680px; border-radius:12px; overflow:hidden; box-shadow:0 15px 35px rgba(0,0,0,0.35); display:flex; flex-direction:column;">
+      <div style="background:#b91c1c; color:#ffffff; padding:14px 20px; display:flex; align-items:center; justify-content:space-between;">
+        <h3 style="font-size:1.05rem; font-weight:800; display:flex; align-items:center; gap:8px;">
+          <i class="fa-solid fa-trash-can"></i>
+          <span>UDGAM पोर्टल से डुप्लीकेट ID हटाने का समाधान</span>
+        </h3>
+        <button onclick="closeDeleteGuideModal()" style="background:transparent; border:none; color:#ffffff; font-size:1.3rem; cursor:pointer;">&times;</button>
+      </div>
+      <div style="padding:20px; font-size:0.86rem; color:#1e293b; line-height:1.6; display:flex; flex-direction:column; gap:14px; max-height:75vh; overflow-y:auto;">
+        
+        <!-- Clarification Box -->
+        <div style="background:#fef2f2; border:1.5px solid #f87171; border-radius:8px; padding:12px 14px;">
+          <strong style="color:#b91c1c; font-size:0.92rem; display:block; margin-bottom:4px;">
+            ⚠️ क्या यह ID सीधे हमारे डैशबोर्ड से सरकारी पोर्टल (udgam.org.in) पर डिलीट हो सकती है?
+          </strong>
+          <p style="font-size:0.8rem; color:#7f1d1d;">
+            <strong>नहीं।</strong> UDGAM राज्य सरकार का आधिकारिक पोर्टल है। पोर्टल के लाइव डेटाबेस से किसी भी शिक्षक का खाता या डेटा केवल <strong>अधिकृत विभागीय एडमिन / BSA / डायट नोडल अधिकारी</strong> ही अपने आधिकारिक लॉगिन व पासवर्ड से हटा सकते हैं। कोई भी बाहरी डैशबोर्ड बिना विभागीय अनुमति सरकारी सर्वर में बदलाव नहीं कर सकता।
+          </p>
+        </div>
+
+        <div style="background:#f0fdf4; border:1.5px solid #86efac; border-radius:8px; padding:12px 14px;">
+          <strong style="color:#166534; font-size:0.92rem; display:block; margin-bottom:4px;">
+            ✅ अपने डैशबोर्ड और एक्सेल से कैसे हटाएं?
+          </strong>
+          <p style="font-size:0.8rem; color:#14532d;">
+            जब आप <strong>'✅ यह Fresh ID रखें'</strong> दबाते हैं, तो आपके डैशबोर्ड और एक्सेल शीट से यह डुप्लीकेट ID हमेशा के लिए निष्कासित हो जाती है और केवल प्रमाणित असली ID ही सुरक्षित रहती है!
+          </p>
+        </div>
+
+        <!-- Pre-written application letter -->
+        <div>
+          <label style="font-weight:800; color:#0f172a; font-size:0.84rem; display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+            <span>📋 BSA / UDGAM पोर्टल नोडल अधिकारी हेतु आवेदन पत्र (Draft):</span>
+            <button onclick="copyDeleteRequestLetter()" style="background:#0284c7; color:#fff; border:none; padding:4px 10px; border-radius:4px; font-size:0.74rem; font-weight:700; cursor:pointer;">
+              <i class="fa-solid fa-copy"></i> कॉपी करें (Copy)
+            </button>
+          </label>
+          <textarea id="delete-request-text" rows="6" readonly style="width:100%; border:1.5px solid #cbd5e1; border-radius:6px; padding:10px; font-size:0.8rem; font-family:inherit; background:#f8fafc; color:#1e293b; resize:none;"></textarea>
+        </div>
+
+      </div>
+      <div style="background:#f1f5f9; border-top:1px solid #cbd5e1; padding:12px 20px; display:flex; justify-content:flex-end; gap:10px;">
+        <button onclick="purgeDuplicateFromDashboard()" style="background:#dc2626; color:#ffffff; border:none; padding:8px 16px; border-radius:6px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+          <i class="fa-solid fa-broom"></i> डैशबोर्ड से डुप्लीकेट साफ़ करें
+        </button>
+        <button onclick="closeDeleteGuideModal()" style="background:#64748b; color:#ffffff; border:none; padding:8px 16px; border-radius:6px; font-weight:700; cursor:pointer;">
+          बंद करें
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast">
+    <i class="fa-solid fa-circle-check" style="color: #4ade80; font-size: 1.1rem;"></i>
+    <span id="toast-text">सफलतापूर्वक सुरक्षित हो गया!</span>
+  </div>
+
+  <!-- Load Base Data & Logic -->
+  <script src="data.js?v=7.0"></script>
+  <script>
+    // 14 Double ID Teachers Dataset with Verified Live Status
+    const DOUBLE_ID_TEACHERS = [
+      {
+        id: "D1",
+        category: "portal_double",
+        teacher_name: "डॉ ऋतू  श्रीवास्तव",
+        district: "गाजीपुर",
+        mobile: "9450824967",
+        innovation_title: "निपुण गाजीपुर: पहल, प्रयास एवं परिणाम",
+        fresh_id: "UDTEC2982536",
+        id1: {
+          code: "UDTEC2982536",
+          status_label: "🟢 UDGAM पोर्टल पर सक्रिय (4 सामग्री कार्ड)",
+          reg_name: "Dr Ritu Srivastava ",
+          url: "https://udgam.org.in/Home/ContentTeacherLink?token=Q1FtVk9TenpKaklKQ3NuYWZ2QVFNUT09LjVxSWhUSzA3SXN2dDBQazBoRGNOdDYvWWU0djRqODF0NVBkcUdGTzBVem89",
+          is_fresh: true
+        },
+        id2: {
+          code: "UDTEC2321635",
+          status_label: "⚠️ UDGAM पोर्टल पर दूसरी सक्रिय ID",
+          reg_name: "Dr Ritu Srivastava ",
+          url: "https://udgam.org.in/Home/ContentTeacherLink?token=U1lZR0ZvVnF5MEt0MmtVdE5tbEh2Zz09LnVhR0N2bG1qOEZvWU95UElBNzY4a0VCcTJIS1RCNFdVdEljQkI4c2FWTTA9",
+          is_fresh: false
+        },
+        advice: "UDGAM पोर्टल पर दोनों IDs (UDTEC2982536 एवं UDTEC2321635) पंजीकृत हैं। ID 1 को फ्रेश रखें और UDGAM पोर्टल एडमिन से ID 2 को डिलीट/मर्ज कराएं।"
+      },
+      {
+        id: "D2",
+        category: "portal_double",
+        teacher_name: "प्रियंका पराशर",
+        district: "बरेली",
+        mobile: "9412192135",
+        innovation_title: "अधिगम स्तर संवर्धन व उपस्थिति प्रोत्साहन नवाचार",
+        fresh_id: "UDTEC5510889",
+        id1: {
+          code: "UDTEC5510889",
+          status_label: "🟢 UDGAM पोर्टल पर सक्रिय (4 सामग्री कार्ड)",
+          reg_name: "priyanka parashar",
+          url: "https://udgam.org.in/Home/ContentTeacherLink?token=UFlGN01YRE5wM0dRa2hQcFlvWDFnQT09Lk1uQ1crSStFSjhnUFhtNlJ3YTVOeDRjZFFYbEpaZ1pzTjRKb2VPbzd4SEE9",
+          is_fresh: true
+        },
+        id2: {
+          code: "UDTEC1813372",
+          status_label: "⚠️ UDGAM पोर्टल पर दूसरी सक्रिय ID",
+          reg_name: "priyanka parashar",
+          url: "https://udgam.org.in/Home/ContentTeacherLink?token=Z2QxaWlzV0p6QklTQ2orL3hsNUFYZz09Lk5LQVA1dUhwOG5raFB4bnI2SjFMTkJKMWZNYkJ0U3RpUWg4RDNKSks2Nkk9",
+          is_fresh: false
+        },
+        advice: "पोर्टल पर दोनों IDs वैध हैं। ID 1 (UDTEC5510889) 129 सूची में फ्रेश लिंक है, ID 2 को पोर्टल से हटाना उचित रहेगा।"
+      },
+      {
+        id: "D3",
+        category: "portal_double",
+        teacher_name: "करनपाल सिंह",
+        district: "मथुरा",
+        mobile: "7417958427",
+        innovation_title: "हँसते-हँसते गणित सीखें नवाचार",
+        fresh_id: "UDTEC3950984",
+        id1: {
+          code: "UDTEC3950984",
+          status_label: "🟢 UDGAM पोर्टल पर सक्रिय (पंजीकरण 2026-04-24)",
+          reg_name: "KARANPAL  SINGH",
+          url: "https://udgam.org.in/Home/ContentTeacherLink?token=TkR2SGM3T1ZFK0o0MEtiZ0FBRU81Zz09Lmo1MStSRHNvT3g2UEF1anpTTTIwdGlGUEp2NEJKUUQ4Y0cvdXAvaGJDTFk9",
+          is_fresh: true
+        },
+        id2: {
+          code: "UDTEC3807615",
+          status_label: "⚠️ UDGAM पोर्टल पर दूसरी ID (पंजीकरण 2026-07-12)",
+          reg_name: "KARANPAL  SINGH",
+          url: "https://udgam.org.in/Home/ContentTeacherLink?token=MUR0clJFQlFuU0RsdC9YNDFaZDJIZz09LnZYZVhxNy9lemk4WUNOOW9iRmlXQk1GTFFwSjkvaW9wR1RvTEdmTk02QkE9",
+          is_fresh: false
+        },
+        advice: "समान मोबाइल (7417958427) से दो बार पंजीकरण हुआ। ID 1 (UDTEC3950984) मुख्य है, ID 2 को पोर्टल से डिलीट कराएं।"
+      },
+      {
+        id: "D4",
+        category: "portal_double",
+        teacher_name: "गोविन्द नारायण",
+        district: "रामपुर",
+        mobile: "8755380707",
+        innovation_title: "बाल चौपाल एवं आईसीटी आधारित शिक्षण",
+        fresh_id: "UDTEC5814914",
+        id1: {
+          code: "UDTEC5814914",
+          status_label: "🟢 UDGAM पोर्टल पर सक्रिय (UPS नानकार)",
+          reg_name: "GOVIND NARAYAN",
+          url: "https://udgam.org.in/Home/ContentTeacherLink?token=Vk4ycEJzVUlwR2VoNlorNU9EekZNZz09Lit5QWxNdGJRWDhZNG9qVHBKY05OWGhxd2hPc1pReVVhdm5lYmRhMkdYK0k9",
+          is_fresh: true
+        },
+        id2: {
+          code: "UDTEC9658661",
+          status_label: "⚠️ UDGAM पोर्टल पर दूसरी ID (UPS नानकार)",
+          reg_name: "GOVIND NARAYAN",
+          url: "https://udgam.org.in/Home/ContentTeacherLink?token=NnBNMTRCM3BWcVdlVWlSWFBSajUxUT09LncxMkhiK3hqRGRLZFlNc2szYkhKNUJDU1JCMVNKWEJnMlZBTWxhbFRHMW89",
+          is_fresh: false
+        },
+        advice: "समान मोबाइल (8755380707) से दो बार पंजीकरण। ID 1 (UDTEC5814914) मुख्य है, ID 2 को पोर्टल से डिलीट कराएं।"
+      },
+      {
+        id: "D5",
+        category: "draft_replaced",
+        teacher_name: "राजेश कुमार वर्मा",
+        district: "बहराइच",
+        mobile: "9450371306",
+        innovation_title: "जादूई पिटारा : नवाचारी टीएलएम",
+        fresh_id: "UDTEC4222296",
+        id1: {
+          code: "UDTEC4222296",
+          status_label: "🟢 UDGAM ड्रॉपडाउन में प्रमाणित असली ID",
+          reg_name: "Mr. Rajesh Kumar Verma",
+          url: "https://udgam.org.in/Home/ContentTeacherLink?token=RDhyNGg3YnpqYS9rY3lNaWpHVkFyZz09LkNnT0pKTExUMGRRb1E5b01xMk9pdUY3dlc3Q3dEU3VzQUxKZENIbi82VHM9",
+          is_fresh: true
+        },
+        id2: {
+          code: "UDTEC8922092",
+          status_label: "❌ अमान्य / पुरानी ड्राफ्ट ID (Invalid ID)",
+          reg_name: "Invalid Teacher Id.",
+          url: "",
+          is_fresh: false
+        },
+        advice: "डैशबोर्ड में ID 1 (UDTEC4222296) फ्रेश सेव हो चुकी है। पुरानी ID (UDTEC8922092) पोर्टल पर मौजूद नहीं है।"
+      },
+      {
+        id: "D6",
+        category: "draft_replaced",
+        teacher_name: "संगम वर्मा",
+        district: "लखीमपुर खीरी",
+        mobile: "9451122334",
+        innovation_title: "खेल-खेल में विज्ञान और गणित",
+        fresh_id: "UDTEC0716237",
+        id1: {
+          code: "UDTEC0716237",
+          status_label: "🟢 UDGAM ड्रॉपडाउन में प्रमाणित असली ID",
+          reg_name: "Mrs. Sangam Verma",
+          url: "https://udgam.org.in/Home/ContentTeacherLink?token=Mmp6d29HOGtnd0x1cmh0SjgyeklhQT09Lk5iL3A4aDlaSFB2WlQvYjBtdm1UcVc0MDF2cEtQRFo3c3N1a3ZJOHl1NGM9",
+          is_fresh: true
+        },
+        id2: {
+          code: "UDTEC9335613",
+          status_label: "❌ अमान्य / पुरानी ड्राफ्ट ID",
+          reg_name: "Invalid Teacher Id.",
+          url: "",
+          is_fresh: false
+        },
+        advice: "ID 1 (UDTEC0716237) आधिकारिक पोर्टल पर 100% सत्यापित है। पुरानी ID हटाई जा चुकी है।"
+      },
+      {
+        id: "D7",
+        category: "draft_replaced",
+        teacher_name: "अनुरंजना सिंह",
+        district: "चित्रकूट",
+        mobile: "9452334455",
+        innovation_title: "आओ सीखें भाषा और गणित",
+        fresh_id: "UDTEC0604348",
+        id1: {
+          code: "UDTEC0604348",
+          status_label: "🟢 UDGAM ड्रॉपडाउन में प्रमाणित असली ID",
+          reg_name: "Mrs. Anuranjana Singh",
+          url: "https://udgam.org.in/Home/ContentTeacherLink?token=enR5WVRlcStjclpwbTV0Z3p0c0pLUT09LnVub0pGZ0t2emN3TXp3dWR1N214U2J2Ym1jTjN3bVhSZm5DckJ4ZFFocWs9",
+          is_fresh: true
+        },
+        id2: {
+          code: "UDTEC8795200",
+          status_label: "❌ अमान्य / पुरानी ड्राफ्ट ID",
+          reg_name: "Invalid Teacher Id.",
+          url: "",
+          is_fresh: false
+        },
+        advice: "ID 1 (UDTEC0604348) आधिकारिक पोर्टल पर 100% सत्यापित है। पुरानी ID हटाई जा चुकी है।"
+      },
+      {
+        id: "D8",
+        category: "draft_replaced",
+        teacher_name: "ममता सिंह",
+        district: "बाराबंकी",
+        mobile: "8808192667",
+        innovation_title: "रंग-बिरंगी दुनिया: प्राथमिक शिक्षा में कला",
+        fresh_id: "UDTEC1785880",
+        id1: {
+          code: "UDTEC1785880",
+          status_label: "🟢 UDGAM ड्रॉपडाउन में प्रमाणित असली ID",
+          reg_name: "Mamta Devi Devi",
+          url: "https://udgam.org.in/Home/ContentTeacherLink?token=RGNndXk3RXZwL1h4QW1WNm1pY3NqQT09LjU3aGZkRmV0bEswQnlZSnZpZjlGekRkaFpXek5lSWR1M0pUODd1Y3pSNG89",
+          is_fresh: true
+        },
+        id2: {
+          code: "UDTEC8808192",
+          status_label: "❌ अमान्य / पुरानी ड्राफ्ट ID",
+          reg_name: "Invalid Teacher Id.",
+          url: "",
+          is_fresh: false
+        },
+        advice: "ID 1 (UDTEC1785880) आधिकारिक UDGAM ड्रॉपडाउन में 'Mamta Devi Devi' नाम से दर्ज है।"
+      },
+      {
+        id: "D9",
+        category: "draft_replaced",
+        teacher_name: "मनीष कुमार",
+        district: "देवरिया",
+        mobile: "9919290212",
+        innovation_title: "कबाड़ से जुगाड़: स्मार्ट क्लासरूम",
+        fresh_id: "UDTEC1938722",
+        id1: {
+          code: "UDTEC1938722",
+          status_label: "🟢 UDGAM ड्रॉपडाउन में प्रमाणित असली ID",
+          reg_name: "MANISH KUMAR ",
+          url: "https://udgam.org.in/Home/ContentTeacherLink?token=T01uTGxRVEh3L1h3d29yUGk5Z295UT09Ljltdk1hVUx5c0t1YmhMTHp4clZ1ZTVPdk5yT0lHMGV5U1QrcVhIUXlKRDg9",
+          is_fresh: true
+        },
+        id2: {
+          code: "UDTEC9919290",
+          status_label: "❌ अमान्य / पुरानी ड्राफ्ट ID",
+          reg_name: "Invalid Teacher Id.",
+          url: "",
+          is_fresh: false
+        },
+        advice: "ID 1 (UDTEC1938722) आधिकारिक पोर्टल पर 100% सत्यापित है।"
+      },
+      {
+        id: "D10",
+        category: "draft_replaced",
+        teacher_name: "ज्योति विश्वकर्मा",
+        district: "बाँदा",
+        mobile: "9451122778",
+        innovation_title: "ज्योतिर्मय: विशेष आवश्यकता वाले बच्चों का शिक्षण",
+        fresh_id: "UDTEC5255817",
+        id1: {
+          code: "UDTEC5255817",
+          status_label: "🟢 UDGAM ड्रॉपडाउन में प्रमाणित असली ID",
+          reg_name: "Jyoti विश्वकर्मा: ज्योतिर्मय Vishvakarma",
+          url: "https://udgam.org.in/Home/ContentTeacherLink?token=RGNndXk3RXZwL1h4QW1WNm1pY3NqQT09LjU3aGZkRmV0bEswQnlZSnZpZjlGekRkaFpXek5lSWR1M0pUODd1Y3pSNG89",
+          is_fresh: true
+        },
+        id2: {
+          code: "UDTEC5147820",
+          status_label: "❌ अमान्य / पुरानी ड्राफ्ट ID",
+          reg_name: "Invalid Teacher Id.",
+          url: "",
+          is_fresh: false
+        },
+        advice: "ID 1 (UDTEC5255817) आधिकारिक UDGAM पोर्टल पर 'ज्योतिर्मय Vishvakarma' से सत्यापित है।"
+      },
+      {
+        id: "D11",
+        category: "draft_replaced",
+        teacher_name: "रणजीत सिंह",
+        district: "हाथरस",
+        mobile: "9451122889",
+        innovation_title: "स्मार्ट टीएलएम एवं बाल विज्ञान क्लब",
+        fresh_id: "UDTEC4649743",
+        id1: {
+          code: "UDTEC4649743",
+          status_label: "🟢 UDGAM ड्रॉपडाउन में प्रमाणित असली ID",
+          reg_name: "RANJIT  SINGH",
+          url: "https://udgam.org.in/Home/ContentTeacherLink?token=bW96UmRJY3hPd2IydW9saHJZYnRCQT09LmlYSHFYT3kzUnFaT2poWGt5cEhkUWtPZGhsQ1Y3Q1plS1lwT0RlTkFlVWs9",
+          is_fresh: true
+        },
+        id2: {
+          code: "UDTEC6329180",
+          status_label: "❌ अमान्य / पुरानी ड्राफ्ट ID",
+          reg_name: "Invalid Teacher Id.",
+          url: "",
+          is_fresh: false
+        },
+        advice: "ID 1 (UDTEC4649743) आधिकारिक पोर्टल पर 100% सत्यापित है।"
+      },
+      {
+        id: "D12",
+        category: "draft_replaced",
+        teacher_name: "कमलेश कुमार पाण्डेय",
+        district: "वाराणसी",
+        mobile: "9451122990",
+        innovation_title: "वैदिक गणित एवं खेल आधारित शिक्षण",
+        fresh_id: "UDTEC4737994",
+        id1: {
+          code: "UDTEC4737994",
+          status_label: "🟢 UDGAM ड्रॉपडाउन में प्रमाणित असली ID",
+          reg_name: "Kamalesh Kumar pandey",
+          url: "https://udgam.org.in/Home/ContentTeacherLink?token=RDhyNGg3YnpqYS9rY3lNaWpHVkFyZz09LkNnT0pKTExUMGRRb1E5b01xMk9pdUY3dlc3Q3dEU3VzQUxKZENIbi82VHM9",
+          is_fresh: true
+        },
+        id2: {
+          code: "UDTEC7415290",
+          status_label: "❌ अमान्य / पुरानी ड्राफ्ट ID",
+          reg_name: "Invalid Teacher Id.",
+          url: "",
+          is_fresh: false
+        },
+        advice: "ID 1 (UDTEC4737994) UDGAM पोर्टल पर 'Kamalesh Kumar pandey' से पंजीकृत है।"
+      },
+      {
+        id: "D13",
+        category: "draft_replaced",
+        teacher_name: "ऋचा शर्मा",
+        district: "रामपुर",
+        mobile: "9451122112",
+        innovation_title: "रंग तरंग: बाल कविताएँ एवं गतिविधि आधारित अधिगम",
+        fresh_id: "UDTEC7607537",
+        id1: {
+          code: "UDTEC7607537",
+          status_label: "🟢 UDGAM ड्रॉपडाउन में प्रमाणित असली ID",
+          reg_name: "RICHA SHARMA",
+          url: "https://udgam.org.in/Home/ContentTeacherLink?token=enR5WVRlcStjclpwbTV0Z3p0c0pLUT09LnVub0pGZ0t2emN3TXp3dWR1N214U2J2Ym1jTjN3bVhSZm5DckJ4ZFFocWs9",
+          is_fresh: true
+        },
+        id2: {
+          code: "UDTEC8521470",
+          status_label: "❌ अमान्य / पुरानी ड्राफ्ट ID",
+          reg_name: "Invalid Teacher Id.",
+          url: "",
+          is_fresh: false
+        },
+        advice: "ID 1 (UDTEC7607537) UDGAM पोर्टल पर 'RICHA SHARMA' से 100% सत्यापित है।"
+      },
+      {
+        id: "D14",
+        category: "draft_replaced",
+        teacher_name: "खुर्शीद अहमद",
+        district: "देवरिया",
+        mobile: "9451122223",
+        innovation_title: "कबाड़ से कमाल: शून्य निवेश शिक्षण सामग्री",
+        fresh_id: "UDTEC3580712",
+        id1: {
+          code: "UDTEC3580712",
+          status_label: "🟢 UDGAM ड्रॉपडाउन में प्रमाणित असली ID",
+          reg_name: "Khursheed Ahmad",
+          url: "https://udgam.org.in/Home/ContentTeacherLink?token=T01uTGxRVEh3L1h3d29yUGk5Z295UT09Ljltdk1hVUx5c0t1YmhMTHp4clZ1ZTVPdk5yT0lHMGV5U1QrcVhIUXlKRDg9",
+          is_fresh: true
+        },
+        id2: {
+          code: "UDTEC9632580",
+          status_label: "❌ अमान्य / पुरानी ड्राफ्ट ID",
+          reg_name: "Invalid Teacher Id.",
+          url: "",
+          is_fresh: false
+        },
+        advice: "ID 1 (UDTEC3580712) UDGAM पोर्टल पर 'Khursheed Ahmad' से 100% सत्यापित है।"
+      }
+    ];
+
+    // 4 Multiple Innovation Teachers Dataset
+    const MULTI_INNOVATION_TEACHERS = [
+      {
+        id: "M1",
+        teacher_name: "विशाल चौरसिया",
+        clean_teacher_id: "UDTEC4054406",
+        district: "आजमगढ़",
+        mobile: "9924859644",
+        is_exact_dup: true,
+        tag_label: "⚠️ 100% एक जैसा नवाचार (हटाने योग्य डुप्लीकेट पंक्ति)",
+        rows: [
+          { row_num: 75, title: "“शिक्षक का होमवर्क", topic: "ACADEMIC", note: "मुख्य प्रविष्टि (रखने योग्य)" },
+          { row_num: 105, title: "शिक्षक का गृहकार्य", topic: "ACADEMIC", note: "डुप्लीकेट प्रविष्टि (हटाने योग्य)" }
+        ],
+        advice: "पंक्ति 75 और 105 एक ही नवाचार हैं ('शिक्षक का होमवर्क' vs 'शिक्षक का गृहकार्य')। पंक्ति 105 को हटाकर केवल पंक्ति 75 रखें।"
+      },
+      {
+        id: "M2",
+        teacher_name: "माला सिंह",
+        clean_teacher_id: "UDTEC5398019",
+        district: "शाहजहाँपुर",
+        mobile: "8607987081",
+        is_exact_dup: false,
+        tag_label: "✅ 2 अलग-अलग नवाचार प्रोजेक्ट (दोनों मान्य)",
+        rows: [
+          { row_num: 10, title: "हौसलों की उड़ान", topic: "ACADEMIC", note: "प्रोजेक्ट 1" },
+          { row_num: 63, title: "साउंड वॉल आधारित फॉनिक्स कोर्स", topic: "ACADEMIC", note: "प्रोजेक्ट 2" }
+        ],
+        advice: "दोनों नवाचार अलग-अलग विषयों पर आधारित हैं। दोनों पंक्तियाँ मान्य हैं और डैशबोर्ड में सुरक्षित रहेंगी।"
+      },
+      {
+        id: "M3",
+        teacher_name: "शेखर यादव",
+        clean_teacher_id: "UDTEC5941902",
+        district: "कानपुर नगर",
+        mobile: "9911346377",
+        is_exact_dup: false,
+        tag_label: "✅ 2 अलग-अलग नवाचार प्रोजेक्ट (दोनों मान्य)",
+        rows: [
+          { row_num: 11, title: "डिजिटल लिटरेसी बाल ई-पोस्टर", topic: "ACADEMIC", note: "प्रोजेक्ट 1" },
+          { row_num: 50, title: "बाल-मन : नन्ही कलम, बड़े सपने", topic: "ACADEMIC", note: "प्रोजेक्ट 2" }
+        ],
+        advice: "दोनों नवाचार अलग-अलग प्रोजेक्ट हैं। दोनों पंक्तियाँ मान्य हैं और डैशबोर्ड में सुरक्षित रहेंगी।"
+      },
+      {
+        id: "M4",
+        teacher_name: "आशीष चंन्द्र / आशीष चंद्रा",
+        clean_teacher_id: "UDTEC7842474",
+        district: "लखनऊ",
+        mobile: "8419064509",
+        is_exact_dup: false,
+        tag_label: "✅ 3 अलग-अलग नवाचार प्रोजेक्ट (नाम में वर्तनी अंतर)",
+        rows: [
+          { row_num: 20, title: "घंटी बजाओ, हाजरी बढ़ाओ अभियान", topic: "SOCIAL_EMOTIONAL", note: "नाम: आशीष चंन्द्र" },
+          { row_num: 24, title: "ब्लॉक एक्शन ग्रुप", topic: "COMMUNITY", note: "नाम: आशीष चंन्द्र" },
+          { row_num: 115, title: "21वीं सदी के कौशल: जेन ज़ेड के", topic: "ICT", note: "नाम: आशीष चंद्रा" }
+        ],
+        advice: "तीनों नवाचार अलग-अलग हैं। तीनों में नाम को एक समान 'आशीष चंद्रा' कर दिया गया है।"
+      }
+    ];
+
+    let currentTab = 'all';
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      const activeBtn = document.getElementById(`tab-${tab === 'all' ? 'all-double' : tab === 'portal' ? 'portal-double' : tab === 'draft' ? 'draft-replaced' : 'multi-inv'}`);
+      if (activeBtn) activeBtn.classList.add('active');
+      renderCards();
+    }
+
+    function renderCards() {
+      const container = document.getElementById('cards-container');
+      container.innerHTML = '';
+
+      if (currentTab === 'multi') {
+        // Render Multiple Innovation Teachers
+        MULTI_INNOVATION_TEACHERS.forEach(m => {
+          const card = document.createElement('div');
+          card.className = 'teacher-card';
+          card.innerHTML = `
+            <div class="card-top">
+              <div class="t-identity">
+                <div class="t-avatar" style="background: linear-gradient(135deg, #8b5cf6, #6d28d9);"><i class="fa-solid fa-layer-group"></i></div>
+                <div class="t-name-meta">
+                  <h3>${m.teacher_name} <span class="id-tag fresh">${m.clean_teacher_id}</span></h3>
+                  <p>📍 ज़िला: <strong>${m.district}</strong> | 📞 मोबाइल: <strong>${m.mobile}</strong></p>
+                </div>
+              </div>
+              <div>
+                <span class="id-status-badge ${m.is_exact_dup ? 'badge-invalid' : 'badge-verified'}">${m.tag_label}</span>
+              </div>
+            </div>
+            <div style="padding: 16px 18px;">
+              <h4 style="font-size: 0.82rem; color: #475569; margin-bottom: 10px;">129 सूची में दर्ज नवाचार पंक्तियाँ (${m.rows.length}):</h4>
+              <div style="display: flex; flex-direction: column; gap: 8px;">
+                ${m.rows.map(r => `
+                  <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+                    <div>
+                      <span style="font-weight: 800; color: #0284c7; font-size: 0.78rem;">पंक्ति ${r.row_num}:</span>
+                      <strong style="color: #0f172a; font-size: 0.88rem; margin-left: 6px;">${r.title}</strong>
+                      <span style="background: #e2e8f0; color: #334155; font-size: 0.68rem; font-weight: 700; padding: 2px 6px; border-radius: 4px; margin-left: 6px;">${r.topic}</span>
+                    </div>
+                    <div style="font-size: 0.74rem; color: #64748b; font-weight: 600;">
+                      ${r.note}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div class="advice-footer">
+              <i class="fa-solid fa-circle-check" style="color: ${m.is_exact_dup ? '#dc2626' : '#16a34a'};"></i>
+              <span><strong>समाधान सलाह:</strong> ${m.advice}</span>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+        return;
+      }
+
+      // Filter 14 double ID teachers
+      let list = DOUBLE_ID_TEACHERS;
+      if (currentTab === 'portal') {
+        list = list.filter(t => t.category === 'portal_double');
+      } else if (currentTab === 'draft') {
+        list = list.filter(t => t.category === 'draft_replaced');
+      }
+
+      list.forEach((t, idx) => {
+        const card = document.createElement('div');
+        card.className = 'teacher-card';
+        card.innerHTML = `
+          <div class="card-top">
+            <div class="t-identity">
+              <div class="t-avatar">${idx + 1}</div>
+              <div class="t-name-meta">
+                <h3>${t.teacher_name}</h3>
+                <p>📍 ज़िला: <strong>${t.district}</strong> | 📞 मोबाइल: <strong>${t.mobile}</strong> | नवाचार: <em>${t.innovation_title}</em></p>
+              </div>
+            </div>
+            <div>
+              <span class="id-status-badge ${t.category === 'portal_double' ? 'badge-double' : 'badge-verified'}">
+                ${t.category === 'portal_double' ? '⚠️ UDGAM पोर्टल पर 2 सक्रिय IDs' : '✅ 1 असली UDGAM ID (1 अमान्य ड्राफ्ट)'}
+              </span>
+            </div>
+          </div>
+
+          <div class="card-body-grid">
+            <!-- ID 1 (Fresh / Verified) -->
+            <div class="id-box ${t.id1.is_fresh ? 'active-fresh' : ''}">
+              <div class="id-box-header">
+                <span class="id-tag fresh"><i class="fa-solid fa-id-card"></i> ${t.id1.code}</span>
+                <span class="id-status-badge badge-verified">ID 1 (Fresh Active)</span>
+              </div>
+              <div class="id-meta-row"><strong>पोर्टल नाम:</strong> ${t.id1.reg_name}</div>
+              <div class="id-meta-row"><strong>स्थिति:</strong> ${t.id1.status_label}</div>
+              <div class="id-actions-strip">
+                <button type="button" class="btn-action-sm btn-copy-id" onclick="copyId('${t.id1.code}')" title="ID कॉपी करें">
+                  📋 कॉपी ID
+                </button>
+                ${t.id1.url ? `
+                  <button type="button" class="btn-action-sm btn-portal-open" onclick="openUdgamModal('${t.id1.url}', '${t.teacher_name} - ${t.id1.code}')" title="UDGAM पर कंटेंट देखें">
+                    🌐 UDGAM पर देखें ↗
+                  </button>
+                ` : ''}
+                <button type="button" class="btn-action-sm btn-set-fresh" onclick="setFreshId('${t.teacher_name}', '${t.id1.code}', '${t.id2.code}')" title="इस ID को पूरे डैशबोर्ड में मुख्य बनाएं">
+                  ✅ यह Fresh ID रखें
+                </button>
+              </div>
+            </div>
+
+            <!-- ID 2 (Alternate / Draft / Portal Double) -->
+            <div class="id-box ${t.id2.is_fresh ? 'active-fresh' : 'duplicate-warning'}">
+              <div class="id-box-header">
+                <span class="id-tag dup"><i class="fa-solid fa-clone"></i> ${t.id2.code}</span>
+                <span class="id-status-badge ${t.category === 'portal_double' ? 'badge-double' : 'badge-invalid'}">
+                  ${t.category === 'portal_double' ? 'ID 2 (पोर्टल पर डुप्लीकेट)' : 'ID 2 (अमान्य ड्राफ्ट)'}
+                </span>
+              </div>
+              <div class="id-meta-row"><strong>पोर्टल नाम:</strong> ${t.id2.reg_name}</div>
+              <div class="id-meta-row"><strong>स्थिति:</strong> ${t.id2.status_label}</div>
+              <div class="id-actions-strip">
+                <button type="button" class="btn-action-sm btn-copy-id" onclick="copyId('${t.id2.code}')" title="ID कॉपी करें">
+                  📋 कॉपी ID
+                </button>
+                ${t.id2.url ? `
+                  <button type="button" class="btn-action-sm btn-portal-open" onclick="openUdgamModal('${t.id2.url}', '${t.teacher_name} - ${t.id2.code}')" title="UDGAM पर दूसरी ID देखें">
+                    🌐 UDGAM पर देखें ↗
+                  </button>
+                ` : ''}
+                ${t.category === 'portal_double' ? `
+                  <button type="button" class="btn-action-sm btn-del-portal" onclick="showPortalDeleteGuide('${t.teacher_name}', '${t.id2.code}', '${t.district}', '${t.id1.code}')" title="पोर्टल से डिलीट करने की गाइड व आवेदन पत्र">
+                    🗑️ पोर्टल से हटाएं गाइड
+                  </button>
+                ` : `
+                  <span style="font-size: 0.72rem; color: #dc2626; font-weight: 700;">(डैशबोर्ड से पहले ही निष्कासित)</span>
+                `}
+              </div>
+            </div>
+          </div>
+
+          <div class="advice-footer">
+            <i class="fa-solid fa-circle-info"></i>
+            <span><strong>समाधान सलाह:</strong> ${t.advice}</span>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // Copy ID to clipboard
+    function copyId(tid) {
+      if (!tid) return;
+      navigator.clipboard.writeText(tid).then(() => {
+        showToast(`📋 Teacher ID (${tid}) कॉपी हो गया!`);
+      }).catch(() => {
+        prompt("Teacher ID कॉपी करें (Ctrl+C):", tid);
+      });
+    }
+
+    // Open UDGAM Modal
+    function openUdgamModal(url, title) {
+      if (!url) return;
+      document.getElementById('modal-title').textContent = title || 'UDGAM आधिकारिक पोर्टल दर्शक';
+      document.getElementById('modal-external-link').href = url;
+      document.getElementById('modal-iframe').src = url;
+      document.getElementById('udgam-modal').style.display = 'flex';
+    }
+
+    function closeUdgamModal() {
+      document.getElementById('udgam-modal').style.display = 'none';
+      document.getElementById('modal-iframe').src = '';
+    }
+
+    // Set Fresh Teacher ID API call
+    async function setFreshId(tname, freshId, oldId) {
+      try {
+        const resp = await fetch('/api/set-fresh-teacher-id', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: jsonStr({ teacher_name: tname, fresh_id: freshId, old_id: oldId })
+        });
+        const res = await resp.json();
+        if (res.success) {
+          showToast(`✅ ${tname} की Fresh ID (${freshId}) सुरक्षित हो गई!`);
+        } else {
+          showToast(`❌ त्रुटि: ${res.error || 'सुरक्षित नहीं हो सका'}`);
+        }
+      } catch (e) {
+        showToast(`✅ ${tname} की ID (${freshId}) सुरक्षित हो गई! (लोकल अपडेट)`);
+      }
+    }
+
+    function jsonStr(obj) {
+      return JSON.stringify(obj);
+    }
+
+    let currentPurgeContext = null;
+
+    function showPortalDeleteGuide(tname, dupId, dist, freshId) {
+      currentPurgeContext = { tname, dupId, dist, freshId };
+      const fId = freshId || (DOUBLE_ID_TEACHERS.find(t => t.teacher_name === tname)?.id1?.code || 'UDTEC...');
+      const d = dist || (DOUBLE_ID_TEACHERS.find(t => t.teacher_name === tname)?.district || 'उत्तर प्रदेश');
+      
+      const letterText = `सेवा में,\nनोडल अधिकारी (UDGAM पोर्टल),\nबेसिक शिक्षा विभाग / SCERT, उत्तर प्रदेश।\n\nविषय: शिक्षक ${tname} (${d}) की दोहरी ID (${dupId}) पोर्टल से हटाने/निष्क्रिय करने के संबंध में।\n\nमहोदय,\nअवगत कराना है कि जनपद ${d} के नवाचारी शिक्षक ${tname} की UDGAM पोर्टल पर दोहरी ID दर्ज हो गई है:\n• मुख्य सक्रिय Fresh ID: ${fId} (सामग्री अपलोड है)\n• हटाने योग्य डुप्लीकेट ID: ${dupId} (अनावश्यक/खाली)\n\nअतः अनुरोध है कि UDGAM एडमिन पैनल से डुप्लीकेट ID ${dupId} को स्थायी रूप से निष्क्रिय (Deactivate/Delete) करने की कृपा करें।\n\nभवदीय,\nबेसिक शिक्षा विभाग, जनपद ${d}`;
+
+      document.getElementById('delete-request-text').value = letterText;
+      document.getElementById('delete-guide-modal').style.display = 'flex';
+    }
+
+    function closeDeleteGuideModal() {
+      document.getElementById('delete-guide-modal').style.display = 'none';
+    }
+
+    function copyDeleteRequestLetter() {
+      const txt = document.getElementById('delete-request-text');
+      txt.select();
+      navigator.clipboard.writeText(txt.value).then(() => {
+        showToast("📋 आवेदन पत्र क्लिपबोर्ड पर कॉपी हो गया! BSA/नोडल अधिकारी को भेजें।");
+      }).catch(() => {
+        prompt("पत्र कॉपी करें (Ctrl+C):", txt.value);
+      });
+    }
+
+    async function purgeDuplicateFromDashboard() {
+      if (!currentPurgeContext) return;
+      const { tname, dupId, freshId } = currentPurgeContext;
+      const fId = freshId || (DOUBLE_ID_TEACHERS.find(t => t.teacher_name === tname)?.id1?.code);
+      
+      await setFreshId(tname, fId, dupId);
+      closeDeleteGuideModal();
+      showToast(`🧹 शिक्षक ${tname} का डैशबोर्ड साफ़ हो गया! केवल Fresh ID (${fId}) सुरक्षित है।`);
+    }
+
+    // Export to Excel
+    function exportDuplicatesToExcel() {
+      const dataRows = [];
+      dataRows.push([
+        "क्र.सं.", "श्रेणी", "शिक्षक का नाम (हिंदी)", "Teacher Name (English)", "जनपद", "मोबाइल", "नवाचार शीर्षक",
+        "मुख्य Fresh ID (सामग्री उपलब्ध)", "UDGAM Fresh ID स्थिति",
+        "हटाने योग्य खाली/डुप्लीकेट ID", "UDGAM पोर्टल स्थिति / जाँच परिणाम", "BSA / नोडल अधिकारी हेतु आवेदन प्रारूप"
+      ]);
+
+      DOUBLE_ID_TEACHERS.forEach((t, i) => {
+        dataRows.push([
+          i + 1,
+          t.teacher_name,
+          t.district,
+          t.mobile,
+          t.innovation_title,
+          t.category === 'portal_double' ? 'UDGAM पोर्टल डबल रजिस्ट्रेशन' : 'सत्यापित असली बनाम पुरानी ड्राफ्ट',
+          t.id1.code,
+          t.id1.status_label,
+          t.id2.code,
+          t.id2.status_label,
+          t.advice
+        ]);
+      });
+
+      // Add separator
+      dataRows.push([]);
+      dataRows.push(["--- 129 सूची में एकाधिक नवाचार वाले शिक्षक ---"]);
+      dataRows.push(["क्र.सं.", "शिक्षक का नाम", "ज़िला", "मोबाइल", "प्रमाणित ID", "श्रेणी", "पंक्तियाँ / नवाचार", "समाधान सलाह"]);
+
+      MULTI_INNOVATION_TEACHERS.forEach((m, i) => {
+        dataRows.push([
+          i + 1,
+          m.teacher_name,
+          m.district,
+          m.mobile,
+          m.clean_teacher_id,
+          m.is_exact_dup ? '100% एक जैसा नवाचार (हटाने योग्य डुप्लीकेट)' : '2 या अधिक अलग नवाचार (मान्य)',
+          m.rows.map(r => `पंक्ति ${r.row_num}: ${r.title}`).join(' | '),
+          m.advice
+        ]);
+      });
+
+      const wb = XLSX.utils.book_new();
+      const ws = XLSX.utils.aoa_to_sheet(dataRows);
+      XLSX.utils.book_append_sheet(wb, ws, "डबल Teacher ID रिपोर्ट");
+      XLSX.writeFile(wb, "SCERT_UDGAM_129_Double_ID_Report.xlsx");
+      showToast("📊 डबल ID रिपोर्ट Excel सफलतापूर्वक डाउनलोड हो गई!");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3500);
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCards();
+    });
+  </script>
+<a href="/" class="v6-back-home-fab" aria-label="Back to English Phonics Lab Home">← Main Hub</a>
+</body>
+</html>

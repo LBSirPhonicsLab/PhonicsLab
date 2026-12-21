@@ -68,7 +68,9 @@
       { "source": "/api/get-diet-schema", "destination": "/data/diet-form-schema.json" },
       { "source": "/api/get-elti-work", "destination": "/data/elti-saved-work.json" },
       { "source": "/api/44-sounds-status", "destination": "/data/44-sounds-config.json" },
-      { "source": "/api/reading-corner/lessons", "destination": "/data/reading-corner-lessons.json" }
+      { "source": "/api/reading-corner/lessons", "destination": "/data/reading-corner-lessons.json" },
+      { "source": "/biodiversity", "destination": "/modules/biodiversity/index.html" },
+      { "source": "/udgam", "destination": "/modules/udgam/index.html" }
     ]
   }
 }

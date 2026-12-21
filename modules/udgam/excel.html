@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCERT UP – UDGAM Official Excel Sheet Viewer | लाइव एक्सेल वर्कबुक</title>
+
+  <!-- SheetJS (xlsx) -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700;800&family=Hind:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --excel-green: #107c41;
+      --excel-dark-green: #0b5a2f;
+      --excel-light-green: #e6f4ea;
+      --excel-border: #d4d4d4;
+      --excel-header-bg: #f3f3f3;
+      --excel-sel-blue: #217346;
+      --primary-navy: #0e3860;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      font-family: 'Segoe UI', 'Hind', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #ffffff;
+      color: #1f2937;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 1. Official Excel Title Bar */
+    .excel-titlebar {
+      background: var(--excel-green);
+      color: #ffffff;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      user-select: none;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+      z-index: 100;
+    }
+
+    .excel-brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .excel-icon-box {
+      width: 26px;
+      height: 26px;
+      background: #ffffff;
+      color: var(--excel-green);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .excel-title-text {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .excel-title-text h1 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+
+    .excel-file-badge {
+      font-size: 0.72rem;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 1px 8px;
+      border-radius: 4px;
+      color: #e2e8f0;
+    }
+
+    .excel-titlebar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-excel-top {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn-excel-top:hover {
+      background: #ffffff;
+      color: var(--excel-green);
+    }
+
+    /* 2. Official Ribbon Bar */
+    .excel-ribbon {
+      background: #f8fafc;
+      border-bottom: 1px solid #cbd5e1;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      z-index: 90;
+    }
+
+    .ribbon-tools-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ribbon-search-box {
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 4px 10px;
+      gap: 6px;
+      min-width: 260px;
+    }
+
+    .ribbon-search-box:focus-within {
+      border-color: var(--excel-green);
+      box-shadow: 0 0 0 2px rgba(16, 124, 65, 0.2);
+    }
+
+    .ribbon-search-input {
+      border: none;
+      outline: none;
+      font-size: 0.82rem;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .ribbon-btn {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .ribbon-btn:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .ribbon-btn.primary {
+      background: var(--excel-green);
+      color: #ffffff;
+      border-color: var(--excel-dark-green);
+    }
+
+    .ribbon-btn.primary:hover {
+      background: var(--excel-dark-green);
+    }
+
+    .ribbon-info-badge {
+      font-size: 0.78rem;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    /* 3. Formula Bar */
+    .excel-formula-bar {
+      height: 30px;
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      gap: 8px;
+      font-size: 0.78rem;
+    }
+
+    .cell-name-box {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 2px 8px;
+      border-radius: 2px;
+      font-weight: 700;
+      min-width: 50px;
+      text-align: center;
+      color: #0f172a;
+    }
+
+    .formula-input-box {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 0.8rem;
+      color: #334155;
+      font-family: inherit;
+    }
+
+    /* 4. Main Spreadsheet Grid Workspace */
+    .spreadsheet-container {
+      flex: 1;
+      overflow: auto;
+      position: relative;
+      background: #f8fafc;
+    }
+
+    .excel-grid-table {
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      table-layout: auto;
+      white-space: nowrap;
+      min-width: 100%;
+    }
+
+    .excel-grid-table th, 
+    .excel-grid-table td {
+      border: 1px solid #cbd5e1;
+      padding: 4px 8px;
+      height: 25px;
+    }
+
+    /* Column Header (A, B, C...) */
+    .excel-grid-table thead tr:first-child th {
+      background: #f1f5f9;
+      color: #475569;
+      font-weight: 700;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: inset 0 -1px 0 #cbd5e1;
+    }
+
+    /* Field Name Headers */
+    .excel-grid-table thead tr:nth-child(2) th {
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 800;
+      text-align: left;
+      position: sticky;
+      top: 25px;
+      z-index: 20;
+      border-bottom: 2px solid var(--excel-green);
+    }
+
+    /* Row Number Column (1, 2, 3...) */
+    .row-num-col {
+      background: #f1f5f9;
+      color: #64748b;
+      font-weight: 700;
+      text-align: center;
+      position: sticky;
+      left: 0;
+      z-index: 10;
+      width: 45px;
+      min-width: 45px;
+      box-shadow: inset -1px 0 0 #cbd5e1;
+    }
+
+    .excel-grid-table tbody tr:hover td {
+      background: #f0fdf4 !important;
+    }
+
+    .excel-grid-table td.selected-cell {
+      outline: 2px solid var(--excel-green);
+      outline-offset: -2px;
+      background: rgba(16, 124, 65, 0.08) !important;
+    }
+
+    /* 5. Bottom Sheets Tab Bar (Excel Workbook Tabs) */
+    .excel-bottom-tabs {
+      background: #f1f5f9;
+      border-top: 1px solid #cbd5e1;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      gap: 4px;
+      user-select: none;
+      z-index: 100;
+      overflow-x: auto;
+    }
+
+    .sheet-tab {
+      background: #e2e8f0;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      border-bottom: none;
+      padding: 6px 16px;
+      border-radius: 6px 6px 0 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .sheet-tab:hover {
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    .sheet-tab.active {
+      background: #ffffff;
+      color: var(--excel-green);
+      border-top: 3px solid var(--excel-green);
+      border-bottom: 1px solid #ffffff;
+      box-shadow: 0 -2px 5px rgba(0,0,0,0.05);
+      margin-top: -3px;
+      padding-top: 8px;
+    }
+
+    .sheet-count-tag {
+      font-size: 0.68rem;
+      background: #cbd5e1;
+      color: #334155;
+      padding: 1px 6px;
+      border-radius: 10px;
+    }
+
+    .sheet-tab.active .sheet-count-tag {
+      background: var(--excel-light-green);
+      color: var(--excel-dark-green);
+      font-weight: 800;
+    }
+
+    /* Quick status tag */
+    .tag-badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.7rem;
+    }
+    .tag-green { background: #dcfce7; color: #15803d; }
+    .tag-blue { background: #e0f2fe; color: #0369a1; }
+    .tag-orange { background: #fef3c7; color: #d97706; }
+
+    /* Mobile Responsive for Excel App */
+    @media (max-width: 768px) {
+      .excel-titlebar {
+        height: auto;
+        padding: 6px 10px;
+        flex-direction: column;
+        gap: 6px;
+        align-items: stretch;
+      }
+
+      .excel-brand-left {
+        justify-content: center;
+      }
+
+      .excel-titlebar-actions {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .excel-ribbon {
+        padding: 6px 8px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+      }
+
+      .ribbon-tools-left {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .ribbon-search-box {
+        width: 100%;
+        min-width: unset;
+      }
+
+      .excel-bottom-tabs {
+        height: 42px;
+        padding: 0 4px;
+      }
+
+      .sheet-tab {
+        padding: 6px 10px;
+        font-size: 0.72rem;
+      }
+    }
+
+    @media print {
+      .excel-ribbon, .excel-formula-bar, .excel-bottom-tabs, .excel-titlebar-actions, .btn-excel-top {
+        display: none !important;
+      }
+      .excel-titlebar {
+        background: #ffffff !important;
+        color: #0e3860 !important;
+        border-bottom: 2px solid #0e3860 !important;
+        box-shadow: none !important;
+        padding: 8px 0 !important;
+      }
+      .excel-title-text h1 {
+        color: #0e3860 !important;
+      }
+      .spreadsheet-container {
+        overflow: visible !important;
+        height: auto !important;
+      }
+    }
+  </style>
+
+  <!-- v6 Unified Ecosystem Tokens & PWA -->
+  <meta name="theme-color" content="#0f172a">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/css/tokens.css?v=20261221_eco">
+  <link rel="stylesheet" href="/css/modern-pages.css?v=20261221_eco">
+</head>
+<body>
+
+  <!-- 1. Top Titlebar -->
+  <header class="excel-titlebar">
+    <div class="excel-brand-left">
+      <img src="scert_logo.jpg" alt="SCERT UP Logo" style="width: 28px; height: 28px; border-radius: 50%; background: #ffffff; padding: 1px; object-fit: contain;">
+      <img src="udgam_logo.jpg" alt="UDGAM Logo" style="height: 26px; max-width: 46px; border-radius: 3px; background: #ffffff; padding: 1px; object-fit: contain;">
+      <div class="excel-title-text">
+        <h1>UDGAM_Dashboard_Master_Data.xlsx – SCERT उत्तर प्रदेश</h1>
+        <span class="excel-file-badge"><i class="fa-solid fa-lock text-green"></i> Verified Official Workbook</span>
+      </div>
+    </div>
+
+    <div class="excel-titlebar-actions">
+      <a href="portal.html" class="btn-excel-top" style="background: linear-gradient(135deg, #f59e0b, #d97706); color: #00172e; border: 1.5px solid #fde047; font-weight: 900; text-decoration: none;" title="एकीकृत मास्टर पोर्टल पर जाएं">
+        <i class="fa-solid fa-cubes-stacked"></i> 🚀 एकीकृत पोर्टल
+      </a>
+      <a href="teacher_profile_editor.html" target="_blank" class="btn-excel-top" style="background: #0284c7; color: #ffffff; border: 1px solid #38bdf8; font-weight: 800; text-decoration: none;" title="शिक्षक प्रोफ़ाइल एडिटर एवं डुप्लीकेट मर्जर स्टूडियो खोलें">
+        <i class="fa-solid fa-user-pen"></i> ✏️ प्रोफ़ाइल एडिटर स्टूडियो ↗
+      </a>
+      <a href="https://udgam.org.in/index.html" target="_blank" class="btn-excel-top" style="background: #002244; color: #38bdf8; border: 1px solid #38bdf8; font-weight: 800; text-decoration: none;" title="आधिकारिक UDGAM पोर्टल (udgam.org.in) नए टैब में खोलें">
+        <i class="fa-solid fa-globe"></i> 🌐 UDGAM पोर्टल ↗
+      </a>
+      <button class="btn-excel-top" onclick="syncGoogleSheetLive(this)" style="background: #107c41; color: #ffffff; border: 1px solid #4ade80;" title="गूगल शीट से लाइव डेटा तुरंत सिंक करें">
+        <i class="fa-solid fa-arrows-rotate"></i> 🔄 Google Sheet सिंक
+      </button>
+      <a href="https://docs.google.com/spreadsheets/d/1ltZfnMS_iuVhUOu3mrA50aujar-GPMuRYHEbRCdQbUU/edit?gid=931494195#gid=931494195" target="_blank" class="btn-excel-top" style="background: #ffffff; color: var(--excel-green); font-weight: 800; text-decoration: none;" title="गूगल शीट को नए टैब में खोलें">
+        <i class="fa-solid fa-table-cells"></i> 📂 गूगल शीट ↗
+      </a>
+      <button class="btn-excel-top" onclick="exportCurrentSheetToXLSX()">
+        <i class="fa-solid fa-download"></i> Excel (.xlsx) डाउनलोड
+      </button>
+      <button class="btn-excel-top" onclick="window.print()">
+        <i class="fa-solid fa-print"></i> प्रिंट
+      </button>
+      <a href="youtube.html" target="_blank" class="btn-excel-top" style="background: #dc2626; color: #ffffff; font-weight: 800; text-decoration: none;" title="नए टैब (New Tab) में 129 YouTube व पोर्टल लिंक खोलें">
+        <i class="fa-brands fa-youtube"></i> 🎥 129 YouTube हब ↗
+      </a>
+      <a href="index.html" class="btn-excel-top" style="background: #ffffff; color: var(--excel-green); font-weight: 800;">
+        <i class="fa-solid fa-gauge-high"></i> डैशबोर्ड पर लौटें
+      </a>
+    </div>
+  </header>
+
+  <!-- 2. Ribbon & Search Bar -->
+  <div class="excel-ribbon">
+    <div class="ribbon-tools-left">
+      <div class="ribbon-search-box">
+        <i class="fa-solid fa-magnifying-glass text-green" style="color: var(--excel-green);"></i>
+        <input type="text" id="grid-search-input" class="ribbon-search-input" placeholder="शीट में किसी भी शब्द / शिक्षक / जनपद से खोजें (Live Search)..." oninput="onSearchGrid(this.value)">
+      </div>
+
+      <button class="ribbon-btn" onclick="resetFilters()">
+        <i class="fa-solid fa-rotate-left"></i> रीसेट
+      </button>
+
+      <button class="ribbon-btn" onclick="window.location.href='index.html'" style="background: #10b981; color: #fff; font-weight: 700; border-color: #059669;" title="नया शिक्षक या नवाचार रिकॉर्ड जोड़ें">
+        <i class="fa-solid fa-square-plus"></i> + नया डेटा / शिक्षक जोड़ें
+      </button>
+
+      <button class="ribbon-btn primary" onclick="exportCurrentSheetToXLSX()">
+        <i class="fa-solid fa-file-arrow-down"></i> यह शीट Export करें
+      </button>
+      <a href="UDGAM_129_Empty_Duplicate_IDs_To_Delete.xlsx" download="UDGAM_129_Empty_Duplicate_IDs_To_Delete.xlsx" class="ribbon-btn" style="background: #fff1f2; border: 1.5px solid #fda4af; text-decoration: none;" title="खाली व डुप्लीकेट Teacher ID हटाने हेतु अलग एक्सेल शीट डाउनलोड करें">
+        <i class="fa-solid fa-file-excel" style="color: #e11d48;"></i>
+        <span style="color: #be123c; font-weight: 800;">खाली/डबल ID Sheet</span>
+      </a>
+    </div>
+
+    <div class="ribbon-info-badge" id="sheet-info-badge">
+      लोड हो रहा है...
+    </div>
+  </div>
+
+  <!-- 3. Formula Bar -->
+  <div class="excel-formula-bar">
+    <div class="cell-name-box" id="active-cell-ref">A1</div>
+    <span style="font-weight: 700; color: #94a3b8; font-style: italic;">fx</span>
+    <input type="text" id="formula-input" class="formula-input-box" readonly placeholder="सेल का मान यहाँ दिखेगा">
+  </div>
+
+  <!-- 4. Spreadsheet Grid Container -->
+  <div class="spreadsheet-container" id="spreadsheet-container">
+    <table class="excel-grid-table" id="excel-grid-table">
+      <!-- Injected via JS -->
+    </table>
+  </div>
+
+  <!-- 5. Bottom Excel Sheet Tabs -->
+  <div class="excel-bottom-tabs">
+    <div class="sheet-tab active" id="tab-master" onclick="switchSheet('master')">
+      <i class="fa-solid fa-table text-green"></i> Master Data
+      <span class="sheet-count-tag" id="count-master">123</span>
+    </div>
+
+    <div class="sheet-tab" id="tab-teacherdb" onclick="switchSheet('teacherdb')">
+      <i class="fa-solid fa-users"></i> TeacherDB (पंजीकृत)
+      <span class="sheet-count-tag" id="count-teacherdb">3,303</span>
+    </div>
+
+    <div class="sheet-tab" id="tab-districts" onclick="switchSheet('districts')">
+      <i class="fa-solid fa-map-location-dot"></i> 75 Districts Summary
+      <span class="sheet-count-tag" id="count-districts">75</span>
+    </div>
+
+    <div class="sheet-tab" id="tab-mandals" onclick="switchSheet('mandals')">
+      <i class="fa-solid fa-layer-group"></i> 18 Mandals Report
+      <span class="sheet-count-tag" id="count-mandals">18</span>
+    </div>
+
+    <div class="sheet-tab" id="tab-datacheck" onclick="switchSheet('datacheck')">
+      <i class="fa-solid fa-shield-halved"></i> Data Check Audit
+      <span class="sheet-count-tag" id="count-datacheck">47</span>
+    </div>
+  </div>
+
+  <!-- Load Extracted Data -->
+  <script src="data.js?v=5.5"></script>
+
+  <script>
+    // 18 Mandals Mapping
+    const MANDAL_DATA = {
+      'आजमगढ़': ['आजमगढ़', 'मऊ', 'बलिया'],
+      'गोरखपुर': ['गोरखपुर', 'देवरिया', 'कुशीनगर', 'महाराजगंज'],
+      'वाराणसी': ['वाराणसी', 'गाजीपुर', 'जौनपुर', 'चंदौली'],
+      'प्रयागराज': ['प्रयागराज', 'कौशाम्बी', 'प्रतापगढ़', 'फतेहपुर'],
+      'अयोध्या': ['अयोध्या', 'अम्बेडकर नगर', 'बाराबंकी', 'सुल्तानपुर', 'अमेठी'],
+      'लखनऊ': ['लखनऊ', 'हरदोई', 'लखीमपुर खीरी', 'रायबरेली', 'सीतापुर', 'उन्नाव'],
+      'कानपुर': ['कानपुर नगर', 'कानपुर देहात', 'इटावा', 'फर्रुखाबाद', 'कन्नौज', 'औरैया'],
+      'मेरठ': ['मेरठ', 'बागपत', 'बुलंदशहर', 'गौतम बुद्ध नगर', 'गाजियाबाद', 'हापुड़'],
+      'आगरा': ['आगरा', 'फिरोजाबाद', 'मैनपुरी', 'मथुरा'],
+      'अलीगढ़': ['अलीगढ़', 'एटा', 'हाथरस', 'कासगंज'],
+      'बरेली': ['बरेली', 'बदायूं', 'पीलीभीत', 'शाहजहांपुर'],
+      'मुरादाबाद': ['मुरादाबाद', 'बिजनौर', 'रामपुर', 'अमरोहा', 'संभल'],
+      'सहारनपुर': ['सहारनपुर', 'मुजफ्फरनगर', 'शामली'],
+      'झांसी': ['झांसी', 'जालौन', 'ललितपुर'],
+      'चित्रकूट': ['चित्रकूट', 'बांदा', 'हमीरपुर', 'महोबा'],
+      'देवीपाटन': ['गोंडा', 'बहराइच', 'बलरामपुर', 'श्रावस्ती'],
+      'बस्ती': ['बस्ती', 'सिद्धार्थनगर', 'संत कबीर नगर'],
+      'मिर्ज़ापुर': ['मिर्ज़ापुर', 'भदोही', 'सोनभद्र']
+    };
+
+    // Comprehensive Universal District Alias Normalization
+    const DISTRICT_ALIASES = {
+      // English names to standard Hindi
+      "agra": "आगरा", "firozabad": "फिरोजाबाद", "mainpuri": "मैनपुरी", "mathura": "मथुरा",
+      "aligarh": "अलीगढ़", "etah": "एटा", "hathras": "हाथरस", "kasganj": "कासगंज", "kanshi ram nagar": "कासगंज", "kanshiram nagar (kasganj)": "कासगंज", "kanshiram nagar": "कासगंज",
+      "allahabad": "प्रयागराज", "prayagraj": "प्रयागराज", "prayagraaj": "प्रयागराज", "prayagraaj (allahabad)": "प्रयागराज", "fatehpur": "फतेहपुर", "kaushambi": "कौशाम्बी", "pratapgarh": "प्रतापगढ़",
+      "azamgarh": "आजमगढ़", "ballia": "बलिया", "mau": "मऊ",
+      "bareilly": "बरेली", "budaun": "बदायूं", "badaun": "बदायूं", "pilibhit": "पीलीभीत", "shahjahanpur": "शाहजहांपुर",
+      "basti": "बस्ती", "sant kabir nagar": "संत कबीर नगर", "siddharth nagar": "सिद्धार्थनगर", "siddharthnagar": "सिद्धार्थनगर",
+      "banda": "बांदा", "chitrakoot": "चित्रकूट", "hamirpur": "हमीरपुर", "mahoba": "महोबा",
+      "gonda": "गोंडा", "balrampur": "बलरामपुर", "bahraich": "बहराइच", "shravasti": "श्रावस्ती",
+      "gorakhpur": "गोरखपुर", "deoria": "देवरिया", "kushinagar": "कुशीनगर", "kushinagar (padrauna)": "कुशीनगर", "maharajganj": "महाराजगंज",
+      "jhansi": "झांसी", "jalaun": "जालौन", "lalitpur": "ललितपुर",
+      "kanpur": "कानपुर नगर", "kanpur nagar": "कानपुर नगर", "kanpur dehat": "कानपुर देहात", "auraiya": "औरैया", "etawah": "इटावा", "farrukhabad": "फर्रुखाबाद", "kannauj": "कन्नौज", "ramabai nagar": "कानपुर देहात",
+      "lucknow": "लखनऊ", "hardoi": "हरदोई", "kheri": "लखीमपुर खीरी", "lakhimpur": "लखीमपुर खीरी", "lakhimpur kheri": "लखीमपुर खीरी", "lakhimpur - kheri": "लखीमपुर खीरी", "lakhimpur-kheri": "लखीमपुर खीरी", "rae bareli": "रायबरेली", "raebareli": "रायबरेली", "sitapur": "सीतापुर", "unnao": "उन्नाव",
+      "meerut": "मेरठ", "baghpat": "बागपत", "bulandshahr": "बुलंदशहर", "gautam buddha nagar": "गौतम बुद्ध नगर", "gautam budh nagar": "गौतम बुद्ध नगर", "noida": "गौतम बुद्ध नगर", "ghaziabad": "गाजियाबाद", "hapur": "हापुड़", "hapur (panchsheel nagar)": "हापुड़", "panchsheel nagar": "हापुड़",
+      "mirzapur": "मिर्ज़ापुर", "bhadohi": "भदोही", "sant ravidas nagar": "भदोही", "sonbhadra": "सोनभद्र",
+      "moradabad": "मुरादाबाद", "bijnor": "बिजनौर", "amroha": "अमरोहा", "jyotiba phule nagar": "अमरोहा", "amroha (j.p. nagar)": "अमरोहा", "rampur": "रामपुर", "sambhal": "संभल", "bhim nagar": "संभल", "sambhal (bhim nagar)": "संभल",
+      "saharanpur": "सहारनपुर", "muzaffarnagar": "मुजफ्फरनगर", "shamli": "शामली", "shamali": "शामली", "shamali (prabuddh nagar)": "शामली", "prabuddh nagar": "शामली",
+      "varanasi": "वाराणसी", "chandauli": "चंदौली", "ghazipur": "गाजीपुर", "jaunpur": "जौनपुर", "banaras": "वाराणसी", "kashi": "वाराणसी",
+      "ayodhya": "अयodhya", "faizabad": "अयोध्या", "ambedkar nagar": "अम्बेडकर नगर", "ambedkarnagar": "अम्बेडकर नगर", "barabanki": "बाराबंकी", "sultanpur": "सुल्तानपुर", "amethi": "अमेठी", "chhatrapati shahuji maharaj nagar": "अमेठी", "amethi (chatrapati sahuji mahraj nagar": "अमेठी", "amethi (chatrapati sahuji mahraj nagar)": "अमेठी", "cs m nagar": "अमेठी",
+
+      // Hindi spellings and variants (Bindi vs Chandrabindu, Half-letters)
+      "बुलन्दशहर": "बुलंदशहर", "बुलंदशहर": "बुलंदशहर",
+      "बदायूँ": "बदायूं", "बदायूं": "बदायूं",
+      "चन्दौली": "चंदौली", "चंदौली": "चंदौली",
+      "बाँदा": "बांदा", "बांदा": "बांदा",
+      "महराजगंज": "महाराजगंज", "महाराजगंज": "महाराजगंज",
+      "सम्भल": "संभल", "संभल": "संभल",
+      "अम्बेडकर नगर": "अम्बेडकर नगर", "अंबेडकर नगर": "अम्बेडकर नगर", "अम्बेडकरनगर": "अम्बेडकर नगर", "अंबेडकरनगर": "अम्बेडकर नगर",
+      "शाहजहाँपुर": "शाहजहांपुर", "शाहजहांपुर": "शाहजहांपुर", "शाहजहाॅंपुर": "शाहजहांपुर",
+      "सन्त कबीर नगर": "संत कबीर नगर", "संत कबीर नगर": "संत कबीर नगर", "सन्त कबीरनगर": "संत कबीर नगर", "संत कबीरनगर": "संत कबीर नगर",
+      "गौतमबुद्ध नगर": "गौतम बुद्ध नगर", "गौतम बुद्ध नगर": "गौतम बुद्ध नगर", "गौतमबुद्धनगर": "गौतम बुद्ध नगर", "नोएडा": "गौतम बुद्ध नगर",
+      "कानपुर": "कानपुर नगर", "शामली (प्रबुद्ध नगर)": "शामली", "हापुड़ (पंचशील नगर)": "हापुड़", "हापुड": "हापुड़",
+      "संभल (भीम नगर)": "संभल", "अमरोहा (ज्योतिबा फुले नगर)": "अमरोहा", "कासगंज (कांशीराम नगर)": "कासगंज",
+      "कुशीनगर (पडरौना)": "कुशीनगर", "भदोही (संत रविदास नगर)": "भदोही", "अमेठी (छत्रपति शाहूजी महाराज नगर)": "अमेठी",
+      "मिर्जापुर": "मिर्ज़ापुर", "मिर्ज़ापुर": "मिर्ज़ापुर"
+    };
+
+    function normalizeDistrictName(dist) {
+      if (!dist) return "";
+      let raw = String(dist).trim();
+      let clean = raw.toLowerCase()
+        .replace(/^(district|dist|जनपद|ज़िला|जिला)\s*[-:]?\s*/i, '')
+        .trim();
+
+      // 1. Direct alias match
+      if (DISTRICT_ALIASES[raw]) return DISTRICT_ALIASES[raw];
+      if (DISTRICT_ALIASES[clean]) return DISTRICT_ALIASES[clean];
+
+      // 2. Parenthetical removal: e.g. "Shamali (Prabuddh Nagar)" -> "shamali"
+      const noParen = clean.replace(/\(.*?\)/g, '').trim();
+      if (DISTRICT_ALIASES[noParen]) return DISTRICT_ALIASES[noParen];
+
+      // 3. Remove internal hyphens/spaces
+      const noSpace = clean.replace(/[\s\-_]/g, '');
+      if (DISTRICT_ALIASES[noSpace]) return DISTRICT_ALIASES[noSpace];
+
+      // 4. Normalize Hindi diacritics
+      const normHindi = clean
+        .replace(/न्द/g, 'ंद')
+        .replace(/न्थ/g, 'ंथ')
+        .replace(/न्त/g, 'ंत')
+        .replace(/म्भ/g, 'ंभ')
+        .replace(/म्प/g, 'ंप')
+        .replace(/ँ/g, 'ं')
+        .replace(/महराज/g, 'महाराज')
+        .replace(/शाहजहाँपुर/g, 'शाहजहांपुर')
+        .replace(/बदायूँ/g, 'बदायूं')
+        .replace(/मिर्जापुर/g, 'मिर्ज़ापुर');
+
+      if (DISTRICT_ALIASES[normHindi]) return DISTRICT_ALIASES[normHindi];
+
+      // 5. Match against 75 districts in MANDAL_DATA
+      for (const m in MANDAL_DATA) {
+        for (const d of MANDAL_DATA[m]) {
+          const dClean = d.toLowerCase();
+          if (dClean === clean || d === normHindi || dClean === noParen) {
+            return d;
+          }
+        }
+      }
+
+      // 6. Explicit specific checks
+      if (clean === 'bareilly' || clean === 'बरेली') return 'बरेली';
+      if (clean === 'raebareli' || clean === 'rae bareli' || clean === 'रायबरेली') return 'रायबरेली';
+      if (clean === 'kanpur' || clean === 'कानपुर') return 'कानपुर नगर';
+      if (clean === 'azamgarh' || clean === 'आजमगढ़') return 'आजमगढ़';
+      if (clean.includes('shahjahan') || clean.includes('शाहज')) return 'शाहजहांपुर';
+      if (clean.includes('budaun') || clean.includes('badaun') || clean.includes('बदाय')) return 'बदायूं';
+
+      return raw;
+    }
+
+    let appData = window.UDGAM_DATA || {};
+    try {
+      const saved = localStorage.getItem('UDGAM_CUSTOM_EXCEL_DATA');
+      if (saved) appData = JSON.parse(saved);
+    } catch(e) {}
+
+    const innovations = appData.innovations || [];
+    const teachers = appData.teacher_db || [];
+    const dataCheck = appData.data_check || { outside_up: [], mismatches: [] };
+
+    // Merge saved custom YouTube and Portal links from localStorage
+    try {
+      const rawCustom = localStorage.getItem('udgam_custom_links');
+      if (rawCustom) {
+        const customLinks = JSON.parse(rawCustom);
+        innovations.forEach((inv, idx) => {
+          const keyId = inv.teacher_id;
+          const keyName = (inv.teacher_name || '').trim().toLowerCase();
+          const custom = (keyId && customLinks[keyId]) || (keyName && customLinks[keyName]) || customLinks[`idx_${idx}`];
+          if (custom) {
+            if (custom.youtube_link !== undefined) inv.youtube_link = custom.youtube_link;
+            if (custom.drive_link !== undefined) inv.drive_link = custom.drive_link;
+          }
+        });
+        teachers.forEach((t, idx) => {
+          const keyId = t.teacher_id;
+          const keyName = (t.name || '').trim().toLowerCase();
+          const custom = (keyId && customLinks[keyId]) || (keyName && customLinks[keyName]);
+          if (custom) {
+            if (custom.youtube_link !== undefined) t.youtube_link = custom.youtube_link;
+            if (custom.drive_link !== undefined) t.drive_link = custom.drive_link;
+          }
+        });
+      }
+    } catch(e) {}
+
+    // Update Counts in Bottom Tabs
+    document.getElementById('count-master').textContent = innovations.length;
+    document.getElementById('count-teacherdb').textContent = teachers.length.toLocaleString('en-IN');
+    document.getElementById('count-datacheck').textContent = (dataCheck.outside_up.length + dataCheck.mismatches.length);
+
+    let activeSheet = 'master'; // 'master', 'teacherdb', 'districts', 'mandals', 'datacheck'
+    let searchQuery = '';
+
+    const COLUMN_LETTERS = ["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z","AA","AB","AC","AD"];
+
+    function switchSheet(sheetKey) {
+      activeSheet = sheetKey;
+      document.querySelectorAll('.sheet-tab').forEach(t => t.classList.remove('active'));
+      const activeTab = document.getElementById(`tab-${sheetKey}`);
+      if (activeTab) activeTab.classList.add('active');
+
+      document.getElementById('grid-search-input').value = '';
+      searchQuery = '';
+
+      renderCurrentSheet();
+    }
+
+    function onSearchGrid(val) {
+      searchQuery = (val || '').toLowerCase().trim();
+      renderCurrentSheet();
+    }
+
+    function resetFilters() {
+      document.getElementById('grid-search-input').value = '';
+      searchQuery = '';
+      renderCurrentSheet();
+    }
+
+    function renderCurrentSheet() {
+      const table = document.getElementById('excel-grid-table');
+      const infoBadge = document.getElementById('sheet-info-badge');
+      if (!table) return;
+
+      let columns = [];
+      let rows = [];
+      let sheetTitle = "";
+
+      if (activeSheet === 'master') {
+        sheetTitle = "Master Data (शिक्षक नवाचार विवरण)";
+        columns = [
+          { key: 'sr', title: 'क्र. सं.', w: '50px' },
+          { key: 'action', title: 'एक्शन (Edit)', w: '85px' },
+          { key: 'teacher_id', title: 'Teacher ID', w: '120px' },
+          { key: 'teacher_name', title: 'शिक्षक का नाम', w: '180px' },
+          { key: 'teacher_name_en', title: 'Teacher Name (English)', w: '180px' },
+          { key: 'mobile', title: 'मोबाइल नंबर', w: '110px' },
+          { key: 'district', title: 'जनपद', w: '120px' },
+          { key: 'block', title: 'विकासखंड', w: '120px' },
+          { key: 'school', title: 'विद्यालय का नाम', w: '220px' },
+          { key: 'innovation_title', title: 'नवाचार का शीर्षक', w: '250px' },
+          { key: 'main_topic', title: 'मुख्य विषय', w: '130px' },
+          { key: 'youtube_link', title: 'YouTube वीडियो लिंक', w: '220px' },
+          { key: 'drive_link', title: 'UDGAM नवाचार लिंक', w: '220px' },
+          { key: 'content_status', title: 'कंटेंट स्थिति', w: '120px' },
+          { key: 'video_status', title: 'Video स्थिति', w: '100px' },
+          { key: 'status', title: 'अंतिम स्थिति', w: '100px' }
+        ];
+
+        rows = innovations.map((inv, idx) => ({
+          sr: idx + 1,
+          action: `<a href="teacher_profile_editor.html?id=${encodeURIComponent(inv.teacher_id || '')}" target="_blank" onclick="event.stopPropagation();" style="display:inline-flex; align-items:center; gap:4px; background:#0284c7; color:#fff; padding:3px 8px; border-radius:4px; font-size:0.72rem; font-weight:700; text-decoration:none;" title="प्रोफ़ाइल व लिंक संपादित करें"><i class="fa-solid fa-pen-to-square"></i> एडिट ↗</a>`,
+          teacher_id: inv.teacher_id || 'ID Pending',
+          teacher_name: inv.teacher_name || '-',
+          teacher_name_en: inv.teacher_name_en || '-',
+          mobile: inv.mobile || '-',
+          district: inv.district || '-',
+          block: inv.block || '-',
+          school: inv.school || '-',
+          innovation_title: inv.innovation_title || '-',
+          main_topic: inv.main_topic || 'ACADEMIC',
+          youtube_link: inv.youtube_link || '-',
+          drive_link: inv.drive_link || '-',
+          content_status: inv.has_content ? 'स्वीकृत' : 'लंबित',
+          video_status: inv.has_video ? 'उपलब्ध' : '-',
+          status: inv.status || 'Active'
+        }));
+      } else if (activeSheet === 'teacherdb') {
+        sheetTitle = `TeacherDB (पोर्टल पंजीकृत समस्त ${teachers.length.toLocaleString('en-IN')} शिक्षक)`;
+        columns = [
+          { key: 'sr', title: 'क्र. सं.', w: '50px' },
+          { key: 'action', title: 'एक्शन (Edit)', w: '85px' },
+          { key: 'teacher_id', title: 'शिक्षक ID', w: '120px' },
+          { key: 'name', title: 'शिक्षक का नाम', w: '180px' },
+          { key: 'mobile', title: 'मोबाइल नंबर', w: '110px' },
+          { key: 'email', title: 'ईमेल', w: '180px' },
+          { key: 'district', title: 'जनपद', w: '120px' },
+          { key: 'block', title: 'ब्लॉक / क्षेत्र', w: '120px' },
+          { key: 'school', title: 'विद्यालय', w: '220px' },
+          { key: 'reg_date', title: 'पंजीकरण तिथि', w: '110px' },
+          { key: 'has_upload', title: 'नवाचार अपलोड स्टेटस', w: '150px' },
+          { key: 'social', title: 'सोशल मीडिया / खोज', w: '150px' },
+          { key: 'youtube_link', title: 'YouTube वीडियो लिंक', w: '180px' },
+          { key: 'drive_link', title: 'UDGAM नवाचार लिंक', w: '200px' }
+        ];
+
+        rows = teachers.map((t, idx) => {
+          const inn = innovations.find(i => i.teacher_id === t.teacher_id || i.teacher_name === t.name || (i.mobile && i.mobile === t.mobile));
+          const hasUp = Boolean(inn);
+          return {
+            sr: idx + 1,
+            action: `<a href="teacher_profile_editor.html?id=${encodeURIComponent(t.teacher_id || '')}" target="_blank" onclick="event.stopPropagation();" style="display:inline-flex; align-items:center; gap:4px; background:#0284c7; color:#fff; padding:3px 8px; border-radius:4px; font-size:0.72rem; font-weight:700; text-decoration:none;" title="प्रोफ़ाइल व लिंक संपादित करें"><i class="fa-solid fa-pen-to-square"></i> एडिट ↗</a>`,
+            teacher_id: t.teacher_id || 'ID Pending',
+            name: t.name || '-',
+            mobile: t.mobile || '-',
+            email: t.email || '-',
+            district: t.district || '-',
+            block: t.block || '-',
+            school: t.school || '-',
+            reg_date: t.reg_date || '2024-11-20',
+            has_upload: hasUp ? '🟢 अपलोडेड' : '🔵 पंजीकृत',
+            social: t.social_links ? 'उपलब्ध (FB/YT/WA)' : 'उपलब्ध नहीं',
+            social_links: t.social_links || null,
+            youtube_link: t.youtube_link || inn?.youtube_link || '-',
+            drive_link: t.drive_link || inn?.drive_link || '-'
+          };
+        });
+      } else if (activeSheet === 'districts') {
+        sheetTitle = "75 Districts Summary (जनपदवार शिक्षक एवं नवाचार)";
+        columns = [
+          { key: 'sr', title: 'क्र. सं.', w: '50px' },
+          { key: 'district', title: 'जनपद का नाम', w: '150px' },
+          { key: 'mandal', title: 'संबंधित मंडल', w: '140px' },
+          { key: 'teachers', title: 'पंजीकृत शिक्षक', w: '120px' },
+          { key: 'innovations', title: 'अपलोडेड नवाचार', w: '120px' },
+          { key: 'status', title: 'प्रगति स्थिति', w: '130px' }
+        ];
+
+        const allDistKeys = Object.values(MANDAL_DATA).flat().sort((a,b) => a.localeCompare(b, 'hi'));
+        rows = allDistKeys.map((dist, idx) => {
+          const norm = normalizeDistrictName(dist);
+          const mandal = Object.keys(MANDAL_DATA).find(m => MANDAL_DATA[m].map(d => normalizeDistrictName(d)).includes(norm)) || 'UP';
+          const tCnt = teachers.filter(t => normalizeDistrictName(t.district) === norm).length;
+          const iCnt = innovations.filter(i => normalizeDistrictName(i.district) === norm).length;
+          return {
+            sr: idx + 1,
+            district: dist,
+            mandal: mandal + ' मंडल',
+            teachers: tCnt,
+            innovations: iCnt,
+            status: iCnt > 0 ? `🟢 ${iCnt} नवाचार अपलोड` : 'पंजीकरण सक्रिय'
+          };
+        });
+
+        // Outside UP row
+        const allDistTargets = allDistKeys.map(d => normalizeDistrictName(d));
+        const outsideUpTchs = teachers.filter(t => !allDistTargets.includes(normalizeDistrictName(t.district))).length;
+        const outsideUpInns = innovations.filter(i => !allDistTargets.includes(normalizeDistrictName(i.district))).length;
+        if (outsideUpTchs > 0) {
+          rows.push({
+            sr: '-',
+            district: 'अन्य राज्य / प्रविष्टियां (Outside UP)',
+            mandal: 'अन्य राज्य (गैर-यूपी)',
+            teachers: outsideUpTchs,
+            innovations: outsideUpInns,
+            status: 'अन्य राज्य प्रविष्टि'
+          });
+        }
+
+        // Grand Total row
+        const sumDistTch = rows.reduce((s, r) => s + (Number(r.teachers) || 0), 0);
+        const sumDistInn = rows.reduce((s, r) => s + (Number(r.innovations) || 0), 0);
+        rows.push({
+          sr: 'कुल योग',
+          district: 'समस्त 75 जनपद + अन्य',
+          mandal: '18 मंडल',
+          teachers: sumDistTch,
+          innovations: sumDistInn,
+          status: '100% महायोग'
+        });
+      } else if (activeSheet === 'mandals') {
+        sheetTitle = "18 Mandals Report (मंडलवार संकलित रिपोर्ट)";
+        columns = [
+          { key: 'sr', title: 'क्र. सं.', w: '50px' },
+          { key: 'mandal', title: 'मंडल का नाम', w: '160px' },
+          { key: 'dist_count', title: 'जनपद संख्या', w: '100px' },
+          { key: 'dist_list', title: 'जनपद सूची', w: '260px' },
+          { key: 'teachers', title: 'कुल पंजीकृत शिक्षक', w: '130px' },
+          { key: 'innovations', title: 'अपलोडेड नवाचार', w: '130px' },
+          { key: 'share', title: 'प्रतिशत हिस्सा', w: '100px' }
+        ];
+
+        rows = Object.keys(MANDAL_DATA).map((mandal, idx) => {
+          const dists = MANDAL_DATA[mandal] || [];
+          const distTargets = dists.map(d => normalizeDistrictName(d));
+          const tCnt = teachers.filter(t => distTargets.includes(normalizeDistrictName(t.district))).length;
+          const iCnt = innovations.filter(i => distTargets.includes(normalizeDistrictName(i.district))).length;
+          return {
+            sr: idx + 1,
+            mandal: mandal + ' मंडल',
+            dist_count: dists.length,
+            dist_list: dists.join(', '),
+            teachers: tCnt,
+            innovations: iCnt,
+            share: ((tCnt / Math.max(teachers.length, 1)) * 100).toFixed(1) + '%'
+          };
+        }).sort((a,b) => b.teachers - a.teachers);
+
+        // Outside UP row
+        const all75Targets = [];
+        Object.keys(MANDAL_DATA).forEach(m => MANDAL_DATA[m].forEach(d => all75Targets.push(normalizeDistrictName(d))));
+        const outsideUpTchs = teachers.filter(t => !all75Targets.includes(normalizeDistrictName(t.district))).length;
+        const outsideUpInns = innovations.filter(i => !all75Targets.includes(normalizeDistrictName(i.district))).length;
+        if (outsideUpTchs > 0) {
+          rows.push({
+            sr: '-',
+            mandal: 'अन्य राज्य / प्रविष्टियां (Outside UP)',
+            dist_count: '-',
+            dist_list: 'गैर-यूपी प्रविष्टियां',
+            teachers: outsideUpTchs,
+            innovations: outsideUpInns,
+            share: ((outsideUpTchs / Math.max(teachers.length, 1)) * 100).toFixed(1) + '%'
+          });
+        }
+
+        // Grand Total row
+        const sumMandalTch = rows.reduce((s, r) => s + (Number(r.teachers) || 0), 0);
+        const sumMandalInn = rows.reduce((s, r) => s + (Number(r.innovations) || 0), 0);
+        rows.push({
+          sr: 'कुल योग',
+          mandal: 'समस्त 18 मंडल + अन्य',
+          dist_count: 75,
+          dist_list: 'समस्त 75 जनपद आच्छादित',
+          teachers: sumMandalTch,
+          innovations: sumMandalInn,
+          share: '100.0%'
+        });
+      } else if (activeSheet === 'datacheck') {
+        sheetTitle = "Data Check Audit (डेटा विसंगति एवं सत्यापन सूची)";
+        columns = [
+          { key: 'sr', title: 'क्र. सं.', w: '50px' },
+          { key: 'teacher_id', title: 'Teacher ID', w: '120px' },
+          { key: 'name', title: 'शिक्षक का नाम', w: '180px' },
+          { key: 'issue_type', title: 'जाँच विसंगति प्रकार', w: '200px' },
+          { key: 'state_val', title: 'दर्ज राज्य / जनपद', w: '160px' },
+          { key: 'action', title: 'आवश्यक कार्रवाई', w: '160px' }
+        ];
+
+        rows = [
+          ...dataCheck.outside_up.map((item, i) => ({
+            sr: i + 1,
+            teacher_id: item.teacher_id || 'ID Pending',
+            name: item.teacher_name || '-',
+            issue_type: 'राज्य विसंगति (Non-UP State)',
+            state_val: item.state || 'Other State',
+            action: 'जनपद सत्यापन अपेक्षित'
+          })),
+          ...dataCheck.mismatches.map((item, i) => ({
+            sr: dataCheck.outside_up.length + i + 1,
+            teacher_id: item.teacher_id || 'ID Pending',
+            name: item.teacher_name || '-',
+            issue_type: 'जनपद / ब्लॉक सत्यापन',
+            state_val: item.district || 'Mismatch',
+            action: 'रिकॉर्ड सुधार अपेक्षित'
+          }))
+        ];
+      }
+
+      // Filter rows if search query exists
+      if (searchQuery) {
+        rows = rows.filter(r => {
+          return Object.values(r).some(val => 
+            String(val).toLowerCase().includes(searchQuery)
+          );
+        });
+      }
+
+      infoBadge.innerHTML = `<strong>${sheetTitle}</strong>: कुल <strong>${rows.length}</strong> पंक्तियाँ (Rows) प्रदर्शित`;
+
+      // Build HTML Table
+      let theadHtml = `
+        <thead>
+          <!-- Row 1: Excel Column Letters (A, B, C...) -->
+          <tr>
+            <th class="row-num-col"></th>
+            ${columns.map((c, i) => `<th>${COLUMN_LETTERS[i] || 'Col'}</th>`).join('')}
+          </tr>
+          <!-- Row 2: Real Field Headers -->
+          <tr>
+            <th class="row-num-col">#</th>
+            ${columns.map(c => `<th style="min-width: ${c.w}">${c.title}</th>`).join('')}
+          </tr>
+        </thead>
+      `;
+
+      let tbodyHtml = `<tbody>`;
+      rows.forEach((row, rIdx) => {
+        tbodyHtml += `<tr>`;
+        tbodyHtml += `<td class="row-num-col">${rIdx + 1}</td>`;
+        columns.forEach((col, cIdx) => {
+          const val = row[col.key] !== undefined ? row[col.key] : '';
+          const cellRef = `${COLUMN_LETTERS[cIdx] || 'A'}${rIdx + 1}`;
+          let cellHtml = val;
+
+          if (col.key === 'action') {
+            cellHtml = val;
+          } else if (col.key === 'has_upload' || col.key === 'content_status') {
+            if (String(val).includes('अपलोडेड') || String(val).includes('स्वीकृत')) {
+              cellHtml = `<span class="tag-badge tag-green">${val}</span>`;
+            } else {
+              cellHtml = `<span class="tag-badge tag-blue">${val}</span>`;
+            }
+          } else if (col.key === 'social') {
+            const tName = row.name || 'शिक्षक';
+            const greetMsg = encodeURIComponent(`नमस्ते ${tName} जी, मैं बेसिक शिक्षा / SCERT UDGAM पोर्टल के संबंध में आपसे संपर्क कर रहा हूँ।`);
+            const isMob = /Android|webOS|iPhone|iPad|iPod/i.test(navigator.userAgent);
+            const cleanMob = String(row.mobile || '').replace(/[^0-9]/g,'');
+            const smartWaUrl = cleanMob.length >= 10 
+              ? (isMob ? `https://api.whatsapp.com/send?phone=91${cleanMob.slice(-10)}&text=${greetMsg}` : `https://web.whatsapp.com/send?phone=91${cleanMob.slice(-10)}&text=${greetMsg}`)
+              : '';
+
+            if (row.social_links) {
+              const waLinkFull = smartWaUrl || (row.social_links.whatsapp.includes('?text=') ? row.social_links.whatsapp : `${row.social_links.whatsapp}?text=${greetMsg}`);
+              cellHtml = `<span style="display:inline-flex; gap:6px; align-items:center;">
+                <a href="${row.social_links.facebook_search}" target="_blank" onclick="event.stopPropagation();" title="Facebook खोजें" style="text-decoration:none; font-size:1.15rem; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.1));">📘</a>
+                <a href="${row.social_links.youtube_search}" target="_blank" onclick="event.stopPropagation();" title="YouTube खोजें" style="text-decoration:none; font-size:1.15rem; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.1));">▶️</a>
+                <a href="${waLinkFull}" target="_blank" onclick="event.stopPropagation();" title="WhatsApp पर चैट करें (बिना नंबर सेव किए)" style="text-decoration:none; font-size:1.15rem; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.1));">🟢</a>
+              </span>`;
+            } else if (cleanMob.length >= 10) {
+              cellHtml = `<a href="${smartWaUrl}" target="_blank" onclick="event.stopPropagation();" title="WhatsApp सीधा संपर्क (बिना नंबर सेव किए)" style="text-decoration:none; color:#16a34a; font-weight:800; font-size:0.8rem; background:#f0fdf4; border:1px solid #86efac; padding:2px 6px; border-radius:4px; display:inline-flex; align-items:center; gap:3px;"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>`;
+            } else {
+              cellHtml = `<span style="color:#94a3b8;">-</span>`;
+            }
+          } else if (String(val).startsWith('http://') || String(val).startsWith('https://')) {
+            // Active Clickable Link Support for UDGAM / YouTube / Portals
+            if (col.key === 'youtube_link' || String(val).includes('youtube.com') || String(val).includes('youtu.be')) {
+              cellHtml = `<a href="${val}" target="_blank" onclick="event.stopPropagation();" style="display:inline-flex; align-items:center; gap:5px; background:#fef2f2; border:1px solid #fecaca; color:#dc2626; padding:3px 8px; border-radius:4px; font-weight:700; text-decoration:none; font-size:0.78rem; box-shadow:0 1px 2px rgba(0,0,0,0.06);" title="YouTube वीडियो खोलें (क्लिक करें)">
+                <i class="fa-brands fa-youtube" style="font-size:0.95rem;"></i> देखें ▶ <span style="font-size:0.7rem; color:#991b1b; text-decoration:underline;">(${val.length > 25 ? val.substring(0, 22) + '...' : val})</span>
+              </a>`;
+            } else {
+              cellHtml = `<a href="${val}" target="_blank" onclick="event.stopPropagation();" style="display:inline-flex; align-items:center; gap:5px; background:#f0f9ff; border:1px solid #bae6fd; color:#0284c7; padding:3px 8px; border-radius:4px; font-weight:700; text-decoration:none; font-size:0.78rem; box-shadow:0 1px 2px rgba(0,0,0,0.06);" title="UDGAM पोर्टल पर नवाचार खोलें (क्लिक करें)">
+                <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.85rem;"></i> UDGAM पोर्टल ↗ <span style="font-size:0.7rem; color:#0369a1; text-decoration:underline;">(${val.length > 25 ? val.substring(0, 22) + '...' : val})</span>
+              </a>`;
+            }
+          } else if (col.key === 'teacher_id') {
+            const cleanTid = String(val).trim();
+            if (cleanTid && cleanTid.startsWith('UDTEC')) {
+              cellHtml = `<span style="display:inline-flex; align-items:center; gap:5px; font-weight:800; color:#0284c7;">
+                <span>${cleanTid}</span>
+                <button type="button" onclick="event.stopPropagation(); copyExcelTeacherId('${cleanTid}')" style="background:#e0f2fe; color:#0284c7; border:1px solid #bae6fd; padding:1px 5px; border-radius:3px; font-size:0.65rem; font-weight:700; cursor:pointer;" title="Teacher ID क्लिपबोर्ड पर कॉपी करें">📋</button>
+                <a href="https://udgam.org.in/index.html" target="_blank" onclick="event.stopPropagation(); copyExcelTeacherId('${cleanTid}')" style="background:#002244; color:#38bdf8; border:1px solid #38bdf8; padding:1px 5px; border-radius:3px; font-size:0.65rem; font-weight:700; text-decoration:none;" title="ID कॉपी करके UDGAM पोर्टल पर चेक करें">🌐 चेक ↗</a>
+              </span>`;
+            }
+          }
+
+          if (col.key === 'action') {
+            tbodyHtml += `<td style="text-align:center;">${cellHtml}</td>`;
+          } else {
+            tbodyHtml += `<td onclick="onCellClick('${cellRef}', '${String(val).replace(/'/g, "\\'")}', this)">${cellHtml}</td>`;
+          }
+        });
+        tbodyHtml += `</tr>`;
+      });
+      tbodyHtml += `</tbody>`;
+
+      table.innerHTML = theadHtml + tbodyHtml;
+    }
+
+    function onCellClick(ref, val, cellElem) {
+      document.querySelectorAll('.selected-cell').forEach(c => c.classList.remove('selected-cell'));
+      if (cellElem) cellElem.classList.add('selected-cell');
+
+      document.getElementById('active-cell-ref').textContent = ref;
+      document.getElementById('formula-input').value = val;
+    }
+
+    // Export current sheet using SheetJS
+    function exportCurrentSheetToXLSX() {
+      if (typeof XLSX === 'undefined') {
+        alert("XLSX Library not ready");
+        return;
+      }
+
+      const table = document.getElementById('excel-grid-table');
+      const wb = XLSX.utils.table_to_book(table, { sheet: activeSheet.toUpperCase() });
+      XLSX.writeFile(wb, `UDGAM_${activeSheet.toUpperCase()}_Export_${new Date().toISOString().slice(0,10)}.xlsx`);
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      const elTch = document.getElementById('count-teacherdb');
+      if (elTch) elTch.textContent = teachers.length.toLocaleString('en-IN');
+      const elMst = document.getElementById('count-master');
+      if (elMst) elMst.textContent = innovations.length.toLocaleString('en-IN');
+
+      // Check URL parameters for search and sheet
+      const urlParams = new URLSearchParams(window.location.search);
+      const initialSearch = urlParams.get('search') || urlParams.get('q');
+      const initialSheet = urlParams.get('sheet');
+
+      if (initialSheet) {
+        switchSheet(initialSheet);
+      }
+      if (initialSearch) {
+        const inp = document.getElementById('grid-search-input');
+        if (inp) inp.value = initialSearch;
+        searchQuery = initialSearch.toLowerCase().trim();
+      }
+
+      renderCurrentSheet();
+    });
+
+    async function syncGoogleSheetLive(btn) {
+      const orig = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> सिंक हो रहा है...';
+        btn.disabled = true;
+      }
+      try {
+        const res = await fetch('/api/sync-google-sheet', { method: 'POST' }).then(r => r.json());
+        if (res.success) {
+          alert(res.sms_text || `✅ गूगल शीट से लाइव डेटा सिंक हो गया!\n• कुल नवाचार: ${res.innovations_count}\n• कुल पंजीकृत शिक्षक: ${res.teachers_count}`);
+          location.reload();
+        } else {
+          alert(`⚠️ सिंक में समस्या: ${res.error}`);
+        }
+      } catch(e) {
+        alert(`⚠️ संपर्क नहीं हो सका: ${e.message}`);
+      } finally {
+        if (btn) { btn.innerHTML = orig; btn.disabled = false; }
+      }
+    }
+
+    function copyExcelTeacherId(tid) {
+      if (!tid) return;
+      navigator.clipboard.writeText(tid).then(() => {
+        alert(`✓ Teacher ID (${tid}) क्लिपबोर्ड में कॉपी हो गई!\nअब आप UDGAM पोर्टल (udgam.org.in) पर सर्च बॉक्स में सीधे पेस्ट कर सकते हैं।`);
+      }).catch(() => {
+        prompt("Teacher ID कॉपी करें (Ctrl+C):", tid);
+      });
+    }
+  </script>
+
+  <!-- Load AI Voice Assistant JS -->
+  <script src="voice_assistant.js?v=1.0"></script>
+<script src="omni_search.js"></script>
+<a href="/" class="v6-back-home-fab" aria-label="Back to English Phonics Lab Home">← Main Hub</a>
+</body>
+</html>

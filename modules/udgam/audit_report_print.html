@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UDGAM 129 राज्य नवाचार शिक्षक - अपलोड व पेंडिंग ऑडिट रिपोर्ट (Print / PDF)</title>
+    <script src="audit_data.js"></script>
+    <style>
+        :root {
+            --primary: #002244;
+            --accent: #0284c7;
+            --success: #15803d;
+            --warning: #854d0e;
+            --danger: #b91c1c;
+            --bg-gray: #f8fafc;
+            --border-color: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Mangal", "Nirmala UI", Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            padding: 20px;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        /* Top Action Bar (Screen Only) */
+        .action-bar {
+            background: linear-gradient(135deg, #002244, #0f172a);
+            color: white;
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            position: sticky;
+            top: 10px;
+            z-index: 1000;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 13px;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .btn-print {
+            background: #22c55e;
+            color: white;
+            box-shadow: 0 2px 8px rgba(34, 197, 94, 0.4);
+        }
+        .btn-print:hover { background: #16a34a; transform: translateY(-1px); }
+
+        .btn-word {
+            background: #2563eb;
+            color: white;
+        }
+        .btn-word:hover { background: #1d4ed8; }
+
+        .btn-pdf {
+            background: #dc2626;
+            color: white;
+        }
+        .btn-pdf:hover { background: #b91c1c; }
+
+        .btn-excel {
+            background: #10b981;
+            color: white;
+        }
+        .btn-excel:hover { background: #059669; }
+
+        .btn-back {
+            background: #475569;
+            color: white;
+        }
+        .btn-back:hover { background: #334155; }
+
+        /* Filter Controls */
+        .filter-section {
+            background: white;
+            border-radius: 10px;
+            padding: 12px 18px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+        }
+
+        .filter-pill {
+            padding: 5px 12px;
+            border-radius: 20px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #334155;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.15s;
+        }
+
+        .filter-pill.active {
+            background: #0284c7;
+            color: white;
+            border-color: #0284c7;
+        }
+
+        select.dist-select {
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            outline: none;
+            font-size: 13px;
+        }
+
+        /* Printable Document Canvas */
+        .print-document {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            max-width: 1350px;
+            margin: 0 auto;
+        }
+
+        /* Official Letterhead Header */
+        .doc-header {
+            border-bottom: 2px solid #002244;
+            padding-bottom: 15px;
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title-block {
+            text-align: center;
+            flex: 1;
+        }
+
+        .doc-dept {
+            font-size: 14px;
+            font-weight: 700;
+            color: #475569;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .doc-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: #002244;
+            margin: 4px 0;
+        }
+
+        .doc-subtitle {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        /* KPI Cards Grid */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .kpi-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px 14px;
+            text-align: center;
+        }
+        .kpi-card.green { background: #dcfce7; border-color: #86efac; color: #15803d; }
+        .kpi-card.yellow { background: #fef9c3; border-color: #fde047; color: #854d0e; }
+        .kpi-card.red { background: #fee2e2; border-color: #fca5a5; color: #b91c1c; }
+        .kpi-card.blue { background: #e0f2fe; border-color: #7dd3fc; color: #0369a1; }
+
+        .kpi-num {
+            font-size: 20px;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .kpi-label {
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 3px;
+        }
+
+        /* Audit Table */
+        table.audit-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+            margin-top: 10px;
+        }
+
+        table.audit-table th {
+            background-color: #002244;
+            color: white;
+            font-weight: 700;
+            padding: 8px 6px;
+            text-align: left;
+            border: 1px solid #001730;
+            white-space: nowrap;
+        }
+
+        table.audit-table th.center, table.audit-table td.center {
+            text-align: center;
+        }
+
+        table.audit-table td {
+            padding: 6px;
+            border: 1px solid #e2e8f0;
+            vertical-align: middle;
+        }
+
+        table.audit-table tr:nth-child(even) td {
+            background-color: #f8fafc;
+        }
+
+        /* Status Badges */
+        .badge {
+            display: inline-block;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 10.5px;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .badge-up {
+            background-color: #dcfce7;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+        }
+
+        .badge-pend {
+            background-color: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+        }
+
+        .badge-partial {
+            background-color: #fef9c3;
+            color: #854d0e;
+            border: 1px solid #fef08a;
+        }
+
+        .teacher-name-en {
+            font-size: 9.5px;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .link-portal {
+            color: #0284c7;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 10px;
+        }
+        .link-portal:hover { text-decoration: underline; }
+
+        /* Print Specific CSS */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                margin: 0;
+                font-size: 9pt;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .print-document {
+                box-shadow: none;
+                padding: 0;
+                max-width: 100%;
+                margin: 0;
+            }
+
+            @page {
+                size: A4 landscape;
+                margin: 8mm 6mm 8mm 6mm;
+            }
+
+            table.audit-table {
+                font-size: 7.5pt;
+            }
+
+            table.audit-table th {
+                background-color: #002244 !important;
+                color: white !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .badge {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            tr {
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+
+            thead {
+                display: table-header-group;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP ACTION BAR (Hidden in Print) -->
+    <div class="action-bar no-print">
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <a href="teacher_media_download.html" class="btn btn-back">⬅ मीडिया पोर्टल पर वापस</a>
+            <div>
+                <strong style="font-size: 15px;">🖨️ SCERT UP • 129 राज्य नवाचार शिक्षक ऑडिट प्रिंट व एक्सपोर्ट केंद्र</strong>
+                <div style="font-size: 11px; opacity: 0.85;">A4 Landscape लेआउट • आधिकारिक शासकीय प्रारूप</div>
+            </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <button onclick="window.print()" class="btn btn-print">🖨️ अभी प्रिंट करें / PDF सेव करें</button>
+            <a href="/api/download-audit-report-word" class="btn btn-word">📄 Word रिपोर्ट (.docx)</a>
+            <a href="/api/download-audit-report-pdf" class="btn btn-pdf">📑 डायरेक्ट PDF (.pdf)</a>
+            <a href="/api/download-audit-report-excel" class="btn btn-excel">📊 Excel रिपोर्ट (.xlsx)</a>
+        </div>
+    </div>
+
+    <!-- FILTER SECTION (Hidden in Print) -->
+    <div class="filter-section no-print">
+        <strong style="color: #0f172a;">त्वरित फ़िल्टर (Print Filter):</strong>
+        <div class="filter-pill active" onclick="setFilter('all', this)">सभी 129 शिक्षक</div>
+        <div class="filter-pill" onclick="setFilter('complete', this)">🟢 पूर्ण सामग्री (16)</div>
+        <div class="filter-pill" onclick="setFilter('partial', this)">🟡 आंशिक सामग्री (82)</div>
+        <div class="filter-pill" onclick="setFilter('pending', this)">🔴 शून्य सामग्री (31)</div>
+        <div class="filter-pill" onclick="setFilter('video_up', this)">📹 वीडियो उपलब्ध (27)</div>
+        <div class="filter-pill" onclick="setFilter('pdf_up', this)">📄 PDF उपलब्ध (91)</div>
+        <div class="filter-pill" onclick="setFilter('ppt_up', this)">📊 PPT उपलब्ध (12)</div>
+        <div class="filter-pill" onclick="setFilter('img_up', this)">🖼️ फोटो उपलब्ध (16)</div>
+
+        <div style="margin-left: auto; display: flex; align-items: center; gap: 8px;">
+            <label for="districtSelect" style="font-weight: 600;">जनपद चुनें:</label>
+            <select id="districtSelect" class="dist-select" onchange="filterByDistrict(this.value)">
+                <option value="">-- समस्त 75 जनपद --</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- PRINTABLE DOCUMENT BODY -->
+    <div class="print-document">
+        
+        <!-- LETTERHEAD HEADER -->
+        <div class="doc-header">
+            <div style="width: 80px; text-align: left;">
+                <img src="scert_logo.jpg" alt="SCERT" style="height: 65px; object-fit: contain;" onerror="this.style.display='none'">
+            </div>
+            <div class="header-title-block">
+                <div class="doc-dept">राज्य शैक्षिक अनुसंधान एवं प्रशिक्षण परिषद, उत्तर प्रदेश (SCERT UP)</div>
+                <div class="doc-title">UDGAM पोर्टल - 129 राज्य नवाचार शिक्षक अपलोड व पेंडिंग ऑडिट रिपोर्ट</div>
+                <div class="doc-subtitle">
+                    आधिकारिक स्रोत: <strong>udgam.org.in</strong> • कुल चयनित शिक्षक: <strong>129</strong> • प्रमाणित ऑडिट तिथि: <strong>29 अक्टूबर 2026</strong>
+                </div>
+            </div>
+            <div style="width: 80px; text-align: right;">
+                <img src="udgam_logo.jpg" alt="UDGAM" style="height: 65px; object-fit: contain;" onerror="this.style.display='none'">
+            </div>
+        </div>
+
+        <!-- KPI SUMMARY CARDS -->
+        <div class="kpi-grid">
+            <div class="kpi-card blue">
+                <div class="kpi-num" id="kpiTotal">129</div>
+                <div class="kpi-label">कुल नवाचार शिक्षक</div>
+            </div>
+            <div class="kpi-card green">
+                <div class="kpi-num" id="kpiVideo">27 <span style="font-size:12px; font-weight:normal;">(20.9%)</span></div>
+                <div class="kpi-label">📹 वीडियो अपलोड</div>
+            </div>
+            <div class="kpi-card green">
+                <div class="kpi-num" id="kpiPdf">91 <span style="font-size:12px; font-weight:normal;">(70.5%)</span></div>
+                <div class="kpi-label">📄 PDF दस्तावेज अपलोड</div>
+            </div>
+            <div class="kpi-card green">
+                <div class="kpi-num" id="kpiPpt">12 <span style="font-size:12px; font-weight:normal;">(9.3%)</span></div>
+                <div class="kpi-label">📊 PPT प्रेजेंटेशन अपलोड</div>
+            </div>
+            <div class="kpi-card green">
+                <div class="kpi-num" id="kpiPhotos">16 <span style="font-size:12px; font-weight:normal;">(12.4%)</span></div>
+                <div class="kpi-label">🖼️ 5 फोटो अपलोड</div>
+            </div>
+            <div class="kpi-card green">
+                <div class="kpi-num" id="kpiComplete">16 <span style="font-size:12px; font-weight:normal;">(12.4%)</span></div>
+                <div class="kpi-label">🟢 पूर्ण सामग्री (3+)</div>
+            </div>
+            <div class="kpi-card yellow">
+                <div class="kpi-num" id="kpiPartial">82 <span style="font-size:12px; font-weight:normal;">(63.6%)</span></div>
+                <div class="kpi-label">🟡 आंशिक सामग्री (1-2)</div>
+            </div>
+            <div class="kpi-card red">
+                <div class="kpi-num" id="kpiPending">31 <span style="font-size:12px; font-weight:normal;">(24.0%)</span></div>
+                <div class="kpi-label">🔴 पूर्णतः लंबित (0)</div>
+            </div>
+        </div>
+
+        <!-- SHOWING FILTER COUNT -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 11px; color: #475569;">
+            <div>तालिका में प्रदर्शित शिक्षक: <strong id="visibleCount" style="color:#002244;">129</strong> / 129</div>
+            <div>मुद्रण दिनांक व समय: <strong id="printTimestamp"></strong></div>
+        </div>
+
+        <!-- MAIN AUDIT TABLE -->
+        <table class="audit-table">
+            <thead>
+                <tr>
+                    <th class="center" style="width: 3%;">क्र०</th>
+                    <th style="width: 14%;">शिक्षक का नाम (Name)</th>
+                    <th style="width: 9%;">जनपद (District)</th>
+                    <th style="width: 9%;">मोबाइल (Mobile)</th>
+                    <th style="width: 25%;">नवाचार का शीर्षक (Innovation Title)</th>
+                    <th class="center" style="width: 7%;">वीडियो</th>
+                    <th class="center" style="width: 7%;">PDF</th>
+                    <th class="center" style="width: 7%;">PPT</th>
+                    <th class="center" style="width: 7%;">फोटो (5)</th>
+                    <th class="center" style="width: 8%;">कुल स्थिति</th>
+                    <th class="center no-print" style="width: 6%;">व्यक्तिगत</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <!-- Dynamically populated from audit_data.js -->
+            </tbody>
+        </table>
+
+        <!-- FOOTER VERIFICATION BLOCK -->
+        <div style="margin-top: 25px; padding-top: 15px; border-top: 1px solid #cbd5e1; display: flex; justify-content: space-between; font-size: 10px; color: #64748b;">
+            <div>
+                <strong>सत्यापन नोट:</strong> यह रिपोर्ट राज्य शैक्षिक अनुसंधान एवं प्रशिक्षण परिषद (SCERT UP) लखनऊ द्वारा संचालित UDGAM पोर्टल (udgam.org.in) से सत्यापित डेटा के आधार पर स्वतः तैयार की गई है।
+            </div>
+            <div style="text-align: right; min-width: 200px;">
+                <strong>डिजिटल नोडल हस्ताक्षर</strong><br>
+                SCERT उत्तर प्रदेश
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let currentFilter = 'all';
+        let currentDistrict = '';
+        let allRecords = [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const now = new Date();
+            document.getElementById('printTimestamp').textContent = now.toLocaleDateString('hi-IN', {
+                day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+            });
+
+            if (typeof AUDIT_DATA !== 'undefined' && AUDIT_DATA.records) {
+                allRecords = AUDIT_DATA.records;
+                populateDistricts();
+                renderTable();
+            } else {
+                // Fetch from server if not loaded via script
+                fetch('/api/upload-audit-data')
+                    .then(res => res.json())
+                    .then(data => {
+                        allRecords = data.records || [];
+                        populateDistricts();
+                        renderTable();
+                    })
+                    .catch(err => {
+                        console.error('Failed to load audit data', err);
+                    });
+            }
+
+            // Check auto_print query param
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('auto_print') === '1') {
+                setTimeout(() => window.print(), 600);
+            }
+        });
+
+        function populateDistricts() {
+            const select = document.getElementById('districtSelect');
+            const dists = [...new Set(allRecords.map(r => r.district).filter(Boolean))].sort((a,b) => a.localeCompare(b, 'hi'));
+            dists.forEach(d => {
+                const opt = document.createElement('option');
+                opt.value = d;
+                opt.textContent = d;
+                select.appendChild(opt);
+            });
+        }
+
+        function setFilter(filterType, element) {
+            currentFilter = filterType;
+            document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+            if (element) element.classList.add('active');
+            renderTable();
+        }
+
+        function filterByDistrict(dist) {
+            currentDistrict = dist;
+            renderTable();
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+
+            let filtered = allRecords.filter(r => {
+                if (currentDistrict && r.district !== currentDistrict) return false;
+
+                if (currentFilter === 'complete') return (r.overall_status || '').includes('पूर्ण');
+                if (currentFilter === 'partial') return (r.overall_status || '').includes('आंशिक');
+                if (currentFilter === 'pending') return (r.overall_status || '').includes('लंबित');
+                if (currentFilter === 'video_up') return r.has_video;
+                if (currentFilter === 'pdf_up') return r.has_pdf;
+                if (currentFilter === 'ppt_up') return r.has_ppt;
+                if (currentFilter === 'img_up') return (r.images_count || 0) > 0;
+                return true;
+            });
+
+            document.getElementById('visibleCount').textContent = filtered.length;
+
+            filtered.forEach((rec, idx) => {
+                const tr = document.createElement('tr');
+
+                const tName = rec.teacher_name || '';
+                const tNameEn = rec.teacher_name_en ? `<div class="teacher-name-en">${rec.teacher_name_en}</div>` : '';
+                const dist = rec.district || '';
+                const mob = rec.mobile || '';
+                const title = rec.innovation_title || '';
+
+                const vBadge = rec.has_video 
+                    ? `<span class="badge badge-up">✓ उपलब्ध</span>` 
+                    : `<span class="badge badge-pend">✗ लंबित</span>`;
+
+                const pdfBadge = rec.has_pdf 
+                    ? `<span class="badge badge-up">✓ उपलब्ध</span>` 
+                    : `<span class="badge badge-pend">✗ लंबित</span>`;
+
+                const pptBadge = rec.has_ppt 
+                    ? `<span class="badge badge-up">✓ उपलब्ध</span>` 
+                    : `<span class="badge badge-pend">✗ लंबित</span>`;
+
+                const imgCnt = rec.images_count || 0;
+                const imgBadge = imgCnt > 0 
+                    ? `<span class="badge badge-up">✓ ${imgCnt}/5</span>` 
+                    : `<span class="badge badge-pend">✗ लंबित</span>`;
+
+                let overallBadge = '';
+                if ((rec.overall_status || '').includes('पूर्ण')) {
+                    overallBadge = `<span class="badge badge-up">🟢 पूर्ण</span>`;
+                } else if ((rec.overall_status || '').includes('आंशिक')) {
+                    overallBadge = `<span class="badge badge-partial">🟡 आंशिक</span>`;
+                } else {
+                    overallBadge = `<span class="badge badge-pend">🔴 लंबित</span>`;
+                }
+
+                tr.innerHTML = `
+                    <td class="center" style="font-weight: 700; color: #64748b;">${idx + 1}</td>
+                    <td>
+                        <div style="font-weight: 700; color: #002244;">${tName}</div>
+                        ${tNameEn}
+                        <div style="font-size: 8.5px; color: #94a3b8;">ID: ${rec.core_id || 'N/A'}</div>
+                    </td>
+                    <td><strong>${dist}</strong></td>
+                    <td style="font-family: monospace; font-size: 11px;">${mob}</td>
+                    <td>
+                        <div style="font-weight: 600; line-height: 1.3;">${title}</div>
+                        <div style="margin-top: 3px;">
+                            ${rec.portal_link ? `<a href="${rec.portal_link}" target="_blank" class="link-portal">🌐 UDGAM पोर्टल देखें</a>` : ''}
+                        </div>
+                    </td>
+                    <td class="center">${vBadge}</td>
+                    <td class="center">${pdfBadge}</td>
+                    <td class="center">${pptBadge}</td>
+                    <td class="center">${imgBadge}</td>
+                    <td class="center">${overallBadge}</td>
+                    <td class="center no-print">
+                        <a href="teacher_report_print.html?id=${encodeURIComponent(rec.core_id || mob)}" target="_blank" class="btn" style="padding: 2px 6px; font-size: 10px; background: #e0f2fe; color: #0369a1;">🖨️ डोजियर</a>
+                    </td>
+                `;
+
+                tbody.appendChild(tr);
+            });
+        }
+    </script>
+</body>
+</html>

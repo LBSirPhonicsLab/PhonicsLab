@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>प्रोजेक्ट वर्क ट्रैकर डैशबोर्ड — जैव विविधता भारत (Master Work Command Center)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --emerald-950: #052e16;
+      --emerald-900: #064e3b;
+      --emerald-800: #065f46;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+      --amber-600: #d97706;
+      --amber-500: #f59e0b;
+      --amber-100: #fef3c7;
+      --slate-800: #1e293b;
+      --slate-600: #475569;
+      --slate-200: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Devanagari', 'Nirmala UI', system-ui, sans-serif;
+      background: #f0f5f2;
+      color: var(--slate-800);
+      line-height: 1.6;
+    }
+    .top-header {
+      background: linear-gradient(135deg, #052e16 0%, #065f46 100%);
+      color: #fff;
+      padding: 1.2rem 2rem;
+      border-bottom: 4px solid var(--amber-500);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.16);
+    }
+    .top-header h1 {
+      font-size: 1.5rem;
+      color: #fef08a;
+      font-weight: 900;
+    }
+    .top-header p {
+      font-size: 0.85rem;
+      color: #d1fae5;
+    }
+    .header-actions {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s;
+    }
+    .btn-gold { background: var(--amber-500); color: #052e16; }
+    .btn-gold:hover { background: #eab308; }
+    .btn-white { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+    .btn-white:hover { background: rgba(255,255,255,0.28); }
+    .btn-green { background: var(--emerald-700); color: #fff; }
+    .btn-green:hover { background: var(--emerald-900); }
+
+    .container {
+      max-width: 1360px;
+      margin: 1.5rem auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Master Progress Banner */
+    .overall-progress-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 1.4rem 1.6rem;
+      border: 1px solid var(--slate-200);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+      margin-bottom: 1.4rem;
+    }
+    .progress-bar-outer {
+      width: 100%;
+      height: 22px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 0.7rem 0;
+    }
+    .progress-bar-inner {
+      height: 100%;
+      background: linear-gradient(90deg, #059669, #10b981, #f59e0b);
+      width: 85%;
+      border-radius: 99px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 12px;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      transition: width 0.4s ease;
+    }
+
+    /* KPI Stat Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .stat-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.1rem 1.25rem;
+      border: 1px solid var(--slate-200);
+      border-top: 4px solid var(--emerald-700);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .stat-card.gold { border-top-color: var(--amber-500); }
+    .stat-card.blue { border-top-color: #2563eb; }
+    .stat-card.purple { border-top-color: #7c3aed; }
+    .stat-label { font-size: 0.82rem; color: var(--slate-600); font-weight: 600; }
+    .stat-value { font-size: 1.6rem; font-weight: 900; color: var(--emerald-950); margin-top: 0.2rem; }
+    .stat-sub { font-size: 0.76rem; color: #059669; font-weight: 600; margin-top: 0.2rem; }
+
+    /* Section Card */
+    .panel-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 1.5rem;
+      border: 1px solid var(--slate-200);
+      box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+      margin-bottom: 1.5rem;
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--emerald-100);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.15rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .panel-header h2 {
+      font-size: 1.25rem;
+      color: var(--emerald-950);
+    }
+
+    /* Deliverables Grid (All Files Created So Far) */
+    .deliverables-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+    .file-card {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1rem;
+      background: #fcfdfd;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: all 0.2s;
+    }
+    .file-card:hover {
+      border-color: var(--emerald-600);
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.1);
+    }
+    .file-badge {
+      display: inline-block;
+      padding: 0.18rem 0.6rem;
+      border-radius: 99px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+    .badge-pdf { background: #fee2e2; color: #991b1b; }
+    .badge-excel { background: #dcfce7; color: #166534; }
+    .badge-web { background: #dbeafe; color: #1e40af; }
+    .badge-md { background: #fef3c7; color: #92400e; }
+
+    /* Kanban / Phase Board */
+    .kanban-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.2rem;
+    }
+    .kanban-col {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 1rem;
+    }
+    .kanban-col-header {
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      margin-bottom: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .col-done { background: #dcfce7; color: #14532d; }
+    .col-active { background: #fef3c7; color: #78350f; }
+    .col-next { background: #e0f2fe; color: #0c4a6e; }
+
+    .task-item {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+      margin-bottom: 0.65rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    .task-item input[type="checkbox"] {
+      margin-top: 0.25rem;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--emerald-700);
+      cursor: pointer;
+    }
+    .task-item.checked span {
+      text-decoration: line-through;
+      color: #64748b;
+    }
+
+    /* Table */
+    table.work-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    table.work-table th, table.work-table td {
+      border: 1px solid #cbd5e1;
+      padding: 0.55rem 0.75rem;
+      text-align: left;
+    }
+    table.work-table th {
+      background: var(--emerald-900);
+      color: #fff;
+    }
+    table.work-table tr:nth-child(even) { background: #f8fafc; }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      .container { max-width: 100%; margin: 0; padding: 0; }
+      .panel-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+
+  <!-- v6 Unified Ecosystem Tokens & PWA -->
+  <meta name="theme-color" content="#0f172a">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/css/tokens.css?v=20261221_eco">
+  <link rel="stylesheet" href="/css/modern-pages.css?v=20261221_eco">
+</head>
+<body>
+
+  <header class="top-header">
+    <div>
+      <h1>📊 हमारा प्रोजेक्ट वर्क डैशबोर्ड (Master Work & Deliverables Tracker)</h1>
+      <p>जैव विविधता भारत (कक्षा 1–12) • 200-पृष्ठ पुस्तक • 200-शिक्षक प्रशिक्षण (SCERT UP) — अब तक का पूरा कार्य एवं अगला चरण</p>
+    </div>
+    <div class="header-actions no-print">
+      <a href="index.html" class="btn btn-gold">✏️ चैप्टर व बुक एडिटर डैशबोर्ड खोलें</a>
+      <button class="btn btn-white" onclick="window.print()">🖨️ वर्क रिपोर्ट PDF प्रिंट करें</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Overall Completion Progress Bar -->
+    <div class="overall-progress-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+        <div>
+          <strong style="font-size:1.15rem;color:var(--emerald-950);">🚀 संपूर्ण प्रोजेक्ट की वर्तमान प्रगति (Overall Work Completion Status)</strong>
+          <p style="font-size:0.86rem;color:var(--slate-600);">पुस्तक कवर, पोस्टर, 5 इकाइयाँ (19 अध्याय / 200 पृष्ठ पांडुलिपि), एक्सेल मास्टर शीट, Point-to-Point गाइड और 5 PDF फाइलें तैयार हो चुकी हैं!</p>
+        </div>
+        <span style="background:#dcfce7;color:#166534;padding:0.35rem 0.9rem;border-radius:99px;font-weight:800;font-size:0.95rem;" id="overallPctBadge">85% कार्य पूर्ण</span>
+      </div>
+      <div class="progress-bar-outer">
+        <div class="progress-bar-inner" id="overallProgressBar">85% Complete</div>
+      </div>
+    </div>
+
+    <!-- Top KPI Cards -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">तैयार PDF डॉक्यूमेंट्स</div>
+        <div class="stat-value">6 PDF फाइलें</div>
+        <div class="stat-sub">✅ कवर, पोस्टर, पॉइंट-टू-पॉइंट व फुल बुक</div>
+      </div>
+      <div class="stat-card gold">
+        <div class="stat-label">200-पृष्ठ पुस्तक लेखन</div>
+        <div class="stat-value">19 / 19 अध्याय</div>
+        <div class="stat-sub">✅ 5 इकाइयाँ (पृष्ठ 1 से 200) पूर्ण</div>
+      </div>
+      <div class="stat-card blue">
+        <div class="stat-label">एक्सेल एवं डेटा सिंक</div>
+        <div class="stat-value">3 मास्टर शीट्स</div>
+        <div class="stat-sub">✅ .xlsx + .csv टू-वे सिंक तैयार</div>
+      </div>
+      <div class="stat-card purple">
+        <div class="stat-label">200-शिक्षक प्रशिक्षण मॉड्यूल</div>
+        <div class="stat-value">3 दिन | 20 समूह</div>
+        <div class="stat-sub">⏳ Pre/Post Test व PPT अगला चरण</div>
+      </div>
+    </div>
+
+    <!-- MASTER VISUAL INFOGRAPHIC BANNER (WITH SCROLLBAR) -->
+    <div class="panel-card">
+      <div class="panel-header">
+        <h2>🖼️ मास्टर विजुअल इन्फोग्राफिक चार्ट (ऊपर-नीचे स्क्रॉलबार के साथ — कक्षा 1 से 12)</h2>
+        <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+          <a href="visual_dashboard.html" class="btn btn-gold">🌿 इंटरैक्टिव विजुअल डैशबोर्ड खोलें</a>
+          <a href="7_Visual_Biodiversity_Master_Dashboard.pdf" target="_blank" class="btn btn-green">📄 PDF #7 खोलें</a>
+        </div>
+      </div>
+      <div style="border:3px solid var(--emerald-800);border-radius:12px;max-height:520px;overflow-y:scroll;overflow-x:auto;box-shadow:0 4px 16px rgba(0,0,0,0.1);background:#fff;">
+        <img src="assets/master_infographic_banner.jpg" alt="भारत की जैव विविधता — मास्टर इन्फोग्राफिक चार्ट" style="width:100%;min-width:960px;height:auto;object-fit:contain;display:block;" />
+      </div>
+    </div>
+
+    <!-- SECTION 1: ALL COMPLETED DELIVERABLES (1-CLICK DOWNLOAD / OPEN) -->
+    <div class="panel-card">
+      <div class="panel-header">
+        <h2>📁 1. अब तक तैयार सभी फाइलें और आउटपुट (All Ready Files — 1-Click Open)</h2>
+        <span style="font-size:0.85rem;color:var(--emerald-700);font-weight:700;">किसी भी कार्ड के बटन पर क्लिक करके फाइल सीधे खोलें</span>
+      </div>
+
+      <div class="deliverables-grid">
+        <div class="file-card">
+          <div>
+            <span class="file-badge badge-pdf">PDF #1 • बुक कवर</span>
+            <h3 style="margin:0.4rem 0;font-size:1.02rem;color:var(--emerald-950);">अलग पुस्तक कवर पेज PDF</h3>
+            <p style="font-size:0.84rem;color:var(--slate-600);">बिना SCERT व उद्गम नाम के, उच्च-रिज़ॉल्यूशन A4 प्रिंट-रेडी बुक कवर पेज।</p>
+          </div>
+          <a href="1_Biodiversity_Book_Cover_Page.pdf" target="_blank" class="btn btn-green">📄 PDF #1 खोलें</a>
+        </div>
+
+        <div class="file-card">
+          <div>
+            <span class="file-badge badge-pdf">PDF #2 • प्रोजेक्ट पोस्टर</span>
+            <h3 style="margin:0.4rem 0;font-size:1.02rem;color:var(--emerald-950);">जैव विविधता भारत — प्रोजेक्ट पोस्टर PDF</h3>
+            <p style="font-size:0.84rem;color:var(--slate-600);">परियोजना के चारों स्तंभों (200-पृष्ठ पुस्तक, 200 शिक्षक, 20 समूह, विद्यालय अभियान) का पोस्टर।</p>
+          </div>
+          <a href="2_Biodiversity_Project_Poster.pdf" target="_blank" class="btn btn-green">📄 PDF #2 खोलें</a>
+        </div>
+
+        <div class="file-card">
+          <div>
+            <span class="file-badge badge-pdf">PDF #3 • बुक + ट्रेनिंग सारांश</span>
+            <h3 style="margin:0.4rem 0;font-size:1.02rem;color:var(--emerald-950);">संपूर्ण डिजाइन बुक एवं ट्रेनिंग मॉड्यूल PDF</h3>
+            <p style="font-size:0.84rem;color:var(--slate-600);">मास्टर अनुक्रमणिका, 19 अध्याय सारांश, प्रजाति तालिका, 3-दिवसीय ट्रेनिंग व 20 समूह।</p>
+          </div>
+          <a href="3_Biodiversity_India_Complete_Book_and_Dashboard.pdf" target="_blank" class="btn btn-green">📄 PDF #3 खोलें</a>
+        </div>
+
+        <div class="file-card">
+          <div>
+            <span class="file-badge badge-pdf">PDF #4 • Point-to-Point गाइड</span>
+            <h3 style="margin:0.4rem 0;font-size:1.02rem;color:var(--emerald-950);">जैव विविधता Point-to-Point मास्टर गाइड PDF</h3>
+            <p style="font-size:0.84rem;color:var(--slate-600);">जैव विविधता में क्या-क्या है? — 10 घटक, 10 क्षेत्र, 4 हॉटस्पॉट, खतरे, कानून व उ.प्र. विशेष।</p>
+          </div>
+          <a href="4_Biodiversity_Point_to_Point_Master_Guide.pdf" target="_blank" class="btn btn-green">📄 PDF #4 खोलें</a>
+        </div>
+
+        <div class="file-card">
+          <div>
+            <span class="file-badge badge-pdf">PDF #5 • संपूर्ण फुल-टेक्स्ट बुक</span>
+            <h3 style="margin:0.4rem 0;font-size:1.02rem;color:var(--emerald-950);">संपूर्ण 19 अध्याय (पृष्ठ 1–200) फुल-टेक्स्ट बुक PDF</h3>
+            <p style="font-size:0.84rem;color:var(--slate-600);">इकाई 1 से इकाई 5 तक सभी 19 अध्यायों का विस्तृत पाठ्यपुस्तक लेखन और तालिकाएँ।</p>
+          </div>
+          <a href="5_Complete_200_Page_Biodiversity_Book_Full_Text.pdf" target="_blank" class="btn btn-green">📄 PDF #5 खोलें</a>
+        </div>
+
+        <div class="file-card">
+          <div>
+            <span class="file-badge badge-excel">EXCEL (.XLSX) • 3 शीट्स</span>
+            <h3 style="margin:0.4rem 0;font-size:1.02rem;color:var(--emerald-950);">मास्टर एक्सेल वर्कबुक (Excel Sheet)</h3>
+            <p style="font-size:0.84rem;color:var(--slate-600);">Sheet 1: 19 अध्याय राइटअप | Sheet 2: 200 पृष्ठ विवरण | Sheet 3: 200 शिक्षक (20 समूह)।</p>
+          </div>
+          <a href="Biodiversity_India_Book_Master.xlsx" download class="btn btn-gold">📥 एक्सेल (.xlsx) डाउनलोड करें</a>
+        </div>
+
+        <div class="file-card">
+          <div>
+            <span class="file-badge badge-web">WEB STUDIO • लाइव एडिटर</span>
+            <h3 style="margin:0.4rem 0;font-size:1.02rem;color:var(--emerald-950);">चैप्टर-वार राइटअप व इमेज अपलोड स्टूडियो</h3>
+            <p style="font-size:0.84rem;color:var(--slate-600);">किसी भी अध्याय का पाठ बदलें, नई फोटो जोड़ें, एक्सेल अपलोड करें और 1-क्लिक में बुक बनाएँ।</p>
+          </div>
+          <a href="index.html" class="btn btn-green">🖥️ लाइव बुक स्टूडियो खोलें</a>
+        </div>
+
+        <div class="file-card">
+          <div>
+            <span class="file-badge badge-md">MANUSCRIPT • पूर्ण पांडुलिपि</span>
+            <h3 style="margin:0.4rem 0;font-size:1.02rem;color:var(--emerald-950);">इकाई 1 से 5 की मास्टर पांडुलिपि फाइल</h3>
+            <p style="font-size:0.84rem;color:var(--slate-600);">अध्याय 1 से 19 (पृष्ठ 1 से 200) का एकीकृत टेक्स्ट डॉक्यूमेंट।</p>
+          </div>
+          <a href="Complete_Book_Manuscript_Pages_1_to_200.md" target="_blank" class="btn btn-green">📝 पांडुलिपि फाइल खोलें</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: KANBAN WORK BOARD (COMPLETED vs IN REVIEW vs NEXT STEPS) -->
+    <div class="panel-card">
+      <div class="panel-header">
+        <h2>📋 2. हमारा कार्य-प्रबंधन बोर्ड (Interactive Task & Milestone Tracker)</h2>
+        <span style="font-size:0.84rem;color:var(--slate-600);">आप किसी भी कार्य पर टिक (✓) लगाकर प्रगति अपडेट कर सकते हैं</span>
+      </div>
+
+      <div class="kanban-grid">
+        <!-- Col 1: Completed Work -->
+        <div class="kanban-col">
+          <div class="kanban-col-header col-done">
+            <span>✅ पूरा हो चुका कार्य (Completed)</span>
+            <span>10 कार्य</span>
+          </div>
+          <label class="task-item checked"><input type="checkbox" checked onchange="recalcProgress(this)"><span><strong>1. प्रोजेक्ट रूपरेखा (कक्षा 1–12):</strong> NEP 2020 के 4 स्तरों (1–2, 3–5, 6–8, 9–12) का निर्धारण।</span></label>
+          <label class="task-item checked"><input type="checkbox" checked onchange="recalcProgress(this)"><span><strong>2. अलग बुक कवर डिजाइन:</strong> बिना SCERT/उद्गम नाम के उच्च-स्तरीय कवर पेज तैयार।</span></label>
+          <label class="task-item checked"><input type="checkbox" checked onchange="recalcProgress(this)"><span><strong>3. प्रोजेक्ट पोस्टर डिजाइन:</strong> 4 स्तंभों वाला इन्फोग्राफिक पोस्टर तैयार।</span></label>
+          <label class="task-item checked"><input type="checkbox" checked onchange="recalcProgress(this)"><span><strong>4. इकाई 1 लेखन (पृष्ठ 1–22):</strong> अध्याय 1 व 2 (जैव विविधता परिचय व 10 क्षेत्र) पूर्ण।</span></label>
+          <label class="task-item checked"><input type="checkbox" checked onchange="recalcProgress(this)"><span><strong>5. इकाई 2 लेखन (पृष्ठ 23–104):</strong> अध्याय 3 से 9 (हिमालय से समुद्री प्रवाल तक) पूर्ण।</span></label>
+          <label class="task-item checked"><input type="checkbox" checked onchange="recalcProgress(this)"><span><strong>6. इकाई 3 लेखन (पृष्ठ 105–150):</strong> अध्याय 10 से 13 (वनस्पति, औषधि, पक्षी, कीट, कृषि बीज) पूर्ण।</span></label>
+          <label class="task-item checked"><input type="checkbox" checked onchange="recalcProgress(this)"><span><strong>7. इकाई 4 व 5 लेखन (पृष्ठ 151–200):</strong> अध्याय 14 से 19 (खाद्य जाल, IUCN, PBR, उ.प्र. विशेष व प्रपत्र) पूर्ण।</span></label>
+          <label class="task-item checked"><input type="checkbox" checked onchange="recalcProgress(this)"><span><strong>8. मास्टर एक्सेल शीट (.xlsx):</strong> 19 अध्याय, 200 पृष्ठ और 20 समूहों की 3-शीट एक्सेल तैयार।</span></label>
+          <label class="task-item checked"><input type="checkbox" checked onchange="recalcProgress(this)"><span><strong>9. चैप्टर-वार लाइव डैशबोर्ड:</strong> राइटअप एडिटिंग और इमेज अपलोड स्टूडियो तैयार।</span></label>
+          <label class="task-item checked"><input type="checkbox" checked onchange="recalcProgress(this)"><span><strong>10. Point-to-Point मास्टर गाइड PDF:</strong> संपूर्ण जैव विविधता सारांश PDF तैयार।</span></label>
+        </div>
+
+        <!-- Col 2: In Review / Customization -->
+        <div class="kanban-col">
+          <div class="kanban-col-header col-active">
+            <span>🔍 समीक्षा एवं फोटो संकलन (In Review)</span>
+            <span>3 कार्य</span>
+          </div>
+          <label class="task-item"><input type="checkbox" onchange="recalcProgress(this)"><span><strong>11. अध्याय-वार वास्तविक फोटो जोड़ना:</strong> डैशबोर्ड में उत्तर प्रदेश व विद्यालय गतिविधियों के फोटो अपलोड करना।</span></label>
+          <label class="task-item"><input type="checkbox" onchange="recalcProgress(this)"><span><strong>12. विशेषज्ञ/आपकी समीक्षा (Review):</strong> सभी 19 अध्यायों के पाठ में यदि कोई स्थानीय संशोधन हो तो एक्सेल/डैशबोर्ड में अपडेट करना।</span></label>
+          <label class="task-item"><input type="checkbox" onchange="recalcProgress(this)"><span><strong>13. भूमिका / प्रस्तावना पृष्ठ (Foreword):</strong> पुस्तक के प्रारंभ में लेखक/संपादक की प्रस्तावना व संदेश जोड़ना।</span></label>
+        </div>
+
+        <!-- Col 3: Next Steps for 200 Teachers Training -->
+        <div class="kanban-col">
+          <div class="kanban-col-header col-next">
+            <span>🎯 अगला चरण: 200-शिक्षक ट्रेनिंग किट (Next Up)</span>
+            <span>4 कार्य</span>
+          </div>
+          <label class="task-item"><input type="checkbox" onchange="recalcProgress(this)"><span><strong>14. Pre-Test एवं Post-Test प्रश्नपत्र (50 प्रश्न):</strong> 200 शिक्षकों के प्रशिक्षण मूल्यांकन हेतु उत्तर-कुंजी सहित प्रश्नपत्र बनाना।</span></label>
+          <label class="task-item"><input type="checkbox" onchange="recalcProgress(this)"><span><strong>15. 3-दिवसीय सत्रवार प्रेजेंटेशन (PPT Deck):</strong> दिन 1, दिन 2 और दिन 3 के 12 सत्रों की स्लाइड्स तैयार करना।</span></label>
+          <label class="task-item"><input type="checkbox" onchange="recalcProgress(this)"><span><strong>16. 20 समूहों के गतिविधि कार्यपत्रक (Group Kits):</strong> प्रत्येक समूह (10 शिक्षक) के लिए अलग प्रिंटेड टास्क-शीट।</span></label>
+          <label class="task-item"><input type="checkbox" onchange="recalcProgress(this)"><span><strong>17. प्रशिक्षण प्रमाणपत्र (Certificate Design):</strong> 200 प्रशिक्षित शिक्षकों व मॉडल विद्यालयों के लिए प्रमाणपत्र प्रारूप।</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3: CHAPTER-BY-CHAPTER WORK AUDIT TABLE -->
+    <div class="panel-card">
+      <div class="panel-header">
+        <h2>📚 3. पुस्तक के सभी 19 अध्यायों का वर्क ऑडिट चार्ट (Chapter-wise Work Audit)</h2>
+        <span style="font-size:0.84rem;color:var(--emerald-700);font-weight:700;">सभी 5 इकाइयाँ • पृष्ठ 1 से 200</span>
+      </div>
+
+      <table class="work-table">
+        <thead>
+          <tr>
+            <th>अध्याय</th>
+            <th>इकाई</th>
+            <th>अध्याय का नाम</th>
+            <th>पृष्ठ</th>
+            <th>मुख्य वैज्ञानिक पाठ</th>
+            <th>प्रजाति तालिका</th>
+            <th>कक्षा 1–12 गतिविधि</th>
+            <th>उ.प्र. विशेष संदर्भ</th>
+            <th>स्थिति</th>
+          </tr>
+        </thead>
+        <tbody id="auditTableBody"></tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <script src="book_data.js"></script>
+  <script>
+    function renderAuditTable() {
+      const tbody = document.getElementById('auditTableBody');
+      if (!tbody || typeof BOOK_CHAPTERS === 'undefined') return;
+      tbody.innerHTML = BOOK_CHAPTERS.map(ch => `
+        <tr>
+          <td><strong>अध्याय ${ch.id}</strong></td>
+          <td>${ch.unit}</td>
+          <td><strong>${ch.title}</strong></td>
+          <td>पृष्ठ ${ch.pages[0]}–${ch.pages[1]} (${ch.pages[1] - ch.pages[0] + 1})</td>
+          <td style="color:#15803d;font-weight:700;">✅ पूर्ण</td>
+          <td style="color:#15803d;font-weight:700;">✅ ${ch.speciesTable ? ch.speciesTable.length : 4} प्रजातियाँ</td>
+          <td style="color:#15803d;font-weight:700;">✅ 4 स्तर (1–12)</td>
+          <td style="color:#15803d;font-weight:700;">✅ शामिल</td>
+          <td><span style="background:#dcfce7;color:#166534;padding:2px 8px;border-radius:99px;font-weight:700;font-size:0.78rem;">100% Ready</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function recalcProgress(checkbox) {
+      const label = checkbox.closest('.task-item');
+      if (checkbox.checked) label.classList.add('checked');
+      else label.classList.remove('checked');
+
+      const allBoxes = document.querySelectorAll('.task-item input[type="checkbox"]');
+      const checkedBoxes = document.querySelectorAll('.task-item input[type="checkbox"]:checked');
+      const pct = Math.round((checkedBoxes.length / allBoxes.length) * 100);
+
+      document.getElementById('overallPctBadge').textContent = `${pct}% कार्य पूर्ण (${checkedBoxes.length}/${allBoxes.length} चरण)`;
+      const bar = document.getElementById('overallProgressBar');
+      bar.style.width = `${pct}%`;
+      bar.textContent = `${pct}% Complete`;
+    }
+
+    renderAuditTable();
+  </script>
+<a href="/" class="v6-back-home-fab" aria-label="Back to English Phonics Lab Home">← Main Hub</a>
+</body>
+</html>

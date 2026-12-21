@@ -1,0 +1,2158 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCERT UP • UDGAM शिक्षक नवाचार सामग्री (Video, PDF, PPT) डाउनलोड केंद्र</title>
+
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary-navy: #002244;
+      --secondary-blue: #0284c7;
+      --accent-green: #16a34a;
+      --accent-red: #dc2626;
+      --accent-orange: #ea580c;
+      --bg-slate: #f8fafc;
+      --card-bg: #ffffff;
+      --text-dark: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #cbd5e1;
+      --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg-slate);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Brand Navigation Header */
+    .top-header {
+      background: linear-gradient(135deg, #001a35 0%, #002244 50%, #0e3860 100%);
+      color: #ffffff;
+      padding: 12px 24px;
+      box-shadow: 0 4px 18px rgba(0, 34, 68, 0.35);
+      border-bottom: 3px solid #10b981;
+    }
+    .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-logo-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      border: 2px solid #86efac;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+    }
+    .brand-sub {
+      font-size: 0.76rem;
+      letter-spacing: 0.8px;
+      color: #93c5fd;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .brand-main {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-badge {
+      font-size: 0.72rem;
+      background: #f59e0b;
+      color: #0f172a;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .header-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-nav-link {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .btn-nav-link:hover {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: #ffffff;
+    }
+
+    /* Main Container */
+    .main-wrap {
+      max-width: 1300px;
+      margin: 20px auto;
+      padding: 0 20px;
+      width: 100%;
+      flex: 1;
+    }
+
+    /* Safety Notice Card */
+    .safety-notice-card {
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      border-radius: 10px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.1);
+    }
+    .safety-icon {
+      font-size: 1.8rem;
+      color: #16a34a;
+    }
+
+    /* Enhanced 3-Part Selector Card */
+    .selector-card {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    }
+    .selector-ctrl {
+      padding: 8px 12px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #0f172a;
+      background: #f8fafc;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    .selector-ctrl:focus {
+      border-color: #0284c7;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+
+    /* Profile Summary Card */
+    .profile-hero-card {
+      background: #ffffff;
+      border: 2px solid #bae6fd;
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.08);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 20px;
+      align-items: center;
+    }
+    .teacher-avatar-box {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+      border: 3px solid #ffffff;
+    }
+    .teacher-name-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-edit-name-chip {
+      background: #eff6ff;
+      border: 1.5px solid #3b82f6;
+      color: #1d4ed8;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+    .btn-edit-name-chip:hover {
+      background: #dbeafe;
+      transform: translateY(-1px);
+    }
+    .teacher-meta-chips {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+      font-size: 0.82rem;
+    }
+    .meta-chip {
+      background: #f1f5f9;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Files Grid */
+    .files-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .file-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+    .file-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+    .file-card.has-file {
+      border-color: #86efac;
+      background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 35%);
+    }
+    .file-card.empty-file {
+      opacity: 0.75;
+      background: #f8fafc;
+    }
+
+    .file-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .file-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+    }
+    .file-status-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .badge-available {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+    }
+    .badge-empty {
+      background: #f1f5f9;
+      color: #64748b;
+      border: 1px solid #cbd5e1;
+    }
+
+    .file-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+    .file-desc {
+      font-size: 0.8rem;
+      color: #64748b;
+      line-height: 1.4;
+      margin-bottom: 14px;
+    }
+    .file-meta-row {
+      font-size: 0.78rem;
+      color: #475569;
+      background: rgba(0,0,0,0.03);
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      font-family: monospace;
+      word-break: break-all;
+    }
+
+    .file-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-file-act {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      border: none;
+      transition: all 0.15s ease;
+    }
+    .btn-download-primary {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.35);
+    }
+    .btn-download-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .btn-play-video {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.35);
+    }
+    .btn-play-video:hover { filter: brightness(1.1); }
+    .btn-copy-link {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+    .btn-copy-link:hover { background: #e2e8f0; color: #0f172a; }
+
+    /* Video Player Modal */
+    .video-player-wrap {
+      background: #000000;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.4);
+      display: none;
+    }
+    .video-player-header {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Toast Notification */
+    .toast-box {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      z-index: 9999999;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      border-left: 4px solid #10b981;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  
+    .btn-audit-filter {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-audit-filter:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+    .btn-audit-filter.active {
+      background: #0284c7 !important;
+      color: #ffffff !important;
+      border-color: #0284c7 !important;
+      box-shadow: 0 2px 6px rgba(2,132,199,0.3);
+    }
+    .audit-chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid transparent;
+    }
+    .audit-chip-green {
+      background: #dcfce7;
+      color: #15803d;
+      border-color: #86efac;
+    }
+    .audit-chip-red {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-color: #fca5a5;
+    }
+    .audit-chip-yellow {
+      background: #fef9c3;
+      color: #854d0e;
+      border-color: #fde047;
+    }
+
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="audit_data.js"></script>
+
+  <!-- v6 Unified Ecosystem Tokens & PWA -->
+  <meta name="theme-color" content="#0f172a">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/css/tokens.css?v=20261221_eco">
+  <link rel="stylesheet" href="/css/modern-pages.css?v=20261221_eco">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-title-wrap">
+        <div class="brand-logo-icon">
+          <i class="fa-solid fa-cloud-arrow-down"></i>
+        </div>
+        <div>
+          <div class="brand-sub">राज्य शैक्षिक अनुसंधान एवं प्रशिक्षण परिषद (SCERT UP), लखनऊ</div>
+          <div class="brand-main">
+            UDGAM शिक्षक नवाचार सामग्री एवं मीडिया डाउनलोड केंद्र
+            <span class="brand-badge">सुरक्षित डाउनलोड</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="header-nav-links">
+        <a href="index.html" class="btn-nav-link" title="मुख्य डैशबोर्ड">
+          <i class="fa-solid fa-house"></i> 🏠 मुख्य डैशबोर्ड
+        </a>
+        <a href="teacher_search.html" class="btn-nav-link" title="शिक्षक खोज प्रणाली">
+          <i class="fa-solid fa-magnifying-glass"></i> 🔍 शिक्षक खोजें
+        </a>
+        <a href="youtube.html" target="_blank" class="btn-nav-link" title="129 YouTube हब">
+          <i class="fa-brands fa-youtube"></i> 🎥 YouTube हब
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-wrap">
+
+    <!-- 100% Safety Guarantee Banner -->
+    <div class="safety-notice-card">
+      <i class="fa-solid fa-shield-halved safety-icon"></i>
+      <div>
+        <strong style="font-size: 0.92rem; color: #166534;">100% सुरक्षित एवं रीड-ओनली (Read-Only) मोड सक्रिय</strong>
+        <p style="font-size: 0.78rem; color: #15803d; margin-top: 2px;">
+          यह सिस्टम आधिकारिक UDGAM पोर्टल (udgam.org.in) से केवल सामग्री की जाँच एवं सुरक्षित डाउनलोड लिंक प्रदान करता है। आधिकारिक पोर्टल या डेटाबेस में कोई भी बदलाव नहीं किया जाता है।
+        </p>
+      </div>
+    </div>
+
+    <!-- Enhanced 3-Part Selector Card: District Selection + Teacher Selection + Live Search -->
+    <div class="selector-card">
+      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; width: 100%; border-bottom: 1.5px solid #f1f5f9; padding-bottom: 10px; margin-bottom: 12px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="width: 36px; height: 36px; border-radius: 8px; background: linear-gradient(135deg, #0284c7, #0369a1); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.1rem;">
+            <i class="fa-solid fa-sliders"></i>
+          </div>
+          <div>
+            <div style="font-size: 0.95rem; font-weight: 800; color: #002244;">जनपद एवं शिक्षक चयन कंसोल (District & Teacher Selector)</div>
+            <div style="font-size: 0.74rem; color: #64748b;">पहले जनपद चुनें जिससे उस जनपद के समस्त शिक्षक फ़िल्टर हो जाएँ</div>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <a href="/api/download-audit-report-excel" target="_blank" class="btn-file-act" style="background: #16a34a; color: #fff; font-size: 0.76rem; padding: 5px 12px; border-radius: 8px; text-decoration: none; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 6px rgba(22,163,74,0.3);" title="समस्त 129 शिक्षकों की सामग्री अपलोड व पेंडिंग ऑडिट एक्सेल रिपोर्ट (.xlsx) डाउनलोड करें">
+            <i class="fa-solid fa-file-excel"></i> 📊 Excel (.xlsx)
+          </a>
+          <a href="audit_report_print.html" target="_blank" class="btn-file-act" style="background: #0284c7; color: #fff; font-size: 0.76rem; padding: 5px 12px; border-radius: 8px; text-decoration: none; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 6px rgba(2,132,199,0.3);" title="समस्त 129 शिक्षकों की ऑडिट रिपोर्ट प्रिंट करें या PDF के रूप में सेव करें">
+            <i class="fa-solid fa-print"></i> 🖨️ 129 प्रिंट / Save as PDF
+          </a>
+          <a href="/api/download-audit-report-word" target="_blank" class="btn-file-act" style="background: #2563eb; color: #fff; font-size: 0.76rem; padding: 5px 12px; border-radius: 8px; text-decoration: none; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 6px rgba(37,99,235,0.3);" title="समस्त 129 शिक्षकों की मास्टर ऑडिट रिपोर्ट Word (.docx) फाइल में डाउनलोड करें">
+            <i class="fa-solid fa-file-word"></i> 📄 129 Word (.docx)
+          </a>
+          <button type="button" onclick="openAddTeacherModal()" class="btn-file-act" style="background: linear-gradient(135deg, #059669, #047857); color: #fff; font-size: 0.76rem; padding: 5px 14px; border-radius: 8px; text-decoration: none; font-weight: 800; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 6px rgba(5,150,105,0.35);" title="129 राज्य नवाचार सूची में नया शिक्षक जोड़ें व दस्तावेज़ लिंक करें">
+            <i class="fa-solid fa-user-plus"></i> ➕ 129 सूची में शिक्षक जोड़ें
+          </button>
+          <a href="guide_print.html" target="_blank" class="btn-file-act" style="background: #334155; color: #f8fafc; font-size: 0.76rem; padding: 5px 12px; border-radius: 8px; text-decoration: none; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; border: 1px solid #64748b;" title="संपूर्ण डैशबोर्ड संचालन यूजर गाइड PDF व प्रिंट देखें">
+            <i class="fa-solid fa-book-open" style="color: #38bdf8;"></i> 📖 यूजर गाइड PDF ↗
+          </a>
+          <div id="district-teacher-count-chip" style="font-size: 0.78rem; background: #e0f2fe; color: #0369a1; padding: 4px 12px; border-radius: 999px; font-weight: 800; border: 1.5px solid #bae6fd;">
+            129 नवाचार शिक्षक उपलब्ध
+          </div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; width: 100%;">
+        <!-- Field 1: District Filter -->
+        <div>
+          <label style="font-size: 0.78rem; font-weight: 800; color: #1e293b; display: flex; align-items: center; gap: 6px; margin-bottom: 5px;">
+            <i class="fa-solid fa-map-pin" style="color: #16a34a;"></i> 1. जनपद / जिला चुनें (Select District):
+          </label>
+          <select id="select-district" class="selector-ctrl" style="width: 100%;" onchange="onDistrictChange(this.value)">
+            <option value="">-- समस्त जनपद (All Districts - 129) --</option>
+          </select>
+        </div>
+
+        <!-- Field 2: Teacher Selection (Filtered by District) -->
+        <div>
+          <label style="font-size: 0.78rem; font-weight: 800; color: #1e293b; display: flex; align-items: center; gap: 6px; margin-bottom: 5px;">
+            <i class="fa-solid fa-user-graduate" style="color: #0284c7;"></i> 2. शिक्षक चुनें (Select Teacher):
+          </label>
+          <select id="select-teacher" class="selector-ctrl" style="width: 100%;" onchange="onTeacherChange(this.value)">
+            <!-- Injected via JS -->
+          </select>
+        </div>
+
+        <!-- Field 3: Live Quick Search -->
+        <div>
+          <label style="font-size: 0.78rem; font-weight: 800; color: #1e293b; display: flex; align-items: center; gap: 6px; margin-bottom: 5px;">
+            <i class="fa-solid fa-magnifying-glass" style="color: #ea580c;"></i> 3. नाम या ID से तुरंत खोजें (Live Search):
+          </label>
+          <input type="text" id="input-search-live" class="selector-ctrl" style="width: 100%;" placeholder="शिक्षक का नाम (हिंदी/Eng) या ID लिखें..." oninput="onLiveSearchInput(this.value)">
+        </div>
+      </div>
+    </div>
+
+    <!-- Teacher Profile Hero Card with Name Edit Option -->
+    <div class="profile-hero-card" id="profile-hero">
+      <div class="teacher-avatar-box">
+        <i class="fa-solid fa-user-graduate"></i>
+      </div>
+
+      <div>
+        <div class="teacher-name-title">
+          <span id="hero-teacher-name">डॉ० पूजा यादव</span>
+          <button type="button" onclick="openEditNameModal()" class="btn-edit-name-chip" style="background: linear-gradient(135deg, #7e22ce, #9333ea); color: #ffffff; border: 1.5px solid #d8b4fe; box-shadow: 0 2px 8px rgba(147, 51, 234, 0.35); font-weight: 800; padding: 5px 14px; font-size: 0.8rem;" title="शिक्षक की UDGAM ID, नाम या विवरण सुधारें">
+            <i class="fa-solid fa-id-card"></i> 🆔 ✏️ Teacher ID व विवरण सुधारें
+          </button>
+          <span style="font-size: 0.74rem; background: #dcfce7; color: #15803d; border: 1px solid #86efac; padding: 2px 10px; border-radius: 999px; font-weight: 800;">
+            🟢 129 राज्य नवाचार चयनित
+          </span>
+        </div>
+
+        <div class="teacher-meta-chips">
+          <span class="meta-chip"><i class="fa-solid fa-map-pin" style="color: #16a34a;"></i> <strong id="hero-dist">कानपुर नगर</strong> (सरसौल)</span>
+          <span class="meta-chip"><i class="fa-solid fa-school" style="color: #0284c7;"></i> <span id="hero-school">उच्च प्राथमिक विद्यालय, सुजऊपुर, सरसौल</span></span>
+          <span class="meta-chip" onclick="openEditNameModal()" style="cursor: pointer; background: #faf5ff; border: 1.5px solid #d8b4fe; padding: 4px 10px;" title="इस Teacher ID को बदलने या ठीक करने के लिए क्लिक करें">
+            <i class="fa-solid fa-id-card" style="color: #9333ea;"></i> ID: <strong id="hero-id" style="font-family: monospace; color: #7e22ce;">UDTEC2768611</strong> <span style="font-size: 0.72rem; color: #9333ea; font-weight: 800;">(✏️ बदलें)</span>
+          </span>
+          <span class="meta-chip"><i class="fa-solid fa-phone" style="color: #475569;"></i> <span id="hero-mobile">+91 9532769801</span></span>
+        </div>
+
+        <div style="margin-top: 8px; font-size: 0.85rem; font-weight: 700; color: #002244;">
+          <span style="color: #ea580c;">💡 नवाचार शीर्षक:</span> <span id="hero-title">ब्यवसायिक कौशल कार्यशाला (Skill Power: Building Careers Through Hands-On Learning)</span>
+        </div>
+
+        <!-- Real-Time Audit Badges Bar -->
+        <div id="hero-audit-status-bar" style="margin-top: 10px; padding: 8px 12px; background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 8px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <strong style="font-size: 0.76rem; color: #1e293b;"><i class="fa-solid fa-clipboard-check" style="color: #0284c7;"></i> पोर्टल सामग्री ऑडिट स्थिति:</strong>
+          <span id="hero-status-video" class="audit-chip audit-chip-green">📹 वीडियो: जाँच जारी...</span>
+          <span id="hero-status-pdf" class="audit-chip audit-chip-red">📄 PDF: जाँच जारी...</span>
+          <span id="hero-status-ppt" class="audit-chip audit-chip-red">📊 PPT: जाँच जारी...</span>
+          <span id="hero-status-images" class="audit-chip audit-chip-yellow">🖼️ फोटो: जाँच जारी...</span>
+          <span id="hero-status-overall" class="audit-chip audit-chip-green" style="font-weight: 800;">कुल स्थिति: --</span>
+        </div>
+      </div>
+
+      <div>
+        <a href="https://udgam.org.in/Home/ContentTeacherLink?token=Tm9kUVNScm5ZcDBDU3JiZDFYdkQrdz09LjlDQzVwYUxuZXFyemVOWTQwdDV4YmprWjVEbS9GRHBhMFVya1V0ZktZSDQ9" id="hero-portal-link" target="_blank" class="btn-file-act" style="background: #002244; color: #38bdf8; border: 1.5px solid #38bdf8;" title="UDGAM आधिकारिक पोर्टल पेज खोलें">
+          <i class="fa-solid fa-globe"></i> UDGAM पोर्टल लिंक ↗
+        </a>
+      </div>
+    </div>
+
+    <!-- Live In-Page Video Player (Hidden by default, shown on play) -->
+    <div class="video-player-wrap" id="video-player-wrap">
+      <div class="video-player-header">
+        <div style="font-size: 0.85rem; font-weight: 700;">
+          <i class="fa-solid fa-circle-play" style="color: #f59e0b;"></i> <span id="player-title">डॉ० पूजा यादव - नवाचार वीडियो</span>
+        </div>
+        <button onclick="closeVideoPlayer()" style="background: transparent; border: none; color: #fff; font-size: 1.1rem; cursor: pointer;">✕</button>
+      </div>
+      <video id="html5-video" controls style="width: 100%; max-height: 520px; background: #000;">
+        <source id="video-source" src="" type="video/mp4">
+        आपका ब्राउज़र HTML5 वीडियो का समर्थन नहीं करता है।
+      </video>
+    </div>
+
+    <!-- Uploaded Files Section Header -->
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+      <h3 style="font-size: 1.12rem; font-weight: 800; color: #002244; display: flex; align-items: center; gap: 8px;">
+        <i class="fa-solid fa-folder-open text-orange" style="color: #ea580c;"></i>
+        पोर्टल पर अपलोड की गई सामग्री (Uploaded Media & Files)
+      </h3>
+      <span style="font-size: 0.78rem; color: #64748b; font-weight: 600;">
+        सीधे आधिकारिक UDGAM सर्वर से डाउनलोड लिंक
+      </span>
+    </div>
+
+    <!-- 4 Media File Cards Grid -->
+    <div class="files-grid">
+
+      <!-- Card 1: Video File -->
+      <div class="file-card has-file" id="card-video">
+        <div>
+          <div class="file-card-head">
+            <div class="file-icon-box" style="background: #fee2e2; color: #dc2626;">
+              <i class="fa-solid fa-video"></i>
+            </div>
+            <span class="file-status-badge badge-available">
+              <i class="fa-solid fa-circle-check"></i> अपलोडेड (Available)
+            </span>
+          </div>
+
+          <div class="file-title">1. नवाचार वीडियो (MP4 Video)</div>
+          <div class="file-desc">
+            शिक्षक द्वारा UDGAM पोर्टल पर अपलोड किया गया मूल नवाचार वीडियो (Full HD MP4)
+          </div>
+
+          <div class="file-meta-row" id="video-meta">
+            <strong>फाइल:</strong> VID_638925408000000000773a1e20f4144fa0aeeecd20c5c9edab.mp4<br>
+            <strong>साइज:</strong> 943.6 MB (Original HD)
+          </div>
+        </div>
+
+        <div class="file-actions">
+          <a id="btn-download-video" href="https://udgam.org.in/ContentFiles/VID_638925408000000000773a1e20f4144fa0aeeecd20c5c9edab.mp4" download="Pooja_Yadav_Kanpur_UDGAM_Innovation.mp4" target="_blank" class="btn-file-act btn-download-primary" title="सीधे 943 MB वीडियो फाइल डाउनलोड करें">
+            <i class="fa-solid fa-download"></i> वीडियो डाउनलोड करें (943 MB)
+          </a>
+          <button type="button" class="btn-file-act btn-play-video" onclick="playCurrentVideo()" title="यहीं ऑनलाइन चलाएं">
+            <i class="fa-solid fa-play"></i> ऑनलाइन चलाएं
+          </button>
+          <button type="button" class="btn-file-act btn-copy-link" onclick="copyFileLink('https://udgam.org.in/ContentFiles/VID_638925408000000000773a1e20f4144fa0aeeecd20c5c9edab.mp4', 'वीडियो लिंक')" title="डाउनलोड लिंक कॉपी करें">
+            <i class="fa-regular fa-copy"></i> कॉपी
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 2: PDF Document -->
+      <div class="file-card empty-file" id="card-pdf">
+        <div>
+          <div class="file-card-head">
+            <div class="file-icon-box" style="background: #e0f2fe; color: #0284c7;">
+              <i class="fa-solid fa-file-pdf"></i>
+            </div>
+            <span class="file-status-badge badge-empty" id="pdf-status-badge">
+              <i class="fa-solid fa-circle-xmark"></i> संलग्न नहीं (None)
+            </span>
+          </div>
+
+          <div class="file-title">2. नवाचार PDF दस्तावेज</div>
+          <div class="file-desc" id="pdf-desc">
+            इस शिक्षक द्वारा पोर्टल पर अलग से कोई PDF फाइल संलग्न नहीं की गई है (केवल वीडियो अपलोड है)।
+          </div>
+
+          <div class="file-meta-row" id="pdf-meta">
+            <strong>स्थिति:</strong> पोर्टल पर उपलब्ध नहीं
+          </div>
+        </div>
+
+        <div class="file-actions" id="pdf-actions">
+          <span style="font-size: 0.76rem; color: #94a3b8; font-weight: 700;">
+            <i class="fa-solid fa-circle-info"></i> कोई PDF फाइल अपलोड नहीं
+          </span>
+        </div>
+      </div>
+
+      <!-- Card 3: PPT Presentation -->
+      <div class="file-card empty-file" id="card-ppt">
+        <div>
+          <div class="file-card-head">
+            <div class="file-icon-box" style="background: #ffedd5; color: #ea580c;">
+              <i class="fa-solid fa-file-powerpoint"></i>
+            </div>
+            <span class="file-status-badge badge-empty" id="ppt-status-badge">
+              <i class="fa-solid fa-circle-xmark"></i> संलग्न नहीं (None)
+            </span>
+          </div>
+
+          <div class="file-title">3. नवाचार PPT प्रेजेंटेशन</div>
+          <div class="file-desc" id="ppt-desc">
+            इस शिक्षक द्वारा पोर्टल पर अलग से कोई PowerPoint प्रेजेंटेशन संलग्न नहीं की गई है।
+          </div>
+
+          <div class="file-meta-row" id="ppt-meta">
+            <strong>स्थिति:</strong> पोर्टल पर उपलब्ध नहीं
+          </div>
+        </div>
+
+        <div class="file-actions" id="ppt-actions">
+          <span style="font-size: 0.76rem; color: #94a3b8; font-weight: 700;">
+            <i class="fa-solid fa-circle-info"></i> कोई PPT फाइल अपलोड नहीं
+          </span>
+        </div>
+      </div>
+
+      <!-- Card 4: Photo Gallery & Description -->
+      <div class="file-card has-file" id="card-desc">
+        <div>
+          <div class="file-card-head">
+            <div class="file-icon-box" style="background: #f3e8ff; color: #9333ea;">
+              <i class="fa-solid fa-file-lines"></i>
+            </div>
+            <span class="file-status-badge badge-available">
+              <i class="fa-solid fa-circle-check"></i> पोर्टल स्वीकृत (Approved)
+            </span>
+          </div>
+
+          <div class="file-title">4. आधिकारिक नवाचार विवरण पत्रक</div>
+          <div class="file-desc">
+            Content ID: <strong>UDCONT0066250</strong> • टॉपिक: <strong>Miscellaneous</strong>
+          </div>
+
+          <div class="file-meta-row" id="desc-meta">
+            <strong>विवरण पृष्ठ:</strong> ViewContentDescription_Website<br>
+            <strong>स्वीकृति स्थिति:</strong> Approved (स्वीकृत)
+          </div>
+        </div>
+
+        <div class="file-actions">
+          <a id="btn-open-desc" href="https://udgam.org.in/Home/ViewContentDescription_Website?ContentID=UDCONT0066250" target="_blank" class="btn-file-act" style="background: #9333ea; color: #fff;" title="आधिकारिक विवरण पृष्ठ खोलें">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> विवरण पृष्ठ खोलें ↗
+          </a>
+          <button type="button" class="btn-file-act btn-copy-link" onclick="copyFileLink('https://udgam.org.in/Home/ViewContentDescription_Website?ContentID=UDCONT0066250', 'विवरण पृष्ठ लिंक')">
+            <i class="fa-regular fa-copy"></i> कॉपी
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 5: Uploaded Photos / Images (5 Images) -->
+      <div class="file-card has-file" id="card-images">
+        <div>
+          <div class="file-card-head">
+            <div class="file-icon-box" style="background: #ecfdf5; color: #059669;">
+              <i class="fa-solid fa-images"></i>
+            </div>
+            <span class="file-status-badge badge-available" id="images-status-badge">
+              <i class="fa-solid fa-circle-check"></i> 5 फोटो अपलोडेड
+            </span>
+          </div>
+
+          <div class="file-title">5. नवाचार फोटो / तस्वीरें (5 Images)</div>
+          <div class="file-desc" id="images-desc">
+            शिक्षक द्वारा UDGAM पोर्टल पर अपलोड की गई मूल नवाचार तस्वीरें (High Resolution Photos)
+          </div>
+
+          <!-- Thumbnails Row (Up to 5 Photos) -->
+          <div id="images-thumbnails-container" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 12px 0;">
+            <!-- Injected via JS -->
+          </div>
+
+          <div class="file-meta-row" id="images-meta">
+            <strong>कुल फोटो:</strong> <span id="images-count-text">5 फोटो उपलब्ध</span><br>
+            <strong>क्लिक करें:</strong> किसी भी फोटो पर क्लिक करके बड़ी फोटो देखें व डाउनलोड करें
+          </div>
+        </div>
+
+        <div class="file-actions" id="images-actions">
+          <button type="button" class="btn-file-act" onclick="openFirstImageLightbox()" style="background: #059669; color: #fff; font-weight: 700;" title="फोटो गैलरी बड़ी स्क्रीन पर देखें">
+            <i class="fa-solid fa-eye"></i> फोटो गैलरी देखें
+          </button>
+          <button type="button" class="btn-file-act btn-copy-link" onclick="copyAllImagesLinks()" title="सभी फोटो के लिंक कॉपी करें">
+            <i class="fa-regular fa-copy"></i> सभी लिंक कॉपी
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 6: Excel Sheet Download with Direct Links -->
+      <div class="file-card has-file" id="card-excel">
+        <div>
+          <div class="file-card-head">
+            <div class="file-icon-box" style="background: #dcfce7; color: #16a34a;">
+              <i class="fa-solid fa-file-excel"></i>
+            </div>
+            <span class="file-status-badge badge-available" id="excel-status-badge">
+              <i class="fa-solid fa-circle-check"></i> एक्सेल तैयार (Ready)
+            </span>
+          </div>
+
+          <div class="file-title">6. नवाचार डेटा एक्सेल शीट (With Links)</div>
+          <div class="file-desc">
+            शिक्षक का संपूर्ण डेटा, 5 फोटो, वीडियो, PDF, PPT व UDGAM पोर्टल के सीधे डाउनलोड लिंक सहित एक्सेल (.xlsx) शीट।
+          </div>
+
+          <div class="file-meta-row" id="excel-meta">
+            <strong>फॉर्मेट:</strong> Microsoft Excel (.xlsx)<br>
+            <strong>लिंक समाहित:</strong> वीडियो, PDF, PPT, सभी 5 फोटो व UDGAM सीधा लिंक
+          </div>
+        </div>
+
+        <div class="file-actions" style="display: flex; flex-direction: column; gap: 8px;">
+          <!-- Current Teacher Actions -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%;">
+            <button type="button" class="btn-file-act" onclick="printCurrentTeacher()" style="background: #0284c7; color: white; justify-content: center; font-size: 0.78rem; padding: 7px 10px;" title="इस शिक्षक का आधिकारिक डोजियर प्रिंट करें या PDF सेव करें">
+              <i class="fa-solid fa-print"></i> 🖨️ प्रिंट / PDF
+            </button>
+            <button type="button" class="btn-file-act" onclick="downloadTeacherWord()" style="background: #2563eb; color: white; justify-content: center; font-size: 0.78rem; padding: 7px 10px;" title="इस शिक्षक की व्यक्तिगत रिपोर्ट Word (.docx) प्रारूप में डाउनलोड करें">
+              <i class="fa-solid fa-file-word"></i> 📄 Word (.docx)
+            </button>
+          </div>
+
+          <button type="button" class="btn-file-act btn-download-primary" onclick="downloadTeacherExcel()" style="background: #16a34a; justify-content: center; width: 100%; font-size: 0.82rem;" title="इस शिक्षक का संपूर्ण डेटा व डाउनलोड लिंक्स सहित एक्सेल डाउनलोड करें">
+            <i class="fa-solid fa-file-arrow-down"></i> 📊 इस शिक्षक की Excel (.xlsx) डाउनलोड
+          </button>
+
+          <!-- Master 129 Reports Group -->
+          <div style="border-top: 1px dashed #cbd5e1; padding-top: 8px; margin-top: 4px;">
+            <div style="font-size: 0.72rem; font-weight: 700; color: #64748b; margin-bottom: 5px; text-transform: uppercase;">समस्त 129 शिक्षक मास्टर ऑडिट रिपोर्ट्स:</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%;">
+              <a href="audit_report_print.html" target="_blank" class="btn-file-act" style="background: #f1f5f9; color: #002244; border: 1.5px solid #cbd5e1; justify-content: center; font-size: 0.75rem; text-decoration: none;" title="129 शिक्षकों की संपूर्ण ऑडिट रिपोर्ट का A4 प्रिंट व PDF">
+                <i class="fa-solid fa-print" style="color: #0284c7;"></i> 129 प्रिंट/PDF ↗
+              </a>
+              <a href="/api/download-audit-report-word" target="_blank" class="btn-file-act" style="background: #eff6ff; color: #1d4ed8; border: 1.5px solid #bfdbfe; justify-content: center; font-size: 0.75rem; text-decoration: none;" title="129 शिक्षकों की संपूर्ण ऑडिट रिपोर्ट Word (.docx)">
+                <i class="fa-solid fa-file-word" style="color: #2563eb;"></i> 129 Word ⬇
+              </a>
+            </div>
+            <div style="display: flex; gap: 6px; width: 100%; margin-top: 6px;">
+              <a href="/api/download-audit-report-excel" target="_blank" class="btn-file-act" style="background: #f0fdf4; color: #15803d; border: 1.5px solid #bbf7d0; flex: 1; justify-content: center; font-size: 0.75rem; text-decoration: none;" title="129 शिक्षकों की संपूर्ण ऑडिट एक्सेल (.xlsx)">
+                <i class="fa-solid fa-file-excel" style="color: #16a34a;"></i> 129 ऑडिट Excel ⬇
+              </a>
+              <button type="button" class="btn-file-act btn-copy-link" onclick="copyTeacherDataSummary()" title="शिक्षक का सारांश टेक्स्ट कॉपी करें" style="font-size: 0.75rem; padding: 5px 12px;">
+                <i class="fa-regular fa-copy"></i> कॉपी
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Edit Teacher Name Modal -->
+  <div id="edit-name-modal" style="display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.75); backdrop-filter: blur(5px); z-index: 999999; align-items: center; justify-content: center; padding: 20px;">
+    <div style="background: #ffffff; border-radius: 14px; width: 100%; max-width: 520px; box-shadow: 0 25px 60px rgba(0,0,0,0.35); border: 2.5px solid #0284c7; overflow: hidden; animation: popIn 0.2s ease-out;">
+      <div style="background: linear-gradient(135deg, #002244, #0284c7); color: #fff; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="width: 32px; height: 32px; border-radius: 8px; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center;">
+            <i class="fa-solid fa-user-pen" style="color: #fde047; font-size: 1.1rem;"></i>
+          </div>
+          <strong style="font-size: 1rem;">शिक्षक का नाम संपादित करें (Edit Name)</strong>
+        </div>
+        <button type="button" onclick="closeEditNameModal()" style="background: rgba(255,255,255,0.15); border: none; color: #fff; width: 30px; height: 30px; border-radius: 50%; font-size: 1.1rem; cursor: pointer;">✕</button>
+      </div>
+
+      <div style="padding: 20px;">
+        <!-- Helpful Notification Banner -->
+        <div style="background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; font-size: 0.82rem; color: #15803d; line-height: 1.45;">
+          <i class="fa-solid fa-circle-check" style="color: #16a34a;"></i> <strong>स्मार्ट ऑटो-लिंक सिस्टम:</strong> यदि शिक्षक की ID गलत दर्ज है, तो सर्च करके मिली सही ID यहाँ दर्ज करें। <strong>'सुरक्षित करें व दस्तावेज़ लिंक करें'</strong> पर क्लिक करते ही UDGAM पोर्टल से स्वतः सभी फाइलें (Video, PDF, PPT, 5 Photos) फेच होकर जुड़ जाएँगी और Word/PDF/Excel रिपोर्ट्स स्वतः अपडेट हो जाएँगी!
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <div>
+            <label style="font-size: 0.84rem; font-weight: 800; color: #1e293b; display: block; margin-bottom: 5px;">
+              <i class="fa-solid fa-id-card" style="color: #9333ea;"></i> शिक्षक यूनिक आईडी (Teacher ID - UDGAM):
+            </label>
+            <input type="text" id="edit-teacher-id" class="selector-ctrl" style="width: 100%; font-family: monospace; font-size: 0.98rem; font-weight: 800; color: #002244; padding: 10px 12px; background: #faf5ff; border-color: #d8b4fe;" placeholder="उदा. UDTEC2768611">
+            <span style="font-size: 0.72rem; color: #6b21a8; font-weight: 600; margin-top: 3px; display: block;">UDGAM पोर्टल पर पंजीकृत 11-अंकीय ID (उदा. UDTEC...)</span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div>
+              <label style="font-size: 0.82rem; font-weight: 800; color: #1e293b; display: block; margin-bottom: 5px;">
+                <i class="fa-solid fa-language" style="color: #0284c7;"></i> नाम (हिंदी में):
+              </label>
+              <input type="text" id="edit-name-hi" class="selector-ctrl" style="width: 100%; font-size: 0.92rem; padding: 9px 12px;" placeholder="उदा. डॉ० पूजा यादव">
+            </div>
+
+            <div>
+              <label style="font-size: 0.82rem; font-weight: 800; color: #1e293b; display: block; margin-bottom: 5px;">
+                <i class="fa-solid fa-font" style="color: #16a34a;"></i> Name (English):
+              </label>
+              <input type="text" id="edit-name-en" class="selector-ctrl" style="width: 100%; font-size: 0.92rem; padding: 9px 12px;" placeholder="e.g. Dr. Pooja Yadav">
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div>
+              <label style="font-size: 0.82rem; font-weight: 800; color: #1e293b; display: block; margin-bottom: 5px;">
+                <i class="fa-solid fa-phone" style="color: #0284c7;"></i> मोबाइल नंबर:
+              </label>
+              <input type="text" id="edit-mobile" class="selector-ctrl" style="width: 100%; font-family: monospace; font-size: 0.92rem; padding: 9px 12px;" placeholder="उदा. 9415486241">
+            </div>
+
+            <div>
+              <label style="font-size: 0.82rem; font-weight: 800; color: #1e293b; display: block; margin-bottom: 5px;">
+                <i class="fa-solid fa-location-dot" style="color: #dc2626;"></i> जनपद / जिला:
+              </label>
+              <input type="text" id="edit-district" class="selector-ctrl" style="width: 100%; font-size: 0.92rem; padding: 9px 12px;" placeholder="उदा. कानपुर नगर">
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 22px; padding-top: 14px; border-top: 1px solid #e2e8f0;">
+          <button type="button" onclick="closeEditNameModal()" style="background: #f1f5f9; border: 1.5px solid #cbd5e1; color: #475569; font-weight: 800; padding: 8px 16px; border-radius: 8px; cursor: pointer;">
+            रद्द करें (Cancel)
+          </button>
+          <button type="button" id="btn-save-modal" onclick="saveTeacherName()" style="background: linear-gradient(135deg, #16a34a, #15803d); border: none; color: #ffffff; font-weight: 800; padding: 8px 20px; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 6px rgba(22,163,74,0.35);">
+            <i class="fa-solid fa-floppy-disk"></i> 💾 नाम सेव करें (Save Changes)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Box -->
+  <div id="toast" class="toast-box">
+    <i class="fa-solid fa-circle-check" style="color: #34d399; font-size: 1.1rem;"></i>
+    <span id="toast-text">कॉपी हो गया!</span>
+  </div>
+
+  <!-- Load Data -->
+  <script src="data.js"></script>
+
+  <script>
+    let innovations = [];
+    let currentTeacher = null;
+    let selectedDistrict = '';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initData();
+      initDistrictDropdown();
+      populateTeachersForDistrict('');
+      checkUrlParams();
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('add') === '1') {
+        const prefill = {
+          id: params.get('id') || '',
+          name: params.get('name') || '',
+          district: params.get('district') || '',
+          mobile: params.get('mobile') || ''
+        };
+        setTimeout(() => openAddTeacherModal(prefill), 600);
+      } else if (params.get('edit') === '1') {
+        setTimeout(() => openEditNameModal(), 600);
+      }
+    });
+
+    function initData() {
+      const data = window.UDGAM_DATA || {};
+      innovations = data.innovations || [];
+    }
+
+    // 1. Populate All Districts in Dropdown
+    function initDistrictDropdown() {
+      const distSelect = document.getElementById('select-district');
+      if (!distSelect) return;
+
+      const districts = [...new Set(innovations.map(i => i.district).filter(Boolean))].sort((a,b) => a.localeCompare(b, 'hi'));
+
+      distSelect.innerHTML = '<option value="">-- समस्त 75 जनपद (सभी शिक्षक - 129) --</option>';
+      districts.forEach(d => {
+        const count = innovations.filter(i => i.district === d).length;
+        const opt = document.createElement('option');
+        opt.value = d;
+        opt.textContent = `${d} (${count} शिक्षक)`;
+        distSelect.appendChild(opt);
+      });
+    }
+
+    // 2. Populate Teachers Dropdown Filtered by District
+    function populateTeachersForDistrict(distName, selectId) {
+      selectedDistrict = distName || '';
+      const teacherSelect = document.getElementById('select-teacher');
+      const countChip = document.getElementById('district-teacher-count-chip');
+      if (!teacherSelect) return;
+
+      let filtered = innovations;
+      if (distName) {
+        filtered = innovations.filter(i => (i.district || '').trim() === distName.trim());
+      }
+
+      // Apply active Audit Status filter
+      if (window.currentAuditFilter && window.currentAuditFilter !== 'all') {
+        filtered = filtered.filter(inn => {
+          const cid = inn.clean_teacher_id || (inn.teacher_id || '').split(' ')[0];
+          const rec = getTeacherAuditRecord(cid);
+          if (!rec) return false;
+          if (window.currentAuditFilter === 'complete') return rec.overall_status.includes('पूर्ण');
+          if (window.currentAuditFilter === 'partial') return rec.overall_status.includes('आंशिक');
+          if (window.currentAuditFilter === 'pending_all') return rec.overall_status.includes('लंबित');
+          if (window.currentAuditFilter === 'pending_video') return !rec.has_video;
+          if (window.currentAuditFilter === 'pending_pdf') return !rec.has_pdf;
+          if (window.currentAuditFilter === 'pending_ppt') return !rec.has_ppt;
+          if (window.currentAuditFilter === 'pending_images') return rec.images_count === 0;
+          return true;
+        });
+      }
+
+      teacherSelect.innerHTML = '';
+      if (!filtered.length) {
+        teacherSelect.innerHTML = '<option value="">इस जनपद में कोई नवाचार शिक्षक नहीं</option>';
+        if (countChip) countChip.textContent = `0 शिक्षक`;
+        return;
+      }
+
+      if (countChip) {
+        countChip.textContent = distName ? `${distName}: ${filtered.length} शिक्षक` : `कुल 129 शिक्षक उपलब्ध`;
+      }
+
+      filtered.forEach((inn, idx) => {
+        const opt = document.createElement('option');
+        const coreId = inn.clean_teacher_id || (inn.teacher_id || '').split(' ')[0];
+        opt.value = coreId;
+        opt.textContent = `${idx + 1}. ${inn.teacher_name} (${inn.district || 'UP'}) - ${coreId}` + formatOptionAuditBadge(coreId);
+        teacherSelect.appendChild(opt);
+      });
+
+      // Selection priority
+      let toSelect = null;
+      if (selectId) {
+        toSelect = filtered.find(i => (i.clean_teacher_id || '').toUpperCase() === selectId.toUpperCase());
+      }
+      if (!toSelect && distName) {
+        toSelect = filtered[0];
+      }
+      if (!toSelect && !selectId) {
+        toSelect = filtered.find(i => (i.clean_teacher_id || '') === 'UDTEC2768611' || i.teacher_name.includes('पूजा यादव')) || filtered[0];
+      }
+
+      if (toSelect) {
+        const coreId = toSelect.clean_teacher_id || (toSelect.teacher_id || '').split(' ')[0];
+        teacherSelect.value = coreId;
+        renderCurrentTeacher(toSelect);
+      }
+    }
+
+    window.onDistrictChange = function(distVal) {
+      document.getElementById('input-search-live').value = '';
+      populateTeachersForDistrict(distVal);
+    };
+
+    window.onTeacherChange = function(tid) {
+      const found = innovations.find(i => (i.clean_teacher_id || '').toUpperCase() === tid.toUpperCase());
+      if (found) {
+        renderCurrentTeacher(found);
+      }
+    };
+
+    window.onLiveSearchInput = function(query) {
+      const q = (query || '').toLowerCase().trim();
+      const teacherSelect = document.getElementById('select-teacher');
+      if (!teacherSelect) return;
+
+      if (!q) {
+        populateTeachersForDistrict(selectedDistrict);
+        return;
+      }
+
+      const matches = innovations.filter(i => {
+        const tHi = (i.teacher_name || '').toLowerCase();
+        const tEn = (i.teacher_name_en || '').toLowerCase();
+        const tId = (i.clean_teacher_id || i.teacher_id || '').toLowerCase();
+        const tDist = (i.district || '').toLowerCase();
+        return tHi.includes(q) || tEn.includes(q) || tId.includes(q) || tDist.includes(q);
+      });
+
+      teacherSelect.innerHTML = '';
+      if (!matches.length) {
+        teacherSelect.innerHTML = '<option value="">कोई शिक्षक नहीं मिला</option>';
+        return;
+      }
+
+      matches.forEach((inn, idx) => {
+        const opt = document.createElement('option');
+        const coreId = inn.clean_teacher_id || (inn.teacher_id || '').split(' ')[0];
+        opt.value = coreId;
+        opt.textContent = `${idx + 1}. ${inn.teacher_name} (${inn.district}) - ${coreId}`;
+        teacherSelect.appendChild(opt);
+      });
+
+      renderCurrentTeacher(matches[0]);
+    };
+
+    function checkUrlParams() {
+      const params = new URLSearchParams(window.location.search);
+      const tid = params.get('id') || params.get('tid') || params.get('teacher_id');
+      const dist = params.get('dist') || params.get('district');
+
+      if (dist) {
+        document.getElementById('select-district').value = dist;
+        populateTeachersForDistrict(dist, tid);
+      } else if (tid) {
+        const found = innovations.find(i => (i.clean_teacher_id || '').toUpperCase() === tid.toUpperCase());
+        if (found) {
+          if (found.district) {
+            document.getElementById('select-district').value = found.district;
+            populateTeachersForDistrict(found.district, tid);
+          } else {
+            populateTeachersForDistrict('', tid);
+          }
+        }
+      }
+    }
+
+    function renderCurrentTeacher(inn) {
+      if (!inn) return;
+      currentTeacher = inn;
+      const coreId = inn.clean_teacher_id || (inn.teacher_id || '').split(' ')[0];
+
+      document.getElementById('hero-teacher-name').textContent = inn.teacher_name;
+      document.getElementById('hero-dist').textContent = inn.district || 'उत्तर प्रदेश';
+      document.getElementById('hero-school').textContent = inn.school || (inn.district + ' विद्यालय');
+      document.getElementById('hero-id').textContent = coreId;
+      document.getElementById('hero-mobile').textContent = inn.mobile ? '+91 ' + inn.mobile.replace(/\D/g, '').slice(-10) : '-';
+      document.getElementById('hero-title').textContent = inn.innovation_title || '-';
+
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState({}, '', '?id=' + encodeURIComponent(coreId));
+      }
+
+      if (inn.drive_link) {
+        document.getElementById('hero-portal-link').href = inn.drive_link;
+      }
+
+      // Update real-time audit status chips in Hero Card
+      updateHeroAuditStatus(coreId);
+
+      // Live portal fetch for Video, PDF, PPT, 5 Images & Excel data
+      fetchLiveTeacherFiles(coreId);
+    }
+
+    async function fetchLiveTeacherFiles(coreId) {
+      try {
+        const res = await fetch(`/api/fetch-portal-content?teacher_id=${encodeURIComponent(coreId)}`).then(r => r.json());
+        if (res && res.success) {
+          const best = res.best_files || {};
+          window.currentTeacherLiveFiles = best;
+
+          // 1. Video
+          if (best.video_url) {
+            setupVideoCard(true, best.video_url, best.video_file, 'Original Portal Video');
+          } else if (best.video_link) {
+            setupVideoCard(true, best.video_link, 'YouTube / External Video', 'Web Video Link');
+          } else {
+            setupVideoCard(false);
+          }
+
+          // 2. PDF
+          if (best.pdf_url) {
+            setupPdfCard(true, best.pdf_url, best.pdf_file);
+          } else {
+            setupPdfCard(false);
+          }
+
+          // 3. PPT
+          if (best.ppt_url) {
+            setupPptCard(true, best.ppt_url, best.ppt_file);
+          } else {
+            setupPptCard(false);
+          }
+
+          // 4. Description
+          setupDescCard(best.content_id || (res.items[0] && res.items[0].content_id), best.topic || (res.items[0] && res.items[0].topic));
+
+          // 5. Images (Up to 5)
+          setupImagesCard(best.images || []);
+
+        } else {
+          window.currentTeacherLiveFiles = {};
+          setupVideoCard(false);
+          setupPdfCard(false);
+          setupPptCard(false);
+          setupImagesCard([]);
+        }
+      } catch (err) {
+        console.warn('Live fetch error:', err);
+        setupImagesCard([]);
+      }
+    }
+
+    function setupVideoCard(isAvail, url, fname, size) {
+      const card = document.getElementById('card-video');
+      const meta = document.getElementById('video-meta');
+      const btn = document.getElementById('btn-download-video');
+
+      if (isAvail) {
+        card.className = 'file-card has-file';
+        meta.innerHTML = `<strong>फाइल:</strong> ${fname}<br><strong>साइज:</strong> ${size || 'उपलब्ध'}`;
+        btn.href = url;
+        btn.style.display = 'inline-flex';
+        document.getElementById('video-source').src = url;
+      } else {
+        card.className = 'file-card empty-file';
+        meta.innerHTML = `<strong>स्थिति:</strong> पोर्टल पर वीडियो उपलब्ध नहीं`;
+        btn.style.display = 'none';
+      }
+    }
+
+    function setupPdfCard(isAvail, url, fname) {
+      const card = document.getElementById('card-pdf');
+      const badge = document.getElementById('pdf-status-badge');
+      const desc = document.getElementById('pdf-desc');
+      const meta = document.getElementById('pdf-meta');
+      const act = document.getElementById('pdf-actions');
+
+      if (isAvail) {
+        card.className = 'file-card has-file';
+        badge.className = 'file-status-badge badge-available';
+        badge.innerHTML = '<i class="fa-solid fa-circle-check"></i> अपलोडेड (PDF Available)';
+        desc.textContent = 'पोर्टल पर संलग्न आधिकारिक PDF दस्तावेज';
+        meta.innerHTML = `<strong>फाइल:</strong> ${fname}`;
+        act.innerHTML = `
+          <a href="${url}" download target="_blank" class="btn-file-act btn-download-primary">
+            <i class="fa-solid fa-download"></i> PDF डाउनलोड करें
+          </a>
+          <a href="${url}" target="_blank" class="btn-file-act" style="background:#e0f2fe; color:#0369a1;">
+            <i class="fa-solid fa-eye"></i> देखें
+          </a>
+          <button type="button" class="btn-file-act btn-copy-link" onclick="copyFileLink('${url}', 'PDF लिंक')">
+            <i class="fa-regular fa-copy"></i> कॉपी
+          </button>
+        `;
+      } else {
+        card.className = 'file-card empty-file';
+        badge.className = 'file-status-badge badge-empty';
+        badge.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> संलग्न नहीं (None)';
+        desc.textContent = 'इस शिक्षक द्वारा पोर्टल पर अलग से कोई PDF फाइल संलग्न नहीं की गई है।';
+        meta.innerHTML = '<strong>स्थिति:</strong> पोर्टल पर उपलब्ध नहीं';
+        act.innerHTML = '<span style="font-size:0.76rem; color:#94a3b8; font-weight:700;"><i class="fa-solid fa-circle-info"></i> कोई PDF फाइल अपलोड नहीं</span>';
+      }
+    }
+
+    function setupPptCard(isAvail, url, fname) {
+      const card = document.getElementById('card-ppt');
+      const badge = document.getElementById('ppt-status-badge');
+      const desc = document.getElementById('ppt-desc');
+      const meta = document.getElementById('ppt-meta');
+      const act = document.getElementById('ppt-actions');
+
+      if (isAvail) {
+        card.className = 'file-card has-file';
+        badge.className = 'file-status-badge badge-available';
+        badge.innerHTML = '<i class="fa-solid fa-circle-check"></i> अपलोडेड (PPT Available)';
+        desc.textContent = 'पोर्टल पर संलग्न आधिकारिक PowerPoint प्रेजेंटेशन';
+        meta.innerHTML = `<strong>फाइल:</strong> ${fname}`;
+        act.innerHTML = `
+          <a href="${url}" download target="_blank" class="btn-file-act btn-download-primary">
+            <i class="fa-solid fa-download"></i> PPT डाउनलोड करें
+          </a>
+        `;
+      } else {
+        card.className = 'file-card empty-file';
+        badge.className = 'file-status-badge badge-empty';
+        badge.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> संलग्न नहीं (None)';
+        desc.textContent = 'इस शिक्षक द्वारा पोर्टल पर अलग से कोई PPT फाइल संलग्न नहीं की गई है।';
+        meta.innerHTML = '<strong>स्थिति:</strong> पोर्टल पर उपलब्ध नहीं';
+        act.innerHTML = '<span style="font-size:0.76rem; color:#94a3b8; font-weight:700;"><i class="fa-solid fa-circle-info"></i> कोई PPT फाइल अपलोड नहीं</span>';
+      }
+    }
+
+    function setupDescCard(cid, topic) {
+      document.getElementById('desc-meta').innerHTML = `<strong>Content ID:</strong> ${cid || 'लंबित'}<br><strong>टॉपिक:</strong> ${topic || 'General'}`;
+      document.getElementById('btn-open-desc').href = `https://udgam.org.in/Home/ViewContentDescription_Website?ContentID=${encodeURIComponent(cid || '')}`;
+    }
+
+    window.playCurrentVideo = function() {
+      const wrap = document.getElementById('video-player-wrap');
+      const vid = document.getElementById('html5-video');
+      wrap.style.display = 'block';
+      wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      vid.load();
+      vid.play();
+    };
+
+    window.closeVideoPlayer = function() {
+      const wrap = document.getElementById('video-player-wrap');
+      const vid = document.getElementById('html5-video');
+      vid.pause();
+      wrap.style.display = 'none';
+    };
+
+    // ==========================================
+    // TEACHER NAME EDIT SYSTEM
+    // ==========================================
+    
+    // ==========================================
+    // Add Teacher to 129 Innovations Modal
+    // ==========================================
+    
+    // ==========================================
+    // Quick Chat & Command Assistant System
+    // ==========================================
+    window.toggleQuickChat = function() {
+      const win = document.getElementById('quick-chat-window');
+      if (win.style.display === 'none' || !win.style.display) {
+        win.style.display = 'flex';
+        document.getElementById('quick-chat-input').focus();
+      } else {
+        win.style.display = 'none';
+      }
+    };
+
+    window.handleQuickChatKey = function(e) {
+      if (e.key === 'Enter') {
+        submitQuickChat();
+      }
+    };
+
+    window.executeChatAction = function(actionType) {
+      const container = document.getElementById('chat-messages-container');
+      let msg = '';
+      
+      if (actionType === 'edit_id') {
+        msg = "🆔 शिक्षक ID संपादन विंडो खोली जा रही है...";
+        openEditNameModal();
+      } else if (actionType === 'add_teacher') {
+        msg = "➕ 129 नवाचार सूची में नया शिक्षक जोड़ने का फॉर्म खोला जा रहा है...";
+        openAddTeacherModal();
+      } else if (actionType === 'print_master') {
+        msg = "🖨️ 129 मास्टर A4 शासकीय प्रिंट/Save as PDF लेआउट खोला जा रहा है...";
+        window.open('audit_report_print.html', '_blank');
+      } else if (actionType === 'word_master') {
+        msg = "📄 मास्टर 129 Word (.docx) रिपोर्ट डाउनलोड की जा रही है...";
+        window.open('/api/download-audit-report-word', '_blank');
+      } else if (actionType === 'excel_master') {
+        msg = "📊 मास्टर 129 Excel (.xlsx) रिपोर्ट डाउनलोड की जा रही है...";
+        window.open('/api/download-audit-report-excel', '_blank');
+      } else if (actionType === 'guide_pdf') {
+        msg = "📖 संपूर्ण यूजर गाइड PDF खोली जा रही है...";
+        window.open('guide_print.html', '_blank');
+      }
+
+      addChatMessage(msg, 'bot');
+    };
+
+    window.submitQuickChat = function() {
+      const inp = document.getElementById('quick-chat-input');
+      const text = inp.value.trim();
+      if (!text) return;
+
+      addChatMessage(text, 'user');
+      inp.value = '';
+
+      const lower = text.toLowerCase();
+
+      // Smart Intent Matching
+      if (lower.includes('id') || lower.includes('आईडी') || lower.includes('edit') || lower.includes('सुधार') || lower.includes('एडिट') || lower.includes('change')) {
+        addChatMessage("जी भाई जी! शिक्षक ID संपादन विंडो तुरंत खोली जा रही है...", 'bot');
+        setTimeout(() => openEditNameModal(), 400);
+      } else if (lower.includes('add') || lower.includes('जोड़') || lower.includes('new') || lower.includes('नया') || lower.includes('129')) {
+        addChatMessage("जी भाई जी! 129 नवाचार सूची में नया शिक्षक जोड़ने का फॉर्म खोला जा रहा है...", 'bot');
+        setTimeout(() => openAddTeacherModal(), 400);
+      } else if (lower.includes('print') || lower.includes('प्रिंट') || lower.includes('pdf') || lower.includes('पीडीएफ') || lower.includes('save as')) {
+        addChatMessage("जी भाई जी! 129 मास्टर शासकीय A4 प्रिंट व Save as PDF पेज खोला जा रहा है...", 'bot');
+        setTimeout(() => window.open('audit_report_print.html', '_blank'), 400);
+      } else if (lower.includes('word') || lower.includes('वर्ड') || lower.includes('docx')) {
+        addChatMessage("जी भाई जी! मास्टर 129 Word (.docx) रिपोर्ट डाउनलोड प्रारंभ हो रही है...", 'bot');
+        setTimeout(() => window.open('/api/download-audit-report-word', '_blank'), 400);
+      } else if (lower.includes('excel') || lower.includes('एक्सेल') || lower.includes('xlsx')) {
+        addChatMessage("जी भाई जी! मास्टर 129 Excel (.xlsx) रिपोर्ट डाउनलोड प्रारंभ हो रही है...", 'bot');
+        setTimeout(() => window.open('/api/download-audit-report-excel', '_blank'), 400);
+      } else if (lower.includes('guide') || lower.includes('गाइड') || lower.includes('मैनुअल') || lower.includes('help') || lower.includes('मदद')) {
+        addChatMessage("जी भाई जी! संपूर्ण यूजर गाइड PDF खोली जा रही है...", 'bot');
+        setTimeout(() => window.open('guide_print.html', '_blank'), 400);
+      } else {
+        // Try searching for teacher by name or district
+        const found = innovations.find(i => 
+          (i.teacher_name && i.teacher_name.toLowerCase().includes(lower)) ||
+          (i.teacher_name_en && i.teacher_name_en.toLowerCase().includes(lower)) ||
+          (i.district && i.district.toLowerCase().includes(lower))
+        );
+        if (found) {
+          addChatMessage(`✓ शिक्षक '${found.teacher_name}' (${found.district}) मिल गए! उनका डाउनलोड हब लोड हो रहा है...`, 'bot');
+          setTimeout(() => {
+            selectTeacherById(found.clean_teacher_id || found.teacher_id);
+          }, 400);
+        } else {
+          addChatMessage("भाई जी, आप इन विकल्पों में से कुछ भी बोल या लिख सकते हैं: 'edit id', 'add teacher', 'print report', 'word', 'excel', 'guide', या शिक्षक का नाम!", 'bot');
+        }
+      }
+    };
+
+    function addChatMessage(text, sender) {
+      const container = document.getElementById('chat-messages-container');
+      const div = document.createElement('div');
+      if (sender === 'user') {
+        div.style.cssText = "align-self: flex-end; background: #0284c7; color: white; padding: 8px 12px; border-radius: 12px; border-bottom-right-radius: 2px; max-width: 85%; line-height: 1.4;";
+      } else {
+        div.style.cssText = "align-self: flex-start; background: #ffffff; border: 1px solid #e2e8f0; color: #0f172a; padding: 8px 12px; border-radius: 12px; border-bottom-left-radius: 2px; max-width: 85%; line-height: 1.4; box-shadow: 0 1px 3px rgba(0,0,0,0.05);";
+      }
+      div.textContent = text;
+      container.appendChild(div);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    window.openAddTeacherModal = function(prefillData) {
+      const distSelect = document.getElementById('add-teacher-district');
+      if (distSelect && distSelect.options.length <= 1) {
+        distSelect.innerHTML = '';
+        const districts = [...new Set(innovations.map(i => i.district).filter(Boolean))].sort((a,b) => a.localeCompare(b, 'hi'));
+        districts.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = d;
+          distSelect.appendChild(opt);
+        });
+      }
+
+      if (prefillData) {
+        if (prefillData.id) document.getElementById('add-teacher-id').value = prefillData.id;
+        if (prefillData.name) document.getElementById('add-teacher-name').value = prefillData.name;
+        if (prefillData.name_en) document.getElementById('add-teacher-name-en').value = prefillData.name_en;
+        if (prefillData.district && distSelect) distSelect.value = prefillData.district;
+        if (prefillData.mobile) document.getElementById('add-teacher-mobile').value = prefillData.mobile;
+        if (prefillData.title) document.getElementById('add-teacher-title').value = prefillData.title;
+      } else {
+        document.getElementById('add-teacher-id').value = '';
+        document.getElementById('add-teacher-name').value = '';
+        document.getElementById('add-teacher-name-en').value = '';
+        document.getElementById('add-teacher-mobile').value = '';
+        document.getElementById('add-teacher-title').value = '';
+        if (distSelect && selectedDistrict) distSelect.value = selectedDistrict;
+      }
+
+      document.getElementById('add-teacher-modal').style.display = 'flex';
+    };
+
+    window.closeAddTeacherModal = function() {
+      document.getElementById('add-teacher-modal').style.display = 'none';
+    };
+
+    window.addTeacherToInnovations = async function() {
+      const tid = document.getElementById('add-teacher-id').value.trim();
+      const nameHi = document.getElementById('add-teacher-name').value.trim();
+      const nameEn = document.getElementById('add-teacher-name-en').value.trim();
+      const dist = document.getElementById('add-teacher-district').value.trim();
+      const mob = document.getElementById('add-teacher-mobile').value.trim();
+      const title = document.getElementById('add-teacher-title').value.trim() || 'राज्य स्तरीय शैक्षिक नवाचार';
+      const topic = document.getElementById('add-teacher-topic').value.trim() || 'ACADEMIC';
+
+      if (!nameHi) {
+        alert("कृपया शिक्षक का नाम (हिंदी में) दर्ज करें!");
+        return;
+      }
+
+      const btn = document.getElementById('btn-add-modal-submit');
+      const origText = btn.innerHTML;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> 129 सूची में जोड़ा जा रहा है व पोर्टल से फाइलें जाँची जा रही हैं...';
+      btn.disabled = true;
+
+      try {
+        const payload = {
+          teacher_id: tid || `UDTEC${Date.now().toString().slice(-7)}`,
+          name: nameHi,
+          teacher_name_en: nameEn,
+          district: dist || 'उत्तर प्रदेश',
+          mobile: mob,
+          innovation_title: title,
+          main_topic: topic,
+          sub_topic: 'ICT/TLM',
+          add_to_129: true
+        };
+
+        const res = await fetch('/api/save-teacher-profile', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).then(r => r.json());
+
+        if (res && res.success) {
+          closeAddTeacherModal();
+          showToast(`✓ शिक्षक '${nameHi}' 129 राज्य नवाचार सूची में जुड़ गए और पोर्टल से फाइलें लिंक हो गईं!`);
+          
+          setTimeout(() => {
+            window.location.href = `teacher_media_download.html?id=${encodeURIComponent(tid || nameHi)}`;
+          }, 800);
+        } else {
+          alert("त्रुटि: " + (res.message || res.error || "शिक्षक जोड़ा नहीं जा सका"));
+        }
+      } catch (err) {
+        console.error("Add error:", err);
+        alert("त्रुटि: " + err.message);
+      } finally {
+        btn.innerHTML = origText;
+        btn.disabled = false;
+      }
+    };
+
+window.openEditNameModal = function() {
+      if (!currentTeacher) return;
+      const coreId = currentTeacher.clean_teacher_id || (currentTeacher.teacher_id || '').match(/UDTEC\d+/i)?.[0] || '';
+      const tIdInput = document.getElementById('edit-teacher-id');
+      if (tIdInput) tIdInput.value = coreId;
+      document.getElementById('edit-name-hi').value = currentTeacher.teacher_name || '';
+      document.getElementById('edit-name-en').value = currentTeacher.teacher_name_en || '';
+      const mobInput = document.getElementById('edit-mobile');
+      if (mobInput) mobInput.value = currentTeacher.mobile || '';
+      const distInput = document.getElementById('edit-district');
+      if (distInput) distInput.value = currentTeacher.district || '';
+      
+      const modal = document.getElementById('edit-name-modal');
+      modal.style.display = 'flex';
+    };
+
+    window.closeEditNameModal = function() {
+      document.getElementById('edit-name-modal').style.display = 'none';
+    };
+
+    window.saveTeacherName = async function() {
+      if (!currentTeacher) return;
+      const newId = (document.getElementById('edit-teacher-id')?.value || '').trim();
+      const newNameHi = document.getElementById('edit-name-hi').value.trim();
+      const newNameEn = document.getElementById('edit-name-en').value.trim();
+      const newMob = (document.getElementById('edit-mobile')?.value || '').trim();
+      const newDist = (document.getElementById('edit-district')?.value || '').trim();
+
+      if (!newNameHi) {
+        alert("कृपया शिक्षक का नाम (हिंदी में) दर्ज करें!");
+        return;
+      }
+
+      const origId = currentTeacher.clean_teacher_id || (currentTeacher.teacher_id || '').match(/UDTEC\d+/i)?.[0] || '';
+      const origName = currentTeacher.teacher_name;
+      const btn = document.getElementById('btn-save-modal');
+      const origText = btn.innerHTML;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> सहेजा जा रहा है व UDGAM पोर्टल से फाइलें जाँची जा रही हैं...';
+      btn.disabled = true;
+
+      try {
+        const payload = {
+          original_teacher_id: origId,
+          original_name: origName,
+          teacher_id: newId || origId,
+          name: newNameHi,
+          teacher_name_en: newNameEn,
+          mobile: newMob || currentTeacher.mobile,
+          district: newDist || currentTeacher.district
+        };
+
+        const res = await fetch('/api/save-teacher-profile', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).then(r => r.json());
+
+        if (res && res.success) {
+          // Update in-memory teacher object
+          if (newId) {
+            currentTeacher.clean_teacher_id = newId;
+            currentTeacher.teacher_id = `${newId} - ${newNameHi}`;
+          }
+          currentTeacher.teacher_name = newNameHi;
+          currentTeacher.teacher_name_en = newNameEn;
+          if (newMob) currentTeacher.mobile = newMob;
+          if (newDist) currentTeacher.district = newDist;
+
+          document.getElementById('hero-teacher-name').textContent = newNameHi;
+          const heroIdElem = document.getElementById('hero-teacher-id');
+          if (heroIdElem) heroIdElem.textContent = newId || origId;
+
+          // Update select option text
+          const sel = document.getElementById('select-teacher');
+          if (sel && sel.selectedOptions.length) {
+            sel.selectedOptions[0].textContent = `${newNameHi} (${currentTeacher.district}) - ${newId || origId}`;
+          }
+
+          closeEditNameModal();
+          
+          // Re-render hero card and fetch real portal files for the new ID
+          renderCurrentTeacher();
+          if (newId) {
+            fetchPortalFilesForTeacher(newId);
+          }
+
+          showToast(`✓ सही ID '${newId || origId}' सेव हो गई और सभी दस्तावेज़ स्वतः अपडेट हो गए!`);
+        } else {
+          alert("सहेजने में त्रुटि: " + (res.message || "अज्ञात त्रुटि"));
+        }
+      } catch (err) {
+        console.error("Save error:", err);
+        currentTeacher.teacher_name = newNameHi;
+        currentTeacher.teacher_name_en = newNameEn;
+        document.getElementById('hero-teacher-name').textContent = newNameHi;
+        closeEditNameModal();
+        showToast(`✓ शिक्षक का विवरण स्थानीय रूप से अपडेट हो गया: ${newNameHi}`);
+      } finally {
+        btn.innerHTML = origText;
+        btn.disabled = false;
+      }
+    };
+
+    window.copyFileLink = function(url, label) {
+      navigator.clipboard.writeText(url).then(() => {
+        showToast(`${label || 'लिंक'} कॉपी हो गया!`);
+      });
+    };
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+      if (!toast || !toastText) return;
+
+      toastText.textContent = msg;
+      toast.style.display = 'flex';
+      setTimeout(() => { toast.style.display = 'none'; }, 2500);
+    }
+  
+    // Global store for active teacher files
+    window.currentTeacherLiveFiles = {};
+
+    function setupImagesCard(imagesList) {
+      const card = document.getElementById('card-images');
+      const badge = document.getElementById('images-status-badge');
+      const container = document.getElementById('images-thumbnails-container');
+      const countText = document.getElementById('images-count-text');
+      const actions = document.getElementById('images-actions');
+      if (!card || !container) return;
+
+      const imgs = imagesList || [];
+      if (imgs.length > 0) {
+        card.classList.remove('empty-file');
+        card.classList.add('has-file');
+        badge.className = 'file-status-badge badge-available';
+        badge.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${imgs.length} फोटो अपलोडेड`;
+        if (countText) countText.textContent = `${imgs.length} मूल हाई-रिज़ॉल्यूशन फोटो उपलब्ध`;
+
+        // Render up to 5 image tiles
+        container.innerHTML = '';
+        imgs.slice(0, 5).forEach((img, idx) => {
+          const slot = img.slot || (idx + 1);
+          const tile = document.createElement('div');
+          tile.style.cssText = 'border: 1.5px solid #cbd5e1; border-radius: 8px; overflow: hidden; background: #0f172a; position: relative; cursor: pointer; aspect-ratio: 1/1; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.08); transition: transform 0.15s, border-color 0.15s;';
+          tile.onmouseover = () => { tile.style.transform = 'scale(1.05)'; tile.style.borderColor = '#059669'; };
+          tile.onmouseout = () => { tile.style.transform = 'scale(1)'; tile.style.borderColor = '#cbd5e1'; };
+          tile.onclick = () => openImageLightbox(img.url, `फोटो ${slot} - ${currentTeacher ? currentTeacher.teacher_name : ''}`);
+
+          tile.innerHTML = `
+            <img src="${img.url}" alt="फोटो ${slot}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.onerror=null; this.src='https://udgam.org.in/ContentFiles/logonew.png';">
+            <span style="position: absolute; bottom: 0; inset-inline: 0; background: rgba(0,0,0,0.7); color: #fff; font-size: 0.68rem; font-weight: 700; text-align: center; padding: 2px 0;">
+              फोटो ${slot}
+            </span>
+          `;
+          container.appendChild(tile);
+        });
+
+        // Setup actions
+        actions.innerHTML = `
+          <button type="button" class="btn-file-act" onclick="openFirstImageLightbox()" style="background: #059669; color: #fff; font-weight: 700;" title="फोटो गैलरी बड़ी स्क्रीन पर देखें">
+            <i class="fa-solid fa-eye"></i> फोटो गैलरी देखें (${imgs.length})
+          </button>
+          <a href="${imgs[0].url}" download="Photo_1_${(currentTeacher ? currentTeacher.teacher_name : 'Teacher')}.jpg" target="_blank" class="btn-file-act" style="background: #0284c7; color: #fff; font-weight: 700;" title="फोटो 1 सीधे डाउनलोड करें">
+            <i class="fa-solid fa-download"></i> फोटो 1 डाउनलोड
+          </a>
+          <button type="button" class="btn-file-act btn-copy-link" onclick="copyAllImagesLinks()" title="सभी फोटो के लिंक कॉपी करें">
+            <i class="fa-regular fa-copy"></i> सभी लिंक कॉपी
+          </button>
+        `;
+      } else {
+        card.classList.remove('has-file');
+        card.classList.add('empty-file');
+        badge.className = 'file-status-badge badge-empty';
+        badge.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> कोई फोटो संलग्न नहीं`;
+        if (countText) countText.textContent = `पोर्टल पर अलग से फोटो उपलब्ध नहीं`;
+        container.innerHTML = `
+          <div style="grid-column: span 5; text-align: center; padding: 14px; background: #f8fafc; border-radius: 8px; border: 1px dashed #cbd5e1; color: #94a3b8; font-size: 0.82rem; font-weight: 600;">
+            <i class="fa-solid fa-image" style="font-size: 1.5rem; margin-bottom: 4px; display: block; color: #cbd5e1;"></i>
+            इस शिक्षक के लिए अलग से फोटो अपलोड नहीं की गई हैं।
+          </div>
+        `;
+        actions.innerHTML = `
+          <span style="font-size: 0.76rem; color: #94a3b8; font-weight: 700;">
+            <i class="fa-solid fa-circle-info"></i> कोई फोटो अपलोड नहीं
+          </span>
+        `;
+      }
+    }
+
+    window.openImageLightbox = function(url, title) {
+      const modal = document.getElementById('image-lightbox-modal');
+      const img = document.getElementById('lightbox-img');
+      const t = document.getElementById('lightbox-title');
+      const meta = document.getElementById('lightbox-meta');
+      const dBtn = document.getElementById('lightbox-download-btn');
+      if (!modal || !img) return;
+
+      img.src = url;
+      if (t) t.textContent = title || 'नवाचार फोटो';
+      if (meta) meta.textContent = `फाइल: ${url.split('/').pop()}`;
+      if (dBtn) {
+        dBtn.href = url;
+        dBtn.download = url.split('/').pop();
+      }
+      modal.style.display = 'flex';
+    };
+
+    window.openFirstImageLightbox = function() {
+      const imgs = (window.currentTeacherLiveFiles && window.currentTeacherLiveFiles.images) || [];
+      if (imgs.length > 0) {
+        openImageLightbox(imgs[0].url, `फोटो 1 - ${currentTeacher ? currentTeacher.teacher_name : ''}`);
+      } else {
+        showToast("इस शिक्षक के लिए कोई फोटो उपलब्ध नहीं है");
+      }
+    };
+
+    window.closeImageLightbox = function() {
+      const modal = document.getElementById('image-lightbox-modal');
+      if (modal) modal.style.display = 'none';
+    };
+
+    window.copyLightboxLink = function() {
+      const img = document.getElementById('lightbox-img');
+      if (img && img.src) {
+        copyFileLink(img.src, 'फोटो डाउनलोड लिंक');
+      }
+    };
+
+    window.copyAllImagesLinks = function() {
+      const imgs = (window.currentTeacherLiveFiles && window.currentTeacherLiveFiles.images) || [];
+      if (!imgs.length) {
+        showToast("कोई फोटो लिंक उपलब्ध नहीं है");
+        return;
+      }
+      const linksText = imgs.map((img, i) => `फोटो ${img.slot || (i+1)}: ${img.url}`).join('\n');
+      navigator.clipboard.writeText(linksText).then(() => {
+        showToast(`✓ सभी ${imgs.length} फोटो के लिंक कॉपी हो गए!`);
+      });
+    };
+
+    window.printCurrentTeacher = function() {
+      if (!currentTeacher) return;
+      const coreId = currentTeacher.clean_teacher_id || (currentTeacher.teacher_id || '').match(/UDTEC\d+/i)?.[0] || currentTeacher.mobile || '';
+      window.open(`teacher_report_print.html?id=${encodeURIComponent(coreId)}&auto_print=1`, '_blank');
+    };
+
+    window.downloadTeacherWord = function() {
+      if (!currentTeacher) return;
+      const coreId = currentTeacher.clean_teacher_id || (currentTeacher.teacher_id || '').match(/UDTEC\d+/i)?.[0] || currentTeacher.mobile || '';
+      window.open(`/api/download-teacher-word?teacher_id=${encodeURIComponent(coreId)}`, '_blank');
+      showToast("✓ शिक्षक Word (.docx) रिपोर्ट डाउनलोड प्रारंभ हो गई!");
+    };
+
+    window.downloadTeacherPdf = function() {
+      if (!currentTeacher) return;
+      const coreId = currentTeacher.clean_teacher_id || (currentTeacher.teacher_id || '').match(/UDTEC\d+/i)?.[0] || currentTeacher.mobile || '';
+      window.open(`/api/download-teacher-pdf?teacher_id=${encodeURIComponent(coreId)}`, '_blank');
+      showToast("✓ शिक्षक PDF (.pdf) रिपोर्ट डाउनलोड प्रारंभ हो गई!");
+    };
+
+    window.downloadTeacherExcel = function() {
+      if (!currentTeacher) {
+        alert("कृपया पहले किसी शिक्षक का चयन करें!");
+        return;
+      }
+      const coreId = currentTeacher.clean_teacher_id || (currentTeacher.teacher_id || '').split(' ')[0];
+      const pFiles = window.currentTeacherLiveFiles || {};
+
+      // Client-side SheetJS generation for instant download
+      if (typeof XLSX !== 'undefined') {
+        try {
+          const rows = [
+            ["UDGAM शिक्षक नवाचार एवं मीडिया लिंक्स - SCERT उत्तर प्रदेश", ""],
+            ["फ़ील्ड / विवरण", "मान / डाउनलोड लिंक"],
+            ["शिक्षक आईडी (Teacher ID)", coreId],
+            ["शिक्षक का नाम (हिन्दी)", currentTeacher.teacher_name || ""],
+            ["Teacher Name (English)", currentTeacher.teacher_name_en || ""],
+            ["जनपद / जिला (District)", currentTeacher.district || ""],
+            ["विद्यालय का नाम (School)", currentTeacher.school || ""],
+            ["मोबाइल नंबर (Mobile)", currentTeacher.mobile || ""],
+            ["नवाचार शीर्षक (Innovation Title)", currentTeacher.innovation_title || ""],
+            ["मुख्य विषय (Topic)", `${currentTeacher.main_topic || ''} / ${currentTeacher.sub_topic || ''}`],
+            ["UDGAM पोर्टल आधिकारिक लिंक", currentTeacher.drive_link || ""],
+            ["1. नवाचार वीडियो लिंक (MP4 Video)", pFiles.video_url || "पोर्टल पर उपलब्ध नहीं"],
+            ["2. नवाचार PDF दस्तावेज लिंक", pFiles.pdf_url || "पोर्टल पर उपलब्ध नहीं"],
+            ["3. नवाचार PPT प्रेजेंटेशन लिंक", pFiles.ppt_url || "पोर्टल पर उपलब्ध नहीं"]
+          ];
+
+          const imgs = pFiles.images || [];
+          for (let i = 1; i <= 5; i++) {
+            const imgObj = imgs.find(img => img.index === i || img.slot === i) || imgs[i - 1];
+            rows.push([`फोटो ${i} डाउनलोड लिंक (Image ${i})`, imgObj ? imgObj.url : "पोर्टल पर उपलब्ध नहीं"]);
+          }
+
+          const ws = XLSX.utils.aoa_to_sheet(rows);
+          ws['!cols'] = [{ wch: 36 }, { wch: 95 }];
+          const wb = XLSX.utils.book_new();
+          XLSX.utils.book_append_sheet(wb, ws, "Teacher_Media_Links");
+          const safeName = (currentTeacher.teacher_name_en || 'Teacher').replace(/\s+/g, '_');
+          XLSX.writeFile(wb, `UDGAM_${coreId}_${safeName}_Media_Links.xlsx`);
+          showToast(`✓ शिक्षक ${currentTeacher.teacher_name} की एक्सेल शीट (.xlsx) डाउनलोड हो गई!`);
+          return;
+        } catch (e) {
+          console.warn("Client XLSX error:", e);
+        }
+      }
+
+      // Fallback: server download
+      window.open(`/api/download-teacher-excel?teacher_id=${encodeURIComponent(coreId)}`, '_blank');
+      showToast("✓ एक्सेल डाउनलोड प्रारंभ हो गया...");
+    };
+
+    window.copyTeacherDataSummary = function() {
+      if (!currentTeacher) return;
+      const coreId = currentTeacher.clean_teacher_id || (currentTeacher.teacher_id || '').split(' ')[0];
+      const pFiles = window.currentTeacherLiveFiles || {};
+      const summary = `UDGAM शिक्षक विवरण:
+शिक्षक आईडी: ${coreId}
+नाम: ${currentTeacher.teacher_name} (${currentTeacher.teacher_name_en || ''})
+जनपद: ${currentTeacher.district}
+विद्यालय: ${currentTeacher.school || '-'}
+मोबाइल: ${currentTeacher.mobile || '-'}
+नवाचार: ${currentTeacher.innovation_title}
+वीडियो लिंक: ${pFiles.video_url || 'उपलब्ध नहीं'}
+PDF लिंक: ${pFiles.pdf_url || 'उपलब्ध नहीं'}
+PPT लिंक: ${pFiles.ppt_url || 'उपलब्ध नहीं'}
+फोटो संख्या: ${(pFiles.images || []).length} फोटो
+पोर्टल लिंक: ${currentTeacher.drive_link || '-'}`;
+
+      navigator.clipboard.writeText(summary).then(() => {
+        showToast("✓ शिक्षक का संपूर्ण डेटा कॉपी हो गया!");
+      });
+    };
+
+  
+    // Active audit filter state
+    window.currentAuditFilter = 'all';
+
+    function getTeacherAuditRecord(coreId) {
+      if (!window.UDGAM_UPLOAD_AUDIT || !window.UDGAM_UPLOAD_AUDIT.records) return null;
+      return window.UDGAM_UPLOAD_AUDIT.records.find(r => r.core_id === coreId);
+    }
+
+    function formatOptionAuditBadge(coreId) {
+      const rec = getTeacherAuditRecord(coreId);
+      if (!rec) return '';
+      const v = rec.has_video ? '📹✓' : '📹✗';
+      const p = rec.has_pdf ? '📄✓' : '📄✗';
+      const ppt = rec.has_ppt ? '📊✓' : '📊✗';
+      const img = `🖼️${rec.images_count}/5`;
+      const statusIcon = rec.overall_status.includes('पूर्ण') ? '🟢' : (rec.overall_status.includes('आंशिक') ? '🟡' : '🔴');
+      return ` [${statusIcon} ${v} ${p} ${ppt} ${img}]`;
+    }
+
+    window.filterByAuditStatus = function(statusKey) {
+      window.currentAuditFilter = statusKey;
+
+      // Update button active state
+      document.querySelectorAll('.btn-audit-filter').forEach(b => b.classList.remove('active'));
+      const activeBtn = document.getElementById(`flt-${statusKey}`);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      // Clear text search when clicking pill
+      document.getElementById('input-search-live').value = '';
+
+      populateTeachersForDistrict(selectedDistrict);
+    };
+
+    function updateHeroAuditStatus(coreId) {
+      const rec = getTeacherAuditRecord(coreId);
+      const vEl = document.getElementById('hero-status-video');
+      const pEl = document.getElementById('hero-status-pdf');
+      const pptEl = document.getElementById('hero-status-ppt');
+      const imgEl = document.getElementById('hero-status-images');
+      const oEl = document.getElementById('hero-status-overall');
+      if (!vEl) return;
+
+      if (!rec) {
+        vEl.textContent = '📹 वीडियो: स्थिति अज्ञात';
+        vEl.className = 'audit-chip audit-chip-yellow';
+        return;
+      }
+
+      // 1. Video
+      if (rec.has_video) {
+        vEl.innerHTML = '<i class="fa-solid fa-circle-check"></i> 📹 वीडियो: अपलोडेड';
+        vEl.className = 'audit-chip audit-chip-green';
+      } else {
+        vEl.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> 📹 वीडियो: लंबित (Pending)';
+        vEl.className = 'audit-chip audit-chip-red';
+      }
+
+      // 2. PDF
+      if (rec.has_pdf) {
+        pEl.innerHTML = '<i class="fa-solid fa-circle-check"></i> 📄 PDF: अपलोडेड';
+        pEl.className = 'audit-chip audit-chip-green';
+      } else {
+        pEl.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> 📄 PDF: लंबित (Pending)';
+        pEl.className = 'audit-chip audit-chip-red';
+      }
+
+      // 3. PPT
+      if (rec.has_ppt) {
+        pptEl.innerHTML = '<i class="fa-solid fa-circle-check"></i> 📊 PPT: अपलोडेड';
+        pptEl.className = 'audit-chip audit-chip-green';
+      } else {
+        pptEl.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> 📊 PPT: लंबित (Pending)';
+        pptEl.className = 'audit-chip audit-chip-red';
+      }
+
+      // 4. Images
+      if (rec.images_count > 0) {
+        imgEl.innerHTML = `<i class="fa-solid fa-circle-check"></i> 🖼️ फोटो: ${rec.images_count}/5 अपलोडेड`;
+        imgEl.className = 'audit-chip audit-chip-green';
+      } else {
+        imgEl.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> 🖼️ फोटो: लंबित (0/5)';
+        imgEl.className = 'audit-chip audit-chip-red';
+      }
+
+      // 5. Overall
+      if (rec.overall_status.includes('पूर्ण')) {
+        oEl.innerHTML = '🟢 कुल: पूर्ण अपलोडेड (Complete)';
+        oEl.className = 'audit-chip audit-chip-green';
+      } else if (rec.overall_status.includes('आंशिक')) {
+        oEl.innerHTML = '🟡 कुल: आंशिक सामग्री उपलब्ध';
+        oEl.className = 'audit-chip audit-chip-yellow';
+      } else {
+        oEl.innerHTML = '🔴 कुल: पूरी तरह लंबित (Fully Pending)';
+        oEl.className = 'audit-chip audit-chip-red';
+      }
+    }
+
+  </script>
+  <!-- Image Lightbox Modal -->
+  <div id="image-lightbox-modal" style="display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.85); backdrop-filter: blur(8px); z-index: 9999999; align-items: center; justify-content: center; padding: 20px;">
+    <div style="background: #ffffff; border-radius: 14px; max-width: 800px; width: 100%; box-shadow: 0 25px 60px rgba(0,0,0,0.5); overflow: hidden; border: 2.5px solid #059669; animation: popIn 0.2s ease-out;">
+      <div style="background: linear-gradient(135deg, #002244, #059669); color: #fff; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <i class="fa-solid fa-image" style="color: #6ee7b7; font-size: 1.2rem;"></i>
+          <strong id="lightbox-title" style="font-size: 1.05rem;">नवाचार फोटो</strong>
+        </div>
+        <button type="button" onclick="closeImageLightbox()" style="background: rgba(255,255,255,0.2); border: none; color: #fff; width: 32px; height: 32px; border-radius: 50%; font-size: 1.1rem; cursor: pointer;">✕</button>
+      </div>
+      <div style="padding: 16px; text-align: center; background: #0f172a; min-height: 280px; display: flex; align-items: center; justify-content: center;">
+        <img id="lightbox-img" src="" alt="Innovation Photo" style="max-width: 100%; max-height: 520px; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.4); object-fit: contain;">
+      </div>
+      <div style="padding: 14px 20px; background: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+        <span id="lightbox-meta" style="font-size: 0.85rem; color: #475569; font-weight: 600;">--</span>
+        <div style="display: flex; gap: 10px;">
+          <a id="lightbox-download-btn" href="" download target="_blank" class="btn-file-act" style="background: #16a34a; color: #fff; font-weight: 700;">
+            <i class="fa-solid fa-download"></i> मूल फोटो डाउनलोड करें
+          </a>
+          <button type="button" id="lightbox-copy-btn" class="btn-file-act btn-copy-link" onclick="copyLightboxLink()">
+            <i class="fa-regular fa-copy"></i> लिंक कॉपी
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Add Teacher to 129 Innovations Modal -->
+  <div id="add-teacher-modal" style="display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.75); backdrop-filter: blur(5px); z-index: 999999; align-items: center; justify-content: center; padding: 20px;">
+    <div style="background: #ffffff; border-radius: 14px; width: 100%; max-width: 540px; box-shadow: 0 25px 60px rgba(0,0,0,0.35); border: 2.5px solid #059669; overflow: hidden; animation: popIn 0.2s ease-out;">
+      <div style="background: linear-gradient(135deg, #002244, #059669); color: #fff; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="width: 32px; height: 32px; border-radius: 8px; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center;">
+            <i class="fa-solid fa-user-plus" style="color: #6ee7b7; font-size: 1.1rem;"></i>
+          </div>
+          <div>
+            <strong style="font-size: 1rem; display: block;">129 राज्य नवाचार सूची में शिक्षक जोड़ें</strong>
+            <span style="font-size: 0.72rem; opacity: 0.85;">नवाचार सूची, मास्टर ऑडिट व पोर्टल ऑटो-सिंक</span>
+          </div>
+        </div>
+        <button type="button" onclick="closeAddTeacherModal()" style="background: rgba(255,255,255,0.15); border: none; color: #fff; width: 30px; height: 30px; border-radius: 50%; font-size: 1.1rem; cursor: pointer;">✕</button>
+      </div>
+
+      <div style="padding: 20px; max-height: 80vh; overflow-y: auto;">
+        <!-- Info Banner -->
+        <div style="background: #ecfdf5; border: 1.5px solid #a7f3d0; border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; font-size: 0.82rem; color: #065f46; line-height: 1.45;">
+          <i class="fa-solid fa-wand-magic-sparkles" style="color: #059669;"></i> <strong>ऑटो-सिंक सुविधा:</strong> शिक्षक की जानकारी दर्ज करते ही यह शिक्षक 129 नवाचार सूची में जुड़ जाएगा। यदि UDGAM पोर्टल पर इनकी सामग्री (Video, PDF, PPT, 5 Photos) उपलब्ध होगी, तो सिस्टम उसे स्वतः खोजकर लिंक कर देगा और Excel/Word/PDF रिपोर्ट्स तुरंत अपडेट हो जाएँगी!
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 13px;">
+          <div>
+            <label style="font-size: 0.82rem; font-weight: 800; color: #1e293b; display: block; margin-bottom: 4px;">
+              <i class="fa-solid fa-id-card" style="color: #9333ea;"></i> शिक्षक यूनिक आईडी (Teacher ID - UDGAM):
+            </label>
+            <input type="text" id="add-teacher-id" class="selector-ctrl" style="width: 100%; font-family: monospace; font-size: 0.95rem; font-weight: 800; color: #002244; padding: 9px 12px; background: #faf5ff; border-color: #d8b4fe;" placeholder="उदा. UDTEC2768611">
+            <span style="font-size: 0.72rem; color: #6b21a8; font-weight: 600; margin-top: 2px; display: block;">UDGAM पोर्टल पर पंजीकृत 11-अंकीय ID (सर्च पैनल से प्राप्त)</span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div>
+              <label style="font-size: 0.82rem; font-weight: 800; color: #1e293b; display: block; margin-bottom: 4px;">
+                <i class="fa-solid fa-language" style="color: #0284c7;"></i> शिक्षक का नाम (हिंदी में)*:
+              </label>
+              <input type="text" id="add-teacher-name" class="selector-ctrl" style="width: 100%; font-size: 0.92rem; padding: 8px 12px;" placeholder="उदा. सीमा सिंह">
+            </div>
+
+            <div>
+              <label style="font-size: 0.82rem; font-weight: 800; color: #1e293b; display: block; margin-bottom: 4px;">
+                <i class="fa-solid fa-font" style="color: #16a34a;"></i> Teacher Name (English):
+              </label>
+              <input type="text" id="add-teacher-name-en" class="selector-ctrl" style="width: 100%; font-size: 0.92rem; padding: 8px 12px;" placeholder="e.g. Seema Singh">
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div>
+              <label style="font-size: 0.82rem; font-weight: 800; color: #1e293b; display: block; margin-bottom: 4px;">
+                <i class="fa-solid fa-location-dot" style="color: #dc2626;"></i> जनपद / जिला*:
+              </label>
+              <select id="add-teacher-district" class="selector-ctrl" style="width: 100%; padding: 8px 10px;">
+                <!-- Populated via JS -->
+              </select>
+            </div>
+
+            <div>
+              <label style="font-size: 0.82rem; font-weight: 800; color: #1e293b; display: block; margin-bottom: 4px;">
+                <i class="fa-solid fa-phone" style="color: #0284c7;"></i> मोबाइल नंबर:
+              </label>
+              <input type="text" id="add-teacher-mobile" class="selector-ctrl" style="width: 100%; font-family: monospace; font-size: 0.92rem; padding: 8px 12px;" placeholder="उदा. 9876543210">
+            </div>
+          </div>
+
+          <div>
+            <label style="font-size: 0.82rem; font-weight: 800; color: #1e293b; display: block; margin-bottom: 4px;">
+              <i class="fa-solid fa-lightbulb" style="color: #eab308;"></i> नवाचार का शीर्षक (Innovation Title):
+            </label>
+            <input type="text" id="add-teacher-title" class="selector-ctrl" style="width: 100%; font-size: 0.92rem; padding: 8px 12px;" placeholder="उदा. शून्य निवेश नवाचार / गणित किट शिक्षण / TLM नवाचार">
+          </div>
+
+          <div>
+            <label style="font-size: 0.82rem; font-weight: 800; color: #1e293b; display: block; margin-bottom: 4px;">
+              <i class="fa-solid fa-folder-open" style="color: #0284c7;"></i> विषय / मुख्य श्रेणी:
+            </label>
+            <select id="add-teacher-topic" class="selector-ctrl" style="width: 100%; padding: 8px 10px;">
+              <option value="ACADEMIC">शैक्षिक नवाचार (Academic Innovation)</option>
+              <option value="TLM">टी०एल०एम० नवाचार (Teaching Learning Material)</option>
+              <option value="ICT">आई०सी०टी० व डिजिटल शिक्षण (ICT & Digital)</option>
+              <option value="FLN">निपुण भारत / बुनियादी साक्षरता (FLN / NIPUN)</option>
+              <option value="COMMUNITY">सामुदायिक सहभागिता (Community Engagement)</option>
+              <option value="PEDAGOGY">प्रभावी शिक्षण विधियाँ (Pedagogical Practices)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 22px; padding-top: 14px; border-top: 1px solid #e2e8f0;">
+          <button type="button" onclick="closeAddTeacherModal()" style="background: #f1f5f9; border: 1.5px solid #cbd5e1; color: #475569; font-weight: 800; padding: 8px 16px; border-radius: 8px; cursor: pointer;">
+            रद्द करें (Cancel)
+          </button>
+          <button type="button" id="btn-add-modal-submit" onclick="addTeacherToInnovations()" style="background: linear-gradient(135deg, #059669, #047857); border: none; color: #ffffff; font-weight: 800; padding: 8px 22px; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 8px rgba(5,150,105,0.4);">
+            <i class="fa-solid fa-user-plus"></i> ➕ 129 सूची में जोड़ें व दस्तावेज़ लिंक करें
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- FLOATING CHAT ASSISTANT LAUNCHER -->
+  <div id="quick-chat-launcher" onclick="toggleQuickChat()" style="position: fixed; bottom: 25px; right: 25px; z-index: 99999; background: linear-gradient(135deg, #0284c7, #002244); color: white; padding: 12px 20px; border-radius: 50px; cursor: pointer; display: flex; align-items: center; gap: 10px; box-shadow: 0 8px 30px rgba(2, 132, 199, 0.45); border: 2.5px solid #7dd3fc; font-weight: 800; font-size: 0.9rem; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span style="font-size: 1.35rem;">💬</span>
+    <span>चैट असिस्टेंट (चैट से ऑप्शन खोलें)</span>
+    <span style="background: #22c55e; width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 10px #22c55e;"></span>
+  </div>
+
+  <!-- FLOATING CHAT WINDOW -->
+  <div id="quick-chat-window" style="display: none; position: fixed; bottom: 85px; right: 25px; width: 380px; max-width: calc(100vw - 35px); height: 520px; max-height: calc(100vh - 120px); background: #ffffff; border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); border: 2.5px solid #0284c7; z-index: 99999; flex-direction: column; overflow: hidden; animation: popIn 0.25s ease-out;">
+    <!-- Chat Header -->
+    <div style="background: linear-gradient(135deg, #002244, #0284c7); color: white; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <div style="width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.1rem;">
+          🤖
+        </div>
+        <div>
+          <strong style="font-size: 0.95rem; display: block;">UDGAM त्वरित कमांड असिस्टेंट</strong>
+          <span style="font-size: 0.72rem; color: #bae6fd;">चैट में लिखकर सीधे ऑप्शन खोलें</span>
+        </div>
+      </div>
+      <button type="button" onclick="toggleQuickChat()" style="background: rgba(255,255,255,0.15); border: none; color: white; width: 28px; height: 28px; border-radius: 50%; font-size: 1rem; cursor: pointer;">✕</button>
+    </div>
+
+    <!-- Chat Messages -->
+    <div id="chat-messages-container" style="flex: 1; padding: 14px; overflow-y: auto; background: #f8fafc; display: flex; flex-direction: column; gap: 10px; font-size: 0.85rem;">
+      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; border-bottom-left-radius: 4px; padding: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); color: #0f172a; line-height: 1.45;">
+        <strong>नमस्ते भाई जी! 🙏</strong><br>
+        मैं आपका UDGAM सहायक हूँ। आप यहाँ सिर्फ लिखकर या नीचे दिए गए बटनों पर क्लिक करके कोई भी ऑप्शन सीधे खोल सकते हैं:
+        
+        <!-- Action Chips -->
+        <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;">
+          <button type="button" onclick="executeChatAction('edit_id')" style="background: #faf5ff; color: #7e22ce; border: 1.5px solid #d8b4fe; padding: 4px 10px; border-radius: 20px; font-size: 0.76rem; font-weight: 800; cursor: pointer;">🆔 Teacher ID सुधारें</button>
+          <button type="button" onclick="executeChatAction('add_teacher')" style="background: #f0fdf4; color: #15803d; border: 1.5px solid #86efac; padding: 4px 10px; border-radius: 20px; font-size: 0.76rem; font-weight: 800; cursor: pointer;">➕ 129 में नया शिक्षक</button>
+          <button type="button" onclick="executeChatAction('print_master')" style="background: #e0f2fe; color: #0369a1; border: 1.5px solid #7dd3fc; padding: 4px 10px; border-radius: 20px; font-size: 0.76rem; font-weight: 800; cursor: pointer;">🖨️ 129 प्रिंट / Save as PDF</button>
+          <button type="button" onclick="executeChatAction('word_master')" style="background: #eff6ff; color: #1d4ed8; border: 1.5px solid #bfdbfe; padding: 4px 10px; border-radius: 20px; font-size: 0.76rem; font-weight: 800; cursor: pointer;">📄 129 Word फाइल</button>
+          <button type="button" onclick="executeChatAction('excel_master')" style="background: #f0fdf4; color: #16a34a; border: 1.5px solid #bbf7d0; padding: 4px 10px; border-radius: 20px; font-size: 0.76rem; font-weight: 800; cursor: pointer;">📊 129 Excel रिपोर्ट</button>
+          <button type="button" onclick="executeChatAction('guide_pdf')" style="background: #f1f5f9; color: #334155; border: 1.5px solid #cbd5e1; padding: 4px 10px; border-radius: 20px; font-size: 0.76rem; font-weight: 800; cursor: pointer;">📖 यूजर गाइड PDF</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat Input Box -->
+    <div style="padding: 10px 14px; background: #ffffff; border-top: 1px solid #e2e8f0; display: flex; gap: 8px;">
+      <input type="text" id="quick-chat-input" placeholder="लिखें उदा. 'edit id', 'add teacher', 'print'..." onkeydown="handleQuickChatKey(event)" style="flex: 1; padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.85rem; outline: none;">
+      <button type="button" onclick="submitQuickChat()" style="background: #0284c7; color: white; border: none; padding: 0 16px; border-radius: 8px; font-weight: 800; cursor: pointer;">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+<a href="/" class="v6-back-home-fab" aria-label="Back to English Phonics Lab Home">← Main Hub</a>
+</body>
+</html>

@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCERT उत्तर प्रदेश • UDGAM शिक्षक खोज एवं सत्यापन प्रणाली (Omni-Search Portal)</title>
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans & Hindi -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- SheetJS (xlsx) for Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+  <style>
+    :root {
+      --primary-navy: #002244;
+      --secondary-blue: #0284c7;
+      --navy-dark: #07192f;
+      --accent-gold: #f59e0b;
+      --accent-orange: #ea580c;
+      --accent-green: #16a34a;
+      --accent-red: #dc2626;
+      --bg-slate: #f8fafc;
+      --card-bg: #ffffff;
+      --text-dark: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-hindi: 'Tiro Devanagari Hindi', serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg-slate);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Brand Navigation Header */
+    .top-header {
+      background: linear-gradient(135deg, #001a35 0%, #002244 50%, #0e3860 100%);
+      color: #ffffff;
+      padding: 12px 24px;
+      box-shadow: 0 4px 18px rgba(0, 34, 68, 0.35);
+      border-bottom: 3px solid #38bdf8;
+    }
+    .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-logo-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      border: 2px solid #7dd3fc;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: #fde047;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);
+    }
+    .brand-sub {
+      font-size: 0.76rem;
+      letter-spacing: 0.8px;
+      color: #93c5fd;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .brand-main {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-badge {
+      font-size: 0.72rem;
+      background: #10b981;
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .header-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-nav-link {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .btn-nav-link:hover {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: #ffffff;
+      transform: translateY(-1px);
+    }
+    .btn-nav-link.btn-dash {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      border-color: #38bdf8;
+    }
+    .btn-nav-link.btn-editor {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border-color: #60a5fa;
+    }
+    .btn-nav-link.btn-yt {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      border-color: #f87171;
+    }
+    .btn-nav-link.btn-dup {
+      background: linear-gradient(135deg, #be123c, #9f1239);
+      border-color: #fecdd3;
+    }
+
+    /* Stats KPI Ribbon */
+    .kpi-ribbon-wrap {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 24px;
+    }
+    .kpi-ribbon-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .kpi-chip {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .kpi-chip:hover {
+      transform: translateY(-1px);
+      border-color: #cbd5e1;
+    }
+    .kpi-icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+    }
+    .kpi-chip-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: #0f172a;
+    }
+    .kpi-chip-lbl {
+      font-size: 0.74rem;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    /* Main Container */
+    .main-wrap {
+      max-width: 1400px;
+      margin: 20px auto;
+      padding: 0 20px;
+      width: 100%;
+      flex: 1;
+    }
+
+    /* Dedicated 3-Field Search Panel */
+    .search-panel-card {
+      background: #ffffff;
+      border: 2px solid #bae6fd;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.08);
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+    .search-panel-head {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: #ffffff;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .search-panel-head h2 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .search-panel-head p {
+      font-size: 0.78rem;
+      color: #e0f2fe;
+    }
+
+    .search-panel-body {
+      padding: 20px;
+    }
+    .search-3fields-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .field-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .field-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .field-input-icon {
+      position: absolute;
+      left: 12px;
+      color: #0284c7;
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+    .field-input-ctrl {
+      width: 100%;
+      padding: 10px 12px 10px 36px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: #0f172a;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    .field-input-ctrl:focus {
+      background: #ffffff;
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+    .field-clear-btn {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .field-clear-btn:hover { color: #dc2626; }
+
+    /* Filter Chips and Actions Row */
+    .filter-actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed #e2e8f0;
+    }
+    .filter-chips-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-chip-btn {
+      background: #f1f5f9;
+      border: 1.5px solid #cbd5e1;
+      color: #334155;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .filter-chip-btn:hover {
+      background: #e2e8f0;
+    }
+    .filter-chip-btn.active {
+      background: #0284c7;
+      border-color: #0284c7;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.3);
+    }
+    .filter-chip-btn.chip-inn.active {
+      background: #16a34a;
+      border-color: #16a34a;
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.3);
+    }
+
+    .action-btns-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-act {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      transition: all 0.15s ease;
+    }
+    .btn-act-reset {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+    }
+    .btn-act-reset:hover { background: #e2e8f0; color: #0f172a; }
+    .btn-act-export {
+      background: linear-gradient(135deg, #15803d, #166534);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(21, 128, 61, 0.25);
+    }
+    .btn-act-export:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .btn-act-print {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.25);
+    }
+    .btn-act-print:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+    /* Results Header and View Switcher */
+    .results-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding: 4px 2px;
+    }
+    .results-count-text {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .results-count-badge {
+      background: #e0f2fe;
+      color: #0284c7;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      border: 1px solid #bae6fd;
+    }
+    .view-mode-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 8px;
+    }
+    .btn-view-toggle {
+      border: none;
+      background: transparent;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+    .btn-view-toggle.active {
+      background: #ffffff;
+      color: #0284c7;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    /* Card Grid View */
+    .teacher-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .teacher-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+    .teacher-card:hover {
+      border-color: #38bdf8;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.12);
+      transform: translateY(-2px);
+    }
+    .teacher-card.card-is-inn {
+      border-color: #86efac;
+      background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 28%);
+    }
+
+    .tcard-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .tcard-name-wrap {
+      flex: 1;
+    }
+    .tcard-name-hi {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+    .tcard-name-en {
+      font-size: 0.78rem;
+      color: #64748b;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .tcard-badge-inn {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .tcard-badge-reg {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tcard-meta-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+    }
+    .tcard-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #334155;
+    }
+    .tcard-meta-icon {
+      color: #0284c7;
+      width: 16px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+    .tcard-id-pill {
+      font-family: monospace;
+      font-size: 0.84rem;
+      font-weight: 800;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px solid #bae6fd;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.15s;
+    }
+    .tcard-id-pill:hover {
+      background: #bae6fd;
+    }
+
+    .tcard-innovation-box {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+    }
+    .tcard-inn-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #065f46;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .tcard-actions-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+    }
+    .btn-tcard-action {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .btn-tcard-dash {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+    }
+    .btn-tcard-dash:hover { background: #dbeafe; }
+    .btn-tcard-edit {
+      background: #f0fdf4;
+      color: #15803d;
+      border-color: #bbf7d0;
+    }
+    .btn-tcard-edit:hover { background: #dcfce7; }
+    .btn-tcard-call {
+      background: #f8fafc;
+      color: #334155;
+      border-color: #cbd5e1;
+    }
+    .btn-tcard-call:hover { background: #e2e8f0; color: #0f172a; }
+    .btn-tcard-wa {
+      background: #25d366;
+      color: #ffffff;
+    }
+    .btn-tcard-wa:hover { filter: brightness(1.08); }
+    .btn-tcard-yt {
+      background: #dc2626;
+      color: #ffffff;
+    }
+    .btn-tcard-yt:hover { filter: brightness(1.08); }
+
+    /* Table View */
+    .table-view-wrap {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      margin-bottom: 24px;
+    }
+    .custom-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      text-align: left;
+    }
+    .custom-table th {
+      background: #002244;
+      color: #ffffff;
+      padding: 11px 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .custom-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #f1f5f9;
+      color: #1e293b;
+      vertical-align: middle;
+    }
+    .custom-table tr:hover td {
+      background-color: #f0f9ff;
+    }
+    .custom-table tr.row-is-inn td {
+      background-color: #f7fee7;
+    }
+    .custom-table tr.row-is-inn:hover td {
+      background-color: #ecfccb;
+    }
+
+    /* Pagination */
+    .pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 0 30px;
+    }
+    .pagination-btns {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-page {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-page:hover { background: #f1f5f9; }
+    .btn-page.active {
+      background: #0284c7;
+      border-color: #0284c7;
+      color: #ffffff;
+    }
+    .btn-page:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Toast Notification */
+    .toast-box {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      z-index: 99999;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      border-left: 4px solid #10b981;
+      animation: toastIn 0.2s ease-out;
+    }
+    @keyframes toastIn {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Highlight Search Match */
+    mark {
+      background: #fef08a;
+      color: #0f172a;
+      padding: 1px 3px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+
+    /* Print Styles */
+    @media print {
+      .top-header, .search-panel-card, .filter-actions-row, .pagination-bar, .view-mode-wrap, .btn-tcard-action, .kpi-ribbon-wrap {
+        display: none !important;
+      }
+      .main-wrap { margin: 0; padding: 0; max-width: 100%; }
+      .custom-table th { background: #000 !important; color: #fff !important; }
+      .custom-table td, .custom-table th { border: 1px solid #ccc !important; }
+    }
+  
+    .audit-chip {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .audit-chip-green {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+    }
+    .audit-chip-red {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+    }
+    .audit-chip-yellow {
+      background: #fef9c3;
+      color: #854d0e;
+      border: 1px solid #fde047;
+    }
+    .btn-audit-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-audit-pill:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+    .btn-audit-pill.active {
+      background: #0284c7 !important;
+      color: #ffffff !important;
+      border-color: #0284c7 !important;
+      box-shadow: 0 2px 6px rgba(2,132,199,0.3);
+    }
+
+  </style>
+  <script src="audit_data.js"></script>
+
+  <!-- v6 Unified Ecosystem Tokens & PWA -->
+  <meta name="theme-color" content="#0f172a">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/css/tokens.css?v=20261221_eco">
+  <link rel="stylesheet" href="/css/modern-pages.css?v=20261221_eco">
+</head>
+<body>
+
+  <!-- Top Brand Navigation Header -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-title-wrap">
+        <div class="brand-logo-icon">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+        <div>
+          <div class="brand-sub">राज्य शैक्षिक अनुसंधान एवं प्रशिक्षण परिषद (SCERT UP), लखनऊ</div>
+          <div class="brand-main">
+            UDGAM शिक्षक खोज एवं सत्यापन प्रणाली
+            <span class="brand-badge">सर्वव्यापी खोज (Omni-Search)</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="header-nav-links">
+        <a href="portal.html" class="btn-nav-link" style="background: linear-gradient(135deg, #f59e0b, #d97706); border-color: #fde047; color: #00172e; font-weight: 900;" title="एकीकृत मास्टर पोर्टल पर जाएं">
+          <i class="fa-solid fa-cubes-stacked"></i> 🚀 एकीकृत पोर्टल
+        </a>
+        <a href="index.html" class="btn-nav-link btn-dash" title="मुख्य डैशबोर्ड पर जाएं">
+          <i class="fa-solid fa-house"></i> 🏠 मुख्य डैशबोर्ड
+        </a>
+        <a href="teacher_profile_editor.html" target="_blank" class="btn-nav-link btn-editor" title="शिक्षक प्रोफाइल संपादन व अंग्रेजी नाम जोड़ें">
+          <i class="fa-solid fa-user-pen"></i> ✏️ प्रोफ़ाइल संपादन
+        </a>
+        <a href="youtube.html" target="_blank" class="btn-nav-link btn-yt" title="129 YouTube वीडियो व पोर्टल लिंक हब खोलें">
+          <i class="fa-brands fa-youtube"></i> 🎥 129 YouTube हब
+        </a>
+        <a href="duplicate_teachers.html" target="_blank" class="btn-nav-link btn-dup" title="14 डबल ID समाधान केंद्र खोलें">
+          <i class="fa-solid fa-clone"></i> ⚠️ 14 डबल ID केंद्र
+        </a>
+        <a href="reports.html" target="_blank" class="btn-nav-link" title="आधिकारिक रिपोर्ट केंद्र">
+          <i class="fa-solid fa-chart-pie"></i> 📊 रिपोर्ट
+        </a>
+        <a href="/api/download-audit-report-excel" target="_blank" class="btn-nav-link" style="background: #16a34a; color: #ffffff; border-color: #86efac; font-weight: 800;" title="129 शिक्षकों की सामग्री अपलोड व पेंडिंग ऑडिट एक्सेल रिपोर्ट डाउनलोड करें">
+          <i class="fa-solid fa-file-excel"></i> 📊 Excel
+        </a>
+        <a href="audit_report_print.html" target="_blank" class="btn-nav-link" style="background: #0284c7; color: #ffffff; border-color: #38bdf8; font-weight: 800;" title="129 शिक्षकों की ऑडिट रिपोर्ट प्रिंट करें या PDF सेव करें">
+          <i class="fa-solid fa-print"></i> 🖨️ प्रिंट / PDF
+        </a>
+        <a href="/api/download-audit-report-word" target="_blank" class="btn-nav-link" style="background: #2563eb; color: #ffffff; border-color: #60a5fa; font-weight: 800;" title="129 शिक्षकों की मास्टर ऑडिट रिपोर्ट Word (.docx) फाइल में डाउनलोड करें">
+          <i class="fa-solid fa-file-word"></i> 📄 Word (.docx)
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Summary KPI Ribbon -->
+  <section class="kpi-ribbon-wrap">
+    <div class="kpi-ribbon-inner">
+      <div class="kpi-chip">
+        <div class="kpi-icon-box" style="background: #e0f2fe; color: #0284c7;">
+          <i class="fa-solid fa-users"></i>
+        </div>
+        <div>
+          <div class="kpi-chip-val" id="kpi-total-teachers">3,303</div>
+          <div class="kpi-chip-lbl">कुल पंजीकृत शिक्षक (TeacherDB)</div>
+        </div>
+      </div>
+
+      <div class="kpi-chip">
+        <div class="kpi-icon-box" style="background: #dcfce7; color: #16a34a;">
+          <i class="fa-solid fa-award"></i>
+        </div>
+        <div>
+          <div class="kpi-chip-val" id="kpi-total-innovations">129</div>
+          <div class="kpi-chip-lbl">राज्य नवाचार चयनित शिक्षक</div>
+        </div>
+      </div>
+
+      <div class="kpi-chip">
+        <div class="kpi-icon-box" style="background: #fef3c7; color: #d97706;">
+          <i class="fa-solid fa-map-location-dot"></i>
+        </div>
+        <div>
+          <div class="kpi-chip-val">75</div>
+          <div class="kpi-chip-lbl">जनपद (समस्त उत्तर प्रदेश)</div>
+        </div>
+      </div>
+
+      <div class="kpi-chip">
+        <div class="kpi-icon-box" style="background: #f3e8ff; color: #9333ea;">
+          <i class="fa-solid fa-building-columns"></i>
+        </div>
+        <div>
+          <div class="kpi-chip-val">18</div>
+          <div class="kpi-chip-lbl">प्रशासनिक मंडल</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Work Area -->
+  <main class="main-wrap">
+
+    <!-- Dedicated 3-Field Search Panel -->
+    <div class="search-panel-card">
+      <div class="search-panel-head">
+        <div>
+          <h2><i class="fa-solid fa-sliders"></i> शिक्षक खोज कंसोल (नाम, जनपद या ID से खोजें)</h2>
+          <p>किसी भी एक या अधिक फील्ड में जानकारी दर्ज करें — परिणाम तुरंत स्क्रीन पर प्रदर्शित होंगे</p>
+        </div>
+        <span style="font-size: 0.76rem; background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 6px;">
+          ⚡ लाइव ऑटो-सर्च सक्रिय
+        </span>
+      </div>
+
+      <div class="search-panel-body">
+        <div class="search-3fields-grid">
+          
+          <!-- Field 1: Teacher Name -->
+          <div class="field-box">
+            <label class="field-label">
+              <i class="fa-solid fa-user text-blue" style="color: #0284c7;"></i>
+              शिक्षक का नाम (Name in Hindi / English)
+            </label>
+            <div class="field-input-wrap">
+              <i class="fa-solid fa-magnifying-glass field-input-icon"></i>
+              <input type="text" id="input-search-name" class="field-input-ctrl" placeholder="नाम लिखें (जैसे: नदीम, अमित, Ritu, Priya, Mohd...)" autocomplete="off">
+              <button type="button" class="field-clear-btn" id="btn-clear-name" onclick="clearField('input-search-name')">✕</button>
+            </div>
+          </div>
+
+          <!-- Field 2: District Selection -->
+          <div class="field-box">
+            <label class="field-label">
+              <i class="fa-solid fa-map-pin" style="color: #16a34a;"></i>
+              जनपद / जिला (District)
+            </label>
+            <div class="field-input-wrap">
+              <i class="fa-solid fa-city field-input-icon"></i>
+              <select id="select-search-district" class="field-input-ctrl">
+                <option value="">-- समस्त 75 जनपद (All Districts) --</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Field 3: Teacher ID / Mobile -->
+          <div class="field-box">
+            <label class="field-label">
+              <i class="fa-solid fa-id-badge" style="color: #ea580c;"></i>
+              Teacher ID या मोबाइल नंबर
+            </label>
+            <div class="field-input-wrap">
+              <i class="fa-solid fa-hashtag field-input-icon"></i>
+              <input type="text" id="input-search-id" class="field-input-ctrl" placeholder="UDTEC ID (जैसे: UDTEC5314569) या 10 अंकों का मोबाइल..." autocomplete="off">
+              <button type="button" class="field-clear-btn" id="btn-clear-id" onclick="clearField('input-search-id')">✕</button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Filter Chips and Action Buttons -->
+        <div class="filter-actions-row">
+          <div class="filter-chips-wrap">
+            <span style="font-size: 0.8rem; font-weight: 700; color: #64748b; margin-right: 4px;">त्वरित फ़िल्टर:</span>
+            <button type="button" class="filter-chip-btn active" id="chip-all" onclick="setCategoryFilter('all')">
+              <i class="fa-solid fa-list-check"></i> समस्त 3,303 शिक्षक
+            </button>
+            <button type="button" class="filter-chip-btn chip-inn" id="chip-inn" onclick="setCategoryFilter('inn')">
+              <i class="fa-solid fa-award"></i> 🟢 केवल 129 नवाचार शिक्षक
+            </button>
+            <button type="button" class="filter-chip-btn" id="chip-verified" onclick="setCategoryFilter('verified')">
+              <i class="fa-solid fa-circle-check" style="color: #0284c7;"></i> पोर्टल सत्यापित
+            </button>
+            <button type="button" class="filter-chip-btn" id="chip-non-inn" onclick="setCategoryFilter('non-inn')">
+              <i class="fa-solid fa-user-clock"></i> केवल पंजीकृत (Non-129)
+            </button>
+          </div>
+
+          <div class="action-btns-wrap">
+            <button type="button" class="btn-act btn-act-reset" onclick="resetAllFilters()" title="सभी फ़िल्टर और इनपुट रीसेट करें">
+              <i class="fa-solid fa-rotate-left"></i> रीसेट
+            </button>
+            <button type="button" class="btn-act btn-act-export" onclick="exportResultsToExcel()" title="खोजे गए शिक्षकों की सूची Excel (.xlsx) में डाउनलोड करें">
+              <i class="fa-solid fa-file-excel"></i> Excel डाउनलोड (.xlsx)
+            </button>
+            <button type="button" class="btn-act btn-act-print" onclick="window.print()" title="प्रिंट या PDF में सहेजें">
+              <i class="fa-solid fa-print"></i> प्रिंट
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results Status Bar -->
+    <div class="results-bar">
+      <div class="results-count-text">
+        <span>खोज परिणाम:</span>
+        <span class="results-count-badge" id="results-count-badge">0 शिक्षक मिले</span>
+        <span id="active-filter-summary" style="font-size: 0.8rem; color: #64748b; font-weight: 500;"></span>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <div style="display: flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 700; color: #475569;">
+          <span>क्रम:</span>
+          <select id="select-sort" onchange="handleSortChange()" style="padding: 4px 8px; border-radius: 6px; border: 1px solid #cbd5e1; font-family: inherit; font-size: 0.8rem;">
+            <option value="name-asc">नाम (A-Z)</option>
+            <option value="district-asc">जनपद (A-Z)</option>
+            <option value="id-asc">Teacher ID</option>
+            <option value="inn-first">129 नवाचार शिक्षक पहले</option>
+          </select>
+        </div>
+
+        <div class="view-mode-wrap">
+          <button type="button" class="btn-view-toggle active" id="btn-view-cards" onclick="setViewMode('cards')">
+            <i class="fa-solid fa-grip"></i> कार्ड्स
+          </button>
+          <button type="button" class="btn-view-toggle" id="btn-view-table" onclick="setViewMode('table')">
+            <i class="fa-solid fa-table-list"></i> तालिका
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Container for Card Grid View -->
+    <div id="results-cards-container" class="teacher-cards-grid">
+      <!-- Injected via JavaScript -->
+    </div>
+
+    <!-- Container for Table View -->
+    <div id="results-table-container" class="table-view-wrap" style="display: none;">
+      <table class="custom-table" id="results-data-table">
+        <thead>
+          <tr>
+            <th style="width: 50px;">क्र.सं.</th>
+            <th style="width: 140px;">Teacher ID</th>
+            <th>शिक्षक का नाम (हिंदी)</th>
+            <th>Name (English)</th>
+            <th>जनपद / जिला</th>
+            <th>ब्लॉक</th>
+            <th>विद्यालय</th>
+            <th>मोबाइल नंबर</th>
+            <th>129 नवाचार</th>
+            <th style="text-align: center;">एक्शन</th>
+          </tr>
+        </thead>
+        <tbody id="results-table-tbody">
+          <!-- Injected via JavaScript -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination Bar -->
+    <div class="pagination-bar" id="pagination-bar">
+      <div style="font-size: 0.82rem; color: #64748b; font-weight: 600;" id="pagination-info">
+        पृष्ठ 1 / 1
+      </div>
+      <div class="pagination-btns" id="pagination-controls">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast-box">
+    <i class="fa-solid fa-circle-check" style="color: #34d399; font-size: 1.1rem;"></i>
+    <span id="toast-text">कॉपी हो गया!</span>
+  </div>
+
+  <!-- Load Data -->
+  <script src="data.js"></script>
+
+  <script>
+    // State Management
+    let allTeachers = [];
+    let allInnovations = [];
+    let filteredTeachers = [];
+    let currentCategory = 'all'; // 'all', 'inn', 'verified', 'non-inn'
+    let currentViewMode = 'cards'; // 'cards' or 'table'
+    let currentPage = 1;
+    const pageSize = 36;
+
+    // Initialize Page
+    document.addEventListener('DOMContentLoaded', () => {
+      initData();
+      initDistrictDropdown();
+      bindEvents();
+      checkUrlParams();
+      applyFilters();
+    });
+
+    function initData() {
+      const data = window.UDGAM_DATA || {};
+      allTeachers = data.teacher_db || [];
+      allInnovations = data.innovations || [];
+
+      // Update KPI counters
+      const kpiTotal = document.getElementById('kpi-total-teachers');
+      if (kpiTotal) kpiTotal.textContent = allTeachers.length.toLocaleString('en-IN');
+      const kpiInn = document.getElementById('kpi-total-innovations');
+      if (kpiInn) kpiInn.textContent = allInnovations.length.toLocaleString('en-IN');
+    }
+
+    // Populate All 75 UP Districts in Dropdown
+    function initDistrictDropdown() {
+      const select = document.getElementById('select-search-district');
+      if (!select) return;
+
+      const data = window.UDGAM_DATA || {};
+      let districts = data.all_districts || [];
+      if (!districts.length) {
+        districts = [...new Set(allTeachers.map(t => t.district).filter(Boolean))].sort((a,b) => a.localeCompare(b, 'hi'));
+      }
+
+      districts.forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d;
+        opt.textContent = d;
+        select.appendChild(opt);
+      });
+    }
+
+    function bindEvents() {
+      const nameInput = document.getElementById('input-search-name');
+      const distSelect = document.getElementById('select-search-district');
+      const idInput = document.getElementById('input-search-id');
+
+      let debounceTimer = null;
+      function debouncedFilter() {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+          currentPage = 1;
+          applyFilters();
+        }, 150);
+      }
+
+      nameInput.addEventListener('input', () => {
+        document.getElementById('btn-clear-name').style.display = nameInput.value ? 'block' : 'none';
+        debouncedFilter();
+      });
+
+      distSelect.addEventListener('change', () => {
+        currentPage = 1;
+        applyFilters();
+      });
+
+      idInput.addEventListener('input', () => {
+        document.getElementById('btn-clear-id').style.display = idInput.value ? 'block' : 'none';
+        debouncedFilter();
+      });
+    }
+
+    function checkUrlParams() {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get('q') || params.get('query') || params.get('search');
+      const name = params.get('name') || params.get('teacher');
+      const dist = params.get('district') || params.get('dist');
+      const tid = params.get('id') || params.get('tid') || params.get('teacher_id');
+      const cat = params.get('cat') || params.get('category');
+
+      if (q) {
+        document.getElementById('input-search-name').value = q;
+        document.getElementById('btn-clear-name').style.display = 'block';
+      }
+      if (name) {
+        document.getElementById('input-search-name').value = name;
+        document.getElementById('btn-clear-name').style.display = 'block';
+      }
+      if (dist) {
+        document.getElementById('select-search-district').value = dist;
+      }
+      if (tid) {
+        document.getElementById('input-search-id').value = tid;
+        document.getElementById('btn-clear-id').style.display = 'block';
+      }
+      if (cat) {
+        setCategoryFilter(cat);
+      }
+    }
+
+    window.clearField = function(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.value = '';
+        el.focus();
+        if (id === 'input-search-name') document.getElementById('btn-clear-name').style.display = 'none';
+        if (id === 'input-search-id') document.getElementById('btn-clear-id').style.display = 'none';
+        currentPage = 1;
+        applyFilters();
+      }
+    };
+
+    window.setCategoryFilter = function(cat) {
+      currentCategory = cat;
+      ['all', 'inn', 'verified', 'non-inn'].forEach(c => {
+        const btn = document.getElementById('chip-' + c);
+        if (btn) btn.classList.toggle('active', c === cat);
+      });
+      currentPage = 1;
+      applyFilters();
+    };
+
+    window.resetAllFilters = function() {
+      document.getElementById('input-search-name').value = '';
+      document.getElementById('select-search-district').value = '';
+      document.getElementById('input-search-id').value = '';
+      document.getElementById('btn-clear-name').style.display = 'none';
+      document.getElementById('btn-clear-id').style.display = 'none';
+      currentCategory = 'all';
+      ['all', 'inn', 'verified', 'non-inn'].forEach(c => {
+        const btn = document.getElementById('chip-' + c);
+        if (btn) btn.classList.toggle('active', c === 'all');
+      });
+      currentPage = 1;
+      applyFilters();
+      showToast('सभी फ़िल्टर रीसेट कर दिए गए हैं');
+    };
+
+    window.setViewMode = function(mode) {
+      currentViewMode = mode;
+      document.getElementById('btn-view-cards').classList.toggle('active', mode === 'cards');
+      document.getElementById('btn-view-table').classList.toggle('active', mode === 'table');
+      document.getElementById('results-cards-container').style.display = mode === 'cards' ? 'grid' : 'none';
+      document.getElementById('results-table-container').style.display = mode === 'table' ? 'block' : 'none';
+    };
+
+    function cleanStr(s) {
+      return (s || '').toString().toLowerCase().trim().replace(/[\s\.\-_]+/g, '');
+    }
+
+    function extractCoreUDTEC(s) {
+      if (!s) return '';
+      const m = s.toString().match(/UDTEC\d+/i);
+      return m ? m[0].toUpperCase() : '';
+    }
+
+    function getInnovationMatch(teacher) {
+      const curId = extractCoreUDTEC(teacher.teacher_id);
+      const curName = cleanStr(teacher.name);
+      const curMobile = cleanStr(teacher.mobile);
+
+      return allInnovations.find(i => {
+        const iId = extractCoreUDTEC(i.teacher_id || i.clean_teacher_id);
+        const iName = cleanStr(i.teacher_name || i.teacher_name_en);
+        const iMobile = cleanStr(i.mobile);
+
+        if (curId && iId && curId === iId) return true;
+        if (curMobile && iMobile && curMobile.length >= 10 && curMobile.includes(iMobile.slice(-10))) return true;
+        if (curName && iName && (curName === iName || curName.includes(iName) || iName.includes(curName))) return true;
+        return false;
+      });
+    }
+
+    function applyFilters() {
+      const rawName = document.getElementById('input-search-name').value.trim();
+      const rawDist = document.getElementById('select-search-district').value.trim();
+      const rawId = document.getElementById('input-search-id').value.trim();
+
+      const qName = rawName.toLowerCase();
+      const qDist = cleanStr(rawDist);
+      const qIdDigits = rawId.replace(/\D/g, '');
+      const qIdClean = cleanStr(rawId);
+
+      filteredTeachers = allTeachers.filter(t => {
+        // 1. Name Filter (Checks Hindi name, English name, and portal registered name)
+        if (qName) {
+          const tName = (t.name || '').toLowerCase();
+          const tRegName = (t.portal_registered_name || '').toLowerCase();
+          const tEn = (t.teacher_name_en || '').toLowerCase();
+          const nameMatches = tName.includes(qName) || tRegName.includes(qName) || tEn.includes(qName);
+          if (!nameMatches) return false;
+        }
+
+        // 2. District Filter
+        if (qDist) {
+          const tDist = cleanStr(t.district);
+          if (!tDist.includes(qDist)) return false;
+        }
+
+        // 3. ID / Mobile Filter
+        if (rawId) {
+          const tId = cleanStr(t.teacher_id);
+          const tMob = cleanStr(t.mobile);
+          const idMatches = tId.includes(qIdClean) || 
+                            (qIdDigits && tMob.includes(qIdDigits)) || 
+                            (qIdDigits && tId.includes(qIdDigits));
+          if (!idMatches) return false;
+        }
+
+        // 4. Category Filter
+        const inn = getInnovationMatch(t);
+        if (currentCategory === 'inn' && !inn) return false;
+        if (currentCategory === 'non-inn' && inn) return false;
+        if (currentCategory === 'verified' && !t.portal_verified) return false;
+
+        // 5. Audit Filter
+        if (window.activeSearchAuditFilter && window.activeSearchAuditFilter !== 'all') {
+          const cid = extractCoreUDTEC(t.teacher_id) || t.teacher_id;
+          const rec = getTeacherAuditRecord(cid);
+          if (!rec) return false;
+          if (window.activeSearchAuditFilter === 'complete') return rec.overall_status.includes('पूर्ण');
+          if (window.activeSearchAuditFilter === 'partial') return rec.overall_status.includes('आंशिक');
+          if (window.activeSearchAuditFilter === 'pending_all') return rec.overall_status.includes('लंबित');
+          if (window.activeSearchAuditFilter === 'pending_video') return !rec.has_video;
+          if (window.activeSearchAuditFilter === 'pending_pdf') return !rec.has_pdf;
+          if (window.activeSearchAuditFilter === 'pending_ppt') return !rec.has_ppt;
+          if (window.activeSearchAuditFilter === 'pending_images') return rec.images_count === 0;
+        }
+
+        return true;
+      });
+
+      // Apply Sort
+      handleSort();
+
+      // Render Results
+      renderResults();
+    }
+
+    window.handleSortChange = function() {
+      handleSort();
+      renderResults();
+    };
+
+    function handleSort() {
+      const sortVal = document.getElementById('select-sort').value;
+      if (sortVal === 'name-asc') {
+        filteredTeachers.sort((a,b) => (a.name || '').localeCompare(b.name || '', 'hi'));
+      } else if (sortVal === 'district-asc') {
+        filteredTeachers.sort((a,b) => (a.district || '').localeCompare(b.district || '', 'hi'));
+      } else if (sortVal === 'id-asc') {
+        filteredTeachers.sort((a,b) => (a.teacher_id || '').localeCompare(b.teacher_id || ''));
+      } else if (sortVal === 'inn-first') {
+        filteredTeachers.sort((a,b) => {
+          const innA = getInnovationMatch(a) ? 1 : 0;
+          const innB = getInnovationMatch(b) ? 1 : 0;
+          return innB - innA;
+        });
+      }
+    }
+
+    function renderResults() {
+      const countBadge = document.getElementById('results-count-badge');
+      const filterSummary = document.getElementById('active-filter-summary');
+
+      countBadge.textContent = `${filteredTeachers.length.toLocaleString('en-IN')} शिक्षक मिले`;
+
+      let summaryParts = [];
+      const rawName = document.getElementById('input-search-name').value.trim();
+      const rawDist = document.getElementById('select-search-district').value.trim();
+      const rawId = document.getElementById('input-search-id').value.trim();
+
+      if (rawName) summaryParts.push(`नाम: "${rawName}"`);
+      if (rawDist) summaryParts.push(`जनपद: "${rawDist}"`);
+      if (rawId) summaryParts.push(`ID/Mob: "${rawId}"`);
+      if (currentCategory === 'inn') summaryParts.push(`फ़िल्टर: 129 नवाचार`);
+      if (currentCategory === 'verified') summaryParts.push(`फ़िल्टर: सत्यापित`);
+
+      filterSummary.textContent = summaryParts.length ? `(${summaryParts.join(' • ')})` : '';
+
+      // Pagination slice
+      const totalPages = Math.ceil(filteredTeachers.length / pageSize) || 1;
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const startIndex = (currentPage - 1) * pageSize;
+      const endIndex = Math.min(startIndex + pageSize, filteredTeachers.length);
+      const pageTeachers = filteredTeachers.slice(startIndex, endIndex);
+
+      renderCards(pageTeachers, startIndex);
+      renderTable(pageTeachers, startIndex);
+      renderPagination(totalPages);
+    }
+
+    function renderCards(teachers, startIdx) {
+      const container = document.getElementById('results-cards-container');
+      if (!container) return;
+
+      if (!teachers.length) {
+        container.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 50px 20px; background: #ffffff; border: 2px dashed #cbd5e1; border-radius: 12px;">
+            <i class="fa-solid fa-user-slash" style="font-size: 2.5rem; color: #94a3b8; margin-bottom: 12px;"></i>
+            <h3 style="font-size: 1.15rem; color: #1e293b; margin-bottom: 6px;">कोई शिक्षक नहीं मिला</h3>
+            <p style="font-size: 0.85rem; color: #64748b; max-width: 500px; margin: 0 auto 16px;">
+              कृपया अपने खोज शब्द (नाम, जनपद या Teacher ID) की स्पेलिंग जांचें या फ़िल्टर रीसेट करें।
+            </p>
+            <button type="button" class="btn-act btn-act-reset" onclick="resetAllFilters()">
+              <i class="fa-solid fa-rotate-left"></i> सभी फ़िल्टर रीसेट करें
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = teachers.map((t, idx) => {
+        const inn = getInnovationMatch(t);
+        const isInn = !!inn;
+        const rawPhone = (t.mobile || '').replace(/\D/g, '').slice(-10);
+        const coreId = extractCoreUDTEC(t.teacher_id) || t.teacher_id || 'लंबित';
+        const nameHi = t.portal_registered_name || t.name || 'नाम उपलब्ध नहीं';
+        const nameEn = t.name || t.teacher_name_en || '';
+        const distName = t.district || 'उत्तर प्रदेश';
+        const blockName = t.block || t.city || 'जनपद';
+        const schoolName = t.school || 'उच्च प्राथमिक / प्राथमिक विद्यालय';
+        const driveLink = t.drive_link || (inn ? inn.drive_link : '');
+        const ytLink = inn ? (inn.youtube_link || '') : '';
+
+        return `
+          <div class="teacher-card ${isInn ? 'card-is-inn' : ''}">
+            <div>
+              <div class="tcard-header">
+                <div class="tcard-name-wrap">
+                  <div class="tcard-name-hi">${nameHi}</div>
+                  ${nameEn && nameEn !== nameHi ? `<div class="tcard-name-en"><i class="fa-solid fa-language"></i> ${nameEn}</div>` : ''}
+                </div>
+                ${isInn ? `
+                  <span class="tcard-badge-inn" title="129 राज्य नवाचार प्रदर्शनी में चयनित">
+                    <i class="fa-solid fa-award"></i> 129 नवाचार
+                  </span>
+                ` : `
+                  <span class="tcard-badge-reg">
+                    <i class="fa-solid fa-user-check"></i> पंजीकृत
+                  </span>
+                `}
+              </div>
+
+              <div class="tcard-meta-list">
+                <div class="tcard-meta-item">
+                  <i class="fa-solid fa-id-badge tcard-meta-icon" style="color: #ea580c;"></i>
+                  <span>ID:</span>
+                  <span class="tcard-id-pill" onclick="copyText('${coreId}', 'Teacher ID')" title="क्लिक करके Teacher ID कॉपी करें">
+                    ${coreId} <i class="fa-regular fa-copy" style="font-size: 0.72rem; opacity: 0.8;"></i>
+                  </span>
+                  ${t.portal_verified ? `<i class="fa-solid fa-circle-check" style="color: #0284c7; font-size: 0.82rem;" title="पोर्टल पर सत्यापित"></i>` : ''}
+                </div>
+
+                <div class="tcard-meta-item">
+                  <i class="fa-solid fa-map-pin tcard-meta-icon" style="color: #16a34a;"></i>
+                  <span><strong>${distName}</strong> • ब्लॉक: ${blockName}</span>
+                </div>
+
+                <div class="tcard-meta-item">
+                  <i class="fa-solid fa-school tcard-meta-icon" style="color: #0284c7;"></i>
+                  <span style="font-size: 0.78rem; line-height: 1.3;" title="${schoolName}">${schoolName}</span>
+                </div>
+
+                ${rawPhone ? `
+                  <div class="tcard-meta-item">
+                    <i class="fa-solid fa-phone tcard-meta-icon" style="color: #475569;"></i>
+                    <span style="font-family: monospace; font-size: 0.82rem;">+91 ${rawPhone}</span>
+                  </div>
+                ` : ''}
+              </div>
+
+              ${isInn && inn.innovation_title ? `
+                <div class="tcard-innovation-box">
+                  <div style="font-size: 0.68rem; font-weight: 800; color: #047857; text-transform: uppercase; margin-bottom: 2px;">
+                    <i class="fa-solid fa-lightbulb"></i> नवाचार शीर्षक
+                  </div>
+                  <div class="tcard-inn-title" title="${inn.innovation_title}">
+                    ${inn.innovation_title}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+
+            ${(() => {
+              const auditRec = getTeacherAuditRecord(coreId);
+              if (!auditRec) return '';
+              const vBadge = auditRec.has_video ? '<span class="audit-chip audit-chip-green">📹 वीडियो ✓</span>' : '<span class="audit-chip audit-chip-red">📹 वीडियो ✗</span>';
+              const pBadge = auditRec.has_pdf ? '<span class="audit-chip audit-chip-green">📄 PDF ✓</span>' : '<span class="audit-chip audit-chip-red">📄 PDF ✗</span>';
+              const pptBadge = auditRec.has_ppt ? '<span class="audit-chip audit-chip-green">📊 PPT ✓</span>' : '<span class="audit-chip audit-chip-red">📊 PPT ✗</span>';
+              const imgBadge = auditRec.images_count > 0 ? `<span class="audit-chip audit-chip-green">🖼️ फोटो ${auditRec.images_count}/5</span>` : '<span class="audit-chip audit-chip-red">🖼️ फोटो 0/5</span>';
+              return `
+                <div style="margin: 8px 0; padding: 6px 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; display: flex; align-items: center; justify-content: space-between; font-size: 0.72rem; flex-wrap: wrap; gap: 4px;">
+                  <strong style="color: #475569;">पोर्टल सामग्री:</strong>
+                  ${vBadge} ${pBadge} ${pptBadge} ${imgBadge}
+                </div>
+              `;
+            })()}
+
+            <div class="tcard-actions-wrap">
+              <a href="teacher_media_download.html?id=${encodeURIComponent(coreId)}" target="_blank" class="btn-tcard-action" style="background: #dcfce7; color: #15803d; border-color: #86efac;" title="इस शिक्षक की अपलोडेड सामग्री (Video, PDF, PPT, 5 फोटो व Excel) डाउनलोड करें">
+                <i class="fa-solid fa-download"></i> सामग्री डाउनलोड ↗
+              </a>
+              <a href="teacher_report_print.html?id=${encodeURIComponent(coreId)}" target="_blank" class="btn-tcard-action" style="background: #e0f2fe; color: #0369a1; border-color: #7dd3fc;" title="इस शिक्षक का आधिकारिक डोजियर प्रिंट / Save as PDF">
+                <i class="fa-solid fa-print"></i> 🖨️ प्रिंट/PDF
+              </a>
+              <a href="/api/download-teacher-word?teacher_id=${encodeURIComponent(coreId)}" target="_blank" class="btn-tcard-action" style="background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe;" title="इस शिक्षक की Word (.docx) रिपोर्ट डाउनलोड करें">
+                <i class="fa-solid fa-file-word"></i> 📄 Word
+              </a>
+              <a href="teacher_media_download.html?id=${encodeURIComponent(coreId)}&edit=1" target="_blank" class="btn-tcard-action" style="background: #faf5ff; color: #7e22ce; border-color: #d8b4fe; font-weight: 700;" title="इस शिक्षक की ID या विवरण संपादित करें व सही ID लिंक करें">
+                <i class="fa-solid fa-pen-to-square"></i> ✏️ ID/नाम सुधारें
+              </a>
+              <a href="teacher_media_download.html?add=1&id=${encodeURIComponent(coreId)}&name=${encodeURIComponent(nameHi)}&district=${encodeURIComponent(distName)}&mobile=${encodeURIComponent(mob)}" target="_blank" class="btn-tcard-action" style="background: #f0fdf4; color: #15803d; border-color: #86efac; font-weight: 700;" title="इस शिक्षक को 129 राज्य नवाचार सूची में जोड़ें व फाइलें लिंक करें">
+                <i class="fa-solid fa-star" style="color: #eab308;"></i> ⭐ 129 सूची में जोड़ें
+              </a>
+              <a href="index.html?teacher=${encodeURIComponent(nameHi)}&district=${encodeURIComponent(distName)}" target="_blank" class="btn-tcard-action btn-tcard-dash" title="मुख्य डैशबोर्ड में इस शिक्षक को खोलें">
+                <i class="fa-solid fa-chart-line"></i> डैशबोर्ड में देखें
+              </a>
+
+              <a href="teacher_profile_editor.html?id=${encodeURIComponent(coreId)}" target="_blank" class="btn-tcard-action btn-tcard-edit" title="शिक्षक प्रोफ़ाइल व अंग्रेजी नाम संपादित करें">
+                <i class="fa-solid fa-user-pen"></i> एडिट
+              </a>
+
+              ${rawPhone ? `
+                <a href="tel:+91${rawPhone}" class="btn-tcard-action btn-tcard-call" title="कॉल करें">
+                  <i class="fa-solid fa-phone"></i>
+                </a>
+                <a href="https://wa.me/91${rawPhone}?text=${encodeURIComponent('नमस्ते ' + nameHi + ' जी, UDGAM SCERT UP से संबंधित संदेश।')}" target="_blank" class="btn-tcard-action btn-tcard-wa" title="WhatsApp संदेश भेजें">
+                  <i class="fa-brands fa-whatsapp"></i>
+                </a>
+              ` : ''}
+
+              ${ytLink ? `
+                <a href="${ytLink}" target="_blank" class="btn-tcard-action btn-tcard-yt" title="YouTube वीडियो देखें">
+                  <i class="fa-brands fa-youtube"></i> वीडियो
+                </a>
+              ` : ''}
+
+              ${driveLink ? `
+                <a href="${driveLink}" target="_blank" class="btn-tcard-action" style="background:#f1f5f9; color:#0369a1; border-color:#cbd5e1;" title="UDGAM आधिकारिक पोर्टल पर प्रोफाइल देखें">
+                  <i class="fa-solid fa-globe"></i> पोर्टल
+                </a>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTable(teachers, startIdx) {
+      const tbody = document.getElementById('results-table-tbody');
+      if (!tbody) return;
+
+      if (!teachers.length) {
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align: center; padding: 30px; color: #64748b;">कोई शिक्षक नहीं मिला</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = teachers.map((t, idx) => {
+        const inn = getInnovationMatch(t);
+        const isInn = !!inn;
+        const rawPhone = (t.mobile || '').replace(/\D/g, '').slice(-10);
+        const coreId = extractCoreUDTEC(t.teacher_id) || t.teacher_id || 'लंबित';
+        const nameHi = t.portal_registered_name || t.name || '-';
+        const nameEn = t.name || t.teacher_name_en || '-';
+        const distName = t.district || '-';
+        const blockName = t.block || t.city || '-';
+        const schoolName = t.school || '-';
+
+        return `
+          <tr class="${isInn ? 'row-is-inn' : ''}">
+            <td><strong>${startIdx + idx + 1}</strong></td>
+            <td>
+              <span class="tcard-id-pill" onclick="copyText('${coreId}', 'Teacher ID')" title="कॉपी करें">
+                ${coreId} <i class="fa-regular fa-copy" style="font-size:0.68rem;"></i>
+              </span>
+            </td>
+            <td><strong>${nameHi}</strong></td>
+            <td style="color: #64748b;">${nameEn}</td>
+            <td><span style="background: #e0f2fe; color: #0284c7; padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 0.78rem;">${distName}</span></td>
+            <td>${blockName}</td>
+            <td style="max-width: 200px; font-size: 0.78rem;" title="${schoolName}">${schoolName}</td>
+            <td style="font-family: monospace;">${rawPhone ? '+91 ' + rawPhone : '-'}</td>
+            <td>
+              ${isInn ? `
+                <span style="background: #dcfce7; color: #15803d; padding: 2px 8px; border-radius: 4px; font-weight: 800; font-size: 0.75rem;">
+                  🟢 129 चयनित
+                </span>
+              ` : `
+                <span style="color: #94a3b8; font-size: 0.75rem;">पंजीकृत</span>
+              `}
+            </td>
+            <td>
+              <div style="display: flex; align-items: center; gap: 4px;">
+                <a href="index.html?teacher=${encodeURIComponent(nameHi)}&district=${encodeURIComponent(distName)}" target="_blank" class="btn-tcard-action btn-tcard-dash" title="डैशबोर्ड">
+                  <i class="fa-solid fa-chart-line"></i>
+                </a>
+                <a href="teacher_profile_editor.html?id=${encodeURIComponent(coreId)}" target="_blank" class="btn-tcard-action btn-tcard-edit" title="एडिट">
+                  <i class="fa-solid fa-user-pen"></i>
+                </a>
+                ${rawPhone ? `
+                  <a href="tel:+91${rawPhone}" class="btn-tcard-action btn-tcard-call" title="कॉल">
+                    <i class="fa-solid fa-phone"></i>
+                  </a>
+                  <a href="https://wa.me/91${rawPhone}" target="_blank" class="btn-tcard-action btn-tcard-wa" title="WhatsApp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                  </a>
+                ` : ''}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderPagination(totalPages) {
+      const info = document.getElementById('pagination-info');
+      const controls = document.getElementById('pagination-controls');
+      if (!info || !controls) return;
+
+      const totalItems = filteredTeachers.length;
+      const start = Math.min((currentPage - 1) * pageSize + 1, totalItems);
+      const end = Math.min(currentPage * pageSize, totalItems);
+
+      info.textContent = totalItems ? `दिखाए जा रहे हैं: ${start}-${end} / कुल ${totalItems.toLocaleString('en-IN')}` : `0 रिकॉर्ड`;
+
+      let btnsHtml = `
+        <button class="btn-page" ${currentPage <= 1 ? 'disabled' : ''} onclick="changePage(1)" title="पहला पृष्ठ">«</button>
+        <button class="btn-page" ${currentPage <= 1 ? 'disabled' : ''} onclick="changePage(${currentPage - 1})" title="पिछला पृष्ठ">‹</button>
+      `;
+
+      let pStart = Math.max(1, currentPage - 2);
+      let pEnd = Math.min(totalPages, pStart + 4);
+      if (pEnd - pStart < 4) pStart = Math.max(1, pEnd - 4);
+
+      for (let p = pStart; p <= pEnd; p++) {
+        btnsHtml += `
+          <button class="btn-page ${p === currentPage ? 'active' : ''}" onclick="changePage(${p})">${p}</button>
+        `;
+      }
+
+      btnsHtml += `
+        <button class="btn-page" ${currentPage >= totalPages ? 'disabled' : ''} onclick="changePage(${currentPage + 1})" title="अगला पृष्ठ">›</button>
+        <button class="btn-page" ${currentPage >= totalPages ? 'disabled' : ''} onclick="changePage(${totalPages})" title="अंतिम पृष्ठ">»</button>
+      `;
+
+      controls.innerHTML = btnsHtml;
+    }
+
+    window.changePage = function(p) {
+      currentPage = p;
+      renderResults();
+      window.scrollTo({ top: 320, behavior: 'smooth' });
+    };
+
+    window.copyText = function(text, label) {
+      if (!text || text === 'लंबित') return;
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(`${label || 'टेक्स्ट'} कॉपी हो गया: ${text}`);
+      }).catch(() => {
+        showToast(`कॉपी: ${text}`);
+      });
+    };
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+      if (!toast || !toastText) return;
+
+      toastText.textContent = msg;
+      toast.style.display = 'flex';
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 2500);
+    }
+
+    window.exportResultsToExcel = function() {
+      if (!filteredTeachers.length) {
+        alert('निर्यात के लिए कोई शिक्षक उपलब्ध नहीं है!');
+        return;
+      }
+
+      const rows = filteredTeachers.map((t, idx) => {
+        const inn = getInnovationMatch(t);
+        const coreId = extractCoreUDTEC(t.teacher_id) || t.teacher_id || '';
+        const rawPhone = (t.mobile || '').replace(/\D/g, '').slice(-10);
+
+        return {
+          "क्र.सं.": idx + 1,
+          "Teacher ID": coreId,
+          "शिक्षक का नाम (पंजीकृत)": t.portal_registered_name || t.name || '',
+          "Name (English)": t.name || t.teacher_name_en || '',
+          "जनपद": t.district || '',
+          "ब्लॉक": t.block || t.city || '',
+          "विद्यालय": t.school || '',
+          "मोबाइल नंबर": rawPhone ? '+91 ' + rawPhone : '',
+          "ईमेल": t.email || '',
+          "129 नवाचार चयनित": inn ? 'हाँ (129 नवाचार)' : 'नहीं',
+          "नवाचार शीर्षक": inn ? (inn.innovation_title || '') : '',
+          "YouTube वीडियो लिंक": inn ? (inn.youtube_link || '') : '',
+          "UDGAM पोर्टल लिंक": t.drive_link || (inn ? inn.drive_link : '')
+        };
+      });
+
+      const ws = XLSX.utils.json_to_sheet(rows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Search_Results");
+
+      const fname = `SCERT_UP_UDGAM_Teacher_Search_${new Date().toISOString().slice(0,10)}.xlsx`;
+      XLSX.writeFile(wb, fname);
+      showToast(`Excel फाइल डाउनलोड हो गई: ${fname}`);
+    };
+  
+    window.activeSearchAuditFilter = 'all';
+
+    function getTeacherAuditRecord(coreId) {
+      if (!window.UDGAM_UPLOAD_AUDIT || !window.UDGAM_UPLOAD_AUDIT.records) return null;
+      return window.UDGAM_UPLOAD_AUDIT.records.find(r => r.core_id === coreId);
+    }
+
+    window.filterSearchByAudit = function(statusKey) {
+      window.activeSearchAuditFilter = statusKey;
+
+      document.querySelectorAll('.btn-audit-pill').forEach(b => b.classList.remove('active'));
+      const activeBtn = document.getElementById(`ts-flt-${statusKey}`);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      applyFilters();
+    };
+
+  </script>
+<a href="/" class="v6-back-home-fab" aria-label="Back to English Phonics Lab Home">← Main Hub</a>
+</body>
+</html>

@@ -1,0 +1,1771 @@
+{
+  "header": {
+    "title": "SCERT UTTAR PRADESH",
+    "subtitle": "UDGAM (उद्गम) – राज्य स्तरीय शिक्षण नवाचार डैशबोर्ड",
+    "tagline": "बेसिक शिक्षा विभाग • राज्य शैक्षिक अनुसंधान और प्रशिक्षण परिषद (SCERT UP), लखनऊ",
+    "notice": "🟢 सत्र 2024-25: 75 जनपदों के शिक्षक नवाचारों का लाइव पोर्टल एवं रियल-टाइम मॉनिटरिंग सिस्टम"
+  },
+  "summary": {
+    "total_portal_teachers": 3303,
+    "total_innovations": 129,
+    "total_districts": 75,
+    "outside_up_flagged": 10,
+    "mismatch_flagged": 36
+  },
+  "google_sheet_url": "https://docs.google.com/spreadsheets/d/1ltZfnMS_iuVhUOu3mrA50aujar-GPMuRYHEbRCdQbUU/edit?usp=sharing",
+  "last_synced": "2026-10-29 07:43:25",
+  "latest_sync_alert": {
+    "timestamp": "29-10-2026 07:43 AM",
+    "has_changes": false,
+    "change_id": null,
+    "sms_text": "📩 【 UDGAM LIVE SYNC ALERT 】\n⏰ समय: 29-10-2026 07:43 AM\n----------------------------------------\nℹ️ आपकी गूगल शीट पूरी तरह से सिंक है।\nवर्तमान में कोई नई प्रविष्टि या बदलाव नहीं मिला।\nकुल रिकॉर्ड: 129 नवाचार | 3303 शिक्षक सुरक्षित हैं।",
+    "added_innovations": [],
+    "updated_innovations": [],
+    "deleted_innovations": [],
+    "added_teachers": [],
+    "innovations_count": 129,
+    "teachers_count": 3303
+  },
+  "custom_links": {
+    "UDTEC5314569": {
+      "teacher_id": "UDTEC5314569",
+      "name": "नदीम अख्तर",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=WFpRVVNBZnl5N1JiT3piY3hTTS9sdz09LnAreFE3VE4xODlqZ2U2WUUwZng5RXMyUGx3OHBYazJtUjJIYlFSZ3UxMVU9",
+      "youtube_link": "https://www.youtube.com/watch?v=UDGAM_TEST_123",
+      "portal_verified": true
+    },
+    "नदीम अख्तर": {
+      "youtube_link": "https://www.youtube.com/watch?v=UDGAM_TEST_123",
+      "name": "नदीम अख्तर",
+      "teacher_id": "UDTEC5314569",
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=WFpRVVNBZnl5N1JiT3piY3hTTS9sdz09LnAreFE3VE4xODlqZ2U2WUUwZng5RXMyUGx3OHBYazJtUjJIYlFSZ3UxMVU9",
+      "youtube": "https://www.youtube.com/watch?v=UDGAM_TEST_123",
+      "portal_verified": true,
+      "name_en": "Nadeem Akhtar"
+    },
+    "नदीमअख्तर": {
+      "youtube_link": "https://www.youtube.com/watch?v=UDGAM_TEST_123",
+      "name": "नदीम अख्तर",
+      "teacher_id": "UDTEC5314569"
+    },
+    "UDTEC1222980": {
+      "teacher_id": "UDTEC1222980",
+      "name": "अपूर्वा शर्मा",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=VFhsTEhERitHMnZnUmJEM0tyYVFyUT09LlVaVnlCZEswdkxjZzJNK21kUmNheW1QQm95dUN0S0xTS2Zrc253bmluSGc9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "अपूर्वा शर्मा": {
+      "youtube_link": "",
+      "drive_link": "",
+      "name": "अपूर्वा शर्मा",
+      "teacher_id": "UDTEC1222980",
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=VFhsTEhERitHMnZnUmJEM0tyYVFyUT09LlVaVnlCZEswdkxjZzJNK21kUmNheW1QQm95dUN0S0xTS2Zrc253bmluSGc9",
+      "portal_verified": true,
+      "name_en": "Apoorva sharma"
+    },
+    "अपूर्वाशर्मा": {
+      "youtube_link": "",
+      "drive_link": "",
+      "name": "अपूर्वा शर्मा",
+      "teacher_id": "UDTEC1222980"
+    },
+    "NADEEM AKHTAR KHAN": {
+      "youtube_link": "https://www.youtube.com/watch?v=UDGAM_TEST_123",
+      "drive_link": "https://drive.google.com/test_portal_link",
+      "name": "NADEEM AKHTAR KHAN",
+      "teacher_id": "UDTEC5314569"
+    },
+    "nadeemakhtarkhan": {
+      "youtube_link": "https://www.youtube.com/watch?v=UDGAM_TEST_123",
+      "drive_link": "https://drive.google.com/test_portal_link",
+      "name": "NADEEM AKHTAR KHAN",
+      "teacher_id": "UDTEC5314569"
+    },
+    "UDTEC2679946": {
+      "teacher_id": "UDTEC2679946",
+      "name": "पारुल प्रियम",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=L1R1R3pVV0pKNjU1SEJHRjg1Ni9Gdz09LjI3ZUVrOFdjQlR4Wi9tWWc0aGNFa1hkai91bm5JRlRhVHRySkdaNkt5dm89",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "Parul Priyam": {
+      "youtube_link": "",
+      "drive_link": "",
+      "name": "Parul Priyam",
+      "teacher_id": "UDTEC2679946"
+    },
+    "parulpriyam": {
+      "youtube_link": "https://www.youtube.com/watch?v=UDGAM_PARUL_GLOBE",
+      "drive_link": "https://drive.google.com/test_parul_portal",
+      "name": "PARUL PRIYAM",
+      "teacher_id": "UDTEC2679946"
+    },
+    "PARUL PRIYAM": {
+      "youtube_link": "https://www.youtube.com/watch?v=UDGAM_PARUL_GLOBE",
+      "drive_link": "https://drive.google.com/test_parul_portal",
+      "name": "PARUL PRIYAM",
+      "teacher_id": "UDTEC2679946"
+    },
+    "Abhishek kumar": {
+      "youtube_link": "https://www.youtube.com/watch?v=UDTEC6601076_test",
+      "drive_link": "https://udgam.org.in/index.html#UDTEC6601076",
+      "name": "Abhishek kumar",
+      "teacher_id": "UDTEC6601076"
+    },
+    "abhishekkumar": {
+      "youtube_link": "https://www.youtube.com/watch?v=UDTEC6601076_test",
+      "drive_link": "https://udgam.org.in/index.html#UDTEC6601076",
+      "name": "Abhishek kumar",
+      "teacher_id": "UDTEC6601076"
+    },
+    "UDTEC4992311": {
+      "teacher_id": "UDTEC4992311",
+      "name": "रेशमी मिश्रा",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=bW96UmRJY3hPd2IydW9saHJZYnRCQT09LmlYSHFYT3kzUnFaT2poWGt5cEhkUWtPZGhsQ1Y3Q1plS1lwT0RlTkFlVWs9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC3109872": {
+      "teacher_id": "UDTEC3109872",
+      "name": "मनोज कुमार",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=SUFtM29VeXZoTERIdkN2UkV5VDdUdz09Lmhnd3M4VXAxblVGSWtVb2hmbHR4WFo5RkJDMjFibTBwR05sazRJY0xhZzQ9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC2768611": {
+      "youtube_link": "",
+      "drive_link": "",
+      "name": "डॉ० पूजा यादव",
+      "teacher_id": "UDTEC2768611"
+    },
+    "UDTEC4884394": {
+      "teacher_id": "UDTEC4884394",
+      "name": "राखा राम",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=c1BqV0tqQUNOUzMrOTY0Vkk2VVIxZz09LlpoclNuT1dGWDdxbGNSNlpzWkVKVDZ2cXRkQjI2aGFCWDMzaVZDL0owaUU9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC2542722": {
+      "teacher_id": "UDTEC2542722",
+      "name": "पंकज वर्मा",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=eWdIblhVNTU1a25VWGNmVEVWMXhlZz09LnVCZUg0cnI0M0tOSDAvY0xmQjdNaWxoRWk4WVhsa1ZhbnU1Tzdvb3JuLzA9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC7228034": {
+      "teacher_id": "UDTEC7228034",
+      "name": "संगीता भास्कर",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=c2FXZ2tBN3pROU9ydnZQTWYvcHVMQT09LkRyUk90anJ6di9VSEMvVHExYk9oemJnVi9IQThQMHBpQW1wM2lSUEE1cEE9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC6420976": {
+      "teacher_id": "UDTEC6420976",
+      "name": "राम नारायण यादव",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=dFhrNXFJM1pXMWZSSytRbFBaRGRXdz09LnlvcGhLeUdpdEFWNnVhT3FjVyttYitkNCtKMjZ1R1lDd1Q0bU55OHNHdzA9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC5398019": {
+      "teacher_id": "UDTEC5398019",
+      "name": "माला सिंह",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=YmlUby84bUZ3djROVFg2aEhQN3Vodz09LisxUWJlRUJsNmJJS08wbWc3WGc2V1l3cmY4ZDlqY1M4Y1NrS2JnMFJOVmM9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC5941902": {
+      "teacher_id": "UDTEC5941902",
+      "name": "शेखर यादव",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=MXB0MW8rT25zYnBjNmxYSWZxVVdaZz09LmF2NEVnK1V6TzRWTUpiUEphNUVZYlVGNTVDQVVEaVhLejFmd3JWUXpOMDg9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC6601076": {
+      "teacher_id": "UDTEC6601076",
+      "name": "अभिषेक कुमार",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=SFJoTUxSSjdVWmhZU3hnalI3QVdRZz09LmJZTWdvYmxzSnYxWXY3RUNtaHlMZW5FbitzSEtxcGtBQW9KcDErNWRqaDA9",
+      "youtube_link": "https://www.youtube.com/watch?v=UDTEC6601076_test",
+      "portal_verified": true
+    },
+    "UDTEC2946590": {
+      "teacher_id": "UDTEC2946590",
+      "name": "प्रिया तायल",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=VWNydnh5ZkpYU1BqNXUrMm5yOXJSUT09LnpzT1BHc29OYUFrQThENThIU1IraEhRT24ySnZ6QWMrU3B3a2hUOHBUakk9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC5556897": {
+      "teacher_id": "UDTEC5556897",
+      "name": "तरुण भूषण",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=WkdRbUx0aVZVU1JaUkNVcENkcVM5UT09LnN5clI2SU5qVVJjWklpSFkwd3M3d0hBTXF1S05RMnluNjRDZXlvTGY0Zms9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC6938798": {
+      "teacher_id": "UDTEC6938798",
+      "name": "आशा कटियार",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=eklQN2VjajBnd0xVVmIzSHFRV3Rndz09LjZtb3N6OHltbjhSZ2lsanlmek9Zam1PdFIreXJLTXZTVEJ0SFh2OElPSzQ9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC4986829": {
+      "teacher_id": "UDTEC4986829",
+      "name": "स्वीटी मथुरिया",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=bzRTNy9MZlZhOE40S0tsTnpDdWEzZz09Llo2UDc4MVJFVktXaXlMazljOG04bVVmSC9YMCs1QTMrdXpIK1BISmx4MU09",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC2122866": {
+      "teacher_id": "UDTEC2122866",
+      "name": "कमलेश कुमार",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=em9ZU3NkVVFmRlpGVENNaVEzNmw1dz09LnJpV0VoR2ZPOG5Yb1AvaXBNd3dqcTZwWWFCeXNzdXNLb0pFSE05TUNKTmc9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC7842474": {
+      "teacher_id": "UDTEC7842474",
+      "name": "आशीष चंद्रा",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=NXhlc21hNEtFcDZ3QWhHZnNLUDU3UT09Lk8yVWxmeGJLeFZsVzhlOTdUaEN0TWFVakloS0JqbSs2bm13bGlWS1owcTQ9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC1139129": {
+      "teacher_id": "UDTEC1139129",
+      "name": "क्षमा सिंह",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=a3VYL1ZJZXcxeCt6NStYVGx4ZEhOQT09LmtOYnA1UUpOdUlIRHlIcnMvbVpoSzIvVFg0Z083ZDV6ZHhnaytqRVhrUTA9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC8815167": {
+      "teacher_id": "UDTEC8815167",
+      "name": "चंपा शर्मा",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=S2xmRjZ4NjZUODc5QmxMT0Z0Mng2dz09LlZhMXoxMXg3Mjc3UzBCY1B6QUR0WHZwMHpzZ295aXRJNjh6dFhaZXJmTU09",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC1849932": {
+      "teacher_id": "UDTEC1849932",
+      "name": "गीता यादव",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=ZkRRU1ZXcjZDR3gzOW41M1BQbGx3Zz09LllYaHFKTHdXTUJGTERSYWdDMy8wSjNZUTZqU29GNHB3dmM3eXo5V29MbGc9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC8661370": {
+      "teacher_id": "UDTEC8661370",
+      "name": "राम नेवाज सिंह",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=aFB1NGc5UXFOcWlXdHp1bzNaYXFIQT09LlBKeCtUak9YQXE5L1dzTXY4ZVF1VmM2MHc2OUlyUG4yQjREWXNYc1ZDVjQ9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC2766742": {
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=dVVKZXpQR0lSV0VrTkFuQzNpMXVLQT09Lk5HQXEyM3B5Wm04V3N5S21IM1pmanZ1Q1RLY2ZkS0VqQ1hrWTRjRm1ITWs9",
+      "teacher_id": "UDTEC2766742",
+      "name": "अमित शर्मा",
+      "portal_name": "Amit Babu",
+      "portal_verified": true
+    },
+    "UDTEC4847952": {
+      "teacher_id": "UDTEC4847952",
+      "name": "रत्नेश कुमार",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=cDJQMHh2TDhySHpYYndHU0FxTXhNUT09LlMxWkRYMmJVVEc4N0dydFZsQlR1ZWxDc0NhRWpLalBLd093SkFpTmt6Rms9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC4565306": {
+      "teacher_id": "UDTEC4565306",
+      "name": "अंजली",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=RUtPay90clROZzhRNEQ0SHVJcTBCUT09Lng1aHp0QmpMTXhFVDNwcW9aOW84czZCRGNNM2pEbjgwQ3lTZTRaL1p3K289",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC4444359": {
+      "teacher_id": "UDTEC4444359",
+      "name": "स्मृति चौधरी",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=Y2xHZGZqVjZ3cUdFS2ExWnd3dDRwUT09LllVNkJOb1BOUzdCSjRDdkdTamc1dnVjRjIvVVhkU01MWFRtK0ljaHJWZTA9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC8338776": {
+      "teacher_id": "UDTEC8338776",
+      "name": "शुची शर्मा",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=ZU5NdzBIWHhQaFpnZ2FkWXRBRnliQT09LklFdW1kRVJxdktmajBpR3ZJbGkzRURJMFlNZ1JhcnVXNmpJZEF3RU4zc0U9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC7347340": {
+      "teacher_id": "UDTEC7347340",
+      "name": "नीलम राय",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=QlNnWGxSQll4Wm5nTnhINTkxOG8zQT09LkVOalhxb0ZURjY1NmNpNHdZdTJqVjNrZ0tTUVA0OHJPOXlXZjF2NUFLTG89",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC3011927": {
+      "teacher_id": "UDTEC3011927",
+      "name": "अभिमन्यु यादव",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=NWRPN0J5Z3E4dHh0SDh0VWZxYVlidz09Lks5OFNaVnJCWUJlYXhvc09YOUtzZS85aXZuRmV1QlYvODZuc2x6bjh5TTQ9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC1454046": {
+      "teacher_id": "UDTEC1454046",
+      "name": "हेमलता",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=d2drV1N0L2VZb3JodGd5TjQ2ajhxZz09LjF3eFA5RWJIM1FaOGRTUGhubGFvNEZZNjF1UHMvRVdUY0YzLzB2RGdRSlk9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC9612240": {
+      "teacher_id": "UDTEC9612240",
+      "name": "नीता कुमारी",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=K3d3YWNEL1R2R1ZxdXF1TitadzdzUT09LjZ6Z1V5RXppVytTcFVSOGQvYmc3dmk4bmFXSkZ3V1pheWt5ZmRIWWE1K2M9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC6518706": {
+      "teacher_id": "UDTEC6518706",
+      "name": "वर्षा  श्रीवास्तव",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=bTNadnZnQ0ZBQ09NVTZnNFE3Y1g3UT09LlVKUGJSUmRDRzN6RFMrVVlmM3plT1NjdUZGS0RJSkRqc2tua3hRTnY2a3M9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC2321635": {
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=U1lZR0ZvVnF5MEt0MmtVdE5tbEh2Zz09LnVhR0N2bG1qOEZvWU95UElBNzY4a0VCcTJIS1RCNFdVdEljQkI4c2FWTTA9",
+      "teacher_id": "UDTEC2321635",
+      "name": "डॉ ऋतू  श्रीवास्तव",
+      "portal_name": "Dr Ritu Srivastava",
+      "portal_verified": true
+    },
+    "UDTEC1813372": {
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=Z2QxaWlzV0p6QklTQ2orL3hsNUFYZz09Lk5LQVA1dUhwOG5raFB4bnI2SjFMTkJKMWZNYkJ0U3RpUWg4RDNKSks2Nkk9",
+      "teacher_id": "UDTEC1813372",
+      "name": "प्रियंका पराशर",
+      "portal_name": "priyanka parashar",
+      "portal_verified": true
+    },
+    "UDTEC6335332": {
+      "teacher_id": "UDTEC6335332",
+      "name": "अरविंद विश्वकर्मा",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=WklRSDVMTGxpNWNGT0o2NVNpejBDUT09LkVwVTllcjZRZUtabFZYL1J2RjJKY3NBeGFmZENYb2N5R05aV1NubDh1YU09",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC0777850": {
+      "teacher_id": "UDTEC0777850",
+      "name": "शिल्पी उपाध्याय",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=aThxNnBjaUluT0JQNnAwaXpIYkhTdz09LkhyNk0reWRLNXMxYXRXdS93SmQ4RFpiZHpJTWcxTHZPNWh2ejRPem0rMnM9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC8513184": {
+      "teacher_id": "UDTEC8513184",
+      "name": "वर्षा वर्मा",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=NmVXY0p6dFpzVEdsZW1KVUxrOE8zZz09LlZldVJHYWtTOTZadjdWRmNIbDdGdUVWalRiQWpYckRsSDF0OUpiV0lqek09",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC6206553": {
+      "teacher_id": "UDTEC6206553",
+      "name": "सूरज कुमार",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=VVJRbWdydmpNRnpWRFpiRkhkeVhIQT09LmRxTnd0cXd1ckY3VnZyUTU0NElxc2NtMHpQTDVUOTRpamo5M3ZGcGR3Szg9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC7165672": {
+      "teacher_id": "UDTEC7165672",
+      "name": "भावना वर्मा",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=bGtRclhVUUxhSjB5V0hJTGNBZExCZz09Lis3MC9ZaDZocFNLUTE4YTAxVktoOGMyeGczZHZKb0YycGZsNGNRVVIyQjQ9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC1455837": {
+      "teacher_id": "UDTEC1455837",
+      "name": "प्रदीप कुमार वर्मा",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=VDdGcWYwY25FLzR6M056eml5V0RyQT09LlI3SnBHLzNQZjJZR1VJZ1FzNmlreC83OURMVGdWM0t5TEZKRDFJVzZma289",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC4567233": {
+      "teacher_id": "UDTEC4567233",
+      "name": "राखी अग्रवाल",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=NkpzZ2N2MWVxQ05pY0pQN24vOXc4UT09LjlqWUZIcUsyUS9tMWtaVXhCSnhlSDJSTGNSTmlaZGVxcXgzaXlKSmtwbjQ9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC1258962": {
+      "teacher_id": "UDTEC1258962",
+      "name": "आशीष प्रताप सिंह",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=czYyZGF5eDN6QjZhWW1OdFRjZ2l5Zz09Lm5qRG9JSEdSWjJ0UmFRbWVWczRMenFXU09HakR3T0NhVUprR3ZVblcvbEU9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC9394021": {
+      "teacher_id": "UDTEC9394021",
+      "name": "गुंजन जादौन",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=NGtCQWMrUDk5QzNJQW56MXZsS0Uwdz09LlEyZGNKeWJFR2w0eEVya3dLbW9uQXdmZUpvVUJhOFBZamdIT3lkenhuNDg9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC0490112": {
+      "teacher_id": "UDTEC0490112",
+      "name": "आलोक कुमार मौर्य",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=amhpTUhEb2s2Qjdtc2lvVTRTWkIydz09LnFRVnAzdU1KNzNFTFF3WDBWYU5VZ1QxcFRuR2NWVG4vNzJFYjkwQzNGT3c9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC3950984": {
+      "teacher_id": "UDTEC3950984",
+      "name": "करनपाल सिंह",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=TkR2SGM3T1ZFK0o0MEtiZ0FBRU81Zz09Lmo1MStSRHNvT3g2UEF1anpTTTIwdGlGUEp2NEJKUUQ4Y0cvdXAvaGJDTFk9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC6109490": {
+      "teacher_id": "UDTEC6109490",
+      "name": "विपिन त्रिपाठी",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=V3lsY0NNbDNSdXNTVnVYdUxPRVhnQT09LmFEdVV5MGRRSk4vb2plbUxlbE94ZVVjWEdpM29ReldFb0Vad2liVFluL0U9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC3448307": {
+      "teacher_id": "UDTEC3448307",
+      "name": "रिनू पाल",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=YVA2TFhtUFJVT29VaDlPSHhRUXFSdz09LnFrS082RkhNSFIyRmloUktRazg4Y0FRWmNINzZTQldOWlZiRHQ0WUNrUEk9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC5806534": {
+      "teacher_id": "UDTEC5806534",
+      "name": "शशि राठी",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=azc1UkRKQUlWbTZiUVBGdUhXamlEdz09LlNUbGlTN0pTWW5LRUs1Y2R5ZlcydkxEZExrNGcrRktzeUpFOTY0M0t1ajQ9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC1606479": {
+      "teacher_id": "UDTEC1606479",
+      "name": "अभिषेक कुमार मिश्र",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=OTdsUDhCWUxiT2g3QkxtcFEyck9vQT09LnRIUHdGWVRFeGo5c05NVzVxMlhQSjdIS1BUWVk3bFZ0clVRbnoveWNyam89",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC8905202": {
+      "teacher_id": "UDTEC8905202",
+      "name": "प्रताप भानु सिंह गौर",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=enFoYTVCSGlqUGIrbkdmQ2RQNlF0QT09LnhiYUxuVkpnRE1sanF6Vnp5Y2RHc2dMdXlUb0g2dUNTSTNtKzhncTVsWmc9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC5313284": {
+      "teacher_id": "UDTEC5313284",
+      "name": "सुशांत सक्सेना",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=UTdiRGdSOXZEUXJ4czZwcjh6SktGdz09LkQwRldLZ0l2RVZ6aUIxdGVEa0JlZFdZSjdQZGpGeldrYndwMS9reG1jTzQ9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC8438239": {
+      "teacher_id": "UDTEC8438239",
+      "name": "रोहित प्रताप सिंह",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=bzlRNThQdjFoMjV5TUJINjVZaitOQT09LnRnYVRrTDdUcjlPRWtXb0lock9kUmZ0TDU0a3JLVm9zblVMakVGbWpXTnc9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC3801890": {
+      "teacher_id": "UDTEC3801890",
+      "name": "नमिता सिंह",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=Ly8vOU0zd0ZaemN1Q1h2ZEswK1kyQT09LlNMa3VPUFpQNXdIamxiMy9hY1YwWDFzL0tFTUN4UklCYitSUkZRZGthQUU9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC7611056": {
+      "teacher_id": "UDTEC7611056",
+      "name": "अंजू वर्मा",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=N2ZicDl3TDlEQXJDRXlJY2ZIeVZ1dz09LkpITDR4QzAvMFV4Ry9WSUxiVjJsemcxMUx5d2JmZjVwZ2lXUTBKeENkbGM9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC8781821": {
+      "teacher_id": "UDTEC8781821",
+      "name": "शाहदिल नीम",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=TGREUHczOFhjWVN0OEo3cld2Tm1JUT09LjRBZGcxN0JDRlJVSXQ0RURYV0xaM0RpZXJsZkpYZDZkWU83NnhWRlZPK1U9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC5814914": {
+      "teacher_id": "UDTEC5814914",
+      "name": "गोविन्द नारायण",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=Vk4ycEJzVUlwR2VoNlorNU9EekZNZz09Lit5QWxNdGJRWDhZNG9qVHBKY05OWGhxd2hPc1pReVVhdm5lYmRhMkdYK0k9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC8490499": {
+      "teacher_id": "UDTEC8490499",
+      "name": "भारती मांगलिक",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=VUNQcC9MUVpZRlZ4RERNU01jWUo3QT09LkdySGEwQ24zU2RSbzRpZFB4ckE2UEVkN3k3ZVlTWlFWYkRLUjc5Z3JKclU9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC3752589": {
+      "teacher_id": "UDTEC3752589",
+      "name": "तूबा आसिम",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=TTZFU1FERWs3cHNTbmNKbXJudUhaUT09LkczVmhzWW16YVNocmtRQnBvV29RaXRWbjBuTnJ3TUFJb1M2WldDOGxScjg9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC2507308": {
+      "teacher_id": "UDTEC2507308",
+      "name": "उमा अग्रवाल",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=cXFNWFF2V29Xd2NFSlhENVEyeHUxdz09LjM5TU9ONGFDOE1CTzlTNUozU29HN0ZmZVIvQUFpMFZPV1RKdHBXWTlHeE09",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC8245270": {
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=MDdTdzlHMzl1cWE1bFpzSnJwL0VpQT09LkdnMjhLV1l6dW52Y05YZmozcGZXeUhxTkY5ZURudUF6TVJHNzZPQTZTdlk9",
+      "teacher_id": "UDTEC8245270",
+      "name": "राजेश कुमार सिंह",
+      "portal_name": "Rajesh  Dubey",
+      "portal_verified": true
+    },
+    "UDTEC1122166": {
+      "teacher_id": "UDTEC1122166",
+      "name": "मीना राय",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=dlpyQjdvRDgwRm9tY0I1azBGblgzZz09LnZjU3ZXa1dPZ2gvMk1GYlVYaWRjODRtZDBRRGtHWXN0NW1KeFdaMUxpOTQ9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC7765648": {
+      "teacher_id": "UDTEC7765648",
+      "name": "तरनुम मसूद",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=YkkwN1U4S1Nad0szTVFkRGpZSDlYQT09LmR1aEhlL2FYRDlYNSsvOWdDQ0FDSmxZOElLSG5yN2lOTlFxTVZDV1grQzQ9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC9353294": {
+      "teacher_id": "UDTEC9353294",
+      "name": "अंजलि आर्य",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=YjJaNktCYjQ4cEJaQnIxRmtmZ2dGQT09Lm5jcFpqVjI1cGZaM2d5MUhic1RHOFMyVnFQRlc2VTVWTVZ2Y1hoN0FCak09",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC7993471": {
+      "teacher_id": "UDTEC7993471",
+      "name": "दीप्ती राजपूत",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=a3JVSzZHS3VJN04zWkQvbGhudnJ6UT09Lko2eDRKeTc2Q3pJVEF1QStsRzNCQjJWOUZSOFNWMjRpL3grb2J5bWlobXc9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC4689850": {
+      "teacher_id": "UDTEC4689850",
+      "name": "समिता सिंह",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=NTAvSVFCclZ6YUpmbnFaNi94NG9mdz09LlROU1BqSkxvdWV2c3JJYzBmQ0p4VEduREhRRzBmRm9aa1IzQXFHUzArNjA9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC3900622": {
+      "teacher_id": "UDTEC3900622",
+      "name": "अनिल कुमार",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=NmNSZGk4ditvcVpkS1RlQU5PZXBxZz09Lkp2WG1kbUlWYjMwa0hKbDdsaUFheHFQRllsOTdwelNSYUc4eHJXZTFTUjA9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC0905846": {
+      "teacher_id": "UDTEC0905846",
+      "name": "अशोक कुमार",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=emV6OG13bW0rN3hvS1pYdkp6RFZzdz09LjBLZ3MvUUxFcm9lbjF2bDJzbFRVWGd2RDM2TDZiUmI3N21jY2NjcEdXNGs9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC4054406": {
+      "teacher_id": "UDTEC4054406",
+      "name": "विशाल चौरसिया",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=WXlabkYwSm5vYThCd2hOaDB1SEZQQT09LmNtSkZnd04zVlZUcmN4M3VpYzYwVEIwcG9ZTGhLME9Za2hPS2c3YlJ2MG89",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC0448584": {
+      "teacher_id": "UDTEC0448584",
+      "name": "शिखा मौर्या",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=aU5vaGJtbjFPZlpLaU01ajJVSzNpdz09LnZ4Y0RsRjNXS01WMHRKTWswRUc2YmVubTNRcFk1QjBkNld0VEgyamx3UjA9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC0916128": {
+      "teacher_id": "UDTEC0916128",
+      "name": "भव्या सिंह",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=d2lBUVlHemFWczNtZk5vMzA3cFhZUT09LnJScDRpVXFHWE8yb28vRWJab29TSmYxcFJDS3lVMGtRZGovNFdVOGhXVnc9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC6272241": {
+      "teacher_id": "UDTEC6272241",
+      "name": "ज्योति कुशवाहा",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=UW9ONTllUXByaW9Kb3lWRUZmVTdmdz09Llc5OW80Qit4NEgvU0FVN1VudFlpRTIxZkRobFhRdWxsWTB6SUo1U3lxZVE9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC6075505": {
+      "teacher_id": "UDTEC6075505",
+      "name": "संत लाल दिवाकर",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=RjRtRU01bzhFeFQ4MjVtNDNMNUFkUT09LmdscUU0Q3hrQ0tqdDI5dUY1U2tjNDYzZHBGc2dPYk0zT29TYjRDLzdHRlU9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC8735479": {
+      "teacher_id": "UDTEC8735479",
+      "name": "अजय कुमार",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=N0ltUmhMU2dLRUNkOEk2RE5nNG1Vdz09LkFsUmRTM1V6WUN2b3I5VU9xeG1EYzJxYm5RQmpUS210cTVhTEhpWDl5MVk9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC8162844": {
+      "teacher_id": "UDTEC8162844",
+      "name": "मंजू रानी",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=eTdPNjBINlRSODI0V2NvM3REd2s2QT09LjFzenVFMkk0STkyS0ZqdzB5Q25MZW9rNTE1YXFlcTRrb1htYlJXZ25QbFU9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC8819160": {
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=WFdHUXB3aTQ0aWN0Zk9LZDFjT0Y4Zz09Lm9ZVEVzQk80VGkva0JqMTBQb0Z1WXJROGlpWE1UbVhpRlRhVDNnMy9XM2M9",
+      "teacher_id": "UDTEC8819160",
+      "name": "पूजा पाण्डेय",
+      "portal_name": "Pooja  Pandey",
+      "portal_verified": true
+    },
+    "UDTEC1933017": {
+      "teacher_id": "UDTEC1933017",
+      "name": "अब्दुर्रहमान",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=b1dKNXppM0orZnAvcDZWK1Yrc0Z5dz09LnFpKzdjb25uZkplNnRDL1pFSnBtTklCeHhXb0xmM3E5YnIyMVo2QVNEVnc9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC6416081": {
+      "teacher_id": "UDTEC6416081",
+      "name": "अर्चिता सिंह",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=ZjAxbFBHay9hK1pJTDZ0NDBJRkR3dz09LnU0OWlibGRMRGFrN1NBZ21jTVFsVWZUSlZBTDZBS3Z6VjRzaWowb1J6Zm89",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC2184379": {
+      "teacher_id": "UDTEC2184379",
+      "name": "मोहम्मद आसिफ़",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=eHNYbFFNVkJtSHZEQ2g5S3JhalVxdz09LkcveTVaYUZRamorRnZuUTQ2L2J5WFNNS2ZZa2pZNzJTdHc3dDl0cjJ4bWc9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC0817230": {
+      "teacher_id": "UDTEC0817230",
+      "name": "कृष्ण कुमार मौर्य",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=WGtDV3h0Y0VUNGRPYTc4REpUQTdkQT09LmlYZ2tuc0pGYVloRGJieXo1V3BrUVlwQ1FTREozWFFaVUNhaUMwUmI5eW89",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC0962335": {
+      "teacher_id": "UDTEC0962335",
+      "name": "डॉ.रेणु देवी",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=OUFzVTdzbXovdW1XOEU3L2JCTHBQUT09LmpKall5V0tzSVVCaThIQlo3U25BSHpOY1hRY0RQR2l5WFlTQlhJenJuOEU9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC3817277": {
+      "teacher_id": "UDTEC3817277",
+      "name": "अर्चना सिंह",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=dnlqUjZseUZXK2JnbFFSdDRsaVV3dz09LldPbHNlajZMOVNDYkZIS3RwU3hkVjZ1ZW5KVGhpRjFZODFaWlI4cXFaUVE9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC8507893": {
+      "teacher_id": "UDTEC8507893",
+      "name": "महेश कुमार",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=VVdtZnJjZU5GcXVOamRHNzl6VUJIdz09LnlNekhnN0c0VW10UGxJTXNDR1dVTmJXVVVQSWRQbkc1QnhSRkZkay9ZN2M9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC6638809": {
+      "teacher_id": "UDTEC6638809",
+      "name": "विनीत श्रीवास्तव",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=cXd2YmZKQnB0Wi9BSGZscGI3Nndldz09LkhrRmRHWkpwTmZadTRXWlhaY3ZRb09nUzZhK3VsbjR4ZlIyVGFZSzNWakk9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC1468347": {
+      "teacher_id": "UDTEC1468347",
+      "name": "नीरज कुमार",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=dWd4Nnhmb3Vxb0Qwb3d2RTFObUNJUT09LkVrcFVZbXBnemxjSkprNmVSaDVxOVNYaDU5aEJ3QTZNb1BNOTRONStYbjQ9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC4874796": {
+      "teacher_id": "UDTEC4874796",
+      "name": "राजीव भटनागर",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=cXJRSUh3MkcybnJFMWZ2OUtMWHVSUT09LnN1M2lJMlZEcWxySUFkWVdncWFFb3J3UjFGOW5zTjFVbUNBVzBCSFFkcjg9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC0211305": {
+      "teacher_id": "UDTEC0211305",
+      "name": "प्रीति",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=Tmk4VGE0Q0k5RmJnRmRteHhhcm9Fdz09LkJXclFoc3Y0ZzFuUVpQOER2d2V0VGFBUjEyalhXVnhSMHJFSng2TFdpQ0U9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC3840985": {
+      "teacher_id": "UDTEC3840985",
+      "name": "रचना कपूर",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=ckJ5bStxenZOanVRM1M0YndORS9yQT09Lm9zVDJaamlJSEZUZWtKMFdVK1gyV2FEdDNpdEVISCt6T1NmL0daYys4dk09",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC0825336": {
+      "teacher_id": "UDTEC0825336",
+      "name": "आनन्द कुमार मिश्र",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=Zk0raTZUVUE5NmNqYVl2aXU3dDZndz09LjNQbmdRcVYxZTAzSE9TTjV5dUpKT0dOSzI0U3Rvb3JidkN0enlnOWRjNXM9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC6367201": {
+      "teacher_id": "UDTEC6367201",
+      "name": "अरविन्द कुमार सिंह",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=WXZ3QjhnMkJVTjZTbG9nNmVjdWdoQT09Lmd4NHZxNWtiYk5nU0wvQ01zekRuTFFPQmUrdHMva28wMGVTd3daeDdwK0U9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC4567749": {
+      "teacher_id": "UDTEC4567749",
+      "name": "सुधीर कुमार मिश्र",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=ZFFWa0JFSXpzRUNiY3JveTdNZFVvdz09LkY3RVdTWkRrUmYrMDA4K1lsQmlLeVA3c1NPeWRsL2NKNXFKNWpUU3FxenM9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC2894224": {
+      "teacher_id": "UDTEC2894224",
+      "name": "शिशिर कुशवाहा",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=SFBjbnlVNTZubG9xK3Y2THp1aWNVQT09Lmk5Z2ZmSHdkejRWNmdnMWhBdkZKNnNCRzdoSjd2cWdCeVhyZ3hyNGtPL3c9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC0086958": {
+      "teacher_id": "UDTEC0086958",
+      "name": "शालिनी सिंह",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=RWZJczZpZGozUnF4THJBSklVYUJCdz09LkhkREszZW9PT2kyQXBwQVMwVVZ0OXdJSFZvM0FyM1ZZcXRvVzF2UHM0VHc9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC3098440": {
+      "teacher_id": "UDTEC3098440",
+      "name": "योगिता",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=ZjIvR2U1RXV0d2twTy9DWlh0UDc4UT09LnlSbUJtUk8vak53N3puNmY5eWQ5aFdlclI1Mmx2MkVCZHJnTUVvUkV3dnM9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC5865480": {
+      "teacher_id": "UDTEC5865480",
+      "name": "बीना शर्मा",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=bGJ6M1FybUF4Q3BKT3FUaEliWmgydz09LjllZ0M1TFRJVUZmSmQra2FReENwaE1rM1kvSUdTNXV6K0xoUXhHNXBtSkE9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC6814292": {
+      "teacher_id": "UDTEC6814292",
+      "name": "जितेन्द्र बहादुर",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=ODB0ZzdDMEpTV2h2bDdoSy81aWloQT09LkZQaTYxZ2dJWll6cC9KRlM1WFBKQXZmMkxadUNaVmJUbDhOa3JJd3hWY0E9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC5927675": {
+      "teacher_id": "UDTEC5927675",
+      "name": "कन्हैया लाल प्रजापति",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=dnVCaVpwSTVlbnE5Qk9WdUNKL1B2QT09LnV6UmhvTGtGTmlOdlJjcTdWcUt0ZUs3RTFkbUJFRWp4eUtNQzNlbUVvTHc9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC2844499": {
+      "teacher_id": "UDTEC2844499",
+      "name": "शालिनी कुशवाहा",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=aWhxWVZLT3YzdFUzQ3lmZUVZdmdQQT09LkY2dFpFaTZhcTBFdnJHUzRuTVdiZzlTSDVXOHJmNXREKzRhMjUvSzk3dW89",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC2311994": {
+      "teacher_id": "UDTEC2311994",
+      "name": "सौम्या सिंह",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=RjgyNnV6c0RDMkVRR2x5Z0loWm5uZz09LjF3TlBVV0JRTnk2V0hRR0lRS1F5Sy9CZnZJOUYxQmZENjRxUEJjZy92ajQ9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC7977956": {
+      "teacher_id": "UDTEC7977956",
+      "name": "दीपाली विश्वकर्मा",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=R1hPekxnSThBNElpbEhpaEtrNEJjZz09LmtPWmxjTTBjb2h5MEJBbXBwRHNIcDlsSVFiSXBWc21UKzUvalBPUXQ3cGc9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC5142729": {
+      "teacher_id": "UDTEC5142729",
+      "name": "अलिशा मौर्या",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=RFpLWGpaN1BMZTNQeFIwRjREMXBRZz09Lit2cHQvTUZOcTd1a3UzNWVqNGlnMUIwdnhrWHc5WDRrS0N5SExYeHY2N1U9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC4682413": {
+      "teacher_id": "UDTEC4682413",
+      "name": "आशिया फ़रूकी",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=anZHTHBTZkJuMFNWVXVpem9hNHZ5dz09LnF3WWIvSU03QXZwUEsrbEUvS0ZyQ0xnQXk2SzRSZ1JyR1JHc3V1ZG5wWkk9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC9009188": {
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=NXlNejYwTGVZbENiUW1XWGRHbXAwZz09LndrSnpvTkdEMGJKcWRIeDFaYnd1N2JodG9QUmk0OHFRbDFXeWh3cEtPQnc9",
+      "teacher_id": "UDTEC9009188",
+      "name": "रत्नेश कुमारी पाण्डेय",
+      "portal_name": "Ratnesh Kumar Pandey",
+      "portal_verified": true
+    },
+    "UDTEC4291247": {
+      "teacher_id": "UDTEC4291247",
+      "name": "सत्येन्द्र कुमार",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=eHM1T05rcmhMdEFSQzZzZE1wQnV6QT09LnR2SkhZdTVCSTVla1dacXQyZWRyUHdHMjNEakt2L01zcG1CbDRwMVdEdkU9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC9835180": {
+      "teacher_id": "UDTEC9835180",
+      "name": "निवेदिता मौर्या",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=d3ltTkFaRDJoOGdUNURzbnRkMW5JQT09LjJJQjdVamVadTJ5ODdzMWRUTEZPSmVWMDRCNVB4ZVFsMVdHTWVOdFo0cEk9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC6204689": {
+      "teacher_id": "UDTEC6204689",
+      "name": "आसिया रिज़वी",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=OVhhblEwMXRHOXZpSXNIRVRveWhWdz09LnY2SjdkUWVBSkdxdUptOWRPczVUenMxZnYzQWJtdGhkUEF1RHZpSWNKZUE9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC8004177": {
+      "teacher_id": "UDTEC8004177",
+      "name": "चक्रधर चंद्र चौबे",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=emZ4cFo3SkFUcUJBVkRTZmtVV0VtQT09LnJ6NUhDSVBDcFJua3puai9lMlJzN3o0b2N5dUROQ1RuVnRaZ0hCVnpoNHc9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC8668680": {
+      "teacher_id": "UDTEC8668680",
+      "name": "शिवम कुशवाहा",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=eExjUDVFY3ZWMkprZzlBenN5ZkJCdz09LmFRb3RZU3cyQVRMUXNOeExoWWVKZk9pc3FURlBjcmY1Q0hxYmxadFkyR1E9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC3882370": {
+      "teacher_id": "UDTEC3882370",
+      "name": "श्रीमती प्रीति रानी",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=ZHFpY1BrckhKd0M5K09iOWhRSmVtdz09Lkh1Q0h6MnNlVXRDZ0N4ajg4RlVYWGF3RFU3bXVZWHE0LzdRYXJ3ZSt1SGc9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC7704606": {
+      "teacher_id": "UDTEC7704606",
+      "name": "पारूल मौर्य",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=VTVRcWtKZ3NaVFVRcEJoTHJIbW5NUT09LnN6YWxtdnpuS1J6ZGVPbXVqSDVwald4YVA0NFFBQ0Z4eVB5Y0pOaStocGM9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC2127476": {
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=VGhxRzhERFUrOGpOc2lmSFlOL0NyZz09LnR1aEFhbWtEdHdNbVFZTnpSbzB1RG92YnVVRXBaR1J3Z0xWUUZTQWlmQVU9",
+      "teacher_id": "UDTEC2127476",
+      "name": "डॉ. सुधांशु तिवारी",
+      "portal_name": "Dr Sudhanshu  Tiwari",
+      "portal_verified": true
+    },
+    "UDTEC6064333": {
+      "teacher_id": "UDTEC6064333",
+      "name": "तरुणा गुप्ता",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=VGxkSHV3RkNqUWV4OFg5TEc2S2FCQT09LnNwOVJXTWY5bGJZa2xDYStudm15OHZCNHBSZzh5azhUL2h2dnVYRU8yVXc9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC7646543": {
+      "teacher_id": "UDTEC7646543",
+      "name": "शैलेन्द्र कुमार राठौर",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=R0FhdkswQTR3YTl1dlFLUDAxdzl1QT09LkRDckRlTUtkQklYMSsxdGVYZzZqMXNZaWJ1YVRiM2VjcVFRWG1FTzB1RFk9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC3600441": {
+      "teacher_id": "UDTEC3600441",
+      "name": "गौरव सिघल",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=L1ppLzAvbStJMG5tS00yY1FNdkppdz09LktXdlN0Z0I3ZmhXSUU1U0RmU1k4TEYyb1M0M1hOY295bHg2TDBHTVdKcUU9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC4222296": {
+      "teacher_id": "UDTEC4222296",
+      "name": "राजेश कुमार वर्मा",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=RDhyNGg3YnpqYS9rY3lNaWpHVkFyZz09LkNnT0pKTExUMGRRb1E5b01xMk9pdUY3dlc3Q3dEU3VzQUxKZENIbi82VHM9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC0716237": {
+      "teacher_id": "UDTEC0716237",
+      "name": "संगम वर्मा",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=Mk9kNkhPRWJLUk9Fcy9HcTFWOXU1dz09LitrWW94QkszcmR6bmo4U1JOVWhYanhVWjlPb1ZIcFhjR1Q4R2lwbzg4L1k9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC0604348": {
+      "teacher_id": "UDTEC0604348",
+      "name": "अनुरंजना सिंह",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=MlhoWkNWdUE2d3FBVi9LRWdvaDZBZz09Lml1SzBZWXpUZW5YaFJleHl3Nkd1MEJuN254RnpiQ0pMd3NuZC9NSEV6QlE9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC1785880": {
+      "teacher_id": "UDTEC1785880",
+      "name": "ममता सिंह",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=L1ZZR1NvbTYwdkt1bHZsbmxURjh3QT09Li9KWjlQd3d6bzRQeGVZU0N1L0ZIalNrekJMcFFEQzVSTUR5aVpMR1Vmc2M9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC1938722": {
+      "teacher_id": "UDTEC1938722",
+      "name": "मनीष कुमार",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=b1BYZGg0RjhLajd0eGZrVGhPcWhadz09LnM4bmpQcFowK3NuV3F5ZVRwd2owT2ZvcWFBM3NHZ1EyQU84blBrVHBqVEE9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC5255817": {
+      "teacher_id": "UDTEC5255817",
+      "name": "ज्योति विश्वकर्मा",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=OUFOVzRLbkZEcGt5OG5SZVhoOFQwZz09LklLckExTldodGJ1V1lEM2h4MG1xN1hnd3ZQZlU3VThPZ3R4ZEkvdHpwL1k9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC4649743": {
+      "teacher_id": "UDTEC4649743",
+      "name": "रणजीत सिंह",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=RWlWQVdEcmJOdnZsa0s3ejVmMVJFdz09Lm5Jb1diQmJrK2NPS2IzSTJUSklaOHZCSG5ZODhSL3J3SEtNRmhkQXl3enM9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC4737994": {
+      "teacher_id": "UDTEC4737994",
+      "name": "कमलेश कुमार पाण्डेय",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=alFlbHRqKzI5K2JyRWdEZ1UyRWFNQT09LkpCWkVDTnF6aTdmU0VGR2dmOGJEa2hvZ2dOTmtTdCtBZXhSTkl5MTljZk09",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC7607537": {
+      "teacher_id": "UDTEC7607537",
+      "name": "ऋचा शर्मा",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=NUdRcis4aDBkRURmVHBXSm1sSlpHZz09LktkVTJsdmtyT01YMmxJdmw2NForVVYzK2pCQ3BsdEJwMENUKzMrWXc0SzA9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC3580712": {
+      "teacher_id": "UDTEC3580712",
+      "name": "खुर्शीद अहमद",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=bm1uOXUvOGw0bEZ6dHRhM2Z3blVyUT09Llc4cDZIRjdaYTRmQUNJZmhhSXFSR1NLZit5ZWdLTGk0TTFTaWlWbzZVN0k9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC3598995": {
+      "teacher_id": "UDTEC3598995",
+      "name": "अमित शर्मा",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=RGMzdGF1RGdKNEZ0bEdoSXNBcVRIUT09Lk5BQzJKc2ljWVhjNFBMR3k5aFVvaHVYQmViNDVwK3NEZDErYnZrQk5lZVE9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC2982536": {
+      "teacher_id": "UDTEC2982536",
+      "name": "डॉ ऋतू  श्रीवास्तव",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=Q1FtVk9TenpKaklKQ3NuYWZ2QVFNUT09LjVxSWhUSzA3SXN2dDBQazBoRGNOdDYvWWU0djRqODF0NVBkcUdGTzBVem89",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC5510889": {
+      "teacher_id": "UDTEC5510889",
+      "name": "प्रियंका पराशर",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=UFlGN01YRE5wM0dRa2hQcFlvWDFnQT09Lk1uQ1crSStFSjhnUFhtNlJ3YTVOeDRjZFFYbEpaZ1pzTjRKb2VPbzd4SEE9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC8922092": {
+      "teacher_id": "UDTEC8922092",
+      "name": "राजेश कुमार सिंह",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=dXNIeVNuN1VpRGw1Z2UraG5FLy9NUT09LjY1TUd0NUFXeDFjdElxbm54QlF2cTdCRHdiUitBcnhscllJTEhZM1ZyMUE9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC1299687": {
+      "teacher_id": "UDTEC1299687",
+      "name": "पूजा पाण्डेय",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=eVBYT2t4UCt4d3o1dG8ybFNkcDNQZz09LlIwM1FWVlNLUStWaGR6MnpMVXQ0TERwVDNNaDVDcW9PVjlCbmNjdVgwSVU9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC3330123": {
+      "teacher_id": "UDTEC3330123",
+      "name": "रत्नेश कुमारी पाण्डेय",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=cmhjN1o3TGp5eDcxSFU3cmhyc2lSZz09LkJaaVVnVkN2b3ZsSlhzZU5TVXQ4RDNVclh1bGx2eTczMUt1SjFRLzFuNDA9",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "UDTEC1357142": {
+      "teacher_id": "UDTEC1357142",
+      "name": "डॉ. सुधांशु तिवारी",
+      "drive_link": "https://udgam.org.in/Home/ContentTeacherLink?token=YmtjVVIyeGR4eEVvWVBZTFg2dWNtZz09LjI3V25QZ2w5ekJoYjI2bll1NElEUjdZb0tBVmJTQ05NZmd1SnF5ZTg0b289",
+      "youtube_link": "",
+      "portal_verified": true
+    },
+    "रेशमी मिश्रा": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=bW96UmRJY3hPd2IydW9saHJZYnRCQT09LmlYSHFYT3kzUnFaT2poWGt5cEhkUWtPZGhsQ1Y3Q1plS1lwT0RlTkFlVWs9",
+      "teacher_id": "UDTEC4992311",
+      "portal_verified": true,
+      "name_en": "Rashmi Mishra"
+    },
+    "मनोज कुमार": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=SUFtM29VeXZoTERIdkN2UkV5VDdUdz09Lmhnd3M4VXAxblVGSWtVb2hmbHR4WFo5RkJDMjFibTBwR05sazRJY0xhZzQ9",
+      "teacher_id": "UDTEC3109872",
+      "portal_verified": true,
+      "name_en": "Dr. Manoj Kumar"
+    },
+    "पूजा यादव": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=Tm9kUVNScm5ZcDBDU3JiZDFYdkQrdz09LjlDQzVwYUxuZXFyemVOWTQwdDV4YmprWjVEbS9GRHBhMFVya1V0ZktZSDQ9",
+      "teacher_id": "UDTEC2768611",
+      "portal_verified": true,
+      "name_en": "Dr. Pooja Yadav"
+    },
+    "राजेश कुमार वर्मा": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=RDhyNGg3YnpqYS9rY3lNaWpHVkFyZz09LkNnT0pKTExUMGRRb1E5b01xMk9pdUY3dlc3Q3dEU3VzQUxKZENIbi82VHM9",
+      "teacher_id": "UDTEC4222296",
+      "portal_verified": true,
+      "name_en": "Mr. Rajesh Kumar Verma"
+    },
+    "राखा राम": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=c1BqV0tqQUNOUzMrOTY0Vkk2VVIxZz09LlpoclNuT1dGWDdxbGNSNlpzWkVKVDZ2cXRkQjI2aGFCWDMzaVZDL0owaUU9",
+      "teacher_id": "UDTEC4884394",
+      "portal_verified": true,
+      "name_en": "Rakha Ram"
+    },
+    "पंकज वर्मा": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=eWdIblhVNTU1a25VWGNmVEVWMXhlZz09LnVCZUg0cnI0M0tOSDAvY0xmQjdNaWxoRWk4WVhsa1ZhbnU1Tzdvb3JuLzA9",
+      "teacher_id": "UDTEC2542722",
+      "portal_verified": true,
+      "name_en": "Pankaj Verma"
+    },
+    "संगीता भास्कर": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=c2FXZ2tBN3pROU9ydnZQTWYvcHVMQT09LkRyUk90anJ6di9VSEMvVHExYk9oemJnVi9IQThQMHBpQW1wM2lSUEE1cEE9",
+      "teacher_id": "UDTEC7228034",
+      "portal_verified": true,
+      "name_en": "Sangeeta Bhaskar"
+    },
+    "राम नारायण यादव": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=dFhrNXFJM1pXMWZSSytRbFBaRGRXdz09LnlvcGhLeUdpdEFWNnVhT3FjVyttYitkNCtKMjZ1R1lDd1Q0bU55OHNHdzA9",
+      "teacher_id": "UDTEC6420976",
+      "portal_verified": true,
+      "name_en": "Ram Narayan Yadav"
+    },
+    "माला सिंह": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=YmlUby84bUZ3djROVFg2aEhQN3Vodz09LisxUWJlRUJsNmJJS08wbWc3WGc2V1l3cmY4ZDlqY1M4Y1NrS2JnMFJOVmM9",
+      "teacher_id": "UDTEC5398019",
+      "portal_verified": true,
+      "name_en": "Mrs. Mala Singh"
+    },
+    "शेखर यादव": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=MXB0MW8rT25zYnBjNmxYSWZxVVdaZz09LmF2NEVnK1V6TzRWTUpiUEphNUVZYlVGNTVDQVVEaVhLejFmd3JWUXpOMDg9",
+      "teacher_id": "UDTEC5941902",
+      "portal_verified": true,
+      "name_en": "Shekhar Yadav"
+    },
+    "अभिषेक कुमार": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=SFJoTUxSSjdVWmhZU3hnalI3QVdRZz09LmJZTWdvYmxzSnYxWXY3RUNtaHlMZW5FbitzSEtxcGtBQW9KcDErNWRqaDA9",
+      "youtube": "https://www.youtube.com/watch?v=UDTEC6601076_test",
+      "teacher_id": "UDTEC6601076",
+      "portal_verified": true,
+      "name_en": "Abhishek Kumar"
+    },
+    "प्रिया तायल": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=VWNydnh5ZkpYU1BqNXUrMm5yOXJSUT09LnpzT1BHc29OYUFrQThENThIU1IraEhRT24ySnZ6QWMrU3B3a2hUOHBUakk9",
+      "teacher_id": "UDTEC2946590",
+      "portal_verified": true,
+      "name_en": "Priya Tayal"
+    },
+    "तरुण भूषण": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=WkdRbUx0aVZVU1JaUkNVcENkcVM5UT09LnN5clI2SU5qVVJjWklpSFkwd3M3d0hBTXF1S05RMnluNjRDZXlvTGY0Zms9",
+      "teacher_id": "UDTEC5556897",
+      "portal_verified": true,
+      "name_en": "Tarun Bhushan"
+    },
+    "आशा कटियार": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=eklQN2VjajBnd0xVVmIzSHFRV3Rndz09LjZtb3N6OHltbjhSZ2lsanlmek9Zam1PdFIreXJLTXZTVEJ0SFh2OElPSzQ9",
+      "teacher_id": "UDTEC6938798",
+      "portal_verified": true,
+      "name_en": "Asha Katiyar"
+    },
+    "संगम वर्मा": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=Mk9kNkhPRWJLUk9Fcy9HcTFWOXU1dz09LitrWW94QkszcmR6bmo4U1JOVWhYanhVWjlPb1ZIcFhjR1Q4R2lwbzg4L1k9",
+      "teacher_id": "UDTEC0716237",
+      "portal_verified": true,
+      "name_en": "Mrs. Sangam Verma"
+    },
+    "स्वीटी मथुरिया": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=bzRTNy9MZlZhOE40S0tsTnpDdWEzZz09Llo2UDc4MVJFVktXaXlMazljOG04bVVmSC9YMCs1QTMrdXpIK1BISmx4MU09",
+      "teacher_id": "UDTEC4986829",
+      "portal_verified": true,
+      "name_en": "Sweety Mathuriya"
+    },
+    "अनुरंजना सिंह": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=MlhoWkNWdUE2d3FBVi9LRWdvaDZBZz09Lml1SzBZWXpUZW5YaFJleHl3Nkd1MEJuN254RnpiQ0pMd3NuZC9NSEV6QlE9",
+      "teacher_id": "UDTEC0604348",
+      "portal_verified": true,
+      "name_en": "Mrs. Anuranjana Singh"
+    },
+    "कमलेश कुमार": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=em9ZU3NkVVFmRlpGVENNaVEzNmw1dz09LnJpV0VoR2ZPOG5Yb1AvaXBNd3dqcTZwWWFCeXNzdXNLb0pFSE05TUNKTmc9",
+      "teacher_id": "UDTEC2122866",
+      "portal_verified": true,
+      "name_en": "Kamlesh Kumar Verma"
+    },
+    "आशीष चंन्द्र": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=NXhlc21hNEtFcDZ3QWhHZnNLUDU3UT09Lk8yVWxmeGJLeFZsVzhlOTdUaEN0TWFVakloS0JqbSs2bm13bGlWS1owcTQ9",
+      "teacher_id": "UDTEC7842474",
+      "portal_verified": true,
+      "name_en": "Ashish Chandra"
+    },
+    "क्षमा सिंह": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=a3VYL1ZJZXcxeCt6NStYVGx4ZEhOQT09LmtOYnA1UUpOdUlIRHlIcnMvbVpoSzIvVFg0Z083ZDV6ZHhnaytqRVhrUTA9",
+      "teacher_id": "UDTEC1139129",
+      "portal_verified": true,
+      "name_en": "Chhama Singh"
+    },
+    "चंपा शर्मा": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=S2xmRjZ4NjZUODc5QmxMT0Z0Mng2dz09LlZhMXoxMXg3Mjc3UzBCY1B6QUR0WHZwMHpzZ295aXRJNjh6dFhaZXJmTU09",
+      "teacher_id": "UDTEC8815167",
+      "portal_verified": true,
+      "name_en": "champa sharma"
+    },
+    "गीता यादव": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=ZkRRU1ZXcjZDR3gzOW41M1BQbGx3Zz09LllYaHFKTHdXTUJGTERSYWdDMy8wSjNZUTZqU29GNHB3dmM3eXo5V29MbGc9",
+      "teacher_id": "UDTEC1849932",
+      "portal_verified": true,
+      "name_en": "Gita Yadav"
+    },
+    "राम नेवाज सिंह": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=aFB1NGc5UXFOcWlXdHp1bzNaYXFIQT09LlBKeCtUak9YQXE5L1dzTXY4ZVF1VmM2MHc2OUlyUG4yQjREWXNYc1ZDVjQ9",
+      "teacher_id": "UDTEC8661370",
+      "portal_verified": true,
+      "name_en": "Dr. Ram Newaj Singh"
+    },
+    "अमित शर्मा": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=RGMzdGF1RGdKNEZ0bEdoSXNBcVRIUT09Lk5BQzJKc2ljWVhjNFBMR3k5aFVvaHVYQmViNDVwK3NEZDErYnZrQk5lZVE9",
+      "teacher_id": "UDTEC3598995",
+      "portal_verified": true,
+      "name_en": "Dr. Amit Sharma"
+    },
+    "रत्नेश कुमार": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=cDJQMHh2TDhySHpYYndHU0FxTXhNUT09LlMxWkRYMmJVVEc4N0dydFZsQlR1ZWxDc0NhRWpLalBLd093SkFpTmt6Rms9",
+      "teacher_id": "UDTEC4847952",
+      "portal_verified": true,
+      "name_en": "RATNESH KUMAR"
+    },
+    "अंजली": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=RUtPay90clROZzhRNEQ0SHVJcTBCUT09Lng1aHp0QmpMTXhFVDNwcW9aOW84czZCRGNNM2pEbjgwQ3lTZTRaL1p3K289",
+      "teacher_id": "UDTEC4565306",
+      "portal_verified": true,
+      "name_en": "Anjali"
+    },
+    "स्मृति चौधरी": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=Y2xHZGZqVjZ3cUdFS2ExWnd3dDRwUT09LllVNkJOb1BOUzdCSjRDdkdTamc1dnVjRjIvVVhkU01MWFRtK0ljaHJWZTA9",
+      "teacher_id": "UDTEC4444359",
+      "portal_verified": true,
+      "name_en": "Smrity Choudhary"
+    },
+    "शुची शर्मा": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=ZU5NdzBIWHhQaFpnZ2FkWXRBRnliQT09LklFdW1kRVJxdktmajBpR3ZJbGkzRURJMFlNZ1JhcnVXNmpJZEF3RU4zc0U9",
+      "teacher_id": "UDTEC8338776",
+      "portal_verified": true,
+      "name_en": "SHUCHI SHARMA"
+    },
+    "नीलम राय": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=QlNnWGxSQll4Wm5nTnhINTkxOG8zQT09LkVOalhxb0ZURjY1NmNpNHdZdTJqVjNrZ0tTUVA0OHJPOXlXZjF2NUFLTG89",
+      "teacher_id": "UDTEC7347340",
+      "portal_verified": true,
+      "name_en": "Neelam Rai"
+    },
+    "अभिमन्यु यादव": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=NWRPN0J5Z3E4dHh0SDh0VWZxYVlidz09Lks5OFNaVnJCWUJlYXhvc09YOUtzZS85aXZuRmV1QlYvODZuc2x6bjh5TTQ9",
+      "teacher_id": "UDTEC3011927",
+      "portal_verified": true,
+      "name_en": "Abhimanyu Yadaw Yadaw"
+    },
+    "हेमलता": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=d2drV1N0L2VZb3JodGd5TjQ2ajhxZz09LjF3eFA5RWJIM1FaOGRTUGhubGFvNEZZNjF1UHMvRVdUY0YzLzB2RGdRSlk9",
+      "teacher_id": "UDTEC1454046",
+      "portal_verified": true,
+      "name_en": "Hemlata Gupta"
+    },
+    "नीता कुमारी": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=K3d3YWNEL1R2R1ZxdXF1TitadzdzUT09LjZ6Z1V5RXppVytTcFVSOGQvYmc3dmk4bmFXSkZ3V1pheWt5ZmRIWWE1K2M9",
+      "teacher_id": "UDTEC9612240",
+      "portal_verified": true,
+      "name_en": "Neeta Kumari"
+    },
+    "वर्षा  श्रीवास्तव": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=bTNadnZnQ0ZBQ09NVTZnNFE3Y1g3UT09LlVKUGJSUmRDRzN6RFMrVVlmM3plT1NjdUZGS0RJSkRqc2tua3hRTnY2a3M9",
+      "teacher_id": "UDTEC6518706",
+      "portal_verified": true,
+      "name_en": "VERSHA SRIVASTAVA"
+    },
+    "डॉ ऋतू  श्रीवास्तव": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=Q1FtVk9TenpKaklKQ3NuYWZ2QVFNUT09LjVxSWhUSzA3SXN2dDBQazBoRGNOdDYvWWU0djRqODF0NVBkcUdGTzBVem89",
+      "teacher_id": "UDTEC2982536",
+      "portal_verified": true,
+      "name_en": "Dr Ritu Srivastava"
+    },
+    "प्रियंका पराशर": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=UFlGN01YRE5wM0dRa2hQcFlvWDFnQT09Lk1uQ1crSStFSjhnUFhtNlJ3YTVOeDRjZFFYbEpaZ1pzTjRKb2VPbzd4SEE9",
+      "teacher_id": "UDTEC5510889",
+      "portal_verified": true,
+      "name_en": "priyanka parashar"
+    },
+    "अरविंद विश्वकर्मा": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=WklRSDVMTGxpNWNGT0o2NVNpejBDUT09LkVwVTllcjZRZUtabFZYL1J2RjJKY3NBeGFmZENYb2N5R05aV1NubDh1YU09",
+      "teacher_id": "UDTEC6335332",
+      "portal_verified": true,
+      "name_en": "Arvind Vishwakarma"
+    },
+    "शिल्पी उपाध्याय": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=aThxNnBjaUluT0JQNnAwaXpIYkhTdz09LkhyNk0reWRLNXMxYXRXdS93SmQ4RFpiZHpJTWcxTHZPNWh2ejRPem0rMnM9",
+      "teacher_id": "UDTEC0777850",
+      "portal_verified": true,
+      "name_en": "Shilpi Upadhyay"
+    },
+    "वर्षा वर्मा": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=NmVXY0p6dFpzVEdsZW1KVUxrOE8zZz09LlZldVJHYWtTOTZadjdWRmNIbDdGdUVWalRiQWpYckRsSDF0OUpiV0lqek09",
+      "teacher_id": "UDTEC8513184",
+      "portal_verified": true,
+      "name_en": "Varsha Verma"
+    },
+    "सूरज कुमार": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=VVJRbWdydmpNRnpWRFpiRkhkeVhIQT09LmRxTnd0cXd1ckY3VnZyUTU0NElxc2NtMHpQTDVUOTRpamo5M3ZGcGR3Szg9",
+      "teacher_id": "UDTEC6206553",
+      "portal_verified": true,
+      "name_en": "Suraj Kumar"
+    },
+    "भावना वर्मा": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=bGtRclhVUUxhSjB5V0hJTGNBZExCZz09Lis3MC9ZaDZocFNLUTE4YTAxVktoOGMyeGczZHZKb0YycGZsNGNRVVIyQjQ9",
+      "teacher_id": "UDTEC7165672",
+      "portal_verified": true,
+      "name_en": "Bhavana Verma"
+    },
+    "प्रदीप कुमार वर्मा": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=VDdGcWYwY25FLzR6M056eml5V0RyQT09LlI3SnBHLzNQZjJZR1VJZ1FzNmlreC83OURMVGdWM0t5TEZKRDFJVzZma289",
+      "teacher_id": "UDTEC1455837",
+      "portal_verified": true,
+      "name_en": "Pradeep Kumar Verma"
+    },
+    "राखी अग्रवाल": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=NkpzZ2N2MWVxQ05pY0pQN24vOXc4UT09LjlqWUZIcUsyUS9tMWtaVXhCSnhlSDJSTGNSTmlaZGVxcXgzaXlKSmtwbjQ9",
+      "teacher_id": "UDTEC4567233",
+      "portal_verified": true,
+      "name_en": "RAKHI AGARWAL"
+    },
+    "आशीष प्रताप सिंह": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=czYyZGF5eDN6QjZhWW1OdFRjZ2l5Zz09Lm5qRG9JSEdSWjJ0UmFRbWVWczRMenFXU09HakR3T0NhVUprR3ZVblcvbEU9",
+      "teacher_id": "UDTEC1258962",
+      "portal_verified": true,
+      "name_en": "Ashish Pratap Singh"
+    },
+    "गुंजन जादौन": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=NGtCQWMrUDk5QzNJQW56MXZsS0Uwdz09LlEyZGNKeWJFR2w0eEVya3dLbW9uQXdmZUpvVUJhOFBZamdIT3lkenhuNDg9",
+      "teacher_id": "UDTEC9394021",
+      "portal_verified": true,
+      "name_en": "GUNJAN JADON"
+    },
+    "आलोक कुमार मौर्य": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=amhpTUhEb2s2Qjdtc2lvVTRTWkIydz09LnFRVnAzdU1KNzNFTFF3WDBWYU5VZ1QxcFRuR2NWVG4vNzJFYjkwQzNGT3c9",
+      "teacher_id": "UDTEC0490112",
+      "portal_verified": true,
+      "name_en": "Alok kumar Maurya"
+    },
+    "करनपाल सिंह": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=TkR2SGM3T1ZFK0o0MEtiZ0FBRU81Zz09Lmo1MStSRHNvT3g2UEF1anpTTTIwdGlGUEp2NEJKUUQ4Y0cvdXAvaGJDTFk9",
+      "teacher_id": "UDTEC3950984",
+      "portal_verified": true,
+      "name_en": "KARANPAL SINGH"
+    },
+    "विपिन त्रिपाठी": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=V3lsY0NNbDNSdXNTVnVYdUxPRVhnQT09LmFEdVV5MGRRSk4vb2plbUxlbE94ZVVjWEdpM29ReldFb0Vad2liVFluL0U9",
+      "teacher_id": "UDTEC6109490",
+      "portal_verified": true,
+      "name_en": "VIPIN TRIPATHI"
+    },
+    "रिनू पाल": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=YVA2TFhtUFJVT29VaDlPSHhRUXFSdz09LnFrS082RkhNSFIyRmloUktRazg4Y0FRWmNINzZTQldOWlZiRHQ0WUNrUEk9",
+      "teacher_id": "UDTEC3448307",
+      "portal_verified": true,
+      "name_en": "Reenu Pal"
+    },
+    "शशि राठी": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=azc1UkRKQUlWbTZiUVBGdUhXamlEdz09LlNUbGlTN0pTWW5LRUs1Y2R5ZlcydkxEZExrNGcrRktzeUpFOTY0M0t1ajQ9",
+      "teacher_id": "UDTEC5806534",
+      "portal_verified": true,
+      "name_en": "Shashi Rathi"
+    },
+    "अभिषेक कुमार मिश्र": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=OTdsUDhCWUxiT2g3QkxtcFEyck9vQT09LnRIUHdGWVRFeGo5c05NVzVxMlhQSjdIS1BUWVk3bFZ0clVRbnoveWNyam89",
+      "teacher_id": "UDTEC1606479",
+      "portal_verified": true,
+      "name_en": "Abhishek Kumar"
+    },
+    "प्रताप भानु सिंह गौर": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=enFoYTVCSGlqUGIrbkdmQ2RQNlF0QT09LnhiYUxuVkpnRE1sanF6Vnp5Y2RHc2dMdXlUb0g2dUNTSTNtKzhncTVsWmc9",
+      "teacher_id": "UDTEC8905202",
+      "portal_verified": true,
+      "name_en": "Pratap Bhanu Singh Gaur"
+    },
+    "सुशांत सक्सेना": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=UTdiRGdSOXZEUXJ4czZwcjh6SktGdz09LkQwRldLZ0l2RVZ6aUIxdGVEa0JlZFdZSjdQZGpGeldrYndwMS9reG1jTzQ9",
+      "teacher_id": "UDTEC5313284",
+      "portal_verified": true,
+      "name_en": "SUSHANT SAXENA"
+    },
+    "रोहित प्रताप सिंह": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=bzlRNThQdjFoMjV5TUJINjVZaitOQT09LnRnYVRrTDdUcjlPRWtXb0lock9kUmZ0TDU0a3JLVm9zblVMakVGbWpXTnc9",
+      "teacher_id": "UDTEC8438239",
+      "portal_verified": true,
+      "name_en": "Rohit Pratap Singh"
+    },
+    "नमिता सिंह": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=Ly8vOU0zd0ZaemN1Q1h2ZEswK1kyQT09LlNMa3VPUFpQNXdIamxiMy9hY1YwWDFzL0tFTUN4UklCYitSUkZRZGthQUU9",
+      "teacher_id": "UDTEC3801890",
+      "portal_verified": true,
+      "name_en": "Namita Singh"
+    },
+    "अंजू वर्मा": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=N2ZicDl3TDlEQXJDRXlJY2ZIeVZ1dz09LkpITDR4QzAvMFV4Ry9WSUxiVjJsemcxMUx5d2JmZjVwZ2lXUTBKeENkbGM9",
+      "teacher_id": "UDTEC7611056",
+      "portal_verified": true,
+      "name_en": "Anju Verma"
+    },
+    "शाहदिल नीम": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=TGREUHczOFhjWVN0OEo3cld2Tm1JUT09LjRBZGcxN0JDRlJVSXQ0RURYV0xaM0RpZXJsZkpYZDZkWU83NnhWRlZPK1U9",
+      "teacher_id": "UDTEC8781821",
+      "portal_verified": true,
+      "name_en": "MOHAMMAD SHAHDIL NAIM"
+    },
+    "गोविन्द नारायण": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=Vk4ycEJzVUlwR2VoNlorNU9EekZNZz09Lit5QWxNdGJRWDhZNG9qVHBKY05OWGhxd2hPc1pReVVhdm5lYmRhMkdYK0k9",
+      "teacher_id": "UDTEC5814914",
+      "portal_verified": true,
+      "name_en": "Govind Narayan"
+    },
+    "भारती मांगलिक": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=VUNQcC9MUVpZRlZ4RERNU01jWUo3QT09LkdySGEwQ24zU2RSbzRpZFB4ckE2UEVkN3k3ZVlTWlFWYkRLUjc5Z3JKclU9",
+      "teacher_id": "UDTEC8490499",
+      "portal_verified": true,
+      "name_en": "Bharti Manglik"
+    },
+    "तूबा आसिम": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=TTZFU1FERWs3cHNTbmNKbXJudUhaUT09LkczVmhzWW16YVNocmtRQnBvV29RaXRWbjBuTnJ3TUFJb1M2WldDOGxScjg9",
+      "teacher_id": "UDTEC3752589",
+      "portal_verified": true,
+      "name_en": "Tooba Asim"
+    },
+    "उमा अग्रवाल": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=cXFNWFF2V29Xd2NFSlhENVEyeHUxdz09LjM5TU9ONGFDOE1CTzlTNUozU29HN0ZmZVIvQUFpMFZPV1RKdHBXWTlHeE09",
+      "teacher_id": "UDTEC2507308",
+      "portal_verified": true,
+      "name_en": "Uma Agrawal"
+    },
+    "राजेश कुमार सिंह": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=dXNIeVNuN1VpRGw1Z2UraG5FLy9NUT09LjY1TUd0NUFXeDFjdElxbm54QlF2cTdCRHdiUitBcnhscllJTEhZM1ZyMUE9",
+      "teacher_id": "UDTEC8922092",
+      "portal_verified": true,
+      "name_en": "Rajesh Kumar Verma"
+    },
+    "मीना राय": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=dlpyQjdvRDgwRm9tY0I1azBGblgzZz09LnZjU3ZXa1dPZ2gvMk1GYlVYaWRjODRtZDBRRGtHWXN0NW1KeFdaMUxpOTQ9",
+      "teacher_id": "UDTEC1122166",
+      "portal_verified": true,
+      "name_en": "Mina Rai"
+    },
+    "ममता सिंह": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=L1ZZR1NvbTYwdkt1bHZsbmxURjh3QT09Li9KWjlQd3d6bzRQeGVZU0N1L0ZIalNrekJMcFFEQzVSTUR5aVpMR1Vmc2M9",
+      "teacher_id": "UDTEC1785880",
+      "portal_verified": true,
+      "name_en": "Mamta Devi Devi"
+    },
+    "तरनुम मसूद": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=YkkwN1U4S1Nad0szTVFkRGpZSDlYQT09LmR1aEhlL2FYRDlYNSsvOWdDQ0FDSmxZOElLSG5yN2lOTlFxTVZDV1grQzQ9",
+      "teacher_id": "UDTEC7765648",
+      "portal_verified": true,
+      "name_en": "TARANNUM MASOOD"
+    },
+    "अंजलि आर्य": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=YjJaNktCYjQ4cEJaQnIxRmtmZ2dGQT09Lm5jcFpqVjI1cGZaM2d5MUhic1RHOFMyVnFQRlc2VTVWTVZ2Y1hoN0FCak09",
+      "teacher_id": "UDTEC9353294",
+      "portal_verified": true,
+      "name_en": "ANJALI ARYA"
+    },
+    "दीप्ती राजपूत": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=a3JVSzZHS3VJN04zWkQvbGhudnJ6UT09Lko2eDRKeTc2Q3pJVEF1QStsRzNCQjJWOUZSOFNWMjRpL3grb2J5bWlobXc9",
+      "teacher_id": "UDTEC7993471",
+      "portal_verified": true,
+      "name_en": "Dipti Rajpoot"
+    },
+    "समिता सिंह": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=NTAvSVFCclZ6YUpmbnFaNi94NG9mdz09LlROU1BqSkxvdWV2c3JJYzBmQ0p4VEduREhRRzBmRm9aa1IzQXFHUzArNjA9",
+      "teacher_id": "UDTEC4689850",
+      "portal_verified": true,
+      "name_en": "Smita Singh"
+    },
+    "अनिल कुमार": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=NmNSZGk4ditvcVpkS1RlQU5PZXBxZz09Lkp2WG1kbUlWYjMwa0hKbDdsaUFheHFQRllsOTdwelNSYUc4eHJXZTFTUjA9",
+      "teacher_id": "UDTEC3900622",
+      "portal_verified": true,
+      "name_en": "Anil Kumar"
+    },
+    "अशोक कुमार": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=emV6OG13bW0rN3hvS1pYdkp6RFZzdz09LjBLZ3MvUUxFcm9lbjF2bDJzbFRVWGd2RDM2TDZiUmI3N21jY2NjcEdXNGs9",
+      "teacher_id": "UDTEC0905846",
+      "portal_verified": true,
+      "name_en": "Ashok Kumar"
+    },
+    "विशाल चौरसिया": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=WXlabkYwSm5vYThCd2hOaDB1SEZQQT09LmNtSkZnd04zVlZUcmN4M3VpYzYwVEIwcG9ZTGhLME9Za2hPS2c3YlJ2MG89",
+      "teacher_id": "UDTEC4054406",
+      "portal_verified": true,
+      "name_en": "Vishal Chaurasiya"
+    },
+    "शिखा मौर्या": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=aU5vaGJtbjFPZlpLaU01ajJVSzNpdz09LnZ4Y0RsRjNXS01WMHRKTWswRUc2YmVubTNRcFk1QjBkNld0VEgyamx3UjA9",
+      "teacher_id": "UDTEC0448584",
+      "portal_verified": true,
+      "name_en": "Shikha Maurya"
+    },
+    "भव्या सिंह": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=d2lBUVlHemFWczNtZk5vMzA3cFhZUT09LnJScDRpVXFHWE8yb28vRWJab29TSmYxcFJDS3lVMGtRZGovNFdVOGhXVnc9",
+      "teacher_id": "UDTEC0916128",
+      "portal_verified": true,
+      "name_en": "Bhavya Singh"
+    },
+    "ज्योति कुशवाहा": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=UW9ONTllUXByaW9Kb3lWRUZmVTdmdz09Llc5OW80Qit4NEgvU0FVN1VudFlpRTIxZkRobFhRdWxsWTB6SUo1U3lxZVE9",
+      "teacher_id": "UDTEC6272241",
+      "portal_verified": true,
+      "name_en": "Jyoti kushwah"
+    },
+    "संत लाल दिवाकर": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=RjRtRU01bzhFeFQ4MjVtNDNMNUFkUT09LmdscUU0Q3hrQ0tqdDI5dUY1U2tjNDYzZHBGc2dPYk0zT29TYjRDLzdHRlU9",
+      "teacher_id": "UDTEC6075505",
+      "portal_verified": true,
+      "name_en": "Sant Lal Diwakar"
+    },
+    "अजय कुमार": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=N0ltUmhMU2dLRUNkOEk2RE5nNG1Vdz09LkFsUmRTM1V6WUN2b3I5VU9xeG1EYzJxYm5RQmpUS210cTVhTEhpWDl5MVk9",
+      "teacher_id": "UDTEC8735479",
+      "portal_verified": true,
+      "name_en": "Ajay Kumar"
+    },
+    "मनीष कुमार": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=b1BYZGg0RjhLajd0eGZrVGhPcWhadz09LnM4bmpQcFowK3NuV3F5ZVRwd2owT2ZvcWFBM3NHZ1EyQU84blBrVHBqVEE9",
+      "teacher_id": "UDTEC1938722",
+      "portal_verified": true,
+      "name_en": "MANISH KUMAR"
+    },
+    "मंजू रानी": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=eTdPNjBINlRSODI0V2NvM3REd2s2QT09LjFzenVFMkk0STkyS0ZqdzB5Q25MZW9rNTE1YXFlcTRrb1htYlJXZ25QbFU9",
+      "teacher_id": "UDTEC8162844",
+      "portal_verified": true,
+      "name_en": "Manju Rani"
+    },
+    "पूजा पाण्डेय": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=eVBYT2t4UCt4d3o1dG8ybFNkcDNQZz09LlIwM1FWVlNLUStWaGR6MnpMVXQ0TERwVDNNaDVDcW9PVjlCbmNjdVgwSVU9",
+      "teacher_id": "UDTEC1299687",
+      "portal_verified": true,
+      "name_en": "Pooja Pandey"
+    },
+    "अब्दुर्रहमान": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=b1dKNXppM0orZnAvcDZWK1Yrc0Z5dz09LnFpKzdjb25uZkplNnRDL1pFSnBtTklCeHhXb0xmM3E5YnIyMVo2QVNEVnc9",
+      "teacher_id": "UDTEC1933017",
+      "portal_verified": true,
+      "name_en": "ABDUR RAHMAN"
+    },
+    "अर्चिता सिंह": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=ZjAxbFBHay9hK1pJTDZ0NDBJRkR3dz09LnU0OWlibGRMRGFrN1NBZ21jTVFsVWZUSlZBTDZBS3Z6VjRzaWowb1J6Zm89",
+      "teacher_id": "UDTEC6416081",
+      "portal_verified": true,
+      "name_en": "ARCHITA SINGH"
+    },
+    "मोहम्मद आसिफ़": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=eHNYbFFNVkJtSHZEQ2g5S3JhalVxdz09LkcveTVaYUZRamorRnZuUTQ2L2J5WFNNS2ZZa2pZNzJTdHc3dDl0cjJ4bWc9",
+      "teacher_id": "UDTEC2184379",
+      "portal_verified": true,
+      "name_en": "Mohammad Asif Asif"
+    },
+    "कृष्ण कुमार मौर्य": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=WGtDV3h0Y0VUNGRPYTc4REpUQTdkQT09LmlYZ2tuc0pGYVloRGJieXo1V3BrUVlwQ1FTREozWFFaVUNhaUMwUmI5eW89",
+      "teacher_id": "UDTEC0817230",
+      "portal_verified": true,
+      "name_en": "Krishna Kumar Maurya"
+    },
+    "डॉ.रेणु देवी": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=OUFzVTdzbXovdW1XOEU3L2JCTHBQUT09LmpKall5V0tzSVVCaThIQlo3U25BSHpOY1hRY0RQR2l5WFlTQlhJenJuOEU9",
+      "teacher_id": "UDTEC0962335",
+      "portal_verified": true,
+      "name_en": "Dr.Renu devi"
+    },
+    "अर्चना सिंह": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=dnlqUjZseUZXK2JnbFFSdDRsaVV3dz09LldPbHNlajZMOVNDYkZIS3RwU3hkVjZ1ZW5KVGhpRjFZODFaWlI4cXFaUVE9",
+      "teacher_id": "UDTEC3817277",
+      "portal_verified": true,
+      "name_en": "Dr.Archana Singh"
+    },
+    "महेश कुमार": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=VVdtZnJjZU5GcXVOamRHNzl6VUJIdz09LnlNekhnN0c0VW10UGxJTXNDR1dVTmJXVVVQSWRQbkc1QnhSRkZkay9ZN2M9",
+      "teacher_id": "UDTEC8507893",
+      "portal_verified": true,
+      "name_en": "Mahesh Kumar"
+    },
+    "विनीत श्रीवास्तव": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=cXd2YmZKQnB0Wi9BSGZscGI3Nndldz09LkhrRmRHWkpwTmZadTRXWlhaY3ZRb09nUzZhK3VsbjR4ZlIyVGFZSzNWakk9",
+      "teacher_id": "UDTEC6638809",
+      "portal_verified": true,
+      "name_en": "Vinit Srivastav"
+    },
+    "नीरज कुमार": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=dWd4Nnhmb3Vxb0Qwb3d2RTFObUNJUT09LkVrcFVZbXBnemxjSkprNmVSaDVxOVNYaDU5aEJ3QTZNb1BNOTRONStYbjQ9",
+      "teacher_id": "UDTEC1468347",
+      "portal_verified": true,
+      "name_en": "NEERAJ KUMAR"
+    },
+    "राजीव भटनागर": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=cXJRSUh3MkcybnJFMWZ2OUtMWHVSUT09LnN1M2lJMlZEcWxySUFkWVdncWFFb3J3UjFGOW5zTjFVbUNBVzBCSFFkcjg9",
+      "teacher_id": "UDTEC4874796",
+      "portal_verified": true,
+      "name_en": "Rajeev Bhatnagar"
+    },
+    "प्रीति": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=Tmk4VGE0Q0k5RmJnRmRteHhhcm9Fdz09LkJXclFoc3Y0ZzFuUVpQOER2d2V0VGFBUjEyalhXVnhSMHJFSng2TFdpQ0U9",
+      "teacher_id": "UDTEC0211305",
+      "portal_verified": true,
+      "name_en": "Priti"
+    },
+    "रचना कपूर": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=ckJ5bStxenZOanVRM1M0YndORS9yQT09Lm9zVDJaamlJSEZUZWtKMFdVK1gyV2FEdDNpdEVISCt6T1NmL0daYys4dk09",
+      "teacher_id": "UDTEC3840985",
+      "portal_verified": true,
+      "name_en": "Rachna kapoor khanna"
+    },
+    "आनन्द कुमार मिश्र": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=Zk0raTZUVUE5NmNqYVl2aXU3dDZndz09LjNQbmdRcVYxZTAzSE9TTjV5dUpKT0dOSzI0U3Rvb3JidkN0enlnOWRjNXM9",
+      "teacher_id": "UDTEC0825336",
+      "portal_verified": true,
+      "name_en": "Anand Kumar Mishra"
+    },
+    "अरविन्द कुमार सिंह": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=WXZ3QjhnMkJVTjZTbG9nNmVjdWdoQT09Lmd4NHZxNWtiYk5nU0wvQ01zekRuTFFPQmUrdHMva28wMGVTd3daeDdwK0U9",
+      "teacher_id": "UDTEC6367201",
+      "portal_verified": true,
+      "name_en": "Arvind Kumar"
+    },
+    "सुधीर कुमार मिश्र": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=ZFFWa0JFSXpzRUNiY3JveTdNZFVvdz09LkY3RVdTWkRrUmYrMDA4K1lsQmlLeVA3c1NPeWRsL2NKNXFKNWpUU3FxenM9",
+      "teacher_id": "UDTEC4567749",
+      "portal_verified": true,
+      "name_en": "SUDHIR KUMAR MISHRA"
+    },
+    "शिशिर कुशवाहा": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=SFBjbnlVNTZubG9xK3Y2THp1aWNVQT09Lmk5Z2ZmSHdkejRWNmdnMWhBdkZKNnNCRzdoSjd2cWdCeVhyZ3hyNGtPL3c9",
+      "teacher_id": "UDTEC2894224",
+      "portal_verified": true,
+      "name_en": "Shishir Kushwaha"
+    },
+    "शालिनी सिंह": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=RWZJczZpZGozUnF4THJBSklVYUJCdz09LkhkREszZW9PT2kyQXBwQVMwVVZ0OXdJSFZvM0FyM1ZZcXRvVzF2UHM0VHc9",
+      "teacher_id": "UDTEC0086958",
+      "portal_verified": true,
+      "name_en": "Shalini Singh"
+    },
+    "योगिता": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=ZjIvR2U1RXV0d2twTy9DWlh0UDc4UT09LnlSbUJtUk8vak53N3puNmY5eWQ5aFdlclI1Mmx2MkVCZHJnTUVvUkV3dnM9",
+      "teacher_id": "UDTEC3098440",
+      "portal_verified": true,
+      "name_en": "Yogita"
+    },
+    "बीना शर्मा": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=bGJ6M1FybUF4Q3BKT3FUaEliWmgydz09LjllZ0M1TFRJVUZmSmQra2FReENwaE1rM1kvSUdTNXV6K0xoUXhHNXBtSkE9",
+      "teacher_id": "UDTEC5865480",
+      "portal_verified": true,
+      "name_en": "Beena Sharma"
+    },
+    "ज्योति विश्वकर्मा": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=OUFOVzRLbkZEcGt5OG5SZVhoOFQwZz09LklLckExTldodGJ1V1lEM2h4MG1xN1hnd3ZQZlU3VThPZ3R4ZEkvdHpwL1k9",
+      "teacher_id": "UDTEC5255817",
+      "portal_verified": true,
+      "name_en": "Jyoti विश्वकर्मा: ज्योतिर्मय Vishvakarma"
+    },
+    "जितेन्द्र बहादुर": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=ODB0ZzdDMEpTV2h2bDdoSy81aWloQT09LkZQaTYxZ2dJWll6cC9KRlM1WFBKQXZmMkxadUNaVmJUbDhOa3JJd3hWY0E9",
+      "teacher_id": "UDTEC6814292",
+      "portal_verified": true,
+      "name_en": "JITENDRA BAHADUR YADAV"
+    },
+    "कन्हैया लाल प्रजापति": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=dnVCaVpwSTVlbnE5Qk9WdUNKL1B2QT09LnV6UmhvTGtGTmlOdlJjcTdWcUt0ZUs3RTFkbUJFRWp4eUtNQzNlbUVvTHc9",
+      "teacher_id": "UDTEC5927675",
+      "portal_verified": true,
+      "name_en": "KANHAIYA LAL PRAJAPATI"
+    },
+    "शालिनी कुशवाहा": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=aWhxWVZLT3YzdFUzQ3lmZUVZdmdQQT09LkY2dFpFaTZhcTBFdnJHUzRuTVdiZzlTSDVXOHJmNXREKzRhMjUvSzk3dW89",
+      "teacher_id": "UDTEC2844499",
+      "portal_verified": true,
+      "name_en": "Shalini Kushwaha"
+    },
+    "सौम्या सिंह": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=RjgyNnV6c0RDMkVRR2x5Z0loWm5uZz09LjF3TlBVV0JRTnk2V0hRR0lRS1F5Sy9CZnZJOUYxQmZENjRxUEJjZy92ajQ9",
+      "teacher_id": "UDTEC2311994",
+      "portal_verified": true,
+      "name_en": "Soumya Singh"
+    },
+    "दीपाली विश्वकर्मा": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=R1hPekxnSThBNElpbEhpaEtrNEJjZz09LmtPWmxjTTBjb2h5MEJBbXBwRHNIcDlsSVFiSXBWc21UKzUvalBPUXQ3cGc9",
+      "teacher_id": "UDTEC7977956",
+      "portal_verified": true,
+      "name_en": "deepali vishwakarma"
+    },
+    "अलिशा मौर्या": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=RFpLWGpaN1BMZTNQeFIwRjREMXBRZz09Lit2cHQvTUZOcTd1a3UzNWVqNGlnMUIwdnhrWHc5WDRrS0N5SExYeHY2N1U9",
+      "teacher_id": "UDTEC5142729",
+      "portal_verified": true,
+      "name_en": "Alisha Mourya"
+    },
+    "आशिया फ़रूकी": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=anZHTHBTZkJuMFNWVXVpem9hNHZ5dz09LnF3WWIvSU03QXZwUEsrbEUvS0ZyQ0xnQXk2SzRSZ1JyR1JHc3V1ZG5wWkk9",
+      "teacher_id": "UDTEC4682413",
+      "portal_verified": true,
+      "name_en": "Asiya Farooqui"
+    },
+    "रत्नेश कुमारी पाण्डेय": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=cmhjN1o3TGp5eDcxSFU3cmhyc2lSZz09LkJaaVVnVkN2b3ZsSlhzZU5TVXQ4RDNVclh1bGx2eTczMUt1SjFRLzFuNDA9",
+      "teacher_id": "UDTEC3330123",
+      "portal_verified": true,
+      "name_en": "RATNESH KUMAR"
+    },
+    "सत्येन्द्र कुमार": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=eHM1T05rcmhMdEFSQzZzZE1wQnV6QT09LnR2SkhZdTVCSTVla1dacXQyZWRyUHdHMjNEakt2L01zcG1CbDRwMVdEdkU9",
+      "teacher_id": "UDTEC4291247",
+      "portal_verified": true,
+      "name_en": "SATYENDRA KUMAR"
+    },
+    "पारुल प्रियम": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=L1R1R3pVV0pKNjU1SEJHRjg1Ni9Gdz09LjI3ZUVrOFdjQlR4Wi9tWWc0aGNFa1hkai91bm5JRlRhVHRySkdaNkt5dm89",
+      "teacher_id": "UDTEC2679946",
+      "portal_verified": true,
+      "name_en": "Parul Priyam"
+    },
+    "आशीष चंद्रा": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=NXhlc21hNEtFcDZ3QWhHZnNLUDU3UT09Lk8yVWxmeGJLeFZsVzhlOTdUaEN0TWFVakloS0JqbSs2bm13bGlWS1owcTQ9",
+      "teacher_id": "UDTEC7842474",
+      "portal_verified": true,
+      "name_en": "Ashish Chandra"
+    },
+    "निवेदिता मौर्या": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=d3ltTkFaRDJoOGdUNURzbnRkMW5JQT09LjJJQjdVamVadTJ5ODdzMWRUTEZPSmVWMDRCNVB4ZVFsMVdHTWVOdFo0cEk9",
+      "teacher_id": "UDTEC9835180",
+      "portal_verified": true,
+      "name_en": "Nivedita Mourya"
+    },
+    "आसिया रिज़वी": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=OVhhblEwMXRHOXZpSXNIRVRveWhWdz09LnY2SjdkUWVBSkdxdUptOWRPczVUenMxZnYzQWJtdGhkUEF1RHZpSWNKZUE9",
+      "teacher_id": "UDTEC6204689",
+      "portal_verified": true,
+      "name_en": "AASIYA RIZVI"
+    },
+    "चक्रधर चंद्र चौबे": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=emZ4cFo3SkFUcUJBVkRTZmtVV0VtQT09LnJ6NUhDSVBDcFJua3puai9lMlJzN3o0b2N5dUROQ1RuVnRaZ0hCVnpoNHc9",
+      "teacher_id": "UDTEC8004177",
+      "portal_verified": true,
+      "name_en": "Chakradhar Chandra Choubey"
+    },
+    "रणजीत सिंह": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=RWlWQVdEcmJOdnZsa0s3ejVmMVJFdz09Lm5Jb1diQmJrK2NPS2IzSTJUSklaOHZCSG5ZODhSL3J3SEtNRmhkQXl3enM9",
+      "teacher_id": "UDTEC4649743",
+      "portal_verified": true,
+      "name_en": "RANJIT SINGH"
+    },
+    "कमलेश कुमार पाण्डेय": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=alFlbHRqKzI5K2JyRWdEZ1UyRWFNQT09LkpCWkVDTnF6aTdmU0VGR2dmOGJEa2hvZ2dOTmtTdCtBZXhSTkl5MTljZk09",
+      "teacher_id": "UDTEC4737994",
+      "portal_verified": true,
+      "name_en": "Kamalesh Kumar pandey"
+    },
+    "शिवम कुशवाहा": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=eExjUDVFY3ZWMkprZzlBenN5ZkJCdz09LmFRb3RZU3cyQVRMUXNOeExoWWVKZk9pc3FURlBjcmY1Q0hxYmxadFkyR1E9",
+      "teacher_id": "UDTEC8668680",
+      "portal_verified": true,
+      "name_en": "Shivam Kushwaha"
+    },
+    "श्रीमती प्रीति रानी": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=ZHFpY1BrckhKd0M5K09iOWhRSmVtdz09Lkh1Q0h6MnNlVXRDZ0N4ajg4RlVYWGF3RFU3bXVZWHE0LzdRYXJ3ZSt1SGc9",
+      "teacher_id": "UDTEC3882370",
+      "portal_verified": true,
+      "name_en": "Preeti Rani"
+    },
+    "पारूल मौर्य": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=VTVRcWtKZ3NaVFVRcEJoTHJIbW5NUT09LnN6YWxtdnpuS1J6ZGVPbXVqSDVwald4YVA0NFFBQ0Z4eVB5Y0pOaStocGM9",
+      "teacher_id": "UDTEC7704606",
+      "portal_verified": true,
+      "name_en": "Parul Maurya"
+    },
+    "ऋचा शर्मा": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=NUdRcis4aDBkRURmVHBXSm1sSlpHZz09LktkVTJsdmtyT01YMmxJdmw2NForVVYzK2pCQ3BsdEJwMENUKzMrWXc0SzA9",
+      "teacher_id": "UDTEC7607537",
+      "portal_verified": true,
+      "name_en": "RICHA SHARMA"
+    },
+    "डॉ. सुधांशु तिवारी": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=YmtjVVIyeGR4eEVvWVBZTFg2dWNtZz09LjI3V25QZ2w5ekJoYjI2bll1NElEUjdZb0tBVmJTQ05NZmd1SnF5ZTg0b289",
+      "teacher_id": "UDTEC1357142",
+      "portal_verified": true,
+      "name_en": "Sudhanshu Tiwari"
+    },
+    "तरुणा गुप्ता": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=VGxkSHV3RkNqUWV4OFg5TEc2S2FCQT09LnNwOVJXTWY5bGJZa2xDYStudm15OHZCNHBSZzh5azhUL2h2dnVYRU8yVXc9",
+      "teacher_id": "UDTEC6064333",
+      "portal_verified": true,
+      "name_en": "Taruna Gupta"
+    },
+    "शैलेन्द्र कुमार राठौर": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=R0FhdkswQTR3YTl1dlFLUDAxdzl1QT09LkRDckRlTUtkQklYMSsxdGVYZzZqMXNZaWJ1YVRiM2VjcVFRWG1FTzB1RFk9",
+      "teacher_id": "UDTEC7646543",
+      "portal_verified": true,
+      "name_en": "Shailendra Kumar"
+    },
+    "खुर्शीद अहमद": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=bm1uOXUvOGw0bEZ6dHRhM2Z3blVyUT09Llc4cDZIRjdaYTRmQUNJZmhhSXFSR1NLZit5ZWdLTGk0TTFTaWlWbzZVN0k9",
+      "teacher_id": "UDTEC3580712",
+      "portal_verified": true,
+      "name_en": "Khursheed Ahmad"
+    },
+    "गौरव सिघल": {
+      "drive": "https://udgam.org.in/Home/ContentTeacherLink?token=L1ppLzAvbStJMG5tS00yY1FNdkppdz09LktXdlN0Z0I3ZmhXSUU1U0RmU1k4TEYyb1M0M1hOY295bHg2TDBHTVdKcUU9",
+      "teacher_id": "UDTEC3600441",
+      "portal_verified": true,
+      "name_en": "Gaurav Singhal"
+    },
+    "डॉ० पूजा यादव": {
+      "youtube_link": "",
+      "drive_link": "",
+      "name": "डॉ० पूजा यादव",
+      "teacher_id": "UDTEC2768611"
+    },
+    "डॉ०पूजायादव": {
+      "youtube_link": "",
+      "drive_link": "",
+      "name": "डॉ० पूजा यादव",
+      "teacher_id": "UDTEC2768611"
+    }
+  },
+  "google_sheet_webhook_url": "https://script.google.com/macros/s/AKfycbyiDNk1F3fILOkTTsY8AX7CmKDzEK8VV-LoYvzQlJDUhabH-OXrToTK33ZiLzftZuY-uw/exec",
+  "last_synced_hash": "c71b9c927e604f0a8a6be5e10e2267f4c8c443c53434f30d1264e46110a932f8"
+}

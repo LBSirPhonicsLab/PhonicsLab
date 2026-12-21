@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCERT UP – UDGAM 129 YouTube वीडियो एवं पोर्टल लिंक हब | Dedicated Link Manager</title>
+
+  <!-- SheetJS (xlsx) for Export -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts: Hind & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-navy: #0e3860;
+      --accent-blue: #0284c7;
+      --yt-red: #dc2626;
+      --yt-dark-red: #991b1b;
+      --yt-light-red: #fef2f2;
+      --success-green: #16a34a;
+      --warning-amber: #d97706;
+      --portal-cyan: #0891b2;
+      --bg-slate: #f8fafc;
+      --border-color: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body, html {
+      width: 100%;
+      min-height: 100%;
+      font-family: 'Hind', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .yt-app-wrapper {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Top Navigation Bar */
+    .top-nav {
+      background: linear-gradient(135deg, #0e3860 0%, #7f1d1d 50%, #dc2626 100%);
+      color: #ffffff;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logos {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      padding: 4px 8px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .brand-logos img.scert {
+      height: 40px;
+      object-fit: contain;
+    }
+
+    .brand-logos img.udgam {
+      height: 38px;
+      object-fit: contain;
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      margin: 0;
+      line-height: 1.2;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-text p {
+      font-size: 0.76rem;
+      color: #fecaca;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-nav {
+      background: #ffffff;
+      color: var(--primary-navy);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-nav:hover {
+      background: #f8fafc;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    }
+
+    .btn-nav.green {
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #15803d;
+    }
+
+    .btn-nav.green:hover {
+      background: #15803d;
+    }
+
+    .btn-nav.sync-btn {
+      background: #059669;
+      color: #ffffff;
+      border-color: #34d399;
+    }
+
+    .btn-nav.dash-btn {
+      background: #0369a1;
+      color: #ffffff;
+      border-color: #0284c7;
+    }
+
+    /* KPI Summary Row */
+    .kpi-summary-strip {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 12px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+
+    .kpi-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-left: 4px solid var(--accent-blue);
+      transition: transform 0.15s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .kpi-card.kpi-red { border-left-color: #dc2626; }
+    .kpi-card.kpi-green { border-left-color: #16a34a; }
+    .kpi-card.kpi-amber { border-left-color: #d97706; }
+    .kpi-card.kpi-cyan { border-left-color: #0891b2; }
+
+    .kpi-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .kpi-red .kpi-icon { background: #fee2e2; color: #dc2626; }
+    .kpi-green .kpi-icon { background: #dcfce7; color: #16a34a; }
+    .kpi-amber .kpi-icon { background: #fef3c7; color: #d97706; }
+    .kpi-cyan .kpi-icon { background: #cffafe; color: #0891b2; }
+
+    .kpi-info .kpi-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .kpi-info .kpi-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+
+    /* Filter & Search Toolbar */
+    .filter-toolbar {
+      background: #ffffff;
+      border-bottom: 2px solid #e2e8f0;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .filter-left-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: #f8fafc;
+      border: 1.5px solid var(--border-color);
+      border-radius: 6px;
+      padding: 6px 12px;
+      gap: 8px;
+      min-width: 280px;
+      flex: 1;
+      max-width: 400px;
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 0.85rem;
+      width: 100%;
+      color: #1e293b;
+    }
+
+    .select-district {
+      height: 36px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-color);
+      padding: 0 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #334155;
+      background: #f8fafc;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .filter-pill:hover {
+      background: #e2e8f0;
+    }
+
+    .filter-pill.active {
+      background: var(--yt-red);
+      color: #ffffff;
+      border-color: var(--yt-dark-red);
+      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.35);
+    }
+
+    .stats-badge-tag {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--primary-navy);
+      background: #e0f2fe;
+      padding: 6px 14px;
+      border-radius: 6px;
+      border: 1px solid #bae6fd;
+      white-space: nowrap;
+    }
+
+    /* Main Table Container */
+    .table-container {
+      flex: 1;
+      overflow: auto;
+      padding: 16px 20px;
+    }
+
+    .link-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      border: 1px solid #e2e8f0;
+      font-size: 0.82rem;
+    }
+
+    .link-table thead tr {
+      background: #0e3860;
+      color: #ffffff;
+      text-align: left;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .link-table thead th {
+      padding: 10px 12px;
+      font-weight: 800;
+      border-bottom: 2px solid #075985;
+      white-space: nowrap;
+    }
+
+    .link-table thead th.th-yt {
+      background: #991b1b;
+      border-bottom: 2px solid #7f1d1d;
+    }
+
+    .link-table thead th.th-drive {
+      background: #0369a1;
+      border-bottom: 2px solid #075985;
+    }
+
+    .link-table tbody tr {
+      border-bottom: 1px solid #e2e8f0;
+      transition: background 0.15s ease;
+    }
+
+    .link-table tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .link-table tbody td {
+      padding: 8px 12px;
+      vertical-align: middle;
+    }
+
+    /* Teacher Cell */
+    .teacher-name-cell {
+      font-weight: 800;
+      color: #0e3860;
+      font-size: 0.88rem;
+    }
+
+    .teacher-sub-meta {
+      font-size: 0.72rem;
+      color: #64748b;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .teacher-id-badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.72rem;
+      border: 1px solid #bae6fd;
+      font-family: monospace;
+    }
+
+    .innovation-title-text {
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1.3;
+      max-width: 220px;
+    }
+
+    .topic-tag {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+
+    /* Input & Action Control Elements */
+    .input-control-box {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .link-input {
+      flex: 1;
+      height: 32px;
+      border-radius: 5px;
+      border: 1.5px solid #cbd5e1;
+      padding: 0 8px;
+      font-size: 0.78rem;
+      outline: none;
+      transition: border 0.2s ease;
+      background: #ffffff;
+      min-width: 190px;
+    }
+
+    .link-input:focus {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.15);
+    }
+
+    .link-input.has-val {
+      border-color: #86efac;
+      background: #f0fdf4;
+    }
+
+    .link-btn-action {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 5px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: none;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .btn-copy {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-copy:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .btn-open-yt {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    .btn-open-yt:hover {
+      background: #b91c1c;
+      transform: translateY(-1px);
+    }
+
+    .btn-open-portal {
+      background: #0284c7;
+      color: #ffffff;
+    }
+
+    .btn-open-portal:hover {
+      background: #0369a1;
+      transform: translateY(-1px);
+    }
+
+    .btn-save-row {
+      background: #10b981;
+      color: #ffffff;
+      border: 1px solid #059669;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .btn-save-row:hover {
+      background: #059669;
+      transform: translateY(-1px);
+    }
+
+    /* Toast Notification */
+    #yt-global-toast {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      z-index: 999999;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      border-left: 4px solid #22c55e;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+
+  <!-- v6 Unified Ecosystem Tokens & PWA -->
+  <meta name="theme-color" content="#0f172a">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/css/tokens.css?v=20261221_eco">
+  <link rel="stylesheet" href="/css/modern-pages.css?v=20261221_eco">
+</head>
+<body>
+
+  <div class="yt-app-wrapper">
+    <!-- 1. Top Navigation Header -->
+    <header class="top-nav">
+      <div class="brand-section">
+        <div class="brand-logos">
+          <img src="scert_logo.jpg" alt="SCERT UP Logo" class="scert">
+          <img src="udgam_logo.jpg" alt="UDGAM Logo" class="udgam">
+        </div>
+        <div class="brand-text">
+          <h1>
+            <i class="fa-brands fa-youtube" style="color: #fca5a5;"></i>
+            <span>SCERT उत्तर प्रदेश • UDGAM YouTube एवं पोर्टल लिंक हब</span>
+          </h1>
+          <p>राज्य शैक्षिक अनुसंधान और प्रशिक्षण परिषद, लखनऊ • 129 नवाचार शिक्षकों के वीडियो व रिपोजिटरी लिंक्स</p>
+        </div>
+      </div>
+
+      <!-- Header Action Buttons -->
+      <div class="nav-actions">
+        <button class="btn-nav" onclick="openSheetWebhookModal()" style="background: linear-gradient(135deg, #059669, #047857); color: #ffffff; border: 1.5px solid #6ee7b7; font-weight: 800;" title="Google Sheet में लिंक स्वतः सेव करने के लिए Webhook सेट करें">
+          <i class="fa-solid fa-bolt" style="color: #fde047;"></i> ⚡ Google Sheet ऑटो-सेव Webhook
+        </button>
+        <button class="btn-nav green" onclick="saveAllLinksBatch()" title="सभी संशोधित लिंक्स को बैकएंड व गूगल शीट में सुरक्षित करें">
+          <i class="fa-solid fa-floppy-disk"></i> 💾 सभी लिंक सेव करें (Save All)
+        </button>
+        <button class="btn-nav" onclick="exportGoogleSheetFormatXLSX()" style="background: #ffffff; color: #047857; border: 1.5px solid #059669; font-weight: 800;" title="Google Sheet के हूबहू कॉलम स्ट्रक्चर में Excel डाउनलोड करें">
+          <i class="fa-solid fa-table-cells"></i> 📊 Sheet रेडी Excel
+        </button>
+        <button class="btn-nav" onclick="exportLinksToXLSX()" title="सभी लिंक्स को साधारण Excel (.xlsx) में डाउनलोड करें">
+          <i class="fa-solid fa-file-excel" style="color: #16a34a;"></i> Excel डाउनलोड
+        </button>
+        <div class="voice-header-wrapper" style="display:inline-flex; align-items:center; background:linear-gradient(135deg, #0284c7, #0369a1); border:1.5px solid #7dd3fc; border-radius:8px; padding:2px 4px; box-shadow:0 2px 6px rgba(2,132,199,0.35);">
+          <button class="btn-nav" id="btn-voice-header" onclick="window.toggleVoiceAssistant()" style="background:transparent; border:none; color:#ffffff; font-weight:800; padding:4px 8px; cursor:pointer; display:inline-flex; align-items:center; gap:5px; box-shadow:none;" title="बोलकर यूट्यूब हब चलाएं (क्लिक करके बोलें)">
+            <i class="fa-solid fa-microphone"></i> 🎙️ वॉइस कमांड
+          </button>
+          <button id="btn-voice-power" onclick="window.toggleVoiceFeature()" style="background:#22c55e; color:#ffffff; border:1px solid #ffffff; border-radius:6px; font-size:0.72rem; font-weight:800; padding:2px 8px; cursor:pointer; margin-left:3px; display:inline-flex; align-items:center; gap:3px;" title="वॉइस कमांड चालू / बंद (ON/OFF) करें">
+            <span id="voice-power-dot" style="display:inline-block; width:6px; height:6px; background:#ffffff; border-radius:50%;"></span>
+            <span id="voice-power-text">ON</span>
+          </button>
+        </div>
+        <button class="btn-nav sync-btn" onclick="syncGoogleSheetLive(this)" title="गूगल शीट से लाइव डेटा तुरंत सिंक करें">
+          <i class="fa-solid fa-arrows-rotate"></i> 🔄 Google Sheet सिंक
+        </button>
+        <a href="https://udgam.org.in/index.html" target="_blank" class="btn-nav" style="background: #002244; color: #38bdf8; border: 1.5px solid #38bdf8; font-weight: 800; text-decoration: none;" title="आधिकारिक UDGAM पोर्टल (udgam.org.in) खोलें">
+          <i class="fa-solid fa-globe"></i> 🌐 UDGAM पोर्टल ↗
+        </a>
+        <a href="duplicate_teachers.html" target="_blank" class="btn-nav" style="background: #fef2f2; color: #dc2626; border: 1.5px solid #f87171; font-weight: 800; text-decoration: none;" title="129 सूची में डबल ID व डुप्लीकेट शिक्षक समाधान हब खोलें">
+          <i class="fa-solid fa-clone"></i> ⚠️ डबल ID समाधान (14) ↗
+        </a>
+        <a href="UDGAM_129_Empty_Duplicate_IDs_To_Delete.xlsx" download="UDGAM_129_Empty_Duplicate_IDs_To_Delete.xlsx" class="btn-nav" style="background: #fff1f2; color: #be123c; border: 1.5px solid #f43f5e; font-weight: 800; text-decoration: none;" title="खाली व डुप्लीकेट ID हटाने हेतु अलग एक्सेल शीट डाउनलोड करें">
+          <i class="fa-solid fa-file-excel" style="color: #e11d48;"></i> 📥 खाली/डुप्लीकेट ID Sheet (.xlsx)
+        </a>
+        <button type="button" class="btn-nav" onclick="window.openOmniSearchModal()" style="background: linear-gradient(135deg, #0284c7, #0369a1); color: #ffffff; border: 1.5px solid #7dd3fc; font-weight: 800;" title="3,303 शिक्षकों में से किसी भी शिक्षक को नाम, जनपद या Teacher ID से खोजें [Ctrl+K]">
+          <i class="fa-solid fa-magnifying-glass" style="color: #fde047;"></i> 🔍 3,303 शिक्षक खोजें
+        </button>
+        <a href="teacher_profile_editor.html" target="_blank" class="btn-nav" style="background: #eff6ff; color: #1d4ed8; border: 1.5px solid #60a5fa; font-weight: 800; text-decoration: none;" title="शिक्षक प्रोफ़ाइल संपादन स्टूडियो खोलें">
+          <i class="fa-solid fa-user-pen"></i> ✏️ प्रोफ़ाइल स्टूडियो ↗
+        </a>
+        <a href="index.html" class="btn-nav dash-btn" target="_blank" title="मुख्य UDGAM डैशबोर्ड को नए टैब में खोलें">
+          <i class="fa-solid fa-gauge-high"></i> मुख्य डैशबोर्ड ↗
+        </a>
+      </div>
+    </header>
+
+    <!-- 2. KPI Summary Strip -->
+    <div class="kpi-summary-strip">
+      <div class="kpi-card kpi-red">
+        <div class="kpi-icon"><i class="fa-brands fa-youtube"></i></div>
+        <div class="kpi-info">
+          <div class="kpi-label">YouTube लिंक दर्ज</div>
+          <div class="kpi-value" id="kpi-yt-recorded">0</div>
+        </div>
+      </div>
+
+      <div class="kpi-card kpi-amber">
+        <div class="kpi-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+        <div class="kpi-info">
+          <div class="kpi-label">YouTube लिंक शेष</div>
+          <div class="kpi-value" id="kpi-yt-pending">0</div>
+        </div>
+      </div>
+
+      <div class="kpi-card kpi-cyan">
+        <div class="kpi-icon"><i class="fa-solid fa-globe"></i></div>
+        <div class="kpi-info">
+          <div class="kpi-label">UDGAM पोर्टल नवाचार लिंक</div>
+          <div class="kpi-value" id="kpi-portal-recorded">0</div>
+        </div>
+      </div>
+
+      <div class="kpi-card kpi-green">
+        <div class="kpi-icon"><i class="fa-solid fa-lightbulb"></i></div>
+        <div class="kpi-info">
+          <div class="kpi-label">कुल नवाचार शिक्षक</div>
+          <div class="kpi-value" id="kpi-total-innovations">129</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Filter & Search Toolbar -->
+    <div class="filter-toolbar">
+      <div class="filter-left-group">
+        <!-- Live Search Input -->
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass" style="color: #0284c7;"></i>
+          <input type="text" id="yt-table-search" placeholder="शिक्षक का नाम, शिक्षक ID, जनपद, ब्लॉक या विषय खोजें..." oninput="filterTable()">
+        </div>
+
+        <!-- District Filter Dropdown -->
+        <select id="yt-table-dist-filter" class="select-district" onchange="filterTable()">
+          <option value="">-- सभी 75 जनपद --</option>
+        </select>
+
+        <!-- Category Pills -->
+        <div class="filter-pills">
+          <button class="filter-pill active" id="pill-all" onclick="setCategoryFilter('all')">
+            सभी (<span id="cnt-pill-all">129</span>)
+          </button>
+          <button class="filter-pill" id="pill-video" onclick="setCategoryFilter('video')">
+            <i class="fa-solid fa-play" style="color: #dc2626;"></i> Video अपलोड (<span id="cnt-pill-video">108</span>)
+          </button>
+          <button class="filter-pill" id="pill-hasyt" onclick="setCategoryFilter('hasyt')">
+            <i class="fa-brands fa-youtube" style="color: #16a34a;"></i> YouTube उपलब्ध
+          </button>
+          <button class="filter-pill" id="pill-noyt" onclick="setCategoryFilter('noyt')">
+            <i class="fa-solid fa-triangle-exclamation" style="color: #d97706;"></i> YouTube लिंक शेष
+          </button>
+          <button class="filter-pill" id="pill-hasportal" onclick="setCategoryFilter('hasportal')">
+            <i class="fa-solid fa-globe" style="color: #0891b2;"></i> पोर्टल लिंक उपलब्ध
+          </button>
+          <button class="filter-pill" id="pill-dupes" onclick="setCategoryFilter('dupes')" style="background: #fef2f2; border-color: #fca5a5; color: #b91c1c; font-weight: 800;">
+            <i class="fa-solid fa-clone" style="color: #dc2626;"></i> ⚠️ डबल ID शिक्षक (14)
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats Tag -->
+      <div class="stats-badge-tag" id="table-stats-badge">
+        प्रदर्शित: 129 / 129 शिक्षक
+      </div>
+    </div>
+
+    <!-- 4. Main Data Table -->
+    <div class="table-container">
+      <table class="link-table" id="yt-master-table">
+        <thead>
+          <tr>
+            <th style="width: 40px; text-align: center;">क्र.</th>
+            <th style="width: 100px;">शिक्षक ID</th>
+            <th style="width: 160px;">शिक्षक का नाम</th>
+            <th style="width: 130px;">जनपद / ब्लॉक</th>
+            <th style="width: 220px;">नवाचार शीर्षक / विषय</th>
+            <th class="th-yt" style="width: 320px;">
+              <i class="fa-brands fa-youtube"></i> YouTube वीडियो लिंक (URL) — कॉपी / खोलें ↗
+            </th>
+            <th class="th-drive" style="width: 310px;">
+              <i class="fa-solid fa-globe"></i> UDGAM पोर्टल नवाचार लिंक — कॉपी / खोलें ↗
+            </th>
+            <th style="width: 80px; text-align: center;">एक्शन</th>
+          </tr>
+        </thead>
+        <tbody id="yt-table-tbody">
+          <!-- Rows Injected Dynamically -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Global Toast Feedback -->
+  <div id="yt-global-toast">
+    <i class="fa-solid fa-circle-check" style="color: #4ade80; font-size: 1.2rem;"></i>
+    <div id="yt-toast-content">✓ लिंक सफलतापूर्वक कॉपी हो गया!</div>
+  </div>
+
+  <!-- Google Sheet Webhook Auto-Save Modal -->
+  <div id="sheet-webhook-modal" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(4px); z-index: 999999; align-items: center; justify-content: center; padding: 15px;">
+    <div style="background: #ffffff; border-radius: 12px; max-width: 650px; width: 100%; box-shadow: 0 25px 50px rgba(0,0,0,0.4); border: 2px solid #059669; overflow: hidden; display: flex; flex-direction: column;">
+      
+      <div style="background: linear-gradient(135deg, #0e3860, #059669); color: #fff; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <i class="fa-solid fa-bolt" style="color: #fde047; font-size: 1.2rem;"></i>
+          <h3 style="margin: 0; font-size: 1.05rem; font-weight: 800;">Google Sheet लाइव ऑटो-सेव (Webhook) सेटअप</h3>
+        </div>
+        <button onclick="closeSheetWebhookModal()" style="background: none; border: none; color: #fff; font-size: 1.3rem; cursor: pointer;">✕</button>
+      </div>
+
+      <div style="padding: 18px; font-size: 0.82rem; color: #334155; line-height: 1.5; max-height: 75vh; overflow-y: auto;">
+        <div style="background: #ecfdf5; border: 1.5px solid #a7f3d0; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px;">
+          <strong style="color: #065f46; display: block; margin-bottom: 4px;">🎯 यह कैसे काम करता है?</strong>
+          जैसे ही आप इस हब पर किसी शिक्षक का YouTube या पोर्टल लिंक <strong>"💾 सेव"</strong> करेंगे, वह लिंक सीधे आपकी <strong>Google Sheet</strong> के <strong>कॉलम AH (YouTube)</strong> और <strong>कॉलम S (Drive)</strong> में बिना किसी देरी के रियल-टाइम में खुद-ब-खुद सेव हो जाएगा!
+        </div>
+
+        <h4 style="color: #0e3860; font-weight: 800; margin-bottom: 6px;">📌 सेटअप के 3 सरल चरण (केवल 1 मिनट):</h4>
+        <ol style="margin-left: 20px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 6px;">
+          <li>अपनी <a href="https://docs.google.com/spreadsheets/d/1ltZfnMS_iuVhUOu3mrA50aujar-GPMuRYHEbRCdQbUU/edit" target="_blank" style="color: #059669; font-weight: 700;">Google Sheet ↗</a> खोलें।</li>
+          <li>ऊपर मेनू में <strong>Extensions (एक्सटेंशन)</strong> ➔ <strong>Apps Script</strong> पर क्लिक करें।</li>
+          <li>नीचे दिए गए बटन से कोड कॉपी करें, Apps Script में पेस्ट करें और <strong>Deploy (तैनात करें) ➔ New deployment ➔ Web app ➔ Anyone</strong> करके डिप्लॉय करें।</li>
+        </ol>
+
+        <div style="margin-bottom: 14px;">
+          <button onclick="copyAppsScriptCode()" class="btn-nav" style="background: #0e3860; color: #fff; width: 100%; justify-content: center; padding: 8px; font-size: 0.85rem;">
+            <i class="fa-regular fa-copy"></i> 📋 1-Click Apps Script कोड कॉपी करें
+          </button>
+        </div>
+
+        <div style="margin-bottom: 12px;">
+          <label style="font-weight: 800; color: #0e3860; display: block; margin-bottom: 4px;">डिप्लॉयमेंट के बाद मिला Web App URL यहाँ पेस्ट करें:</label>
+          <input type="url" id="sheet-webhook-input" placeholder="https://script.google.com/macros/s/.../exec" style="width: 100%; padding: 8px 12px; border: 1.5px solid #cbd5e1; border-radius: 6px; font-size: 0.8rem; outline: none; box-sizing: border-box;">
+        </div>
+
+        <div id="webhook-save-status" style="display: none; padding: 8px 12px; border-radius: 6px; margin-bottom: 10px; font-weight: 700;"></div>
+
+        <div style="display: flex; gap: 8px; justify-content: flex-end;">
+          <button onclick="testAndSaveWebhookUrl()" class="btn-nav green" style="padding: 8px 16px; font-weight: 800;">
+            <i class="fa-solid fa-floppy-disk"></i> 💾 Webhook URL सेव करें
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SMS NOTIFICATION ALERT MODAL (YOUTUBE HUB) -->
+  <div id="yt-sync-sms-modal" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(4px); z-index: 999999; align-items: center; justify-content: center; padding: 15px;">
+    <div style="background: #ffffff; border-radius: 16px; max-width: 620px; width: 100%; box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4); overflow: hidden; border: 2px solid #ea580c; display: flex; flex-direction: column;">
+      
+      <!-- Modal Header -->
+      <div style="background: linear-gradient(135deg, #c2410c, #9a3412); color: #ffffff; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
+            <i class="fa-solid fa-comment-sms" style="color: #fde047;"></i>
+          </div>
+          <div>
+            <h3 style="margin: 0; font-size: 1.05rem; font-weight: 800; letter-spacing: 0.3px;">UDGAM लाइव सिंक SMS अलर्ट</h3>
+            <p style="margin: 2px 0 0; font-size: 0.72rem; opacity: 0.9;">Google Sheet ऑटो-सिंक नोटिफिकेशन सिस्टम</p>
+          </div>
+        </div>
+        <button onclick="closeYtSmsModal()" style="background: rgba(255,255,255,0.18); border: none; color: #ffffff; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 1.1rem; display: flex; align-items: center; justify-content: center;">✕</button>
+      </div>
+
+      <!-- Modal Body -->
+      <div style="padding: 18px; background: #f8fafc; max-height: 70vh; overflow-y: auto;">
+        <div style="background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 14px 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); margin-bottom: 14px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px dashed #e2e8f0; padding-bottom: 8px; margin-bottom: 10px;">
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <span style="display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 6px #16a34a;"></span>
+              <strong style="color: #0f172a; font-size: 0.82rem;">सिस्टम: SCERT UDGAM Auto-Sync Bot</strong>
+            </div>
+            <span id="yt-sms-timestamp" style="font-size: 0.74rem; color: #64748b; font-weight: 700;">--</span>
+          </div>
+          <div id="yt-sms-text" style="font-size: 0.85rem; color: #1e293b; line-height: 1.6; white-space: pre-wrap; font-family: inherit;">
+            गूगल शीट से नया डेटा प्राप्त हुआ है।
+          </div>
+        </div>
+
+        <!-- Cards container for direct jumping -->
+        <div id="yt-sms-cards-container" style="display: flex; flex-direction: column; gap: 8px;"></div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div style="background: #f1f5f9; border-top: 1px solid #e2e8f0; padding: 10px 18px; display: flex; justify-content: space-between; align-items: center;">
+        <button onclick="copyYtSmsText()" style="background: #ffffff; border: 1.5px solid #cbd5e1; color: #334155; padding: 6px 12px; border-radius: 6px; font-weight: 700; font-size: 0.76rem; cursor: pointer;">
+          <i class="fa-regular fa-copy"></i> SMS कॉपी करें
+        </button>
+        <button onclick="closeYtSmsModal()" style="background: #ea580c; color: #ffffff; border: none; padding: 6px 16px; border-radius: 6px; font-weight: 700; font-size: 0.76rem; cursor: pointer;">
+          ठीक है (OK)
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Master Data Scripts -->
+  <script src="data.js?v=9.0"></script>
+  <script>
+    function extractCoreUDTEC(str) {
+      if (!str) return '';
+      const m = String(str).match(/UDTEC\d+/i);
+      return m ? m[0].toUpperCase() : '';
+    }
+
+    function cleanHindiName(str) {
+      if (!str) return '';
+      return String(str).toLowerCase().replace(/[\s\.\-_]+/g, '');
+    }
+
+    function findCustomLink(id, name, mob, linksObj) {
+      if (!linksObj || Object.keys(linksObj).length === 0) return null;
+      const cid = extractCoreUDTEC(id);
+      const cname = cleanHindiName(name);
+      const cmob = String(mob || '').replace(/\D/g, '').slice(-10);
+
+      if (cid && linksObj[cid]) return linksObj[cid];
+      if (id && linksObj[id]) return linksObj[id];
+      if (name && linksObj[name]) return linksObj[name];
+      if (cname && linksObj[cname]) return linksObj[cname];
+      if (cmob && linksObj[cmob]) return linksObj[cmob];
+
+      for (const [k, val] of Object.entries(linksObj)) {
+        const kCid = extractCoreUDTEC(k);
+        if (cid && kCid && cid === kCid) return val;
+        const kCname = cleanHindiName(k);
+        if (cname && kCname && (cname === kCname || cname.includes(kCname) || kCname.includes(cname))) return val;
+      }
+      return null;
+    }
+
+    let rawInnovations = (window.UDGAM_DATA && window.UDGAM_DATA.innovations) ? window.UDGAM_DATA.innovations : [];
+    let customLinks = {};
+
+    function reloadCustomLinks() {
+      try {
+        const local = localStorage.getItem('udgam_custom_links');
+        if (local) customLinks = JSON.parse(local);
+      } catch(e) {}
+
+      // Merge saved custom links across all records
+      rawInnovations.forEach(inv => {
+        const c = findCustomLink(inv.teacher_id, inv.teacher_name, inv.mobile, customLinks);
+        if (c) {
+          if (c.youtube_link !== undefined && c.youtube_link) {
+            inv.youtube_link = c.youtube_link;
+            inv.has_video = true;
+          }
+          if (c.drive_link !== undefined && c.drive_link) {
+            inv.drive_link = c.drive_link;
+            inv.has_content = true;
+          }
+        }
+      });
+    }
+    reloadCustomLinks();
+
+    let currentCategoryFilter = 'all';
+    let currentDistrictFilter = '';
+    let searchQuery = '';
+
+    // Initialize Page
+    window.addEventListener('DOMContentLoaded', () => {
+      populateDistrictDropdown();
+      updateKpis();
+
+      // Read URL query parameters (?filter=video, ?district=..., ?search=...)
+      const urlParams = new URLSearchParams(window.location.search);
+      const filterParam = urlParams.get('filter');
+      const distParam = urlParams.get('district');
+      const searchParam = urlParams.get('search') || urlParams.get('q');
+
+      if (distParam) {
+        const distEl = document.getElementById('yt-table-dist-filter');
+        if (distEl) distEl.value = distParam;
+      }
+      if (searchParam) {
+        const searchEl = document.getElementById('yt-table-search');
+        if (searchEl) searchEl.value = searchParam;
+      }
+      if (filterParam) {
+        setCategoryFilter(filterParam);
+      } else {
+        filterTable();
+      }
+    });
+
+    function populateDistrictDropdown() {
+      const distSelect = document.getElementById('yt-table-dist-filter');
+      const distSet = new Set();
+      rawInnovations.forEach(i => { if (i.district) distSet.add(i.district.trim()); });
+      const sortedDists = Array.from(distSet).sort((a,b) => a.localeCompare(b, 'hi'));
+
+      sortedDists.forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d;
+        opt.textContent = d;
+        distSelect.appendChild(opt);
+      });
+    }
+
+    function updateKpis() {
+      const total = rawInnovations.length;
+      const hasYt = rawInnovations.filter(i => i.youtube_link && i.youtube_link.trim().length > 0).length;
+      const pendingYt = total - hasYt;
+      const hasPortal = rawInnovations.filter(i => i.drive_link && i.drive_link.trim().length > 0).length;
+      const hasVideo = rawInnovations.filter(i => i.has_video).length;
+
+      document.getElementById('kpi-total-innovations').textContent = total;
+      document.getElementById('kpi-yt-recorded').textContent = hasYt;
+      document.getElementById('kpi-yt-pending').textContent = pendingYt;
+      document.getElementById('kpi-portal-recorded').textContent = hasPortal;
+
+      document.getElementById('cnt-pill-all').textContent = total;
+      document.getElementById('cnt-pill-video').textContent = hasVideo;
+    }
+
+    function setCategoryFilter(cat) {
+      currentCategoryFilter = cat;
+      const pills = ['all', 'video', 'hasyt', 'noyt', 'hasportal', 'dupes'];
+      pills.forEach(p => {
+        const el = document.getElementById(`pill-${p}`);
+        if (el) {
+          if (p === cat) el.classList.add('active');
+          else el.classList.remove('active');
+        }
+      });
+      filterTable();
+    }
+
+    const DOUBLE_ID_TEACHER_NAMES = [
+      "डॉ ऋतू  श्रीवास्तव", "प्रियंका पराशर", "करनपाल सिंह", "गोविन्द नारायण",
+      "राजेश कुमार वर्मा", "संगम वर्मा", "अनुरंजना सिंह", "ममता सिंह",
+      "मनीष कुमार", "ज्योति विश्वकर्मा", "रणजीत सिंह", "कमलेश कुमार पाण्डेय",
+      "ऋचा शर्मा", "खुर्शीद अहमद", "विशाल चौरसिया", "माला सिंह", "शेखर यादव", "आशीष चंन्द्र", "आशीष चंद्रा"
+    ];
+
+    function filterTable() {
+      searchQuery = (document.getElementById('yt-table-search').value || '').toLowerCase().trim();
+      currentDistrictFilter = document.getElementById('yt-table-dist-filter').value;
+
+      let list = rawInnovations;
+
+      // 1. Category filter
+      if (currentCategoryFilter === 'video') {
+        list = list.filter(i => i.has_video);
+      } else if (currentCategoryFilter === 'hasyt') {
+        list = list.filter(i => i.youtube_link && i.youtube_link.trim().length > 0);
+      } else if (currentCategoryFilter === 'noyt') {
+        list = list.filter(i => !i.youtube_link || i.youtube_link.trim().length === 0);
+      } else if (currentCategoryFilter === 'hasportal') {
+        list = list.filter(i => i.drive_link && i.drive_link.trim().length > 0);
+      } else if (currentCategoryFilter === 'dupes') {
+        list = list.filter(i => {
+          const tname = (i.teacher_name || '').trim();
+          return DOUBLE_ID_TEACHER_NAMES.some(dn => tname.includes(dn) || dn.includes(tname));
+        });
+      }
+
+      // 2. District filter
+      if (currentDistrictFilter) {
+        list = list.filter(i => (i.district || '').includes(currentDistrictFilter));
+      }
+
+      // 3. Search query
+      if (searchQuery) {
+        list = list.filter(i => {
+          return (
+            (i.teacher_name && i.teacher_name.toLowerCase().includes(searchQuery)) ||
+            (i.teacher_name_en && i.teacher_name_en.toLowerCase().includes(searchQuery)) ||
+            (i.teacher_id && i.teacher_id.toLowerCase().includes(searchQuery)) ||
+            (i.district && i.district.toLowerCase().includes(searchQuery)) ||
+            (i.block && i.block.toLowerCase().includes(searchQuery)) ||
+            (i.innovation_title && i.innovation_title.toLowerCase().includes(searchQuery)) ||
+            (i.main_topic && i.main_topic.toLowerCase().includes(searchQuery)) ||
+            (i.mobile && i.mobile.includes(searchQuery))
+          );
+        });
+      }
+
+      renderTableRows(list);
+    }
+
+    function renderTableRows(list) {
+      const tbody = document.getElementById('yt-table-tbody');
+      const badge = document.getElementById('table-stats-badge');
+
+      if (badge) {
+        badge.innerHTML = `प्रदर्शित: <strong>${list.length}</strong> / ${rawInnovations.length} शिक्षक`;
+      }
+
+      if (list.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" style="text-align: center; padding: 40px; color: #64748b; font-size: 0.95rem;">
+              <i class="fa-solid fa-magnifying-glass" style="font-size: 1.8rem; color: #94a3b8; display: block; margin-bottom: 8px;"></i>
+              कोई शिक्षक या नवाचार रिकॉर्ड नहीं मिला। कृपया खोज शब्द या फ़िल्टर बदलें।
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      let html = '';
+      list.forEach((inv, idx) => {
+        const rowKey = inv.teacher_id || (inv.teacher_name || '').trim().toLowerCase() || `idx_${idx}`;
+        const safeKey = encodeURIComponent(rowKey).replace(/['"]/g, '');
+        const ytVal = inv.youtube_link || '';
+        const driveVal = inv.drive_link || '';
+
+        html += `
+          <tr id="yt-row-${safeKey}" class="yt-teacher-row" data-teacher-name="${(inv.teacher_name || '').toLowerCase()}" data-teacher-id="${(inv.teacher_id || '').toLowerCase()}" data-district="${(inv.district || '').toLowerCase()}">
+            <td style="text-align: center; color: #64748b; font-weight: 700;">${idx + 1}</td>
+            <td>
+              <div style="display: flex; flex-direction: column; gap: 3px;">
+                <span class="teacher-id-badge" style="font-weight: 800; font-size: 0.76rem; color: #0284c7;">${inv.clean_teacher_id || (inv.teacher_id ? inv.teacher_id.split(' - ')[0] : 'ID Pending')}</span>
+                <div style="display: inline-flex; gap: 3px;">
+                  <button type="button" onclick="copyRawTeacherId('${inv.clean_teacher_id || (inv.teacher_id ? inv.teacher_id.split(' - ')[0] : '')}')" style="background: #e0f2fe; color: #0284c7; border: 1px solid #bae6fd; padding: 1px 6px; border-radius: 3px; font-size: 0.65rem; font-weight: 700; cursor: pointer;" title="Teacher ID क्लिपबोर्ड पर कॉपी करें">
+                    📋 ID
+                  </button>
+                  <a href="${driveVal || 'https://udgam.org.in/Home/SearchContent'}" target="_blank" style="background: #002244; color: #38bdf8; border: 1px solid #38bdf8; padding: 1px 6px; border-radius: 3px; font-size: 0.65rem; font-weight: 700; text-decoration: none;" title="UDGAM आधिकारिक पोर्टल लिंक खोलें">
+                    🌐 पोर्टल ↗
+                  </a>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div class="teacher-name-cell">${inv.teacher_name || '-'}</div>
+              ${inv.teacher_name_en ? `<div style="font-size: 0.74rem; font-weight: 700; color: #0284c7; margin-top: 2px; display: flex; align-items: center; gap: 4px;"><i class="fa-solid fa-signature" style="font-size: 0.7rem; color: #0284c7;"></i> ${inv.teacher_name_en}</div>` : ''}
+              <div class="teacher-sub-meta">
+                <i class="fa-solid fa-phone" style="color: #0284c7;"></i>
+                <a href="tel:${inv.mobile}" style="color: #64748b; text-decoration: none;">${inv.mobile || '-'}</a>
+              </div>
+            </td>
+            <td>
+              <div style="font-weight: 800; color: #0e3860;">📍 ${inv.district || '-'}</div>
+              <div style="font-size: 0.72rem; color: #64748b;">${inv.block || '-'}</div>
+            </td>
+            <td>
+              <div class="innovation-title-text" title="${inv.innovation_title || ''}">${inv.innovation_title || '-'}</div>
+              <span class="topic-tag">${inv.main_topic || 'ACADEMIC'}</span>
+            </td>
+
+            <!-- YouTube Video Link Column -->
+            <td>
+              <div class="input-control-box">
+                <input type="url" id="yt-inp-${safeKey}" class="link-input ${ytVal ? 'has-val' : ''}" value="${ytVal}" placeholder="https://youtube.com/watch?v=...">
+                <button type="button" class="link-btn-action" onclick="pasteClipboardToYt('yt-inp-${safeKey}')" style="background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; font-weight: 700;" title="क्लिपबोर्ड से लिंक पेस्ट करें">
+                  📋
+                </button>
+                <button type="button" class="link-btn-action btn-copy" onclick="copyLink('yt-inp-${safeKey}', 'YouTube लिंक')" title="YouTube लिंक कॉपी करें">
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+                <button type="button" class="link-btn-action btn-open-yt" onclick="openLink('yt-inp-${safeKey}')" title="नए टैब (New Tab) में YouTube वीडियो खोलें">
+                  <i class="fa-brands fa-youtube"></i> खोलें ↗
+                </button>
+              </div>
+            </td>
+
+            <!-- Portal Link Column -->
+            <td>
+              <div class="input-control-box">
+                <input type="url" id="drive-inp-${safeKey}" class="link-input ${driveVal ? 'has-val' : ''}" value="${driveVal}" placeholder="https://udgam.org.in/... पोर्टल लिंक...">
+                <button type="button" class="link-btn-action" onclick="pasteClipboardToYt('drive-inp-${safeKey}')" style="background: #e0f2fe; color: #0284c7; border: 1px solid #bae6fd; font-weight: 700;" title="क्लिपबोर्ड से लिंक पेस्ट करें">
+                  📋
+                </button>
+                <button type="button" class="link-btn-action btn-copy" onclick="copyLink('drive-inp-${safeKey}', 'पोर्टल लिंक')" title="पोर्टल लिंक कॉपी करें">
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+                <button type="button" class="link-btn-action btn-open-portal" onclick="openLink('drive-inp-${safeKey}')" title="नए टैब (New Tab) में पोर्टल नवाचार लिंक खोलें">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> खोलें ↗
+                </button>
+              </div>
+            </td>
+
+            <!-- Action Column -->
+            <td style="text-align: center;">
+              <button type="button" class="btn-save-row" id="btn-save-${safeKey}" onclick="saveSingleLink('${safeKey}')" title="इस शिक्षक के लिंक सुरक्षित करें">
+                💾 सेव
+              </button>
+            </td>
+          </tr>
+        `;
+      });
+
+      tbody.innerHTML = html;
+    }
+
+    // 📋 Copy Raw Teacher ID to Clipboard
+    function copyRawTeacherId(tid) {
+      if (!tid) return;
+      navigator.clipboard.writeText(tid).then(() => {
+        showToast(`📋 Teacher ID (${tid}) कॉपी हो गया!`);
+      }).catch(() => {
+        prompt("Teacher ID कॉपी करें (Ctrl+C):", tid);
+      });
+    }
+
+    // 📋 Paste Clipboard Content to Target Input
+    async function pasteClipboardToYt(inputId) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          const text = await navigator.clipboard.readText();
+          if (text && text.trim()) {
+            inp.value = text.trim();
+            inp.classList.add('has-val');
+            inp.dispatchEvent(new Event('input'));
+            showToast(`📋 लिंक पेस्ट हो गया!`);
+            return;
+          }
+        }
+      } catch(e) {}
+
+      const pasted = prompt("कृपया लिंक यहाँ पेस्ट करें (Ctrl+V):", inp.value || "");
+      if (pasted !== null && pasted.trim()) {
+        inp.value = pasted.trim();
+        inp.classList.add('has-val');
+        inp.dispatchEvent(new Event('input'));
+        showToast(`📋 लिंक पेस्ट हो गया!`);
+      }
+    }
+
+    // 📋 Copy Link to Clipboard (Universal fallback for all browsers)
+    function copyLink(inputId, label) {
+      const inp = document.getElementById(inputId);
+      if (!inp || !inp.value.trim()) {
+        showToast(`⚠️ कोई लिंक दर्ज नहीं है! कृपया पहले ${label || 'लिंक'} दर्ज करें।`);
+        return;
+      }
+      const val = inp.value.trim();
+
+      // Universal copy routine
+      try {
+        inp.select();
+        inp.setSelectionRange(0, 99999);
+      } catch(e) {}
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(() => {
+          showToast(`✓ ${label} कॉपी हो गया: ${val.slice(0, 35)}...`);
+        }).catch(() => {
+          try {
+            document.execCommand('copy');
+            showToast(`✓ ${label} कॉपी हो गया: ${val.slice(0, 35)}...`);
+          } catch(err) {
+            prompt(`लिंक कॉपी करने के लिए Ctrl+C दबाएँ:`, val);
+          }
+        });
+      } else {
+        try {
+          document.execCommand('copy');
+          showToast(`✓ ${label} कॉपी हो गया: ${val.slice(0, 35)}...`);
+        } catch(err) {
+          prompt(`लिंक कॉपी करने के लिए Ctrl+C दबाएँ:`, val);
+        }
+      }
+    }
+
+    // 🌐 Open Link in New Tab
+    function openLink(inputId) {
+      const inp = document.getElementById(inputId);
+      if (!inp || !inp.value.trim()) {
+        showToast("⚠️ कोई लिंक दर्ज नहीं है! कृपया पहले लिंक पेस्ट या दर्ज करें।");
+        return;
+      }
+      let url = inp.value.trim();
+      if (!url.startsWith('http://') && !url.startsWith('https://')) {
+        url = 'https://' + url;
+      }
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // 💾 Save Single Link to Memory, LocalStorage, Backend & Google Sheet
+    function saveSingleLink(safeKey) {
+      const rawKey = decodeURIComponent(safeKey);
+      const ytInp = document.getElementById(`yt-inp-${safeKey}`);
+      const driveInp = document.getElementById(`drive-inp-${safeKey}`);
+      const btnSave = document.getElementById(`btn-save-${safeKey}`);
+
+      const ytVal = ytInp ? ytInp.value.trim() : '';
+      const driveVal = driveInp ? driveInp.value.trim() : '';
+
+      const inv = rawInnovations.find(i => (i.teacher_id && i.teacher_id === rawKey) || (i.teacher_name && i.teacher_name.toLowerCase().trim() === rawKey.toLowerCase().trim()));
+      const tid = inv ? inv.teacher_id : (rawKey.startsWith('UDTEC') ? rawKey : '');
+      const tname = inv ? inv.teacher_name : rawKey;
+      const coreId = extractCoreUDTEC(tid);
+      const cnameNorm = cleanHindiName(tname);
+
+      if (inv) {
+        inv.youtube_link = ytVal;
+        inv.drive_link = driveVal;
+        if (ytVal) inv.has_video = true;
+        if (driveVal) inv.has_content = true;
+      }
+
+      // Update customLinks with all possible keys for 100% universal lookup
+      const linkEntry = { youtube_link: ytVal, drive_link: driveVal, name: tname, teacher_id: coreId || tid };
+      if (coreId) customLinks[coreId] = linkEntry;
+      if (tid) customLinks[tid] = linkEntry;
+      if (tname) customLinks[tname] = linkEntry;
+      if (cnameNorm) customLinks[cnameNorm] = linkEntry;
+
+      localStorage.setItem('udgam_custom_links', JSON.stringify(customLinks));
+      localStorage.setItem('udgam_sync_timestamp', Date.now().toString());
+
+      // Persist to backend server (updates data.js teacher_db + innovations + custom_settings.json + auto-pushes to Google Sheet Webhook)
+      try {
+        fetch('/api/save-changes', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            type: 'teacher',
+            payload: {
+              teacher_id: coreId || tid,
+              name: tname,
+              mobile: inv ? inv.mobile : '',
+              youtube_link: ytVal,
+              drive_link: driveVal
+            }
+          })
+        });
+      } catch(e) {
+        console.warn(e);
+      }
+
+      updateKpis();
+
+      if (btnSave) {
+        btnSave.style.background = '#059669';
+        btnSave.innerHTML = '✓ सेव्ड!';
+        setTimeout(() => {
+          btnSave.style.background = '#10b981';
+          btnSave.innerHTML = '💾 सेव';
+        }, 900);
+      }
+
+      showToast(`✓ '${tname}' के लिंक डैशबोर्ड, डेटाबेस व सभी पेजों में सुरक्षित हो गए हैं!`);
+    }
+
+    // 💾 Batch Save All Links
+    function saveAllLinksBatch() {
+      let savedCount = 0;
+      rawInnovations.forEach((inv, idx) => {
+        const rowKey = inv.teacher_id || (inv.teacher_name || '').trim().toLowerCase() || `idx_${idx}`;
+        const safeKey = encodeURIComponent(rowKey).replace(/['"]/g, '');
+        const ytInp = document.getElementById(`yt-inp-${safeKey}`);
+        const driveInp = document.getElementById(`drive-inp-${safeKey}`);
+
+        if (ytInp || driveInp) {
+          const ytVal = ytInp ? ytInp.value.trim() : (inv.youtube_link || '');
+          const driveVal = driveInp ? driveInp.value.trim() : (inv.drive_link || '');
+          inv.youtube_link = ytVal;
+          inv.drive_link = driveVal;
+          if (ytVal) inv.has_video = true;
+          if (driveVal) inv.has_content = true;
+
+          const coreId = extractCoreUDTEC(inv.teacher_id);
+          const cnameNorm = cleanHindiName(inv.teacher_name);
+          const linkEntry = { youtube_link: ytVal, drive_link: driveVal, name: inv.teacher_name, teacher_id: coreId || inv.teacher_id };
+
+          if (coreId) customLinks[coreId] = linkEntry;
+          if (inv.teacher_id) customLinks[inv.teacher_id] = linkEntry;
+          if (inv.teacher_name) customLinks[inv.teacher_name] = linkEntry;
+          if (cnameNorm) customLinks[cnameNorm] = linkEntry;
+
+          // Send to backend
+          try {
+            fetch('/api/save-changes', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                type: 'teacher',
+                payload: {
+                  teacher_id: coreId || inv.teacher_id,
+                  name: inv.teacher_name,
+                  mobile: inv.mobile || '',
+                  youtube_link: ytVal,
+                  drive_link: driveVal
+                }
+              })
+            });
+          } catch(e) {}
+
+          savedCount++;
+        }
+      });
+
+      localStorage.setItem('udgam_custom_links', JSON.stringify(customLinks));
+      localStorage.setItem('udgam_sync_timestamp', Date.now().toString());
+      updateKpis();
+      filterTable();
+      showToast(`✓ कुल ${savedCount} शिक्षकों के लिंक डैशबोर्ड व डेटाबेस में हर जगह सुरक्षित हो गए हैं!`);
+    }
+
+    // 📥 Export Excel (.xlsx)
+    function exportLinksToXLSX() {
+      if (typeof XLSX === 'undefined') {
+        alert("Excel लाइब्रेरी लोड हो रही है, कृपया 2 सेकंड बाद प्रयास करें।");
+        return;
+      }
+
+      const rows = rawInnovations.map((inv, idx) => ({
+        "क्र. सं.": idx + 1,
+        "Teacher ID": inv.teacher_id || 'ID Pending',
+        "शिक्षक का नाम": inv.teacher_name || '-',
+        "मोबाइल नंबर": inv.mobile || '-',
+        "जनपद (District)": inv.district || '-',
+        "ब्लॉक (Block)": inv.block || '-',
+        "नवाचार शीर्षक": inv.innovation_title || '-',
+        "मुख्य विषय": inv.main_topic || 'ACADEMIC',
+        "YouTube वीडियो लिंक": inv.youtube_link || '',
+        "UDGAM पोर्टल नवाचार लिंक": inv.drive_link || ''
+      }));
+
+      const ws = XLSX.utils.json_to_sheet(rows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "YouTube_Portal_Links");
+      XLSX.writeFile(wb, `UDGAM_129_YouTube_Portal_Links_${new Date().toISOString().slice(0,10)}.xlsx`);
+    }
+
+    // 📊 Export in Exact Google Sheet 'Master Data' Column Order (For 1-click paste into Google Sheet)
+    function exportGoogleSheetFormatXLSX() {
+      if (typeof XLSX === 'undefined') {
+        alert("Excel लाइब्रेरी लोड हो रही है, कृपया 2 सेकंड बाद प्रयास करें।");
+        return;
+      }
+
+      // Column structure matching Google Sheet Master Data
+      const rows = rawInnovations.map((inv, idx) => {
+        const rowObj = {
+          "क्र. सं.": idx + 1,
+          "जनपद": inv.district || '',
+          "शिक्षक का नाम": inv.teacher_name || '',
+          "शिक्षक का नाम (English)": inv.teacher_name_en || '',
+          "Teacher Name (EN)": inv.teacher_name_en || '',
+          "नवाचार का शीर्षक": inv.innovation_title || '',
+          "मुख्य विषय": inv.main_topic || 'ACADEMIC',
+          "उप-विषय": inv.sub_topic || 'PEDAGOGY & TLM',
+          "मोबाइल नंबर": inv.mobile || '',
+          "नवाचार का मुख्य अंश (Content)": inv.has_content ? 'हाँ' : '',
+          "प्रस्तुतीकरण (PPT)": inv.has_ppt ? 'हाँ' : '',
+          "चित्र (Images)": inv.has_image ? 'हाँ' : '',
+          "वीडियो (Video)": inv.has_video ? 'हाँ' : '',
+          "अन्य सामग्री": '',
+          "नवाचार की स्थिति": 'Approved',
+          "Teacher ID": inv.teacher_id || '',
+          "विद्यालय का नाम": '',
+          "ब्लॉक": inv.block || '',
+          "ईमेल": '',
+          "पदनाम": '',
+          "UDGAM नवाचार लिंक (Drive) [Col S]": inv.drive_link || '',
+          "टिप्पणी": '',
+          "सत्यापन स्थिति": 'Verified',
+          "नोडल अनुमोदन": 'Approved'
+        };
+
+        // Fill empty filler columns up to Col AH (Col 34)
+        for (let colIdx = 22; colIdx <= 33; colIdx++) {
+          rowObj[`Col_${colIdx}`] = '';
+        }
+        rowObj["YouTube वीडियो लिंक [Col AH]"] = inv.youtube_link || '';
+
+        return rowObj;
+      });
+
+      const ws = XLSX.utils.json_to_sheet(rows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Master Data");
+      XLSX.writeFile(wb, `Google_Sheet_Ready_Master_Data_${new Date().toISOString().slice(0,10)}.xlsx`);
+      showToast("✓ Google Sheet रेडी Excel फाइल डाउनलोड हो गई! आप कॉलम S और AH को सीधे गूगल शीट में पेस्ट कर सकते हैं।");
+    }
+
+    // ⚡ Google Sheet Webhook Modal Functions
+    async function openSheetWebhookModal() {
+      const modal = document.getElementById('sheet-webhook-modal');
+      const input = document.getElementById('sheet-webhook-input');
+      const status = document.getElementById('webhook-save-status');
+      if (status) status.style.display = 'none';
+
+      try {
+        const resp = await fetch('/custom_settings.json?t=' + Date.now()).then(r => r.json());
+        if (resp && resp.google_sheet_webhook_url) {
+          input.value = resp.google_sheet_webhook_url;
+        }
+      } catch(e) {}
+
+      if (modal) modal.style.display = 'flex';
+    }
+
+    function closeSheetWebhookModal() {
+      const modal = document.getElementById('sheet-webhook-modal');
+      if (modal) modal.style.display = 'none';
+    }
+
+    async function testAndSaveWebhookUrl() {
+      const input = document.getElementById('sheet-webhook-input');
+      const status = document.getElementById('webhook-save-status');
+      const url = (input ? input.value : '').trim();
+
+      if (!url) {
+        alert("कृपया Google Apps Script से प्राप्त Web App URL दर्ज करें।");
+        return;
+      }
+
+      if (!url.startsWith('https://script.google.com/macros/s/')) {
+        alert("⚠️ अमान्य URL! Google Apps Script का Web App URL 'https://script.google.com/macros/s/...' से शुरू होना चाहिए।");
+        return;
+      }
+
+      if (status) {
+        status.style.display = 'block';
+        status.style.background = '#fef3c7';
+        status.style.color = '#b45309';
+        status.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Webhook सुरक्षित किया जा रहा है...';
+      }
+
+      try {
+        const res = await fetch('/api/save-settings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ google_sheet_webhook_url: url })
+        }).then(r => r.json());
+
+        if (res.success) {
+          if (status) {
+            status.style.background = '#dcfce7';
+            status.style.color = '#15803d';
+            status.innerHTML = '✅ Google Sheet Webhook सफलतापूर्वक सक्रिय हो गया! अब जब भी कोई लिंक सेव होगा, वह लाइव Google Sheet में कॉलम AH व S में तुरंत अपडेट होगा।';
+          }
+          showToast("✓ Google Sheet Webhook URL सक्रिय हो गया!");
+          setTimeout(() => closeSheetWebhookModal(), 2000);
+        } else {
+          throw new Error(res.error || 'अज्ञात त्रुटि');
+        }
+      } catch(e) {
+        if (status) {
+          status.style.background = '#fee2e2';
+          status.style.color = '#b91c1c';
+          status.innerHTML = `⚠️ त्रुटि: ${e.message}`;
+        }
+      }
+    }
+
+    // 📋 Copy Apps Script Code to Clipboard
+    function copyAppsScriptCode() {
+      const scriptCode = `// UDGAM Dashboard <--> Google Sheet 2-Way Auto-Sync
+function onOpen() {
+  SpreadsheetApp.getUi()
+    .createMenu('🚀 UDGAM सिंक')
+    .addItem('🔍 कॉलम्स चेक व ऑटो-सेटअप करें (1-Click)', 'setupAndVerifyColumns')
+    .addItem('🔄 डैशबोर्ड को लाइव सिंक भेजें', 'triggerDashboardSync')
+    .addToUi();
+}
+
+function setupAndVerifyColumns() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var mdSheet = ss.getSheetByName("Master Data") || ss.getSheets()[0];
+  if (mdSheet) {
+    var colS = mdSheet.getRange(1, 19).getValue();
+    if (!colS || String(colS).trim() === "") {
+      mdSheet.getRange(1, 19).setValue("Drive Link").setFontWeight("bold").setBackground("#dcfce7");
+    }
+    var colAH = mdSheet.getRange(1, 34).getValue();
+    if (!colAH || String(colAH).trim() === "") {
+      mdSheet.getRange(1, 34).setValue("YouTube Link — यहाँ पेस्ट करें").setFontWeight("bold").setBackground("#fef9c3");
+    }
+    var colAI = mdSheet.getRange(1, 35).getValue();
+    if (!colAI || String(colAI).trim() === "") {
+      mdSheet.getRange(1, 35).setValue("▶ वीडियो").setFontWeight("bold").setBackground("#fee2e2");
+    }
+  }
+  var tdbSheet = ss.getSheetByName("TeacherDB");
+  if (tdbSheet) {
+    var colM = tdbSheet.getRange(1, 13).getValue();
+    if (!colM || String(colM).trim() === "") {
+      tdbSheet.getRange(1, 13).setValue("DriveLink").setFontWeight("bold").setBackground("#dcfce7");
+    }
+    var colU = tdbSheet.getRange(1, 21).getValue();
+    if (!colU || String(colU).trim() === "") {
+      tdbSheet.getRange(1, 21).setValue("YouTube Link").setFontWeight("bold").setBackground("#fef9c3");
+    }
+  }
+  try { ss.toast("✅ सभी कॉलम्स चेक व तैयार हैं!", "UDGAM सिंक", 6); } catch(e) {}
+}
+
+function doPost(e) {
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss.getSheetByName("Master Data") || ss.getSheets()[0];
+    var data = {};
+    if (e && e.postData && e.postData.contents) data = JSON.parse(e.postData.contents);
+    var tid = (data.teacher_id || "").trim();
+    var name = (data.name || "").trim().toLowerCase();
+    var ytLink = (data.youtube_link || "").trim();
+    var driveLink = (data.drive_link || "").trim();
+
+    var coreIdMatch = tid.match(/UDTEC\\d+/i);
+    var coreId = coreIdMatch ? coreIdMatch[0].toUpperCase() : tid;
+    var cleanName = name.replace(/[\\s\\.\\-_]+/g, "");
+    var updated = false;
+
+    if (sheet) {
+      var values = sheet.getDataRange().getValues();
+      for (var i = 1; i < values.length; i++) {
+        var rowName = String(values[i][2] || "").trim().toLowerCase().replace(/[\\s\\.\\-_]+/g, "");
+        var rowId = String(values[i][13] || "").trim();
+        var rowCoreMatch = rowId.match(/UDTEC\\d+/i);
+        var rowCoreId = rowCoreMatch ? rowCoreMatch[0].toUpperCase() : rowId;
+        var idMatch = (coreId && rowCoreId && coreId === rowCoreId) || (tid && rowId && (rowId.indexOf(tid) !== -1 || tid.indexOf(rowId) !== -1));
+        var nameMatch = (cleanName && rowName && (cleanName === rowName || cleanName.indexOf(rowName) !== -1 || rowName.indexOf(cleanName) !== -1));
+
+        if (idMatch || nameMatch) {
+          if (driveLink !== undefined && driveLink !== "") sheet.getRange(i + 1, 19).setValue(driveLink);
+          if (ytLink !== undefined && ytLink !== "") sheet.getRange(i + 1, 34).setValue(ytLink);
+          updated = true;
+          break;
+        }
+      }
+    }
+
+    var tdbSheet = ss.getSheetByName("TeacherDB");
+    if (tdbSheet) {
+      var tdbValues = tdbSheet.getDataRange().getValues();
+      for (var j = 1; j < tdbValues.length; j++) {
+        var tdbRowId = String(tdbValues[j][1] || "").trim();
+        var tdbRowCoreMatch = tdbRowId.match(/UDTEC\\d+/i);
+        var tdbRowCoreId = tdbRowCoreMatch ? tdbRowCoreMatch[0].toUpperCase() : tdbRowId;
+        var tdbRowName = String(tdbValues[j][2] || "").trim().toLowerCase().replace(/[\\s\\.\\-_]+/g, "");
+        var tdbIdMatch = (coreId && tdbRowCoreId && coreId === tdbRowCoreId) || (tid && tdbRowId && (tdbRowId.indexOf(tid) !== -1 || tid.indexOf(tdbRowId) !== -1));
+        var tdbNameMatch = (cleanName && tdbRowName && (cleanName === tdbRowName || cleanName.indexOf(tdbRowName) !== -1 || tdbRowName.indexOf(cleanName) !== -1));
+
+        if (tdbIdMatch || tdbNameMatch) {
+          if (driveLink !== undefined && driveLink !== "") tdbSheet.getRange(j + 1, 13).setValue(driveLink);
+          if (ytLink !== undefined && ytLink !== "") tdbSheet.getRange(j + 1, 21).setValue(ytLink);
+          break;
+        }
+      }
+    }
+
+    return ContentService.createTextOutput(JSON.stringify({success: true, updated: updated})).setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({success: false, error: err.toString()})).setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function doGet(e) {
+  return ContentService.createTextOutput(JSON.stringify({status: "online", service: "UDGAM 2-Way Live Webhook"})).setMimeType(ContentService.MimeType.JSON);
+}
+
+function triggerDashboardSync() {
+  try {
+    UrlFetchApp.fetch("https://undefined-las-lace-vernon.trycloudflare.com/api/sync-google-sheet", {
+      method: "post",
+      contentType: "application/json",
+      payload: JSON.stringify({ source: "google_sheet_trigger" }),
+      muteHttpExceptions: true
+    });
+  } catch(e) {}
+}`;
+
+      navigator.clipboard.writeText(scriptCode).then(() => {
+        showToast("✓ Apps Script कोड कॉपी हो गया! Google Sheet > Extensions > Apps Script में पेस्ट करें।");
+      }).catch(() => {
+        prompt("Google Apps Script कोड कॉपी करें:", scriptCode);
+      });
+    }
+
+    // 🌐 Cross-tab real-time listener: when links change in index.html, update youtube.html live
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'udgam_custom_links' || e.key === 'udgam_sync_timestamp') {
+        reloadCustomLinks();
+        updateKpis();
+        filterTable();
+      }
+    });
+
+    // 🔄 Sync with Google Sheet Live
+    async function syncGoogleSheetLive(btn) {
+      const orig = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> सिंक हो रहा है...';
+        btn.disabled = true;
+      }
+      try {
+        const res = await fetch('/api/sync-google-sheet', { method: 'POST' }).then(r => r.json());
+        if (res.success) {
+          alert(res.sms_text || `✅ गूगल शीट से लाइव डेटा सिंक हो गया!\n• कुल नवाचार: ${res.innovations_count}\n• कुल पंजीकृत शिक्षक: ${res.teachers_count}`);
+          location.reload();
+        } else {
+          alert(`⚠️ सिंक में समस्या: ${res.error}`);
+        }
+      } catch(e) {
+        alert(`⚠️ संपर्क नहीं हो सका: ${e.message}`);
+      } finally {
+        if (btn) { btn.innerHTML = orig; btn.disabled = false; }
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('yt-global-toast');
+      const content = document.getElementById('yt-toast-content');
+      if (toast && content) {
+        content.textContent = msg;
+        toast.style.display = 'flex';
+        setTimeout(() => { toast.style.display = 'none'; }, 2800);
+      }
+    }
+
+    // 📩 SMS Alert Popup Functions for YouTube Hub
+    function showYoutubeSyncAlertModal(data) {
+      const modal = document.getElementById('yt-sync-sms-modal');
+      if (!modal) return;
+      const timeEl = document.getElementById('yt-sms-timestamp');
+      const textEl = document.getElementById('yt-sms-text');
+      const cardsContainer = document.getElementById('yt-sms-cards-container');
+
+      if (timeEl) timeEl.textContent = data.timestamp || new Date().toLocaleTimeString('hi-IN');
+      if (textEl) textEl.textContent = data.sms_text || "गूगल शीट से नया डेटा प्राप्त हुआ है।";
+
+      if (cardsContainer) {
+        let html = '';
+        const added = data.added_innovations || [];
+        const updated = data.updated_innovations || [];
+
+        if (added.length > 0) {
+          html += `<div style="font-size:0.78rem; font-weight:800; color:#15803d; margin-top:4px;">✨ नए नवाचार (${added.length}):</div>`;
+          added.forEach(item => {
+            html += `
+              <div style="background:#f0fdf4; border:1px solid #86efac; border-radius:8px; padding:8px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                <div>
+                  <div style="font-weight:800; color:#166534; font-size:0.86rem;">👤 ${item.teacher_name} <span style="background:#dcfce7; color:#15803d; padding:1px 6px; border-radius:4px; font-size:0.7rem;">📍 ${item.district}</span></div>
+                  <div style="font-size:0.78rem; color:#1e293b; margin-top:2px;">💡 ${item.innovation_title}</div>
+                </div>
+                <button onclick="highlightTeacherRowInYoutube('${item.teacher_name}', '${item.district}')" style="background:linear-gradient(135deg, #16a34a, #15803d); color:#fff; border:none; border-radius:6px; padding:6px 12px; font-size:0.76rem; font-weight:800; cursor:pointer; white-space:nowrap; box-shadow:0 2px 6px rgba(22,163,74,0.3);">
+                  📍 सीधे रो पर जाएं ↗
+                </button>
+              </div>
+            `;
+          });
+        }
+
+        if (updated.length > 0) {
+          html += `<div style="font-size:0.78rem; font-weight:800; color:#b45309; margin-top:6px;">✏️ संशोधित नवाचार (${updated.length}):</div>`;
+          updated.forEach(item => {
+            html += `
+              <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:8px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                <div>
+                  <div style="font-weight:800; color:#92400e; font-size:0.86rem;">👤 ${item.teacher_name} <span style="background:#fef3c7; color:#b45309; padding:1px 6px; border-radius:4px; font-size:0.7rem;">📍 ${item.district}</span></div>
+                  <div style="font-size:0.76rem; color:#78350f; margin-top:2px;">📝 बदलाव: ${(item.changes || []).join(', ')}</div>
+                </div>
+                <button onclick="highlightTeacherRowInYoutube('${item.teacher_name}', '${item.district}')" style="background:linear-gradient(135deg, #d97706, #b45309); color:#fff; border:none; border-radius:6px; padding:6px 12px; font-size:0.76rem; font-weight:800; cursor:pointer; white-space:nowrap; box-shadow:0 2px 6px rgba(217,119,6,0.3);">
+                  📍 सीधे रो पर जाएं ↗
+                </button>
+              </div>
+            `;
+          });
+        }
+
+        cardsContainer.innerHTML = html;
+      }
+
+      modal.style.display = 'flex';
+    }
+
+    function closeYtSmsModal() {
+      const modal = document.getElementById('yt-sync-sms-modal');
+      if (modal) modal.style.display = 'none';
+    }
+
+    function copyYtSmsText() {
+      const textEl = document.getElementById('yt-sms-text');
+      if (!textEl) return;
+      navigator.clipboard.writeText(textEl.textContent).then(() => {
+        showToast("📋 SMS टेक्स्ट क्लिपबोर्ड में कॉपी हो गया!");
+      }).catch(e => { alert("कॉपी नहीं हुआ: " + e.message); });
+    }
+
+    // 📍 Directly Jump and Highlight Teacher Row in YouTube Table
+    function highlightTeacherRowInYoutube(teacherName, district) {
+      closeYtSmsModal();
+      const searchInput = document.getElementById('search-input');
+      if (searchInput) {
+        searchInput.value = teacherName;
+        applyFilters();
+      }
+
+      setTimeout(() => {
+        const rows = document.querySelectorAll('#yt-table-tbody tr');
+        let target = null;
+        const cleanSearch = (teacherName || '').toLowerCase().replace(/[\s\.\-_]+/g, '');
+        rows.forEach(r => {
+          const nameCell = r.querySelector('.teacher-name-cell');
+          if (nameCell) {
+            const text = nameCell.textContent.toLowerCase().replace(/[\s\.\-_]+/g, '');
+            if (text.includes(cleanSearch) || cleanSearch.includes(text)) {
+              target = r;
+            }
+          }
+        });
+
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          target.style.transition = 'all 0.4s ease';
+          target.style.outline = '4px solid #16a34a';
+          target.style.boxShadow = '0 0 25px rgba(22, 163, 74, 0.7)';
+          target.style.backgroundColor = '#dcfce7';
+
+          // Pulse flash effect
+          let flashes = 0;
+          const flashTimer = setInterval(() => {
+            flashes++;
+            if (flashes % 2 === 1) {
+              target.style.backgroundColor = '#fef08a';
+              target.style.outline = '4px solid #eab308';
+            } else {
+              target.style.backgroundColor = '#dcfce7';
+              target.style.outline = '4px solid #16a34a';
+            }
+            if (flashes >= 6) {
+              clearInterval(flashTimer);
+              setTimeout(() => {
+                target.style.outline = '';
+                target.style.boxShadow = '';
+                target.style.backgroundColor = '';
+              }, 2500);
+            }
+          }, 350);
+
+          // Focus on input box
+          const ytInput = target.querySelector('.link-input');
+          if (ytInput) {
+            ytInput.focus();
+            ytInput.style.borderColor = '#16a34a';
+          }
+        }
+      }, 250);
+    }
+
+    // 🔄 30-Second Background Auto-Polling for Google Sheet Edits in YouTube Hub
+    setInterval(async () => {
+      try {
+        const res = await fetch('/api/sync-google-sheet', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ silent: true })
+        }).then(r => r.json());
+
+        if (res && res.success && res.has_changes && res.change_id) {
+          const lastSeen = sessionStorage.getItem('yt_last_alerted_change_id');
+          if (res.change_id !== lastSeen) {
+            console.log("YouTube Hub: Google Sheet edit detected!", res);
+            sessionStorage.setItem('yt_last_alerted_change_id', res.change_id);
+            // Refresh table data in place
+            fetch('/data.js?t=' + Date.now()).then(() => {
+              reloadCustomLinks();
+              updateKpis();
+              filterTable();
+            });
+            showYoutubeSyncAlertModal(res);
+          }
+        }
+      } catch(e) {}
+    }, 30000);
+  </script>
+  <!-- Load AI Voice Assistant JS -->
+  <script src="voice_assistant.js?v=1.0"></script>
+<script src="omni_search.js"></script>
+<a href="/" class="v6-back-home-fab" aria-label="Back to English Phonics Lab Home">← Main Hub</a>
+</body>
+</html>

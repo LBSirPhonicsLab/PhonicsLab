@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCERT UP – UDGAM शिक्षक प्रोफ़ाइल व नवाचार स्टूडियो | Teacher Profile Sheet</title>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts: Hind & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-navy: #0e3860;
+      --accent-blue: #0284c7;
+      --accent-dark-blue: #0369a1;
+      --success-green: #16a34a;
+      --warning-amber: #d97706;
+      --profile-pink: #db2777;
+      --bg-slate: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body, html {
+      width: 100%;
+      min-height: 100%;
+      font-family: 'Hind', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .profile-app-wrapper {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Top Navigation Header */
+    .top-nav {
+      background: linear-gradient(135deg, #0e3860 0%, #831843 60%, #db2777 100%);
+      color: #ffffff;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logos {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-logos img {
+      height: 38px;
+      background: #ffffff;
+      padding: 2px;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .brand-logos img.scert {
+      border-radius: 50%;
+      width: 38px;
+      border: 1.5px solid #38bdf8;
+    }
+
+    .brand-logos img.udgam {
+      max-width: 60px;
+      object-fit: contain;
+      border: 1.5px solid #f59e0b;
+    }
+
+    .brand-text h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      line-height: 1.2;
+    }
+
+    .brand-text p {
+      font-size: 0.72rem;
+      color: #fbcfe8;
+      font-weight: 500;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-nav {
+      background: #ffffff;
+      color: #0e3860;
+      border: 1px solid #cbd5e1;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .btn-nav:hover {
+      background: #f1f5f9;
+      transform: translateY(-1px);
+    }
+
+    .btn-nav.danger {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #b91c1c;
+    }
+
+    .btn-nav.danger:hover {
+      background: #b91c1c;
+    }
+
+    .btn-nav.blue {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+
+    .btn-nav.blue:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-back-dash {
+      background: #ffffff !important;
+      color: #831843 !important;
+      border: 2px solid #f472b6 !important;
+      font-weight: 800 !important;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2) !important;
+    }
+
+    /* Sub Controls Toolbar */
+    .sub-toolbar {
+      background: #ffffff;
+      border-bottom: 1px solid #cbd5e1;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .selector-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .selector-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .form-select {
+      padding: 4px 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #0e3860;
+      outline: none;
+      min-width: 170px;
+      background: #ffffff;
+    }
+
+    .form-select:focus {
+      border-color: #db2777;
+    }
+
+    .search-input {
+      padding: 4px 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      outline: none;
+      width: 200px;
+    }
+
+    .search-input:focus {
+      border-color: #db2777;
+    }
+
+    .btn-step {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-step:hover {
+      background: #e2e8f0;
+    }
+
+    /* Main Container */
+    .main-container {
+      flex: 1;
+      padding: 16px;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Official Certificate / Sheet Card */
+    .official-sheet-card {
+      background: #ffffff;
+      border-radius: 12px;
+      border: 3px double #0e3860;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      padding: 24px 30px;
+      position: relative;
+    }
+
+    .official-sheet-card::before {
+      content: '';
+      position: absolute;
+      top: 4px; left: 4px; right: 4px; bottom: 4px;
+      border: 1px solid #cbd5e1;
+      pointer-events: none;
+      border-radius: 8px;
+    }
+
+    /* Sheet Header */
+    .sheet-header {
+      text-align: center;
+      border-bottom: 2px solid #0e3860;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .sheet-header-logos {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .sheet-header h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #0e3860;
+      margin-bottom: 2px;
+    }
+
+    .sheet-header h4 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #b91c1c;
+      letter-spacing: 0.5px;
+    }
+
+    .sheet-header p {
+      font-size: 0.78rem;
+      color: #475569;
+    }
+
+    /* Profile Body Layout */
+    .sheet-body-grid {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 24px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .sheet-body-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Photo Column */
+    .photo-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .teacher-photo-frame {
+      width: 160px;
+      height: 180px;
+      border: 3px solid #0e3860;
+      border-radius: 8px;
+      background: #f8fafc;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      position: relative;
+    }
+
+    .teacher-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .teacher-avatar-fallback {
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: #0e3860;
+      background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .verified-badge-stamp {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1.5px solid #86efac;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+    }
+
+    .uploaded-status-stamp {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fde68a;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    /* Details Grid */
+    .details-table-wrap {
+      flex: 1;
+    }
+
+    .details-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    .details-table td {
+      padding: 6px 10px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .details-table td.field-label {
+      background: #f8fafc;
+      color: #475569;
+      font-weight: 700;
+      width: 32%;
+    }
+
+    .details-table td.field-value {
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    .details-table td.field-value strong {
+      color: #0e3860;
+      font-weight: 800;
+    }
+
+    /* Innovation Section Box */
+    .innovation-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .innovation-box h4 {
+      font-size: 0.95rem;
+      color: #0e3860;
+      font-weight: 800;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .innovation-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 600px) {
+      .innovation-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .inn-item {
+      background: #ffffff;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .inn-label {
+      font-size: 0.7rem;
+      color: #64748b;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .inn-val {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .inn-desc-box {
+      grid-column: 1 / -1;
+      background: #ffffff;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: #334155;
+    }
+
+    /* Multimedia Player & Action Strip */
+    .media-studio-box {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .media-studio-header {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #0e3860;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .media-content-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .media-content-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .video-player-wrap {
+      width: 100%;
+      height: 220px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #334155;
+    }
+
+    .video-player-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .video-fallback-card {
+      color: #ffffff;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .media-actions-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .btn-action-tile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: #ffffff !important;
+      transition: all 0.15s ease;
+    }
+
+    .btn-action-tile.youtube {
+      background: #dc2626;
+    }
+
+    .btn-action-tile.youtube:hover {
+      background: #b91c1c;
+    }
+
+    .btn-action-tile.portal {
+      background: #0284c7;
+    }
+
+    .btn-action-tile.portal:hover {
+      background: #0369a1;
+    }
+
+    .btn-action-tile.whatsapp {
+      background: #16a34a;
+    }
+
+    .btn-action-tile.whatsapp:hover {
+      background: #15803d;
+    }
+
+    .btn-action-tile.facebook {
+      background: #1877f2;
+    }
+
+    .btn-action-tile.facebook:hover {
+      background: #166fe5;
+    }
+
+    /* Live Link Editor Panel */
+    .link-editor-box {
+      background: #fffbeb;
+      border: 1.5px dashed #f59e0b;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+    }
+
+    .link-editor-box h5 {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #92400e;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .editor-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .editor-inputs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .editor-input {
+      padding: 5px 10px;
+      border: 1px solid #d97706;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      outline: none;
+      width: 100%;
+    }
+
+    .btn-save-links {
+      background: #16a34a;
+      color: #ffffff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-save-links:hover {
+      background: #15803d;
+    }
+
+    /* Official Signatures Footer */
+    .sheet-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 20px;
+      border-top: 1.5px solid #cbd5e1;
+      font-size: 0.76rem;
+      color: #475569;
+    }
+
+    .sig-block {
+      text-align: center;
+    }
+
+    .sig-line {
+      width: 140px;
+      border-bottom: 1px solid #94a3b8;
+      margin-bottom: 4px;
+    }
+
+    /* Toast */
+    #save-toast {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #16a34a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      z-index: 2000;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Print Styles */
+    @media print {
+      .top-nav, .sub-toolbar, .link-editor-box, .btn-nav, .btn-back-dash, #save-toast {
+        display: none !important;
+      }
+      body, html {
+        background: #ffffff !important;
+        overflow: visible !important;
+      }
+      .main-container {
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      .official-sheet-card {
+        border: 2px solid #000 !important;
+        box-shadow: none !important;
+        padding: 16px 20px !important;
+      }
+    }
+  </style>
+
+  <!-- v6 Unified Ecosystem Tokens & PWA -->
+  <meta name="theme-color" content="#0f172a">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/css/tokens.css?v=20261221_eco">
+  <link rel="stylesheet" href="/css/modern-pages.css?v=20261221_eco">
+</head>
+<body>
+  <div class="profile-app-wrapper">
+    <!-- 1. Top Navigation Bar -->
+    <header class="top-nav">
+      <div class="brand-section">
+        <div class="brand-logos">
+          <img src="scert_logo.jpg" alt="SCERT UP Logo" class="scert">
+          <img src="udgam_logo.jpg" alt="UDGAM Logo" class="udgam">
+        </div>
+        <div class="brand-text">
+          <h1>SCERT उत्तर प्रदेश – UDGAM शिक्षक नवाचार अभिलेख व प्रोफ़ाइल पत्रक</h1>
+          <p>राज्य शैक्षिक अनुसंधान और प्रशिक्षण परिषद, उत्तर प्रदेश – शिक्षक नवाचार डिजिटल प्रोफ़ाइल</p>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="nav-actions">
+        <button class="btn-nav danger" onclick="window.print()" title="शिक्षक प्रोफ़ाइल पत्रक PDF / प्रिंट करें">
+          <i class="fa-solid fa-print"></i> 🖨️ प्रोफ़ाइल PDF
+        </button>
+        <button class="btn-nav blue" onclick="exportProfileDOC()" title="शिक्षक प्रोफ़ाइल पत्रक Word (DOC) में डाउनलोड करें">
+          <i class="fa-solid fa-file-word"></i> 📄 प्रोफ़ाइल DOC
+        </button>
+        <a href="index.html" class="btn-nav btn-back-dash" title="मुख्य डैशबोर्ड पर वापस जाएं">
+          <i class="fa-solid fa-arrow-left"></i> मुख्य डैशबोर्ड पर लौटें
+        </a>
+      </div>
+    </header>
+
+    <!-- 2. Sub Controls Toolbar -->
+    <div class="sub-toolbar">
+      <div class="selector-strip">
+        <div class="selector-item">
+          <span style="font-size: 0.74rem; font-weight: 800; color: #0e3860;">1. जनपद चुनें:</span>
+          <select id="district-select" class="form-select" onchange="onDistrictChange()">
+            <option value="">-- सभी 75 जनपद चुनें --</option>
+          </select>
+        </div>
+
+        <div class="selector-item">
+          <span style="font-size: 0.74rem; font-weight: 800; color: #0e3860;">2. शिक्षक चुनें:</span>
+          <select id="teacher-select" class="form-select" onchange="onTeacherChange()" style="min-width: 240px;">
+            <option value="">-- शिक्षक चुनें --</option>
+          </select>
+        </div>
+
+        <div class="selector-item">
+          <button class="btn-step" onclick="stepTeacher(-1)" title="पिछला शिक्षक"><i class="fa-solid fa-chevron-left"></i> पिछला</button>
+          <button class="btn-step" onclick="stepTeacher(1)" title="अगला शिक्षक">अगला <i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+
+      <!-- Quick Search -->
+      <div class="selector-item">
+        <input type="text" id="profile-search" class="search-input" placeholder="शिक्षक ID / नाम खोजें..." onkeyup="onSearchInput()">
+      </div>
+    </div>
+
+    <!-- 3. Main Container -->
+    <main class="main-container">
+      <!-- Live Link Editor Box -->
+      <div class="link-editor-box">
+        <h5><i class="fa-solid fa-pen-to-square"></i> इस शिक्षक का YouTube वीडियो व UDGAM पोर्टल लिंक अपडेट/सेव करें 💾</h5>
+        <div class="editor-inputs">
+          <input type="text" id="edit-yt-link" class="editor-input" placeholder="YouTube Video Link (e.g. https://youtu.be/...)">
+          <input type="text" id="edit-portal-link" class="editor-input" placeholder="UDGAM Portal / Drive Document Link">
+          <button type="button" class="btn-save-links" onclick="saveCustomLinks()">
+            <i class="fa-solid fa-floppy-disk"></i> सेव करें
+          </button>
+        </div>
+      </div>
+
+      <!-- Official Letterhead Profile Card -->
+      <div class="official-sheet-card" id="printable-profile-card">
+        <!-- Sheet Header -->
+        <div class="sheet-header">
+          <div class="sheet-header-logos">
+            <img src="scert_logo.jpg" alt="SCERT Logo" style="height: 52px; width: 52px; border-radius: 50%; border: 1.5px solid #0e3860;">
+            <div style="text-align: center; flex: 1;">
+              <h2>राज्य शैक्षिक अनुसंधान और प्रशिक्षण परिषद, उत्तर प्रदेश</h2>
+              <h4>UDGAM – उत्थान, दिशा, गति, अनुप्रयोग एवं मूल्यांकन</h4>
+              <p>शिक्षक नवाचार अभिलेख एवं आधिकारिक डिजिटल प्रोफ़ाइल पत्रक</p>
+            </div>
+            <img src="udgam_logo.jpg" alt="UDGAM Logo" style="height: 50px; max-width: 80px; object-fit: contain;">
+          </div>
+        </div>
+
+        <!-- Sheet Body -->
+        <div class="sheet-body-grid">
+          <!-- Photo & Verification Stamp Column -->
+          <div class="photo-col">
+            <div class="teacher-photo-frame" id="photo-frame">
+              <div class="teacher-avatar-fallback" id="photo-fallback">शिक्षक</div>
+            </div>
+            <div class="verified-badge-stamp">
+              <i class="fa-solid fa-certificate"></i> सत्यापित शिक्षक
+            </div>
+            <div class="uploaded-status-stamp" id="status-stamp">
+              🟢 नवाचार अपलोडेड
+            </div>
+          </div>
+
+          <!-- Teacher Personal & Institutional Details Table -->
+          <div class="details-table-wrap">
+            <table class="details-table">
+              <tbody>
+                <tr>
+                  <td class="field-label">शिक्षक का नाम (Name):</td>
+                  <td class="field-value"><strong id="t-name" style="font-size: 1.05rem;">-</strong></td>
+                </tr>
+                <tr>
+                  <td class="field-label">शिक्षक ID (UDGAM ID):</td>
+                  <td class="field-value"><code id="t-id" style="font-size: 0.9rem; font-weight: 800; color: #b91c1c;">-</code></td>
+                </tr>
+                <tr>
+                  <td class="field-label">पदनाम (Designation):</td>
+                  <td class="field-value" id="t-desig">सहायक अध्यापक / शिक्षक</td>
+                </tr>
+                <tr>
+                  <td class="field-label">विद्यालय / संस्था (School):</td>
+                  <td class="field-value"><strong id="t-school">-</strong></td>
+                </tr>
+                <tr>
+                  <td class="field-label">विकास खंड / नगर (Block):</td>
+                  <td class="field-value" id="t-block">-</td>
+                </tr>
+                <tr>
+                  <td class="field-label">जनपद (District):</td>
+                  <td class="field-value"><strong id="t-district" style="color: #0284c7;">-</strong></td>
+                </tr>
+                <tr>
+                  <td class="field-label">सम्बन्धित मण्डल (Mandal):</td>
+                  <td class="field-value" id="t-mandal">-</td>
+                </tr>
+                <tr>
+                  <td class="field-label">मोबाइल नंबर (Mobile No):</td>
+                  <td class="field-value">
+                    <span id="t-mob" style="font-weight: 800;">-</span>
+                    <a id="btn-wa-direct" href="#" target="_blank" style="margin-left: 8px; color: #16a34a; font-size: 0.75rem; text-decoration: none; font-weight: 700;">
+                      <i class="fa-brands fa-whatsapp"></i> WhatsApp चैट
+                    </a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="field-label">ईमेल आईडी (Email ID):</td>
+                  <td class="field-value" id="t-email">teacher@basic.up.gov.in</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Innovation Record Section -->
+        <div class="innovation-box">
+          <h4><i class="fa-solid fa-lightbulb" style="color: #f59e0b;"></i> शिक्षक नवाचार विवरण (Innovation Record)</h4>
+          <div class="innovation-grid">
+            <div class="inn-item">
+              <div class="inn-label">नवाचार शीर्षक (Innovation Title):</div>
+              <div class="inn-val" id="inn-title" style="color: #0e3860;">-</div>
+            </div>
+            <div class="inn-item">
+              <div class="inn-label">मुख्य विषय (Subject):</div>
+              <div class="inn-val" id="inn-subject">-</div>
+            </div>
+            <div class="inn-item">
+              <div class="inn-label">नवाचार श्रेणी (Category):</div>
+              <div class="inn-val" id="inn-category">शिक्षाशास्त्र / टीएलएम नवाचार</div>
+            </div>
+            <div class="inn-item">
+              <div class="inn-label">कक्षा / स्तर (Class Level):</div>
+              <div class="inn-val" id="inn-level">प्राथमिक / उच्च प्राथमिक स्तर</div>
+            </div>
+            <div class="inn-desc-box">
+              <div class="inn-label">नवाचार का विस्तृत सारांश / उद्देश्य (Summary & Objective):</div>
+              <p id="inn-desc" style="margin-top: 4px;">
+                विद्यार्थियों में अवधारणात्मक समझ को सुगम व रुचिकर बनाने हेतु नवीन शिक्षण पद्धति एवं टीएलएम आधारित शिक्षण प्रयोग।
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Multimedia & Digital Links Studio -->
+        <div class="media-studio-box">
+          <div class="media-studio-header">
+            <i class="fa-brands fa-youtube" style="color: #dc2626;"></i> नवाचार मल्टीमीडिया व डिजिटल लिंक (Multimedia Studio)
+          </div>
+          <div class="media-content-layout">
+            <!-- Embedded Video Player -->
+            <div class="video-player-wrap" id="video-embed-container">
+              <div class="video-fallback-card" id="video-fallback">
+                <i class="fa-brands fa-youtube" style="font-size: 2.8rem; color: #ef4444; margin-bottom: 6px;"></i>
+                <div style="font-weight: 700; font-size: 0.85rem;" id="video-status-text">वीडियो लिंक उपलब्ध नहीं है</div>
+                <div style="font-size: 0.72rem; color: #94a3b8; margin-top: 4px;">ऊपर दिए गए बॉक्स से नया YouTube लिंक जोड़ें</div>
+              </div>
+            </div>
+
+            <!-- Action Buttons Strip -->
+            <div class="media-actions-col">
+              <a id="btn-watch-yt" href="#" target="_blank" class="btn-action-tile youtube">
+                <span><i class="fa-brands fa-youtube"></i> YouTube पर वीडियो देखें</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+
+              <a id="btn-portal-doc" href="#" target="_blank" class="btn-action-tile portal">
+                <span><i class="fa-solid fa-file-pdf"></i> UDGAM पोर्टल नवाचार अभिलेख</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+
+              <a id="btn-wa-card" href="#" target="_blank" class="btn-action-tile whatsapp">
+                <span><i class="fa-brands fa-whatsapp"></i> शिक्षक से WhatsApp पर चर्चा करें</span>
+                <i class="fa-solid fa-paper-plane"></i>
+              </a>
+
+              <button type="button" id="btn-fb-search" onclick="searchFacebook()" class="btn-action-tile facebook" style="border: none; cursor: pointer; text-align: left;">
+                <span><i class="fa-brands fa-facebook"></i> Facebook पर शिक्षक/स्कूल खोजें</span>
+                <i class="fa-solid fa-magnifying-glass"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Official Signatures & Seal Footer -->
+        <div class="sheet-footer">
+          <div class="sig-block">
+            <div class="sig-line"></div>
+            <div>हस्ताक्षर अध्यापक</div>
+          </div>
+
+          <div style="text-align: center;">
+            <div style="font-weight: 800; color: #0e3860;">SCERT उत्तर प्रदेश – UDGAM अनुभाग</div>
+            <div style="font-size: 0.7rem; color: #64748b;">दिनांक: <span id="current-date">-</span></div>
+          </div>
+
+          <div class="sig-block">
+            <div class="sig-line"></div>
+            <div>अधिकृत हस्ताक्षर / नोडल अधिकारी</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Notification Toast -->
+  <div id="save-toast">
+    <i class="fa-solid fa-circle-check"></i> <span>लिंक सफलतापूर्वक सुरक्षित (Saved) कर दिया गया!</span>
+  </div>
+
+  <!-- Load Master Data -->
+  <script src="data.js?v=8.7"></script>
+
+  <script>
+    // 18 Mandals Mapping
+    const MANDAL_DATA = {
+      'आजमगढ़': ['आजमगढ़', 'मऊ', 'बलिया'],
+      'गोरखपुर': ['गोरखपुर', 'देवरिया', 'कुशीनगर', 'महाराजगंज'],
+      'वाराणसी': ['वाराणसी', 'गाजीपुर', 'जौनपुर', 'चंदौली'],
+      'प्रयागराज': ['प्रयागराज', 'कौशाम्बी', 'प्रतापगढ़', 'फतेहपुर'],
+      'अयोध्या': ['अयोध्या', 'अम्बेडकर नगर', 'बाराबंकी', 'सुल्तानपुर', 'अमेठी'],
+      'लखनऊ': ['लखनऊ', 'हरदोई', 'लखीमपुर खीरी', 'रायबरेली', 'सीतापुर', 'उन्नाव'],
+      'कानपुर': ['कानपुर नगर', 'कानपुर देहात', 'इटावा', 'फर्रुखाबाद', 'कन्नौज', 'औरैया'],
+      'मेरठ': ['मेरठ', 'बागपत', 'बुलंदशहर', 'गौतम बुद्ध नगर', 'गाजियाबाद', 'हापुड़'],
+      'आगरा': ['आगरा', 'फिरोजाबाद', 'मैनपुरी', 'मथुरा'],
+      'अलीगढ़': ['अलीगढ़', 'एटा', 'हाथरस', 'कासगंज'],
+      'बरेली': ['बरेली', 'बदायूँ', 'पीलीभीत', 'शाहजहांपुर'],
+      'मुरादाबाद': ['मुरादाबाद', 'बिजनौर', 'रामपुर', 'अमरोहा', 'संभल'],
+      'सहारनपुर': ['सहारनपुर', 'मुजफ्फरनगर', 'शामली'],
+      'झांसी': ['झांसी', 'जालौन', 'ललितपुर'],
+      'चित्रकूट': ['चित्रकूट', 'बांदा', 'हमीरपुर', 'महोबा'],
+      'देवीपाटन': ['गोंडा', 'बहराइच', 'बलरामपुर', 'श्रावस्ती'],
+      'बस्ती': ['बस्ती', 'सिद्धार्थनगर', 'संत कबीर नगर'],
+      'मिर्ज़ापुर': ['मिर्ज़ापुर', 'भदोही', 'सोनभद्र']
+    };
+
+    const DISTRICT_ALIASES = {
+      'lakhimpur': 'लखीमपुर खीरी', 'kheri': 'लखीमपुर खीरी', 'lakhimpur kheri': 'लखीमपुर खीरी', 'lakhimpur - kheri': 'लखीमपुर खीरी',
+      'prayagraj': 'प्रयागराज', 'allahabad': 'प्रयागराज', 'prayagraaj': 'प्रयागराज',
+      'varanasi': 'वाराणसी', 'banaras': 'वाराणसी', 'kashi': 'वाराणसी',
+      'ayodhya': 'अयोध्या', 'faizabad': 'अयोध्या',
+      'amethi': 'अमेठी', 'cs m nagar': 'अमेठी',
+      'sambhal': 'संभल', 'सम्भल': 'संभल',
+      'hapur': 'हापुड़', 'shamli': 'शामली', 'shamali': 'शामली',
+      'kanpur nagar': 'कानपुर नगर', 'kanpur': 'कानपुर नगर',
+      'kanpur dehat': 'कानपुर देहात',
+      'mahrajganj': 'महाराजगंज', 'महराजगंज': 'महाराजगंज',
+      'bulandshahr': 'बुलंदशहर', 'बुलन्दशहर': 'बुलंदशहर',
+      'badaun': 'बदायूँ', 'बदायूं': 'बदायूँ',
+      'chandauli': 'चंदौली', 'चन्दौली': 'चंदौली',
+      'banda': 'बांदा', 'बाँदा': 'बांदा',
+      'mirzapur': 'मिर्ज़ापुर', 'मिर्जापुर': 'मिर्ज़ापुर'
+    };
+
+    function normalizeDistrictName(dist) {
+      if (!dist) return '';
+      let clean = String(dist).trim().replace(/\s+/g, ' ');
+      const lower = clean.toLowerCase();
+      if (DISTRICT_ALIASES[lower]) return DISTRICT_ALIASES[lower];
+      if (DISTRICT_ALIASES[clean]) return DISTRICT_ALIASES[clean];
+      return clean;
+    }
+
+    function findMandalForDistrict(dist) {
+      const norm = normalizeDistrictName(dist);
+      for (const m of Object.keys(MANDAL_DATA)) {
+        if (MANDAL_DATA[m].map(d => normalizeDistrictName(d)).includes(norm)) {
+          return m;
+        }
+      }
+      return 'अन्य मण्डल';
+    }
+
+    // App Data Initialization
+    let appData = window.UDGAM_DATA || {};
+    try {
+      const saved = localStorage.getItem('UDGAM_CUSTOM_EXCEL_DATA');
+      if (saved) appData = JSON.parse(saved);
+    } catch(e) {}
+
+    const innovations = appData.innovations || [];
+    const teachers = appData.teacher_db || [];
+
+    // Merge saved custom links from localStorage
+    function applyCustomLinks() {
+      try {
+        const rawCustom = localStorage.getItem('udgam_custom_links');
+        if (rawCustom) {
+          const customLinks = JSON.parse(rawCustom);
+          innovations.forEach((inv, idx) => {
+            const keyId = inv.teacher_id;
+            const keyName = (inv.teacher_name || '').trim().toLowerCase();
+            const custom = (keyId && customLinks[keyId]) || (keyName && customLinks[keyName]) || customLinks[`idx_${idx}`];
+            if (custom) {
+              if (custom.youtube_link !== undefined) inv.youtube_link = custom.youtube_link;
+              if (custom.drive_link !== undefined) inv.drive_link = custom.drive_link;
+            }
+          });
+          teachers.forEach(t => {
+            const keyId = t.teacher_id;
+            const keyName = (t.name || '').trim().toLowerCase();
+            const custom = (keyId && customLinks[keyId]) || (keyName && customLinks[keyName]);
+            if (custom) {
+              if (custom.youtube_link !== undefined) t.youtube_link = custom.youtube_link;
+              if (custom.drive_link !== undefined) t.drive_link = custom.drive_link;
+            }
+          });
+        }
+      } catch(e) {}
+    }
+    applyCustomLinks();
+
+    let activeTeacher = null;
+    let filteredTeachers = [...teachers];
+
+    // Populate District Select Dropdown
+    function populateDistricts() {
+      const select = document.getElementById('district-select');
+      const distSet = new Set();
+      Object.keys(MANDAL_DATA).forEach(m => MANDAL_DATA[m].forEach(d => distSet.add(d)));
+      const sortedDists = Array.from(distSet).sort((a,b) => a.localeCompare(b, 'hi'));
+
+      select.innerHTML = '<option value="">-- सभी 75 जनपद चुनें --</option>';
+      sortedDists.forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d;
+        const count = teachers.filter(t => normalizeDistrictName(t.district) === normalizeDistrictName(d)).length;
+        const innCount = innovations.filter(i => normalizeDistrictName(i.district) === normalizeDistrictName(d)).length;
+        opt.textContent = `${d} (${count} शिक्षक | 🟢 ${innCount})`;
+        select.appendChild(opt);
+      });
+    }
+
+    // Populate Teacher Select Dropdown
+    function populateTeachers(selectedDist) {
+      const select = document.getElementById('teacher-select');
+      select.innerHTML = '';
+
+      if (selectedDist) {
+        const norm = normalizeDistrictName(selectedDist);
+        filteredTeachers = teachers.filter(t => normalizeDistrictName(t.district) === norm);
+      } else {
+        filteredTeachers = [...teachers];
+      }
+
+      if (filteredTeachers.length === 0) {
+        select.innerHTML = '<option value="">-- कोई शिक्षक नहीं मिला --</option>';
+        return;
+      }
+
+      filteredTeachers.forEach(t => {
+        const opt = document.createElement('option');
+        opt.value = t.teacher_id || t.name;
+        const hasInn = innovations.some(i => (t.teacher_id && i.teacher_id === t.teacher_id) || (i.teacher_name && i.teacher_name.trim() === t.name.trim()));
+        opt.textContent = `${hasInn ? '🟢 ' : ''}${t.name} (${t.district || 'UP'}) [${t.teacher_id || 'ID N/A'}]`;
+        select.appendChild(opt);
+      });
+
+      if (activeTeacher) {
+        select.value = activeTeacher.teacher_id || activeTeacher.name;
+      }
+    }
+
+    // Render Teacher Profile Sheet
+    function renderTeacher(teacher) {
+      if (!teacher) return;
+      activeTeacher = teacher;
+
+      // Find matching innovation
+      const matchInn = innovations.find(i => 
+        (teacher.teacher_id && i.teacher_id === teacher.teacher_id) ||
+        (i.teacher_name && i.teacher_name.trim().toLowerCase() === teacher.name.trim().toLowerCase())
+      );
+
+      // Basic Details
+      document.getElementById('t-name').textContent = teacher.name || '-';
+      document.getElementById('t-id').textContent = teacher.teacher_id || 'UDTEC-PENDING';
+      document.getElementById('t-desig').textContent = teacher.designation || 'सहायक अध्यापक';
+      document.getElementById('t-school').textContent = teacher.school || '-';
+      document.getElementById('t-block').textContent = teacher.block || teacher.city || '-';
+      document.getElementById('t-district').textContent = teacher.district || '-';
+      document.getElementById('t-mandal').textContent = `${findMandalForDistrict(teacher.district)} मण्डल`;
+      document.getElementById('t-mob').textContent = teacher.mobile || teacher.phone || 'उपलब्ध नहीं';
+
+      // Fallback Photo Initials
+      const initials = (teacher.name || 'श').trim().slice(0, 2);
+      document.getElementById('photo-fallback').textContent = initials;
+
+      // Status Stamp
+      const stamp = document.getElementById('status-stamp');
+      if (matchInn) {
+        stamp.style.display = 'block';
+        stamp.style.background = '#dcfce7';
+        stamp.style.color = '#15803d';
+        stamp.style.borderColor = '#86efac';
+        stamp.textContent = '🟢 नवाचार अपलोडेड';
+      } else {
+        stamp.style.display = 'block';
+        stamp.style.background = '#fef2f2';
+        stamp.style.color = '#b91c1c';
+        stamp.style.borderColor = '#fca5a5';
+        stamp.textContent = '⚪ नवाचार अपलोड प्रतीक्षारत';
+      }
+
+      // Innovation Details
+      if (matchInn) {
+        document.getElementById('inn-title').textContent = matchInn.innovation_title || matchInn.title || 'नवाचार शीर्षक दर्ज नहीं';
+        document.getElementById('inn-subject').textContent = matchInn.subject || 'सामान्य विषय / बुनियादी शिक्षा';
+        document.getElementById('inn-category').textContent = matchInn.category || 'कक्षा शिक्षण / टीएलएम नवाचार';
+        document.getElementById('inn-desc').textContent = matchInn.description || matchInn.summary || 'शिक्षण अधिगम प्रक्रिया को सहज, प्रभावी एवं बाल-केन्द्रित बनाने हेतु अभिनव प्रयोग।';
+      } else {
+        document.getElementById('inn-title').textContent = 'विवरण प्रतीक्षारत (Pending Submission)';
+        document.getElementById('inn-subject').textContent = 'सामान्य प्राथमिक/उच्च प्राथमिक';
+        document.getElementById('inn-category').textContent = 'शैक्षिक नवाचार';
+        document.getElementById('inn-desc').textContent = 'इस शिक्षक द्वारा अभी तक UDGAM पोर्टल पर नवाचार अभिलेख अपलोड नहीं किया गया है।';
+      }
+
+      // YouTube & Drive Links
+      const ytLink = (matchInn && matchInn.youtube_link) || teacher.youtube_link || '';
+      const portalLink = (matchInn && (matchInn.drive_link || matchInn.portal_link)) || teacher.drive_link || '';
+
+      // Set Editor Inputs
+      document.getElementById('edit-yt-link').value = ytLink;
+      document.getElementById('edit-portal-link').value = portalLink;
+
+      // Video Embed Player
+      const vidContainer = document.getElementById('video-embed-container');
+      const ytId = extractYouTubeId(ytLink);
+      if (ytId) {
+        vidContainer.innerHTML = `<iframe src="https://www.youtube.com/embed/${ytId}?autoplay=0&rel=0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>`;
+      } else {
+        vidContainer.innerHTML = `
+          <div class="video-fallback-card">
+            <i class="fa-brands fa-youtube" style="font-size: 2.8rem; color: #ef4444; margin-bottom: 6px;"></i>
+            <div style="font-weight: 700; font-size: 0.85rem;">वीडियो लिंक उपलब्ध नहीं है</div>
+            <div style="font-size: 0.72rem; color: #94a3b8; margin-top: 4px;">ऊपर दिए गए बॉक्स में YouTube URL दर्ज कर सेव करें</div>
+          </div>
+        `;
+      }
+
+      // Action Buttons
+      const btnYt = document.getElementById('btn-watch-yt');
+      if (ytLink && ytLink.length > 5) {
+        btnYt.href = ytLink;
+        btnYt.style.opacity = '1';
+        btnYt.style.pointerEvents = 'auto';
+      } else {
+        btnYt.href = '#';
+        btnYt.style.opacity = '0.5';
+        btnYt.style.pointerEvents = 'none';
+      }
+
+      const btnPortal = document.getElementById('btn-portal-doc');
+      if (portalLink && portalLink.length > 5) {
+        btnPortal.href = portalLink;
+        btnPortal.style.opacity = '1';
+        btnPortal.style.pointerEvents = 'auto';
+      } else {
+        btnPortal.href = '#';
+        btnPortal.style.opacity = '0.5';
+        btnPortal.style.pointerEvents = 'none';
+      }
+
+      // WhatsApp Chat
+      const rawMob = String(teacher.mobile || teacher.phone || '').replace(/[^0-9]/g, '');
+      const validMob = rawMob.length === 10 ? '91' + rawMob : (rawMob.length === 12 && rawMob.startsWith('91') ? rawMob : '');
+      const btnWaCard = document.getElementById('btn-wa-card');
+      const btnWaDirect = document.getElementById('btn-wa-direct');
+      if (validMob) {
+        const waUrl = `https://wa.me/${validMob}?text=${encodeURIComponent(`नमस्ते ${teacher.name} जी! SCERT UDGAM पोर्टल पर आपके नवाचार के संबंध में संपर्क कर रहे हैं।`)}`;
+        btnWaCard.href = waUrl;
+        btnWaDirect.href = waUrl;
+        btnWaCard.style.opacity = '1';
+        btnWaCard.style.pointerEvents = 'auto';
+        btnWaDirect.style.display = 'inline';
+      } else {
+        btnWaCard.href = '#';
+        btnWaCard.style.opacity = '0.5';
+        btnWaCard.style.pointerEvents = 'none';
+        btnWaDirect.style.display = 'none';
+      }
+
+      // Sync Teacher dropdown
+      const sel = document.getElementById('teacher-select');
+      if (sel) sel.value = teacher.teacher_id || teacher.name;
+    }
+
+    function extractYouTubeId(url) {
+      if (!url) return null;
+      const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))([\w-]{11})/);
+      return m ? m[1] : null;
+    }
+
+    function searchFacebook() {
+      if (!activeTeacher) return;
+      const q = `${activeTeacher.name} ${activeTeacher.school || ''} ${activeTeacher.district || ''}`.trim();
+      window.open(`https://www.facebook.com/search/top?q=${encodeURIComponent(q)}`, '_blank');
+    }
+
+    // Step Teacher Next/Prev
+    function stepTeacher(dir) {
+      if (!filteredTeachers || filteredTeachers.length === 0) return;
+      let curIdx = filteredTeachers.findIndex(t => (t.teacher_id && activeTeacher && t.teacher_id === activeTeacher.teacher_id) || (t.name === activeTeacher?.name));
+      if (curIdx === -1) curIdx = 0;
+      let nextIdx = curIdx + dir;
+      if (nextIdx < 0) nextIdx = filteredTeachers.length - 1;
+      if (nextIdx >= filteredTeachers.length) nextIdx = 0;
+      renderTeacher(filteredTeachers[nextIdx]);
+    }
+
+    // Dropdown Handlers
+    function onDistrictChange() {
+      const dist = document.getElementById('district-select').value;
+      populateTeachers(dist);
+      if (filteredTeachers.length > 0) {
+        renderTeacher(filteredTeachers[0]);
+      }
+    }
+
+    function onTeacherChange() {
+      const val = document.getElementById('teacher-select').value;
+      const matched = filteredTeachers.find(t => t.teacher_id === val || t.name === val) || teachers.find(t => t.teacher_id === val || t.name === val);
+      if (matched) renderTeacher(matched);
+    }
+
+    function onSearchInput() {
+      const q = (document.getElementById('profile-search').value || '').toLowerCase().trim();
+      if (!q) return;
+      const matched = teachers.find(t => 
+        (t.teacher_id && t.teacher_id.toLowerCase().includes(q)) ||
+        (t.name && t.name.toLowerCase().includes(q)) ||
+        (t.school && t.school.toLowerCase().includes(q)) ||
+        (t.district && t.district.toLowerCase().includes(q))
+      );
+      if (matched) {
+        renderTeacher(matched);
+      }
+    }
+
+    // Save Custom Links
+    function saveCustomLinks() {
+      if (!activeTeacher) return;
+      const yt = document.getElementById('edit-yt-link').value.trim();
+      const portal = document.getElementById('edit-portal-link').value.trim();
+
+      let customLinks = {};
+      try {
+        const raw = localStorage.getItem('udgam_custom_links');
+        if (raw) customLinks = JSON.parse(raw);
+      } catch(e) {}
+
+      const key = activeTeacher.teacher_id || activeTeacher.name.trim().toLowerCase();
+      customLinks[key] = { youtube_link: yt, drive_link: portal };
+      localStorage.setItem('udgam_custom_links', JSON.stringify(customLinks));
+
+      applyCustomLinks();
+      renderTeacher(activeTeacher);
+
+      // Toast notification
+      const toast = document.getElementById('save-toast');
+      toast.style.display = 'flex';
+      setTimeout(() => { toast.style.display = 'none'; }, 2500);
+    }
+
+    // Export Word DOC
+    function exportProfileDOC() {
+      if (!activeTeacher) return;
+      const content = document.getElementById('printable-profile-card').innerHTML;
+      const docHtml = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head>
+          <meta charset='utf-8'>
+          <title>${activeTeacher.name} - UDGAM शिक्षक प्रोफ़ाइल पत्रक</title>
+          <style>
+            body { font-family: Arial, sans-serif; padding: 20px; }
+            table { border-collapse: collapse; width: 100%; margin-bottom: 15px; }
+            td { border: 1px solid #ccc; padding: 6px; }
+            h2, h4 { text-align: center; margin: 4px 0; }
+          </style>
+        </head>
+        <body>${content}<a href="/" class="v6-back-home-fab" aria-label="Back to English Phonics Lab Home">← Main Hub</a>
+</body>
+        </html>
+      `;
+
+      const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `UDGAM_Profile_${activeTeacher.name.replace(/\s+/g, '_')}_${activeTeacher.teacher_id || 'ID'}.doc`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    // Initialize on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('current-date').textContent = new Date().toLocaleDateString('hi-IN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+      populateDistricts();
+
+      // Check URL parameters
+      const urlParams = new URLSearchParams(window.location.search);
+      const targetId = urlParams.get('id');
+      const targetName = urlParams.get('name');
+      const targetDist = urlParams.get('district');
+
+      if (targetDist) {
+        document.getElementById('district-select').value = targetDist;
+        populateTeachers(targetDist);
+      } else {
+        populateTeachers('');
+      }
+
+      let selectedTch = null;
+      if (targetId) {
+        selectedTch = teachers.find(t => t.teacher_id === targetId);
+      } else if (targetName) {
+        selectedTch = teachers.find(t => t.name.trim().toLowerCase() === targetName.trim().toLowerCase());
+      }
+
+      // Default: Find first teacher with uploaded innovation in Azamgarh or list
+      if (!selectedTch) {
+        const topInn = innovations[0];
+        if (topInn) {
+          selectedTch = teachers.find(t => (topInn.teacher_id && t.teacher_id === topInn.teacher_id) || (topInn.teacher_name && t.name.trim() === topInn.teacher_name.trim()));
+        }
+      }
+
+      if (!selectedTch && teachers.length > 0) {
+        selectedTch = teachers[0];
+      }
+
+      if (selectedTch) {
+        if (selectedTch.district) {
+          document.getElementById('district-select').value = selectedTch.district;
+          populateTeachers(selectedTch.district);
+        }
+        renderTeacher(selectedTch);
+      }
+    });
+  </script>
+</body>
+</html>

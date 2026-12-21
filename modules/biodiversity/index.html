@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>जैव विविधता भारत — चैप्टर-वार डैशबोर्ड, एक्सेल सिंक एवं 200-पृष्ठ डिजाइन बुक स्टूडियो</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- v6 Unified Ecosystem Tokens & PWA -->
+  <meta name="theme-color" content="#0f172a">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/css/tokens.css?v=20261221_eco">
+  <link rel="stylesheet" href="/css/modern-pages.css?v=20261221_eco">
+</head>
+<body>
+
+  <div id="toastBanner" class="toast-banner">✅ परिवर्तन सफलतापूर्वक सेव और डिजाइन बुक में अपडेट हो गए!</div>
+
+  <!-- Top Navigation Header -->
+  <header class="app-header">
+    <div class="brand-title">
+      <h1>🌿 जैव विविधता भारत — बुक ऑथरिंग डैशबोर्ड एवं एक्सेल स्टूडियो</h1>
+      <p>कक्षा 1 से 12 | चैप्टर-वार राइटअप एडिटर • इमेज अपलोड • एक्सेल (Excel) इम्पोर्ट/एक्सपोर्ट • 1-क्लिक डिजाइन बुक</p>
+    </div>
+    <nav class="nav-tabs">
+      <a href="book_reader.html" class="tab-btn" style="text-decoration:none;background:#059669;color:#fef08a;border-color:#34d399;font-weight:800;">📖 संपूर्ण पुस्तक (एक जगह पढ़ें) ↗</a>
+      <button class="tab-btn active" onclick="switchTab('dashboard')">1. 📊 चैप्टर डैशबोर्ड व एडिटर (Excel + Image)</button>
+      <button class="tab-btn" onclick="switchTab('book')">2. 📘 फाइनल डिजाइन बुक (200-Page Book)</button>
+      <button class="tab-btn" onclick="switchTab('cover')">3. 🎨 अलग बुक कवर</button>
+      <button class="tab-btn" onclick="switchTab('poster')">4. 🖼️ प्रोजेक्ट पोस्टर</button>
+      <button class="tab-btn" onclick="switchTab('training')">5. 🎓 200-शिक्षक प्रशिक्षण</button>
+      <button class="tab-btn" onclick="switchTab('worksheets')">6. 📋 विद्यालय रजिस्टर व रोडमैप</button>
+      <a href="visual_dashboard.html" class="tab-btn" style="text-decoration:none;background:#f59e0b;color:#052e16;border-color:#fde047;">🌿 7. विजुअल मास्टर डैशबोर्ड (8-बॉक्स)</a>
+      <a href="work_dashboard.html" class="tab-btn" style="text-decoration:none;">📊 8. वर्क ट्रैकर</a>
+      <a href="Biodiversity_Visual_Dashboard_Master.xlsx" download class="tab-btn" style="text-decoration:none;background:#16a34a;color:#fff;">📥 मास्टर एक्सेल (.xlsx)</a>
+    </nav>
+  </header>
+
+  <main class="main-container">
+
+    <!-- ==================== TAB 1: CHAPTER-WISE DASHBOARD, EXCEL SYNC & IMAGE UPLOAD STUDIO ==================== -->
+    <section id="tab-dashboard" class="tab-panel active">
+
+      <!-- Top KPI Summary Cards -->
+      <div class="kpi-grid no-print">
+        <div class="kpi-card">
+          <div class="kpi-label">कुल अध्याय (Total Chapters)</div>
+          <div class="kpi-value" id="kpiTotalChapters">19 अध्याय (5 इकाइयाँ)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">पुस्तक के कुल पृष्ठ (Class 1–12)</div>
+          <div class="kpi-value" id="kpiTotalPages">200 पृष्ठ</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">तैयार अध्याय (Ready Status)</div>
+          <div class="kpi-value" id="kpiReadyChapters">19 / 19 तैयार</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">जोड़े गए चित्र (Total Images)</div>
+          <div class="kpi-value" id="kpiTotalImages">2 चित्र</div>
+        </div>
+      </div>
+
+      <!-- Excel Import / Export & 1-Click Book Generator Bar -->
+      <div class="excel-sync-bar no-print">
+        <div>
+          <strong style="font-size:1.05rem;color:var(--emerald-950);">📊 एक्सेल शीट (Excel) एवं डिजाइन बुक कंट्रोल पैनल</strong>
+          <p style="font-size:0.85rem;color:#334155;margin-top:0.2rem;">
+            आप यहाँ सीधे अध्याय का राइटअप व फोटो एडिट कर सकते हैं, या <strong>Excel शीट (<code>Biodiversity_India_Book_Master.xlsx</code>)</strong> में बदलाव करके उसे यहाँ अपलोड कर सकते हैं—एक क्लिक में आपकी पूरी <strong>डिजाइन बुक</strong> तैयार हो जाएगी!
+          </p>
+        </div>
+        <div style="display:flex;gap:0.65rem;flex-wrap:wrap;align-items:center;">
+          <label class="btn-outline" style="cursor:pointer;">
+            📥 एक्सेल अपलोड करें (.xlsx / .csv)
+            <input type="file" id="excelUploadInput" accept=".xlsx,.xls,.csv" style="display:none;" onchange="handleExcelImport(event)" />
+          </label>
+          <button class="btn-primary" onclick="exportToExcelWorkbook()">📤 अपडेटेड एक्सेल डाउनलोड करें (.xlsx)</button>
+          <button class="btn-gold" onclick="convertAndOpenDesignedBook()">📘 1-क्लिक: फाइनल डिजाइन बुक में बदलें ➡️</button>
+        </div>
+      </div>
+
+      <!-- Split Workspace: Left = 19 Chapters List, Right = Live Chapter Writeup & Image Editor -->
+      <div class="dashboard-split">
+        <!-- Left Sidebar: 19 Chapters Tracker -->
+        <aside class="dashboard-chapter-list" id="dashChapterList"></aside>
+
+        <!-- Right Main Area: Live Chapter Writeup + Image + Class 1-12 Editor -->
+        <div class="editor-card" id="chapterEditorContainer"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LIVE DESIGNED 200-PAGE BOOK STUDIO ==================== -->
+    <section id="tab-book" class="tab-panel">
+      <div class="toolbar no-print">
+        <div>
+          <strong>📘 लाइव डिजाइन बुक स्टूडियो: “भारत की जैव विविधता: पहचान, अध्ययन एवं संरक्षण (कक्षा 1 से 12)”</strong>
+          <p style="font-size:0.85rem;color:#475569;">डैशबोर्ड या एक्सेल में किए गए सभी बदलाव और जोड़े गए चित्र यहाँ तुरंत सचित्र पुस्तक (Designed Book) के रूप में दिखते हैं।</p>
+        </div>
+        <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+          <button class="btn-outline" onclick="switchTab('dashboard')">✏️ वापस डैशबोर्ड में एडिट करें</button>
+          <button class="btn-gold" onclick="renderAll200PagesSummary()">📑 संपूर्ण 19 अध्याय (पृष्ठ 1–200) एक साथ देखें</button>
+          <button class="btn-primary" onclick="window.print()">🖨️ डिजाइन बुक प्रिंट / PDF सेव करें</button>
+        </div>
+      </div>
+
+      <div class="book-workspace">
+        <aside class="chapter-sidebar no-print" id="chapterSidebar"></aside>
+        <div class="book-reader" id="bookReaderContent"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: SEPARATE BOOK COVER PAGE (NO SCERT / NO UDGAM) ==================== -->
+    <section id="tab-cover" class="tab-panel">
+      <div class="toolbar no-print">
+        <div>
+          <strong>अलग पुस्तक मुखपृष्ठ (Standalone Book Cover Page — बिना SCERT / उद्गम नाम के)</strong>
+          <p style="font-size:0.85rem;color:#475569;">कवर पेज पर किसी भी शीर्षक पर क्लिक करके आप टेक्स्ट बदल सकते हैं और सीधे A4 PDF प्रिंट कर सकते हैं।</p>
+        </div>
+        <button class="btn-primary" onclick="window.print()">🖨️ कवर पेज प्रिंट / PDF सेव करें</button>
+      </div>
+
+      <div class="a4-sheet book-cover-sheet">
+        <div class="cover-top-badge" contenteditable="true">संपूर्ण संदर्भ ग्रंथ एवं प्रायोगिक मार्गदर्शिका • कक्षा 1 से 12 • 200 पृष्ठ</div>
+
+        <div class="cover-title-block">
+          <div class="cover-title-hi" contenteditable="true">भारत की जैव विविधता</div>
+          <div class="cover-subtitle-hi" contenteditable="true">पहचान, अध्ययन एवं संरक्षण</div>
+          <div class="cover-subtitle-en" contenteditable="true">BIODIVERSITY OF INDIA: DISCOVER, DOCUMENT, PROTECT</div>
+        </div>
+
+        <div class="cover-artwork-frame">
+          <img src="assets/book_cover.jpg" alt="भारत की जैव विविधता - पुस्तक कवर" />
+        </div>
+
+        <div class="cover-pillars-strip">
+          <div class="cover-pillar">
+            <strong>10 जैव-भौगोलिक क्षेत्र</strong>
+            <span>हिमालय से प्रवाल द्वीपों तक</span>
+          </div>
+          <div class="cover-pillar">
+            <strong>वनस्पति एवं जीव-जंतु</strong>
+            <span>पक्षी, तितलियाँ, औषधीय पौधे</span>
+          </div>
+          <div class="cover-pillar">
+            <strong>उत्तर प्रदेश विशेषांक</strong>
+            <span>आर्द्रभूमियाँ, वन एवं राजकीय प्रतीक</span>
+          </div>
+          <div class="cover-pillar">
+            <strong>कक्षा 1–12 कार्यपत्रक</strong>
+            <span>प्रकृति सर्वेक्षण एवं संरक्षण</span>
+          </div>
+        </div>
+
+        <div class="cover-footer">
+          <span>प्रकृति अवलोकन • वैज्ञानिक प्रलेखन • सामुदायिक संरक्षण</span>
+          <span>राष्ट्रीय पर्यावरण एवं जैव विविधता शिक्षा शृंखला (5 इकाइयाँ | 19 अध्याय | पृष्ठ 1–200)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: PROJECT POSTER ==================== -->
+    <section id="tab-poster" class="tab-panel">
+      <div class="toolbar no-print">
+        <div>
+          <strong>“जैव विविधता भारत” — संपूर्ण परियोजना पोस्टर (High-Impact Project Poster)</strong>
+          <p style="font-size:0.85rem;color:#475569;">200 शिक्षकों का प्रशिक्षण, 200 पृष्ठों की पुस्तक (कक्षा 1–12), 20 समूह और विद्यालय जैव विविधता अभियान का पोस्टर।</p>
+        </div>
+        <button class="btn-primary" onclick="window.print()">🖨️ पोस्टर प्रिंट / PDF सेव करें</button>
+      </div>
+
+      <div class="a4-sheet poster-sheet">
+        <div class="poster-header">
+          <div style="font-size:0.9rem;letter-spacing:1.5px;text-transform:uppercase;color:#a7f3d0;">राष्ट्रीय पर्यावरण एवं प्रकृति शिक्षा पहल (कक्षा 1 से 12)</div>
+          <h2>जैव विविधता भारत</h2>
+          <p style="font-size:1.05rem;font-weight:600;color:#fef3c7;">BIODIVERSITY OF INDIA: DISCOVER, DOCUMENT, PROTECT</p>
+          <p style="font-size:0.88rem;margin-top:0.35rem;opacity:0.95;">200 पृष्ठों की संदर्भ पुस्तक • 200 शिक्षकों का 3-दिवसीय प्रशिक्षण • 20 विशेषज्ञ समूह • विद्यालय जैव विविधता रजिस्टर</p>
+        </div>
+
+        <div style="display:grid;grid-template-columns: 1fr 1.15fr;gap:1.1rem;align-items:stretch;margin-bottom:1.1rem;">
+          <div style="border-radius:12px;overflow:hidden;border:3px solid #065f46;box-shadow:0 4px 14px rgba(0,0,0,0.12);background:#052e16;">
+            <img src="assets/project_poster.jpg" alt="जैव विविधता भारत पोस्टर" style="width:100%;height:100%;object-fit:cover;display:block;" />
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:0.85rem;justify-content:space-between;">
+            <div class="poster-card">
+              <h3>📘 स्तंभ 1: 200 पृष्ठों की संदर्भ पुस्तक (कक्षा 1–12)</h3>
+              <p style="font-size:0.88rem;"><strong>“भारत की जैव विविधता: पहचान, अध्ययन एवं संरक्षण”</strong> — 5 इकाइयाँ व 19 अध्याय: हिमालय, गंगा के मैदान, पश्चिमी घाट, थार मरुस्थल, पूर्वोत्तर, सुंदरबन, प्रवाल भित्तियाँ, औषधीय पौधे, पक्षी, तितलियाँ, देशी बीज और उ.प्र. विशेष अध्ययन।</p>
+            </div>
+            <div class="poster-card">
+              <h3>🎓 स्तंभ 2: 200 शिक्षकों का 3-दिवसीय प्रशिक्षण</h3>
+              <p style="font-size:0.88rem;"><strong>दिन 1:</strong> समझना और पहचानना (सैद्धांतिक सत्र व कैंपस नेचर वॉक)<br>
+              <strong>दिन 2:</strong> सीखना और सिखाना (कक्षा 1–2, 3–5, 6–8, 9–12 गतिविधि मॉडल)<br>
+              <strong>दिन 3:</strong> कार्ययोजना और मूल्यांकन (विद्यालय जैव विविधता रजिस्टर व समूह प्रस्तुति)</p>
+            </div>
+            <div class="poster-card">
+              <h3>👥 स्तंभ 3: 20 प्रशिक्षण समूह (20 × 10 = 200 शिक्षक)</h3>
+              <p style="font-size:0.88rem;">प्रत्येक समूह में 10 शिक्षक — वनस्पति, पक्षी, तितलियाँ, आर्द्रभूमि, नदी जीव, मृदा, देशी बीज, औषधीय पौधे, संकटग्रस्त जीव और हरित ऑडिट जैसे 20 विशिष्ट विषयों पर प्रायोगिक कार्य।</p>
+            </div>
+            <div class="poster-card">
+              <h3>🏫 स्तंभ 4: विद्यालय अभियान एवं डिजिटल डैशबोर्ड</h3>
+              <p style="font-size:0.88rem;">प्रत्येक प्रशिक्षित शिक्षक अपने विद्यालय में 'इको-क्लब / जैव विविधता कोना', तितली उद्यान, पक्षी अवलोकन और 'विद्यालय जैव विविधता रजिस्टर (SBR)' तैयार कर राज्य डैशबोर्ड से जोड़ेगा।</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:#064e3b;color:#fff;padding:0.9rem 1.2rem;border-radius:10px;display:flex;justify-content:space-between;align-items:center;font-size:0.86rem;">
+          <div><strong>आधिकारिक संदर्भ आधार:</strong> NBA • BIOMIS • NCERT • NCF-SE 2023 • WII • ZSI • BSI</div>
+          <div style="color:#fef08a;font-weight:700;">लक्ष्य: 200 मास्टर ट्रेनर्स → 200 मॉडल हरित विद्यालय → हजारों प्रकृति-संवेदनशील विद्यार्थी</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: 200 TEACHERS TRAINING MODULE & 20 GROUPS ==================== -->
+    <section id="tab-training" class="tab-panel">
+      <div class="toolbar no-print">
+        <div>
+          <strong>🎓 200 शिक्षकों के लिए 3-दिवसीय प्रशिक्षण मॉड्यूल एवं 20-समूह प्रबंधन प्रणाली</strong>
+          <p style="font-size:0.85rem;color:#475569;">सत्रवार समय-सारिणी, 20 समूहों (10 शिक्षक प्रति समूह) का विषय आवंटन और मूल्यांकन व्यवस्था।</p>
+        </div>
+        <button class="btn-primary" onclick="window.print()">🖨️ प्रशिक्षण मॉड्यूल प्रिंट करें</button>
+      </div>
+
+      <div class="page-sheet">
+        <div class="page-header-strip">
+          <span>शिक्षक प्रशिक्षण मार्गदर्शिका (Trainer & Participant Manual — Class 1 to 12)</span>
+          <span class="page-number-badge">200 शिक्षक | 3 दिवसीय मॉड्यूल</span>
+        </div>
+
+        <h2 style="color:var(--emerald-900);margin-bottom:0.75rem;">1. तीन दिवसीय प्रशिक्षण की सत्रवार समय-सारिणी (Day-wise Schedule)</h2>
+        <table class="bio-table">
+          <thead>
+            <tr>
+              <th>दिवस एवं थीम</th>
+              <th>सत्र 1 (09:30 – 11:15)</th>
+              <th>सत्र 2 (11:30 – 01:15)</th>
+              <th>सत्र 3 (02:15 – 03:45)</th>
+              <th>सत्र 4 (04:00 – 05:30)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>दिन 1: समझना और पहचानना</strong></td>
+              <td>पंजीकरण, पूर्व-मूल्यांकन (Pre-Test), जैव विविधता के 3 स्तर व NCF-SE 2023 (कक्षा 1–12) परिप्रेक्ष्य</td>
+              <td>भारत के 10 जैव-भौगोलिक क्षेत्र एवं उत्तर प्रदेश की पारिस्थितिक विविधता</td>
+              <td>स्थानीय वृक्षों, औषधीय पौधों, पक्षियों, तितलियों व कीटों की पहचान तकनीक</td>
+              <td><strong>प्रायोगिक फील्ड गतिविधि 1:</strong> 20 समूहों द्वारा परिसर का प्रारंभिक जैव विविधता सर्वेक्षण</td>
+            </tr>
+            <tr>
+              <td><strong>दिन 2: सीखना और सिखाना</strong></td>
+              <td>प्रातःकालीन बर्ड वॉक + स्थानीय खाद्य शृंखला एवं 'जीवन का जाल (Web of Life)' मॉडल</td>
+              <td>पत्ती, छाल, देशी बीज बैंक, जीवित मिट्टी, परागण और स्थानीय जलस्रोत अध्ययन</td>
+              <td>कक्षा 1–2, 3–5, 6–8 और 9–12 के लिए स्तरानुसार कक्षा व आउटडोर गतिविधियाँ</td>
+              <td><strong>प्रायोगिक गतिविधि 2:</strong> 20 समूहों द्वारा 'विद्यालय जैव विविधता मानचित्र' व TLM निर्माण</td>
+            </tr>
+            <tr>
+              <td><strong>दिन 3: कार्ययोजना और मूल्यांकन</strong></td>
+              <td>विद्यालय जैव विविधता रजिस्टर (SBR / PBR) भरना और नागरिक विज्ञान टूल्स (eBird, SeasonWatch)</td>
+              <td>संकटग्रस्त प्रजातियाँ (सारस, गिद्ध, डॉल्फिन), इको-क्लब व ग्राम पंचायत (BMC) सहभागिता</td>
+              <td><strong>20 समूहों का प्रस्तुतीकरण:</strong> प्रत्येक समूह द्वारा अपने विषय का मॉडल व गतिविधि प्रदर्शन</td>
+              <td>प्रत्येक शिक्षक की '90-दिवसीय विद्यालय कार्ययोजना', Post-Test एवं प्रमाणपत्र</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 style="color:var(--emerald-900);margin:1.75rem 0 0.75rem 0;">2. 200 शिक्षकों का 20 विशेषज्ञ समूहों में विभाजन (20 Groups × 10 Teachers = 200)</h2>
+        <div class="groups-grid" id="groupsGridContainer"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: SCHOOL REGISTER & CLASS 1-12 ROADMAP ==================== -->
+    <section id="tab-worksheets" class="tab-panel">
+      <div class="toolbar no-print">
+        <div>
+          <strong>📋 विद्यालय जैव विविधता रजिस्टर (SBR) प्रपत्र एवं कक्षा 1–12 क्रियान्वयन रोडमैप</strong>
+          <p style="font-size:0.85rem;color:#475569;">शिक्षकों और विद्यार्थियों द्वारा विद्यालय में सीधे उपयोग किए जाने वाले प्रिंट-रेडी सर्वेक्षण प्रपत्र।</p>
+        </div>
+        <button class="btn-primary" onclick="window.print()">🖨️ रजिस्टर व रोडमैप प्रिंट करें</button>
+      </div>
+
+      <div class="page-sheet">
+        <div class="page-header-strip">
+          <span>विद्यालय जैव विविधता रजिस्टर (School Biodiversity Register - SBR) एवं कक्षा 1–12 रोडमैप</span>
+          <span class="page-number-badge">प्रपत्र संख्या 1 से 4 | विद्यालय स्तरीय अभिलेख</span>
+        </div>
+
+        <h2 style="color:var(--emerald-900);margin-bottom:0.8rem;">विद्यालय का मूल विवरण (School Profile)</h2>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.8rem;background:#f8fafc;padding:1rem;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:1.25rem;font-size:0.9rem;">
+          <div><strong>विद्यालय का नाम:</strong> ___________________________</div>
+          <div><strong>UDISE कोड:</strong> ___________________________</div>
+          <div><strong>ग्राम/विकासखंड/जिला:</strong> ______________________</div>
+          <div><strong>प्रशिक्षित नोडल शिक्षक:</strong> _______________________</div>
+          <div><strong>प्रशिक्षण समूह संख्या (1–20):</strong> _______________</div>
+          <div><strong>सर्वेक्षण माह एवं वर्ष:</strong> _______________________</div>
+        </div>
+
+        <h3 style="color:var(--emerald-800);margin:1rem 0 0.5rem 0;">प्रपत्र-A: विद्यालय एवं ग्राम के पेड़-पौधे व औषधीय वनस्पति सूची</h3>
+        <table class="bio-table">
+          <thead>
+            <tr>
+              <th>क्र.सं.</th>
+              <th>पौधे का स्थानीय नाम</th>
+              <th>हिंदी / वैज्ञानिक नाम</th>
+              <th>प्रकार (वृक्ष/झाड़ी/शाक/बेल)</th>
+              <th>फूल व फल आने का मौसम</th>
+              <th>प्रमुख उपयोग (छाया/फल/औषधि/पक्षी आश्रय)</th>
+              <th>वर्तमान संख्या</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>नीम</td><td>Azadirachta indica</td><td>वृक्ष</td><td>चैत्र–आषाढ़ (अप्रैल–जुलाई)</td><td>औषधीय, वायु शोधक, पक्षी घोंसला</td><td></td></tr>
+            <tr><td>2</td><td>बरगद / पीपल</td><td>Ficus sp.</td><td>विशाल वृक्ष</td><td>वर्षभर (अंजीर/गूलर)</td><td>कीस्टोन वृक्ष, सैकड़ों पक्षियों व कीटों का आवास</td><td></td></tr>
+            <tr><td>3</td><td>तुलसी / गिलोय</td><td>Ocimum / Tinospora</td><td>शाक / आरोही बेल</td><td>शरद–शीत ऋतु</td><td>रोग प्रतिरोधक औषधीय पादप (हर्बल गार्डन)</td><td></td></tr>
+            <tr><td>4</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+
+        <h3 style="color:var(--emerald-800);margin:1.25rem 0 0.5rem 0;">प्रपत्र-B: पक्षी, तितली, कीट एवं जलीय जीव अवलोकन तालिका</h3>
+        <table class="bio-table">
+          <thead>
+            <tr>
+              <th>क्र.सं.</th>
+              <th>जीव का नाम (स्थानीय/हिंदी)</th>
+              <th>वर्ग (पक्षी/तितली/कीट/उभयचर/सरीसृप)</th>
+              <th>कहाँ देखा गया? (पेड़/फूल/तालाब/खेत)</th>
+              <th>देखे जाने का समय व ऋतु</th>
+              <th>पारिस्थितिक भूमिका (परागण/कीट नियंत्रण/बीज प्रसार)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>गौरैया / कोयल / सारस</td><td>पक्षी</td><td>विद्यालय भवन / खेत / तालाब</td><td>प्रातःकाल</td><td>कीट नियंत्रण एवं जैव-सूचक</td></tr>
+            <tr><td>2</td><td>कॉमन मॉर्मन / प्लेन टाइगर</td><td>तितली</td><td>नींबू / करी पत्ता / मदार</td><td>धूप खिलने पर</td><td>पुष्प परागण</td></tr>
+            <tr><td>3</td><td>मधुमक्खी / ड्रैगनफ्लाई</td><td>कीट</td><td>सरसों/फूलों की क्यारी/जलस्रोत</td><td>प्रातः से दोपहर</td><td>परागण / मच्छर के लार्वा का नियंत्रण</td></tr>
+            <tr><td>4</td><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="xlsx.full.min.js"></script>
+  <script src="book_data.js"></script>
+  <script src="book_multimedia_resources.js"></script>
+  <script>
+    const STORAGE_KEY = 'BIODIVERSITY_INDIA_BOOK_CHAPTERS_V3_HOTSPOT';
+    let activeChapterId = 1;
+
+    // Load saved chapters from localStorage if edited by user
+    function loadStoredChapters() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length === BOOK_CHAPTERS.length) {
+            for (let i = 0; i < BOOK_CHAPTERS.length; i++) {
+              BOOK_CHAPTERS[i] = { ...BOOK_CHAPTERS[i], ...parsed[i] };
+            }
+          }
+        }
+      } catch (e) {
+        console.warn('Could not load saved chapters:', e);
+      }
+    }
+
+    function saveChaptersToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(BOOK_CHAPTERS));
+      } catch (e) {
+        console.warn('Storage quota warning:', e);
+      }
+      updateDashboardKPIs();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toastBanner');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 3500);
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      const btns = document.querySelectorAll('.tab-btn');
+      const map = { dashboard: 0, book: 1, cover: 2, poster: 3, training: 4, worksheets: 5 };
+      if (btns[map[tabId]]) btns[map[tabId]].classList.add('active');
+      if (tabId === 'book') {
+        initSidebar();
+        renderChapter(activeChapterId);
+      }
+    }
+
+    function convertAndOpenDesignedBook() {
+      saveCurrentEditorForm(false);
+      switchTab('book');
+      showToast('📘 सभी 19 अध्यायों के राइटअप व फोटो के साथ आपकी डिजाइन बुक तैयार है!');
+    }
+
+    function updateDashboardKPIs() {
+      const totalCh = BOOK_CHAPTERS.length;
+      const readyCh = BOOK_CHAPTERS.filter(c => (c.status || '').includes('तैयार') || (c.status || '').toLowerCase().includes('ready')).length;
+      const totalImgs = BOOK_CHAPTERS.reduce((acc, c) => acc + ((c.images && c.images.length) || 0), 0);
+      const lastPage = BOOK_CHAPTERS[BOOK_CHAPTERS.length - 1].pages[1];
+
+      document.getElementById('kpiTotalChapters').textContent = `${totalCh} अध्याय (5 इकाइयाँ)`;
+      document.getElementById('kpiTotalPages').textContent = `${lastPage} पृष्ठ (कक्षा 1–12)`;
+      document.getElementById('kpiReadyChapters').textContent = `${readyCh} / ${totalCh} तैयार`;
+      document.getElementById('kpiTotalImages').textContent = `${totalImgs} चित्र जोड़े गए`;
+    }
+
+    // ==================== DASHBOARD LEFT CHAPTER LIST ====================
+    function renderDashboardChapterList() {
+      const container = document.getElementById('dashChapterList');
+      let html = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem;padding-bottom:0.5rem;border-bottom:2px solid var(--emerald-700);">
+          <strong style="color:var(--emerald-900);">📚 19 अध्याय (चुनें व एडिट करें)</strong>
+          <button class="btn-outline" style="padding:0.25rem 0.55rem;font-size:0.75rem;" onclick="resetToDefaultData()">↺ डिफ़ॉल्ट रीसेट</button>
+        </div>
+      `;
+
+      BOOK_CHAPTERS.forEach(ch => {
+        const isAct = ch.id === activeChapterId;
+        const imgCount = (ch.images && ch.images.length) || 0;
+        const wordCount = (ch.detailedWriteup || '').trim().split(/\s+/).filter(Boolean).length;
+        let statusClass = 'status-ready';
+        if ((ch.status || '').includes('प्रगति') || (ch.status || '').includes('Progress')) statusClass = 'status-progress';
+        if ((ch.status || '').includes('ड्राफ्ट') || (ch.status || '').includes('Draft')) statusClass = 'status-draft';
+
+        html += `
+          <div class="dash-ch-card ${isAct ? 'active' : ''}" onclick="selectDashboardChapter(${ch.id})">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.25rem;">
+              <span style="font-size:0.76rem;font-weight:700;opacity:0.88;">${ch.unit} • अध्याय ${ch.id} (पृष्ठ ${ch.pages[0]}–${ch.pages[1]})</span>
+              <span class="status-pill ${statusClass}">${ch.status || 'तैयार (Ready)'}</span>
+            </div>
+            <div style="font-weight:700;font-size:0.93rem;line-height:1.35;">${ch.title}</div>
+            <div style="display:flex;gap:0.75rem;margin-top:0.4rem;font-size:0.75rem;opacity:0.85;">
+              <span>📝 ~${wordCount} शब्द</span>
+              <span>🖼️ ${imgCount} चित्र</span>
+              <span>📄 ${ch.pages[1] - ch.pages[0] + 1} पृष्ठ</span>
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+      updateDashboardKPIs();
+    }
+
+    function selectDashboardChapter(chId) {
+      activeChapterId = chId;
+      renderDashboardChapterList();
+      renderChapterEditor(chId);
+    }
+
+    // ==================== DASHBOARD LIVE CHAPTER EDITOR ====================
+    function renderChapterEditor(chId) {
+      const ch = BOOK_CHAPTERS.find(c => c.id === chId);
+      if (!ch) return;
+      if (!ch.images) ch.images = [];
+      if (!ch.class1to12) ch.class1to12 = { foundational: '', preparatory: '', middle: '', secondary: '' };
+
+      const editor = document.getElementById('chapterEditorContainer');
+      editor.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.8rem;border-bottom:2px solid var(--emerald-700);padding-bottom:0.9rem;margin-bottom:1.25rem;">
+          <div>
+            <span style="font-size:0.8rem;font-weight:700;color:var(--emerald-700);text-transform:uppercase;">${ch.unit} • अध्याय ${ch.id} संपादक (Live Chapter Studio)</span>
+            <h2 style="color:var(--emerald-950);font-size:1.45rem;">अध्याय ${ch.id}: ${ch.title}</h2>
+          </div>
+          <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+            <button class="btn-primary" onclick="saveCurrentEditorForm(true)">💾 सेव करें (Save Chapter)</button>
+            <button class="btn-gold" onclick="convertAndOpenDesignedBook()">📘 इस अध्याय को डिजाइन बुक में देखें ➡️</button>
+          </div>
+        </div>
+
+        <!-- Row 1: Title, Status, Start Page, End Page -->
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>अध्याय का शीर्षक (Chapter Title)</label>
+            <input type="text" id="edTitle" class="form-control" value="${escapeHtml(ch.title)}" />
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>लेखन स्थिति (Status)</label>
+              <select id="edStatus" class="form-control">
+                <option value="तैयार (Ready)" ${(ch.status || '').includes('तैयार') ? 'selected' : ''}>✅ तैयार (Ready)</option>
+                <option value="लेखन जारी (In Progress)" ${(ch.status || '').includes('जारी') ? 'selected' : ''}>⏳ लेखन जारी (In Progress)</option>
+                <option value="ड्राफ्ट (Draft)" ${(ch.status || '').includes('ड्राफ्ट') ? 'selected' : ''}>📝 ड्राफ्ट (Draft)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>पृष्ठ संख्या (Start – End Page)</label>
+              <div style="display:flex;gap:0.4rem;align-items:center;">
+                <input type="number" id="edStartPage" class="form-control" value="${ch.pages[0]}" />
+                <span>से</span>
+                <input type="number" id="edEndPage" class="form-control" value="${ch.pages[1]}" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>भौगोलिक / विषय क्षेत्र (Region / Scope)</label>
+          <input type="text" id="edRegion" class="form-control" value="${escapeHtml(ch.region)}" />
+        </div>
+
+        <div class="form-group">
+          <label>अध्याय का संक्षिप्त सारांश (Chapter Summary Box)</label>
+          <textarea id="edSummary" rows="2" class="form-control">${escapeHtml(ch.summary)}</textarea>
+        </div>
+
+        <!-- MAIN WRITEUP EDITOR -->
+        <div class="form-group">
+          <label style="display:flex;justify-content:space-between;align-items:center;">
+            <span>✍️ अध्याय का मुख्य विस्तृत राइटअप / पाठ (Full Chapter Writeup for Designed Book)</span>
+            <span style="font-size:0.78rem;color:var(--emerald-700);">यहाँ आप जितना चाहें उतना विस्तृत पाठ जोड़ या बदल सकते हैं</span>
+          </label>
+          <textarea id="edDetailedWriteup" rows="10" class="form-control" placeholder="इस अध्याय का पूरा विस्तृत पाठ यहाँ लिखें या पेस्ट करें...">${escapeHtml(ch.detailedWriteup || ch.summary)}</textarea>
+        </div>
+
+        <!-- IMAGE UPLOAD & GALLERY STUDIO -->
+        <div class="form-group">
+          <label>🖼️ इस अध्याय के चित्र (Add / Upload Images for Chapter ${ch.id})</label>
+          <div class="image-upload-zone">
+            <div style="display:flex;flex-wrap:wrap;gap:0.8rem;align-items:center;justify-content:space-between;">
+              <div>
+                <strong>अपने कंप्यूटर से फोटो चुनें या इमेज URL जोड़ें:</strong>
+                <p style="font-size:0.82rem;color:#475569;">जोड़े गए सभी चित्र अपने-आप इस अध्याय की 'डिजाइन बुक' में कैप्शन के साथ छप जाएंगे।</p>
+              </div>
+              <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                <label class="btn-primary" style="cursor:pointer;">
+                  📷 कंप्यूटर से फोटो अपलोड करें
+                  <input type="file" accept="image/*" multiple style="display:none;" onchange="handleChapterImageUpload(event, ${ch.id})" />
+                </label>
+                <button type="button" class="btn-outline" onclick="addImageByUrlPrompt(${ch.id})">🔗 इमेज पाथ/URL जोड़ें</button>
+              </div>
+            </div>
+
+            <div class="uploaded-images-grid" id="edImagesGallery">
+              ${renderEditorImagesHtml(ch)}
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Topics -->
+        <div class="form-group">
+          <label>📌 मुख्य शिक्षण बिंदु (प्रत्येक पंक्ति में एक बिंदु लिखें)</label>
+          <textarea id="edKeyTopics" rows="5" class="form-control">${escapeHtml((ch.keyTopics || []).join('\n'))}</textarea>
+        </div>
+
+        <!-- Class 1 to 12 Activities (4 Stages) -->
+        <div class="form-group">
+          <label>🎓 कक्षा 1 से 12 स्तरानुसार गतिविधियाँ (NEP 2020 / NCF-SE 2023 4-Stage Activities)</label>
+          <div class="form-row-2">
+            <div>
+              <small style="font-weight:700;color:#b45309;">🌱 बुनियादी स्तर (कक्षा 1–2):</small>
+              <textarea id="edClass1_2" rows="2" class="form-control">${escapeHtml(ch.class1to12.foundational || '')}</textarea>
+            </div>
+            <div>
+              <small style="font-weight:700;color:#15803d;">🌿 प्रारंभिक स्तर (कक्षा 3–5):</small>
+              <textarea id="edClass3_5" rows="2" class="form-control">${escapeHtml(ch.class1to12.preparatory || '')}</textarea>
+            </div>
+            <div>
+              <small style="font-weight:700;color:#0369a1;">🔬 मध्य स्तर (कक्षा 6–8):</small>
+              <textarea id="edClass6_8" rows="2" class="form-control">${escapeHtml(ch.class1to12.middle || '')}</textarea>
+            </div>
+            <div>
+              <small style="font-weight:700;color:#7e22ce;">🧪 माध्यमिक स्तर (कक्षा 9–12):</small>
+              <textarea id="edClass9_12" rows="2" class="form-control">${escapeHtml(ch.class1to12.secondary || '')}</textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- UP Connect & Field Activity -->
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>🗺️ उत्तर प्रदेश विशेष जुड़ाव (UP Special Connect)</label>
+            <textarea id="edUpConnect" rows="3" class="form-control">${escapeHtml(ch.upConnect || '')}</textarea>
+          </div>
+          <div class="form-group">
+            <label>🔬 सामूहिक विद्यालय एवं प्रशिक्षण फील्ड गतिविधि</label>
+            <textarea id="edFieldActivity" rows="3" class="form-control">${escapeHtml(ch.fieldActivity || '')}</textarea>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:1rem;border-top:2px solid #e2e8f0;">
+          <div style="display:flex;gap:0.5rem;">
+            ${ch.id > 1 ? `<button class="btn-outline" onclick="saveCurrentEditorForm(false); selectDashboardChapter(${ch.id - 1});">⬅️ अध्याय ${ch.id - 1}</button>` : ''}
+            ${ch.id < BOOK_CHAPTERS.length ? `<button class="btn-outline" onclick="saveCurrentEditorForm(false); selectDashboardChapter(${ch.id + 1});">अध्याय ${ch.id + 1} ➡️</button>` : ''}
+          </div>
+          <div style="display:flex;gap:0.65rem;">
+            <button class="btn-primary" onclick="saveCurrentEditorForm(true)">💾 परिवर्तन सेव करें</button>
+            <button class="btn-gold" onclick="convertAndOpenDesignedBook()">📘 डिजाइन बुक में देखें ➡️</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderEditorImagesHtml(ch) {
+      if (!ch.images || ch.images.length === 0) {
+        return `<div style="grid-column:1/-1;text-align:center;padding:1rem;color:#64748b;font-size:0.88rem;">अभी इस अध्याय में कोई अतिरिक्त चित्र नहीं जोड़ा गया है। ऊपर '📷 कंप्यूटर से फोटो अपलोड करें' बटन दबाकर चित्र जोड़ें।</div>`;
+      }
+      return ch.images.map((img, idx) => `
+        <div class="img-item-card">
+          <img src="${img.url}" alt="${escapeHtml(img.caption || '')}" />
+          <div class="img-item-body">
+            <input type="text" class="form-control" style="font-size:0.8rem;padding:0.35rem 0.5rem;" value="${escapeHtml(img.caption || '')}" placeholder="चित्र का कैप्शन लिखें..." onchange="updateImageCaption(${ch.id}, ${idx}, this.value)" />
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <input type="text" class="form-control" style="font-size:0.75rem;padding:0.25rem 0.4rem;width:110px;" value="${escapeHtml(img.pageHint || `पृष्ठ ${ch.pages[0]}`)}" onchange="updateImagePageHint(${ch.id}, ${idx}, this.value)" />
+              <button type="button" class="btn-outline" style="color:#dc2626;border-color:#fca5a5;padding:0.2rem 0.5rem;font-size:0.75rem;" onclick="removeChapterImage(${ch.id}, ${idx})">🗑️ हटाएँ</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handleChapterImageUpload(event, chId) {
+      const files = event.target.files;
+      if (!files || !files.length) return;
+      saveCurrentEditorForm(false);
+      const ch = BOOK_CHAPTERS.find(c => c.id === chId);
+      if (!ch.images) ch.images = [];
+
+      Array.from(files).forEach((file, idx) => {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          ch.images.push({
+            url: e.target.result,
+            caption: `चित्र ${ch.id}.${ch.images.length + 1}: ${file.name.replace(/\.[^/.]+$/, "")}`,
+            pageHint: `पृष्ठ ${ch.pages[0] + Math.min(ch.images.length, ch.pages[1] - ch.pages[0])}`
+          });
+          saveChaptersToStorage();
+          renderDashboardChapterList();
+          renderChapterEditor(chId);
+          showToast(`📷 चित्र "${file.name}" अध्याय ${chId} में जोड़ दिया गया!`);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function addImageByUrlPrompt(chId) {
+      saveCurrentEditorForm(false);
+      const url = prompt("इमेज का पाथ या URL दर्ज करें (उदा. assets/book_cover.jpg या https://...):", "assets/book_cover.jpg");
+      if (!url) return;
+      const caption = prompt("चित्र का कैप्शन (शीर्षक) दर्ज करें:", `चित्र ${chId}.1: जैव विविधता चित्रण`);
+      const ch = BOOK_CHAPTERS.find(c => c.id === chId);
+      if (!ch.images) ch.images = [];
+      ch.images.push({
+        url: url.trim(),
+        caption: caption || `चित्र ${chId}.${ch.images.length + 1}`,
+        pageHint: `पृष्ठ ${ch.pages[0]}`
+      });
+      saveChaptersToStorage();
+      renderDashboardChapterList();
+      renderChapterEditor(chId);
+      showToast('🔗 चित्र सफलतापूर्वक अध्याय में जोड़ दिया गया!');
+    }
+
+    function updateImageCaption(chId, imgIdx, val) {
+      const ch = BOOK_CHAPTERS.find(c => c.id === chId);
+      if (ch && ch.images && ch.images[imgIdx]) {
+        ch.images[imgIdx].caption = val;
+        saveChaptersToStorage();
+      }
+    }
+
+    function updateImagePageHint(chId, imgIdx, val) {
+      const ch = BOOK_CHAPTERS.find(c => c.id === chId);
+      if (ch && ch.images && ch.images[imgIdx]) {
+        ch.images[imgIdx].pageHint = val;
+        saveChaptersToStorage();
+      }
+    }
+
+    function removeChapterImage(chId, imgIdx) {
+      saveCurrentEditorForm(false);
+      const ch = BOOK_CHAPTERS.find(c => c.id === chId);
+      if (ch && ch.images) {
+        ch.images.splice(imgIdx, 1);
+        saveChaptersToStorage();
+        renderDashboardChapterList();
+        renderChapterEditor(chId);
+      }
+    }
+
+    function saveCurrentEditorForm(notify = true) {
+      const ch = BOOK_CHAPTERS.find(c => c.id === activeChapterId);
+      if (!ch) return;
+      const elTitle = document.getElementById('edTitle');
+      if (!elTitle) return;
+
+      ch.title = elTitle.value.trim() || ch.title;
+      ch.status = document.getElementById('edStatus').value;
+      ch.pages = [
+        parseInt(document.getElementById('edStartPage').value, 10) || ch.pages[0],
+        parseInt(document.getElementById('edEndPage').value, 10) || ch.pages[1]
+      ];
+      ch.region = document.getElementById('edRegion').value.trim();
+      ch.summary = document.getElementById('edSummary').value.trim();
+      ch.detailedWriteup = document.getElementById('edDetailedWriteup').value;
+      ch.keyTopics = document.getElementById('edKeyTopics').value.split('\n').map(s => s.trim()).filter(Boolean);
+      ch.class1to12 = {
+        foundational: document.getElementById('edClass1_2').value.trim(),
+        preparatory: document.getElementById('edClass3_5').value.trim(),
+        middle: document.getElementById('edClass6_8').value.trim(),
+        secondary: document.getElementById('edClass9_12').value.trim()
+      };
+      ch.upConnect = document.getElementById('edUpConnect').value.trim();
+      ch.fieldActivity = document.getElementById('edFieldActivity').value.trim();
+
+      saveChaptersToStorage();
+      renderDashboardChapterList();
+      if (notify) showToast(`✅ अध्याय ${ch.id} ("${ch.title}") सेव हो गया और डिजाइन बुक अपडेट हो गई!`);
+    }
+
+    function resetToDefaultData() {
+      if (confirm("क्या आप सभी अध्यायों को डिफ़ॉल्ट स्थिति में रीसेट करना चाहते हैं?")) {
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+      }
+    }
+
+    // ==================== EXCEL (.XLSX / .CSV) EXPORT & IMPORT ====================
+    function exportToExcelWorkbook() {
+      saveCurrentEditorForm(false);
+      const wb = XLSX.utils.book_new();
+
+      const chaptersRows = BOOK_CHAPTERS.map(ch => ({
+        Chapter_No: ch.id,
+        Unit: ch.unit,
+        Chapter_Title: ch.title,
+        Start_Page: ch.pages[0],
+        End_Page: ch.pages[1],
+        Total_Pages: ch.pages[1] - ch.pages[0] + 1,
+        Status: ch.status || "तैयार (Ready)",
+        Region_Scope: ch.region,
+        Short_Summary: ch.summary,
+        Full_Chapter_Writeup: ch.detailedWriteup || ch.summary,
+        Key_Topics_Pipe_Separated: (ch.keyTopics || []).join(" | "),
+        Class_1_to_2_Activity: ch.class1to12 ? ch.class1to12.foundational : "",
+        Class_3_to_5_Activity: ch.class1to12 ? ch.class1to12.preparatory : "",
+        Class_6_to_8_Activity: ch.class1to12 ? ch.class1to12.middle : "",
+        Class_9_to_12_Activity: ch.class1to12 ? ch.class1to12.secondary : "",
+        UP_Special_Connect: ch.upConnect,
+        School_Field_Activity: ch.fieldActivity,
+        Image_1_URL_or_Path: (ch.images && ch.images[0] && !ch.images[0].url.startsWith('data:')) ? ch.images[0].url : (ch.images && ch.images[0] ? "[Uploaded_Image_1]" : ""),
+        Image_1_Caption: (ch.images && ch.images[0]) ? ch.images[0].caption : "",
+        Image_2_URL_or_Path: (ch.images && ch.images[1] && !ch.images[1].url.startsWith('data:')) ? ch.images[1].url : (ch.images && ch.images[1] ? "[Uploaded_Image_2]" : ""),
+        Image_2_Caption: (ch.images && ch.images[1]) ? ch.images[1].caption : ""
+      }));
+
+      const ws1 = XLSX.utils.json_to_sheet(chaptersRows);
+      XLSX.utils.book_append_sheet(wb, ws1, "1_Chapters_Master_19");
+
+      const ws3 = XLSX.utils.json_to_sheet(TWENTY_GROUPS_DATA);
+      XLSX.utils.book_append_sheet(wb, ws3, "3_Teachers_20_Groups");
+
+      XLSX.writeFile(wb, "Biodiversity_India_Book_Master_Updated.xlsx");
+      showToast('📤 अपडेटेड एक्सेल फाइल (Biodiversity_India_Book_Master_Updated.xlsx) डाउनलोड हो गई!');
+    }
+
+    function handleExcelImport(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = new Uint8Array(e.target.result);
+          const workbook = XLSX.read(data, { type: 'array' });
+          const firstSheetName = workbook.SheetNames[0];
+          const worksheet = workbook.Sheets[firstSheetName];
+          const rows = XLSX.utils.sheet_to_json(worksheet);
+
+          let updatedCount = 0;
+          rows.forEach(row => {
+            const chNo = parseInt(row.Chapter_No || row.id, 10);
+            const ch = BOOK_CHAPTERS.find(c => c.id === chNo);
+            if (ch) {
+              if (row.Chapter_Title) ch.title = String(row.Chapter_Title).trim();
+              if (row.Unit) ch.unit = String(row.Unit).trim();
+              if (row.Start_Page && row.End_Page) {
+                ch.pages = [parseInt(row.Start_Page, 10), parseInt(row.End_Page, 10)];
+              }
+              if (row.Status) ch.status = String(row.Status).trim();
+              if (row.Region_Scope) ch.region = String(row.Region_Scope).trim();
+              if (row.Short_Summary) ch.summary = String(row.Short_Summary).trim();
+              if (row.Full_Chapter_Writeup) ch.detailedWriteup = String(row.Full_Chapter_Writeup);
+              if (row.Key_Topics_Pipe_Separated) {
+                ch.keyTopics = String(row.Key_Topics_Pipe_Separated).split('|').map(s => s.trim()).filter(Boolean);
+              }
+              if (!ch.class1to12) ch.class1to12 = {};
+              if (row.Class_1_to_2_Activity) ch.class1to12.foundational = String(row.Class_1_to_2_Activity).trim();
+              if (row.Class_3_to_5_Activity) ch.class1to12.preparatory = String(row.Class_3_to_5_Activity).trim();
+              if (row.Class_6_to_8_Activity) ch.class1to12.middle = String(row.Class_6_to_8_Activity).trim();
+              if (row.Class_9_to_12_Activity) ch.class1to12.secondary = String(row.Class_9_to_12_Activity).trim();
+              if (row.UP_Special_Connect) ch.upConnect = String(row.UP_Special_Connect).trim();
+              if (row.School_Field_Activity) ch.fieldActivity = String(row.School_Field_Activity).trim();
+
+              if (row.Image_1_URL_or_Path && row.Image_1_URL_or_Path !== "[Uploaded_Image_1]") {
+                if (!ch.images) ch.images = [];
+                ch.images[0] = {
+                  url: String(row.Image_1_URL_or_Path).trim(),
+                  caption: String(row.Image_1_Caption || `चित्र ${ch.id}.1`).trim(),
+                  pageHint: `पृष्ठ ${ch.pages[0]}`
+                };
+              }
+              if (row.Image_2_URL_or_Path && row.Image_2_URL_or_Path !== "[Uploaded_Image_2]") {
+                if (!ch.images) ch.images = [];
+                ch.images[1] = {
+                  url: String(row.Image_2_URL_or_Path).trim(),
+                  caption: String(row.Image_2_Caption || `चित्र ${ch.id}.2`).trim(),
+                  pageHint: `पृष्ठ ${ch.pages[0] + 1}`
+                };
+              }
+              updatedCount++;
+            }
+          });
+
+          saveChaptersToStorage();
+          renderDashboardChapterList();
+          renderChapterEditor(activeChapterId);
+          showToast(`📥 एक्सेल शीट से ${updatedCount} अध्यायों का डेटा सफलतापूर्वक इम्पोर्ट हो गया!`);
+        } catch (err) {
+          alert("एक्सेल फाइल पढ़ने में त्रुटि: " + err.message);
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    // ==================== DESIGNED BOOK STUDIO RENDERING ====================
+    function initSidebar() {
+      const sb = document.getElementById('chapterSidebar');
+      let html = `<div style="font-weight:800;color:var(--emerald-900);margin-bottom:0.75rem;padding-bottom:0.5rem;border-bottom:2px solid var(--emerald-700);">📚 200-पृष्ठ डिजाइन बुक अनुक्रमणिका</div>`;
+      BOOK_CHAPTERS.forEach(ch => {
+        const imgCount = (ch.images && ch.images.length) || 0;
+        html += `
+          <div class="chapter-item ${ch.id === activeChapterId ? 'active' : ''}" id="ch-nav-${ch.id}" onclick="renderChapter(${ch.id})">
+            <span class="ch-pages">${ch.unit} • अध्याय ${ch.id} • पृष्ठ ${ch.pages[0]}–${ch.pages[1]} ${imgCount ? `(🖼️ ${imgCount})` : ''}</span>
+            <strong>${ch.title}</strong>
+          </div>
+        `;
+      });
+      sb.innerHTML = html;
+    }
+
+    function formatWriteupParagraphs(text) {
+      if (!text) return '';
+      return text
+        .split(/\n\s*\n/)
+        .map(p => `<p>${escapeHtml(p.trim()).replace(/\n/g, '<br>')}</p>`)
+        .join('');
+    }
+
+    function renderChapterImagesBlock(ch) {
+      if (!ch.images || ch.images.length === 0) return '';
+      return `
+        <div class="book-figure-grid">
+          ${ch.images.map(img => `
+            <figure class="book-figure">
+              <img src="${img.url}" alt="${escapeHtml(img.caption || '')}" />
+              <figcaption>${escapeHtml(img.caption || '')} ${img.pageHint ? `(${escapeHtml(img.pageHint)})` : ''}</figcaption>
+            </figure>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderChapter(chapterId) {
+      activeChapterId = chapterId;
+      document.querySelectorAll('.chapter-item').forEach(el => el.classList.remove('active'));
+      const navEl = document.getElementById('ch-nav-' + chapterId);
+      if (navEl) navEl.classList.add('active');
+
+      const ch = BOOK_CHAPTERS.find(c => c.id === chapterId);
+      if (!ch) return;
+
+      const startPage = ch.pages[0];
+      const endPage = ch.pages[1];
+      const totalChPages = endPage - startPage + 1;
+
+      const pageBreakdownRows = [];
+      for (let p = startPage; p <= endPage; p++) {
+        const rel = p - startPage;
+        let pageFocus = "";
+        if (rel === 0) pageFocus = `अध्याय ${ch.id} का मुखपृष्ठ, अधिगम उद्देश्य, भौगोलिक मानचित्र एवं मुख्य अवधारणा परिचय`;
+        else if (rel <= Math.min(5, ch.keyTopics.length)) pageFocus = `विस्तृत वैज्ञानिक एवं शैक्षणिक विवेचन: ${ch.keyTopics[rel - 1]}`;
+        else if (p === endPage - 2) pageFocus = `प्रतिनिधि प्रजातियाँ (Species Profiles), पहचान कुंजी एवं IUCN संरक्षण स्थिति तालिका`;
+        else if (p === endPage - 1) pageFocus = `उत्तर प्रदेश विशेष संदर्भ (UP Local Connect) एवं क्षेत्रीय केस स्टडी`;
+        else if (p === endPage) pageFocus = `कक्षा 1 से 12 स्तरानुसार गतिविधियाँ, फील्ड सर्वेक्षण कार्यपत्रक एवं अभ्यास प्रश्न`;
+        else pageFocus = `पारिस्थितिक अंतर्संबंध, चित्रमय चार्ट, खाद्य शृंखला एवं स्थानीय संरक्षण उदाहरण`;
+
+        pageBreakdownRows.push(`
+          <tr>
+            <td><strong>पृष्ठ ${p}</strong></td>
+            <td>${pageFocus}</td>
+            <td>सचित्र लेआउट + शिक्षक टिप</td>
+          </tr>
+        `);
+      }
+
+      const reader = document.getElementById('bookReaderContent');
+      reader.innerHTML = `
+        <div class="page-sheet">
+          <div class="page-header-strip">
+            <span>भारत की जैव विविधता: पहचान, अध्ययन एवं संरक्षण (कक्षा 1–12) | ${ch.unit} • अध्याय ${ch.id}</span>
+            <span class="page-number-badge">पृष्ठ ${startPage} – ${endPage} (कुल ${totalChPages} पृष्ठ)</span>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+            <div style="font-size:0.85rem;color:var(--emerald-700);font-weight:700;text-transform:uppercase;">${ch.unit} • भौगोलिक/विषय क्षेत्र: ${ch.region}</div>
+            <button class="btn-outline no-print" style="padding:0.3rem 0.7rem;font-size:0.8rem;" onclick="selectDashboardChapter(${ch.id}); switchTab('dashboard');">✏️ इस अध्याय का राइटअप / फोटो एडिट करें</button>
+          </div>
+
+          <h2 style="font-size:1.85rem;color:var(--emerald-950);margin:0.35rem 0 0.75rem 0;">अध्याय ${ch.id}: ${ch.title}</h2>
+          <p style="font-size:1.02rem;color:#064e3b;background:#ecfdf5;padding:1rem 1.2rem;border-radius:8px;border-left:5px solid #059669;font-weight:500;">${escapeHtml(ch.summary)}</p>
+
+          <!-- Uploaded / Chapter Images -->
+          ${renderChapterImagesBlock(ch)}
+
+          <!-- Main Detailed Textbook Writeup -->
+          <h3 style="color:var(--emerald-900);margin:1.4rem 0 0.5rem 0;border-bottom:2px solid #d1fae5;padding-bottom:0.35rem;">📖 मुख्य विस्तृत पाठ (Chapter Text & Scientific Narrative)</h3>
+          <div class="designed-writeup-body">
+            ${formatWriteupParagraphs(ch.detailedWriteup || ch.summary)}
+          </div>
+
+          <h3 style="color:var(--emerald-900);margin:1.4rem 0 0.6rem 0;">📌 इस अध्याय के मुख्य शिक्षण बिंदु (Core Topics Covered)</h3>
+          <div class="info-grid">
+            ${(ch.keyTopics || []).map((t, i) => `
+              <div class="info-box">
+                <strong>बिंदु ${i + 1}:</strong> ${escapeHtml(t)}
+              </div>
+            `).join('')}
+          </div>
+
+          <h3 style="color:var(--emerald-900);margin:1.4rem 0 0.6rem 0;">🐾 प्रतिनिधि प्रजातियाँ, वैज्ञानिक नाम एवं पारिस्थितिक भूमिका</h3>
+          <table class="bio-table">
+            <thead>
+              <tr>
+                <th>प्रजाति / घटक का नाम</th>
+                <th>वैज्ञानिक / संदर्भ नाम</th>
+                <th>पारिस्थितिक भूमिका एवं विशेषता</th>
+                <th>संरक्षण / श्रेणी स्थिति</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${(ch.speciesTable || []).map(s => `
+                <tr>
+                  <td><strong>${escapeHtml(s.name)}</strong></td>
+                  <td><em>${escapeHtml(s.sci)}</em></td>
+                  <td>${escapeHtml(s.role)}</td>
+                  <td>${escapeHtml(s.status)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+
+          ${ch.class1to12 ? `
+          <h3 style="color:var(--emerald-900);margin:1.4rem 0 0.6rem 0;">🎓 कक्षा 1 से 12 तक स्तरानुसार गतिविधियाँ (NEP 2020 / NCF-SE 2023 4-Stage Matrix)</h3>
+          <div class="info-grid">
+            <div class="info-box" style="background:#fef9c3;border-left-color:#ca8a04;">
+              <strong>🌱 बुनियादी स्तर (कक्षा 1–2):</strong>
+              <p style="margin-top:0.25rem;font-size:0.9rem;">${escapeHtml(ch.class1to12.foundational)}</p>
+            </div>
+            <div class="info-box" style="background:#dcfce7;border-left-color:#16a34a;">
+              <strong>🌿 प्रारंभिक स्तर (कक्षा 3–5):</strong>
+              <p style="margin-top:0.25rem;font-size:0.9rem;">${escapeHtml(ch.class1to12.preparatory)}</p>
+            </div>
+            <div class="info-box" style="background:#e0f2fe;border-left-color:#0284c7;">
+              <strong>🔬 मध्य स्तर (कक्षा 6–8):</strong>
+              <p style="margin-top:0.25rem;font-size:0.9rem;">${escapeHtml(ch.class1to12.middle)}</p>
+            </div>
+            <div class="info-box" style="background:#f3e8ff;border-left-color:#9333ea;">
+              <strong>🧪 माध्यमिक स्तर (कक्षा 9–12):</strong>
+              <p style="margin-top:0.25rem;font-size:0.9rem;">${escapeHtml(ch.class1to12.secondary)}</p>
+            </div>
+          </div>
+          ` : ''}
+
+          <div class="info-box" style="margin-top:1.25rem;background:#eff6ff;border-left-color:#1d4ed8;">
+            <strong>🗺️ उत्तर प्रदेश विशेष जुड़ाव (UP Context & Local Relevance):</strong>
+            <p style="margin-top:0.3rem;">${escapeHtml(ch.upConnect)}</p>
+          </div>
+
+          <div class="activity-box">
+            <strong>🔬 सामूहिक विद्यालय एवं शिक्षक प्रशिक्षण प्रायोगिक गतिविधि:</strong>
+            <p style="margin-top:0.3rem;">${escapeHtml(ch.fieldActivity)}</p>
+          </div>
+
+          <h3 style="color:var(--emerald-900);margin:1.5rem 0 0.6rem 0;">📄 पृष्ठ-दर-पृष्ठ लेआउट संरचना (पृष्ठ ${startPage} से पृष्ठ ${endPage} का विस्तृत विभाजन)</h3>
+          <table class="bio-table">
+            <thead>
+              <tr>
+                <th style="width:110px;">पृष्ठ संख्या</th>
+                <th>पृष्ठ की विषय-वस्तु एवं शीर्षक</th>
+                <th style="width:220px;">दृश्य एवं गतिविधि घटक</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${pageBreakdownRows.join('')}
+            </tbody>
+          </table>
+
+          <!-- Digital Learning Resources Block -->
+          ${renderMultimediaBlockForIndex(ch.id)}
+
+          <div class="no-print" style="display:flex;justify-content:space-between;margin-top:1.5rem;padding-top:1rem;border-top:1px solid #e2e8f0;">
+            ${ch.id > 1 ? `<button class="btn-primary" onclick="renderChapter(${ch.id - 1})">⬅️ पिछला अध्याय (अध्याय ${ch.id - 1})</button>` : `<div></div>`}
+            ${ch.id < BOOK_CHAPTERS.length ? `<button class="btn-primary" onclick="renderChapter(${ch.id + 1})">अगला अध्याय (अध्याय ${ch.id + 1}) ➡️</button>` : `<div></div>`}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMultimediaBlockForIndex(chId) {
+      if (typeof CHAPTER_MULTIMEDIA === 'undefined' || !CHAPTER_MULTIMEDIA[chId]) return '';
+      const m = CHAPTER_MULTIMEDIA[chId];
+      return `
+        <div style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:8px;padding:1rem;margin:1.5rem 0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem;border-bottom:1px solid #bbf7d0;padding-bottom:0.5rem;flex-wrap:wrap;gap:0.5rem;">
+            <div style="font-weight:800;color:#065f46;font-size:1.05rem;">🌐 अध्याय ${chId}: डिजिटल अध्ययन संसाधन (Websites, YouTube & Media)</div>
+            <a href="book_reader.html#media_ch_${chId}" target="_blank" class="btn-primary" style="font-size:0.75rem;padding:0.3rem 0.6rem;text-decoration:none;">📖 रीडर में बड़ा देखें ↗</a>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:1rem;">
+            <div style="background:#fff;border:1px solid #e2e8f0;border-radius:6px;padding:0.8rem;">
+              <strong style="color:#0284c7;display:block;margin-bottom:0.4rem;font-size:0.88rem;">🌐 संबंधित आधिकारिक सरकारी/शोध वेबसाइट्स:</strong>
+              ${(m.websites || []).map(w => `
+                <div style="margin-bottom:0.5rem;font-size:0.82rem;">
+                  <a href="${w.url}" target="_blank" style="font-weight:700;color:#0369a1;text-decoration:none;">🔗 ${w.name} ↗</a>
+                  <p style="color:#64748b;margin:0.15rem 0;font-size:0.76rem;">${w.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+            <div style="background:#fff;border:1px solid #e2e8f0;border-radius:6px;padding:0.8rem;">
+              <strong style="color:#dc2626;display:block;margin-bottom:0.4rem;font-size:0.88rem;">📺 अनुशंसित यूट्यूब चैनल व वीडियो व्याख्यान:</strong>
+              ${(m.youtube || []).map(y => `
+                <div style="margin-bottom:0.5rem;font-size:0.82rem;">
+                  <a href="${y.url}" target="_blank" style="font-weight:700;color:#dc2626;text-decoration:none;">▶️ ${y.channel}: ${y.title} ↗</a>
+                  <p style="color:#64748b;margin:0.15rem 0;font-size:0.76rem;">${y.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          ${m.images && m.images.length ? `
+            <div style="margin-top:0.8rem;background:#fff;border:1px solid #e2e8f0;border-radius:6px;padding:0.8rem;">
+              <strong style="color:#059669;display:block;margin-bottom:0.4rem;font-size:0.88rem;">🖼️ शैक्षणिक चित्र एवं दृश्य आरेख:</strong>
+              <div style="display:flex;gap:0.8rem;flex-wrap:wrap;">
+                ${m.images.map(img => `
+                  <div style="width:140px;border:1px solid #cbd5e1;border-radius:4px;overflow:hidden;background:#f8fafc;">
+                    <img src="${img.url}" alt="${img.caption}" style="width:100%;height:85px;object-fit:cover;display:block;" onerror="this.src='assets/book_cover.jpg'" />
+                    <div style="padding:4px 6px;font-size:0.7rem;line-height:1.2;font-weight:600;color:#334155;">${img.caption}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderAll200PagesSummary() {
+      const reader = document.getElementById('bookReaderContent');
+      reader.innerHTML = BOOK_CHAPTERS.map(ch => `
+        <div class="page-sheet">
+          <div class="page-header-strip">
+            <span>भारत की जैव विविधता: पहचान, अध्ययन एवं संरक्षण (कक्षा 1–12) | ${ch.unit} • अध्याय ${ch.id}</span>
+            <span class="page-number-badge">पृष्ठ ${ch.pages[0]} – ${ch.pages[1]}</span>
+          </div>
+          <h2 style="color:var(--emerald-950);margin-bottom:0.5rem;">अध्याय ${ch.id}: ${escapeHtml(ch.title)}</h2>
+          <p style="margin-bottom:0.8rem;font-weight:600;color:var(--emerald-900);">${escapeHtml(ch.summary)}</p>
+          ${renderChapterImagesBlock(ch)}
+          <div class="designed-writeup-body">
+            ${formatWriteupParagraphs(ch.detailedWriteup || ch.summary)}
+          </div>
+          <ul style="padding-left:1.25rem;margin-bottom:0.9rem;">
+            ${(ch.keyTopics || []).map(t => `<li>${escapeHtml(t)}</li>`).join('')}
+          </ul>
+          <table class="bio-table">
+            <thead>
+              <tr><th>प्रमुख प्रजाति/घटक</th><th>वैज्ञानिक नाम</th><th>पारिस्थितिक भूमिका</th><th>स्थिति</th></tr>
+            </thead>
+            <tbody>
+              ${(ch.speciesTable || []).map(s => `<tr><td><strong>${escapeHtml(s.name)}</strong></td><td><em>${escapeHtml(s.sci)}</em></td><td>${escapeHtml(s.role)}</td><td>${escapeHtml(s.status)}</td></tr>`).join('')}
+            </tbody>
+          </table>
+          ${ch.class1to12 ? `
+          <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;padding:0.8rem;margin:0.8rem 0;font-size:0.88rem;">
+            <strong>🎓 कक्षा 1–12 स्तरानुसार गतिविधियाँ:</strong><br>
+            • <strong>कक्षा 1–2:</strong> ${escapeHtml(ch.class1to12.foundational)}<br>
+            • <strong>कक्षा 3–5:</strong> ${escapeHtml(ch.class1to12.preparatory)}<br>
+            • <strong>कक्षा 6–8:</strong> ${escapeHtml(ch.class1to12.middle)}<br>
+            • <strong>कक्षा 9–12:</strong> ${escapeHtml(ch.class1to12.secondary)}
+          </div>
+          ` : ''}
+          <div class="activity-box">
+            <strong>उत्तर प्रदेश संदर्भ:</strong> ${escapeHtml(ch.upConnect)}<br>
+            <strong>विद्यालय गतिविधि:</strong> ${escapeHtml(ch.fieldActivity)}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function initGroups() {
+      const container = document.getElementById('groupsGridContainer');
+      container.innerHTML = TWENTY_GROUPS_DATA.map(g => `
+        <div class="group-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;">
+            <strong style="color:var(--emerald-900);font-size:1.05rem;">${g.group}</strong>
+            <span style="background:var(--emerald-100);color:var(--emerald-900);padding:0.15rem 0.6rem;border-radius:99px;font-size:0.78rem;font-weight:700;">शिक्षक: ${g.teachers}</span>
+          </div>
+          <p style="font-size:0.9rem;font-weight:600;margin-bottom:0.35rem;">विषय: ${g.theme}</p>
+          <p style="font-size:0.82rem;color:#475569;"><strong>आउटपुट/प्रस्तुति:</strong> ${g.deliverable}</p>
+        </div>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Initialize everything on load
+    loadStoredChapters();
+    renderDashboardChapterList();
+    renderChapterEditor(1);
+    initSidebar();
+    renderChapter(1);
+    initGroups();
+  </script>
+<a href="/" class="v6-back-home-fab" aria-label="Back to English Phonics Lab Home">← Main Hub</a>
+</body>
+</html>

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UDGAM राज्य नवाचार डैशबोर्ड - संपूर्ण उपयोगकर्ता मार्गदर्शिका (User Guide & Manual)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="audit_data.js"></script>
+    <style>
+        :root {
+            --primary: #002244;
+            --accent: #0284c7;
+            --success: #15803d;
+            --warning: #854d0e;
+            --purple: #7e22ce;
+            --border: #cbd5e1;
+            --bg-gray: #f8fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Mangal", "Nirmala UI", Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            padding: 24px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Top Action Bar (Screen Only) */
+        .action-bar {
+            background: linear-gradient(135deg, #002244, #0f172a);
+            color: white;
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            position: sticky;
+            top: 10px;
+            z-index: 1000;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 13px;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .btn-print { background: #22c55e; color: white; box-shadow: 0 2px 8px rgba(34, 197, 94, 0.4); }
+        .btn-print:hover { background: #16a34a; }
+
+        .btn-pdf { background: #dc2626; color: white; }
+        .btn-pdf:hover { background: #b91c1c; }
+
+        .btn-word { background: #2563eb; color: white; }
+        .btn-word:hover { background: #1d4ed8; }
+
+        .btn-back { background: #475569; color: white; }
+        .btn-back:hover { background: #334155; }
+
+        /* Guide Document Container */
+        .guide-container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        /* Official Letterhead Header */
+        .doc-header {
+            border-bottom: 3px double #002244;
+            padding-bottom: 20px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-title-block {
+            text-align: center;
+            flex: 1;
+        }
+
+        .doc-dept {
+            font-size: 14px;
+            font-weight: 700;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .doc-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: #002244;
+            margin: 6px 0;
+        }
+
+        .doc-subtitle {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        /* Section Styling */
+        .guide-section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .section-title {
+            font-size: 17px;
+            font-weight: 800;
+            color: #002244;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding-left: 10px;
+            border-left: 4px solid #0284c7;
+        }
+
+        /* Live KPI Cards in Guide */
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .kpi-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+        }
+        .kpi-box.green { background: #dcfce7; border-color: #86efac; color: #15803d; }
+        .kpi-box.yellow { background: #fef9c3; border-color: #fde047; color: #854d0e; }
+        .kpi-box.red { background: #fee2e2; border-color: #fca5a5; color: #b91c1c; }
+        .kpi-box.blue { background: #e0f2fe; border-color: #7dd3fc; color: #0369a1; }
+
+        .kpi-val { font-size: 18px; font-weight: 800; }
+        .kpi-lbl { font-size: 11px; font-weight: 600; margin-top: 2px; }
+
+        /* Step Card */
+        .step-card {
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin-bottom: 14px;
+        }
+
+        .step-badge {
+            background: #0284c7;
+            color: white;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+
+        .step-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+
+        .highlight-box {
+            background: #faf5ff;
+            border: 1.5px solid #d8b4fe;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 12px 0;
+            color: #581c87;
+            font-size: 13px;
+        }
+
+        .cmd-chip {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 12px;
+            color: #0f172a;
+            font-weight: bold;
+            display: inline-block;
+            margin: 2px;
+        }
+
+        /* Print Settings */
+        @media print {
+            body { background: white; padding: 0; font-size: 10pt; }
+            .no-print { display: none !important; }
+            .guide-container { box-shadow: none; padding: 0; max-width: 100%; }
+            @page { size: A4 portrait; margin: 12mm; }
+            .step-card { break-inside: avoid; }
+            .kpi-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .highlight-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .section-title { break-after: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP ACTION BAR (Hidden in Print) -->
+    <div class="action-bar no-print">
+        <div style="display: flex; align-items: center; gap: 12px;">
+            <a href="teacher_media_download.html" class="btn btn-back">⬅ पोर्टल पर वापस</a>
+            <div>
+                <strong style="font-size: 15px;">📖 UDGAM पोर्टल • संपूर्ण उपयोगकर्ता मार्गदर्शिका (User Guide)</strong>
+                <div style="font-size: 11px; opacity: 0.85;">A4 Portrait • स्वचालित लाइव सिंक मार्गदर्शिका</div>
+            </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <button onclick="window.print()" class="btn btn-print">🖨️ अभी प्रिंट करें / PDF सेव करें</button>
+            <a href="/api/download-user-guide-pdf" class="btn btn-pdf">📑 गाइड PDF डाउनलोड (.pdf)</a>
+            <a href="/api/download-user-guide-word" class="btn btn-word">📄 वर्ड गाइड (.docx)</a>
+        </div>
+    </div>
+
+    <!-- MAIN GUIDE DOCUMENT -->
+    <div class="guide-container">
+        
+        <!-- HEADER -->
+        <div class="doc-header">
+            <div style="width: 75px;">
+                <img src="scert_logo.jpg" alt="SCERT" style="height: 65px; object-fit: contain;" onerror="this.style.display='none'">
+            </div>
+            <div class="header-title-block">
+                <div class="doc-dept">राज्य शैक्षिक अनुसंधान एवं प्रशिक्षण परिषद, उत्तर प्रदेश (SCERT UP)</div>
+                <div class="doc-title">UDGAM राज्य नवाचार शिक्षक डैशबोर्ड: आधिकारिक संचालन मार्गदर्शिका</div>
+                <div class="doc-subtitle">
+                    User Operation Manual • प्रमाणित डेटा स्रोत: <strong>udgam.org.in</strong> • अद्यतन तिथि: <span id="guideDate">29 अक्टूबर 2026</span>
+                </div>
+            </div>
+            <div style="width: 75px; text-align: right;">
+                <img src="udgam_logo.jpg" alt="UDGAM" style="height: 65px; object-fit: contain;" onerror="this.style.display='none'">
+            </div>
+        </div>
+
+        <!-- LIVE SYSTEM STATUS (AUTO-UPDATES) -->
+        <div class="guide-section" style="background: #f0f9ff; border: 1.5px solid #bae6fd; border-radius: 10px; padding: 14px 18px; margin-bottom: 24px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                <strong style="color: #0369a1; font-size: 14px;">
+                    <i class="fa-solid fa-satellite-dish"></i> वर्तमान लाइव सिस्टम स्थिति (Real-Time Live Status):
+                </strong>
+                <span style="font-size: 11px; color: #64748b;" id="liveSyncStatus">✓ लाइव डेटा सिंक सक्रिय</span>
+            </div>
+            <div class="kpi-row">
+                <div class="kpi-box blue">
+                    <div class="kpi-val" id="kpiTotal">129</div>
+                    <div class="kpi-lbl">राज्य नवाचार शिक्षक</div>
+                </div>
+                <div class="kpi-box green">
+                    <div class="kpi-val" id="kpiVideo">27</div>
+                    <div class="kpi-lbl">📹 वीडियो अपलोड</div>
+                </div>
+                <div class="kpi-box green">
+                    <div class="kpi-val" id="kpiPdf">91</div>
+                    <div class="kpi-lbl">📄 PDF अपलोड</div>
+                </div>
+                <div class="kpi-box green">
+                    <div class="kpi-val" id="kpiPpt">12</div>
+                    <div class="kpi-lbl">📊 PPT अपलोड</div>
+                </div>
+                <div class="kpi-box green">
+                    <div class="kpi-val" id="kpiPhotos">16</div>
+                    <div class="kpi-lbl">🖼️ फोटो अपलोड</div>
+                </div>
+                <div class="kpi-box green">
+                    <div class="kpi-val" id="kpiComplete">16</div>
+                    <div class="kpi-lbl">🟢 पूर्ण सामग्री</div>
+                </div>
+                <div class="kpi-box yellow">
+                    <div class="kpi-val" id="kpiPartial">82</div>
+                    <div class="kpi-lbl">🟡 आंशिक सामग्री</div>
+                </div>
+                <div class="kpi-box red">
+                    <div class="kpi-val" id="kpiPending">31</div>
+                    <div class="kpi-lbl">🔴 शून्य सामग्री</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 1: TEACHER ID EDIT OPTION -->
+        <div class="guide-section">
+            <div class="section-title">
+                <i class="fa-solid fa-id-card" style="color: #9333ea;"></i> १. शिक्षक की गलत ID को कैसे सुधारें (Where & How to Edit Teacher ID)
+            </div>
+            <p style="margin-bottom: 12px;">
+                यदि किसी शिक्षक की ID गलत दर्ज है, तो सही ID दर्ज करने के लिए विकल्प निम्नलिखित दो स्थानों पर उपलब्ध है:
+            </p>
+
+            <div class="step-card">
+                <span class="step-badge">स्थान १ (मुख्य)</span>
+                <div class="step-title">सामग्री डाउनलोड हब (teacher_media_download.html) पर:</div>
+                <ul style="margin-left: 20px; font-size: 13.5px; line-height: 1.6;">
+                    <li>पेज के शीर्ष पर शिक्षक चुनते ही, नीले रंग के हीरो कार्ड में शिक्षक के नाम के ठीक आगे <strong>`✏️ नाम / ID संपादित करें`</strong> का बैंगनी बटन दिया गया है।</li>
+                    <li>उस पर क्लिक करते ही संपादन विंडो (Modal) खुल जाती है।</li>
+                    <li>वहाँ <strong>"शिक्षक यूनिक आईडी (Teacher ID - UDGAM)"</strong> बॉक्स में सही ID (उदा. <code>UDTEC2768611</code>) पेस्ट करें और <strong>"💾 सुरक्षित करें व दस्तावेज़ लिंक करें"</strong> पर क्लिक करें।</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <span class="step-badge">स्थान २</span>
+                <div class="step-title">शिक्षक खोज पैनल (teacher_search.html) पर:</div>
+                <ul style="margin-left: 20px; font-size: 13.5px; line-height: 1.6;">
+                    <li>शिक्षक खोज पैनल में 3,303 मास्टर शिक्षकों में से किसी भी शिक्षक को नाम या जनपद से खोजें।</li>
+                    <li>प्रत्येक शिक्षक के कार्ड पर सीधा <strong>`✏️ ID/नाम सुधारें`</strong> बटन दिया गया है।</li>
+                </ul>
+            </div>
+
+            <div class="highlight-box">
+                <i class="fa-solid fa-circle-check" style="color: #16a34a;"></i> <strong>स्वचालित बैकएंड सिंक:</strong> सही ID डालते ही सिस्टम UDGAM पोर्टल (<code>udgam.org.in</code>) से उस सही ID की वीडियो, PDF, PPT और 5 फोटो तुरंत फेच कर लेता है और मास्टर Excel, Word, PDF रिपोर्ट्स अपने आप अपडेट हो जाती हैं।
+            </div>
+        </div>
+
+        <!-- SECTION 2: CHAT-TO-ACTION SYSTEM -->
+        <div class="guide-section">
+            <div class="section-title">
+                <i class="fa-solid fa-comments" style="color: #0284c7;"></i> २. चैट व कमांड असिस्टेंट (Chat to Open Options System)
+            </div>
+            <p style="margin-bottom: 10px;">
+                अब आपको किसी बटन को ढूँढने की आवश्यकता नहीं है! सामग्री डाउनलोड हब पर स्क्रीन के नीचे दाईं ओर <strong>"💬 त्वरित चैट व कमांड असिस्टेंट"</strong> दिया गया है। आप हिंदी, हिंग्लिश या अंग्रेजी में लिखकर कोई भी विकल्प खोल सकते हैं:
+            </p>
+
+            <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin: 12px 0;">
+                <thead>
+                    <tr style="background: #002244; color: white;">
+                        <th style="padding: 8px 10px; text-align: left; border: 1px solid #001730;">आप क्या चैट में लिखें (User Command)</th>
+                        <th style="padding: 8px 10px; text-align: left; border: 1px solid #001730;">सिस्टम क्या एक्शन तुरंत खोलेगा (Triggered Action)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="padding: 8px 10px; border: 1px solid #e2e8f0;"><span class="cmd-chip">edit id</span> <span class="cmd-chip">id edit</span> <span class="cmd-chip">आईडी सुधारें</span></td>
+                        <td style="padding: 8px 10px; border: 1px solid #e2e8f0; font-weight: 600; color: #7e22ce;">तुरंत शिक्षक ID संपादन विंडो (Edit ID Modal) खुल जाएगी</td>
+                    </tr>
+                    <tr style="background: #f8fafc;">
+                        <td style="padding: 8px 10px; border: 1px solid #e2e8f0;"><span class="cmd-chip">add teacher</span> <span class="cmd-chip">नया शिक्षक</span> <span class="cmd-chip">129 में जोड़ो</span></td>
+                        <td style="padding: 8px 10px; border: 1px solid #e2e8f0; font-weight: 600; color: #059669;">तुरंत '129 नवाचार सूची में नया शिक्षक जोड़ें' फॉर्म खुल जाएगा</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px 10px; border: 1px solid #e2e8f0;"><span class="cmd-chip">print report</span> <span class="cmd-chip">pdf रिपोर्ट</span> <span class="cmd-chip">प्रिंट करो</span></td>
+                        <td style="padding: 8px 10px; border: 1px solid #e2e8f0; font-weight: 600; color: #0284c7;">129 मास्टर A4 शासकीय प्रिंट व Save as PDF पेज खुल जाएगा</td>
+                    </tr>
+                    <tr style="background: #f8fafc;">
+                        <td style="padding: 8px 10px; border: 1px solid #e2e8f0;"><span class="cmd-chip">word report</span> <span class="cmd-chip">वर्ड डाउनलोड</span></td>
+                        <td style="padding: 8px 10px; border: 1px solid #e2e8f0; font-weight: 600; color: #2563eb;">129 शिक्षकों की Word (.docx) रिपोर्ट फाइल तुरंत डाउनलोड होगी</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px 10px; border: 1px solid #e2e8f0;"><span class="cmd-chip">excel report</span> <span class="cmd-chip">एक्सेल डाउनलोड</span></td>
+                        <td style="padding: 8px 10px; border: 1px solid #e2e8f0; font-weight: 600; color: #16a34a;">129 शिक्षकों की मास्टर Excel (.xlsx) ऑडिट रिपोर्ट डाउनलोड होगी</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- SECTION 3: ADDING TEACHER TO 129 LIST -->
+        <div class="guide-section">
+            <div class="section-title">
+                <i class="fa-solid fa-user-plus" style="color: #059669;"></i> ३. 129 वाली नवाचार शीट/सूची में शिक्षक कैसे जोड़ें
+            </div>
+            <div class="step-card">
+                <ol style="margin-left: 20px; font-size: 13.5px; line-height: 1.7;">
+                    <li>सामग्री डाउनलोड हब पर सबसे ऊपर <strong>`➕ 129 सूची में शिक्षक जोड़ें`</strong> बटन पर क्लिक करें।</li>
+                    <li>पॉप-अप फॉर्म में शिक्षक की UDGAM ID, नाम (हिंदी व अंग्रेजी), जिला, मोबाइल व नवाचार शीर्षक दर्ज करें।</li>
+                    <li><strong>"➕ 129 सूची में जोड़ें व दस्तावेज़ लिंक करें"</strong> पर क्लिक करें।</li>
+                    <li>सिस्टम UDGAM पोर्टल से स्वतः उनकी वीडियो, PDF, PPT, तस्वीरें स्कैन करके जोड़ देगा और <strong>मास्टर Excel, Word, PDF रिपोर्ट्स तुरंत 130+ शिक्षकों के साथ अपडेट हो जाएँगी!</strong></li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- SECTION 4: PRINT & EXPORT FORMATS -->
+        <div class="guide-section" style="border-bottom: none;">
+            <div class="section-title">
+                <i class="fa-solid fa-print" style="color: #0284c7;"></i> ४. रिपोर्ट्स मुद्रण व निर्यात (Print & Export Formats)
+            </div>
+            <ul style="margin-left: 20px; font-size: 13.5px; line-height: 1.7;">
+                <li><strong>🖨️ A4 Landscape प्रिंट व Save as PDF:</strong> शासकीय लेटरहेड, KPI कार्ड्स और रंगीन स्टेटस बैज के साथ ब्राउज़र से सीधा प्रिंट करें या PDF सेव करें।</li>
+                <li><strong>📄 Microsoft Word (.docx):</strong> पूरी तरह एडिटेबल रंगीन रिपोर्ट फाइल जिसमें सभी लिंक्स और फॉन्ट्स समाहित हैं।</li>
+                <li><strong>📊 Microsoft Excel (.xlsx):</strong> ऑडिट सारांश और विस्तृत 129 शिक्षक विवरण (2 शीट्स)।</li>
+                <li><strong>📑 व्यक्तिगत शिक्षक डोजियर:</strong> किसी भी विशिष्ट शिक्षक का अलग से A4 Portrait डोजियर (Word व PDF दोनों में)।</li>
+            </ul>
+        </div>
+
+        <!-- FOOTER -->
+        <div style="margin-top: 25px; padding-top: 15px; border-top: 2px solid #002244; display: flex; justify-content: space-between; font-size: 11px; color: #64748b;">
+            <div>
+                <strong>प्रमाणीकरण:</strong> यह मार्गदर्शिका SCERT उत्तर प्रदेश UDGAM डैशबोर्ड के लाइव डेटा से स्वतः समकालिक है।
+            </div>
+            <div style="text-align: right;">
+                <strong>डिजिटल नोडल प्रकोष्ठ</strong><br>
+                SCERT उत्तर प्रदेश, लखनऊ
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const now = new Date();
+            document.getElementById('guideDate').textContent = now.toLocaleDateString('hi-IN', {
+                day: '2-digit', month: 'long', year: 'numeric'
+            });
+
+            if (typeof AUDIT_DATA !== 'undefined' && AUDIT_DATA.summary) {
+                renderSummary(AUDIT_DATA.summary);
+            } else {
+                fetch('/api/upload-audit-data')
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.records) {
+                            const total = data.records.length;
+                            const v = data.records.filter(r => r.has_video).length;
+                            const pdf = data.records.filter(r => r.has_pdf).length;
+                            const ppt = data.records.filter(r => r.has_ppt).length;
+                            const pht = data.records.filter(r => (r.images_count || 0) > 0).length;
+                            const comp = data.records.filter(r => (r.overall_status || '').includes('पूर्ण')).length;
+                            const part = data.records.filter(r => (r.overall_status || '').includes('आंशिक')).length;
+                            const pend = data.records.filter(r => (r.overall_status || '').includes('लंबित')).length;
+                            renderSummary({
+                                total, video_uploaded: v, pdf_uploaded: pdf, ppt_uploaded: ppt,
+                                images_uploaded: pht, complete: comp, partial: part, fully_pending: pend
+                            });
+                        }
+                    })
+                    .catch(e => console.warn(e));
+            }
+        });
+
+        function renderSummary(s) {
+            document.getElementById('kpiTotal').textContent = s.total || 129;
+            document.getElementById('kpiVideo').textContent = s.video_uploaded || 27;
+            document.getElementById('kpiPdf').textContent = s.pdf_uploaded || 91;
+            document.getElementById('kpiPpt').textContent = s.ppt_uploaded || 12;
+            document.getElementById('kpiPhotos').textContent = s.images_uploaded || 16;
+            document.getElementById('kpiComplete').textContent = s.complete || 16;
+            document.getElementById('kpiPartial').textContent = s.partial || 82;
+            document.getElementById('kpiPending').textContent = s.fully_pending || 31;
+        }
+    </script>
+</body>
+</html>

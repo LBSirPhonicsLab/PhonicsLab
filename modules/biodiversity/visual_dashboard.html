@@ -1,0 +1,2385 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>भारत की जैव विविधता — इंटरैक्टिव लाइव मास्टर डैशबोर्ड एवं एक्सेल सिंक स्टूडियो</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="leaflet.css" />
+  <style>
+    .bio-pin-wrap {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      white-space: nowrap;
+      transform: translate(-10px, -12px);
+    }
+    .bio-pin-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.62rem;
+      font-weight: 900;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .bio-pin-tag {
+      background: rgba(5, 46, 22, 0.88);
+      color: #fef08a;
+      border: 1px solid #86efac;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: 0.64rem;
+      font-weight: 800;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.35);
+      line-height: 1.15;
+    }
+    .leaflet-popup-content-wrapper {
+      border-radius: 10px !important;
+      border: 2px solid #047857 !important;
+      font-family: 'Noto Sans Devanagari', sans-serif !important;
+      padding: 2px !important;
+    }
+    .leaflet-popup-content {
+      margin: 8px 10px !important;
+      line-height: 1.4 !important;
+    }
+    @page {
+      size: A4 landscape;
+      margin: 4mm;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    body {
+      font-family: 'Noto Sans Devanagari', 'Nirmala UI', sans-serif;
+      background: #e2ece9;
+      color: #1e293b;
+      padding: 10px;
+    }
+
+    /* Custom Visible Scrollbars for All Image Boxes & Cards */
+    .img-scroll-box,
+    .card-body,
+    .full-chart-scroll-viewer,
+    .modal-body,
+    .excel-table-wrap {
+      scrollbar-width: thin;
+      scrollbar-color: #15803d #dcfce7;
+    }
+    .img-scroll-box::-webkit-scrollbar,
+    .card-body::-webkit-scrollbar,
+    .full-chart-scroll-viewer::-webkit-scrollbar,
+    .modal-body::-webkit-scrollbar,
+    .excel-table-wrap::-webkit-scrollbar {
+      width: 9px;
+      height: 9px;
+    }
+    .img-scroll-box::-webkit-scrollbar-track,
+    .card-body::-webkit-scrollbar-track,
+    .full-chart-scroll-viewer::-webkit-scrollbar-track,
+    .modal-body::-webkit-scrollbar-track,
+    .excel-table-wrap::-webkit-scrollbar-track {
+      background: #dcfce7;
+      border-radius: 6px;
+    }
+    .img-scroll-box::-webkit-scrollbar-thumb,
+    .card-body::-webkit-scrollbar-thumb,
+    .full-chart-scroll-viewer::-webkit-scrollbar-thumb,
+    .modal-body::-webkit-scrollbar-thumb,
+    .excel-table-wrap::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #15803d, #047857);
+      border-radius: 6px;
+      border: 1.5px solid #dcfce7;
+    }
+
+    /* Universal Scrollable Image Frame — Never Cuts Any Image! */
+    .img-scroll-box {
+      width: 100%;
+      overflow-y: scroll;
+      overflow-x: auto;
+      background: #ffffff;
+      border: 1.5px solid #86efac;
+      border-radius: 7px;
+      padding: 3px;
+      position: relative;
+    }
+    .img-scroll-box img {
+      width: var(--img-zoom, 100%);
+      height: auto !important;
+      max-height: none !important;
+      object-fit: contain !important;
+      display: block;
+      margin: 0 auto;
+      transition: width 0.2s ease;
+    }
+
+    /* Interactive Active Item Highlight ("ON" Items across all 8 Boxes) */
+    .active-item {
+      cursor: pointer;
+      border-radius: 5px;
+      padding: 2px 4px;
+      margin: 1px -4px;
+      transition: background-color 0.15s, transform 0.12s, box-shadow 0.15s;
+      position: relative;
+    }
+    .active-item:hover {
+      background-color: #fef9c3 !important;
+      box-shadow: 0 0 0 1.5px #16a34a;
+      color: #052e16 !important;
+    }
+    .active-item::after {
+      content: "● ON";
+      font-size: 0.58rem;
+      font-weight: 900;
+      color: #15803d;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      border-radius: 99px;
+      padding: 0 5px;
+      margin-left: 5px;
+      vertical-align: middle;
+      display: inline-block;
+    }
+    body.hide-on-badges .active-item::after {
+      display: none;
+    }
+
+    /* Top Control Bar (Hidden in Print) */
+    .control-bar {
+      max-width: 1460px;
+      margin: 0 auto 10px auto;
+      background: linear-gradient(90deg, #052e16 0%, #064e3b 55%, #052e16 100%);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border: 2px solid #eab308;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.22);
+      position: sticky;
+      top: 6px;
+      z-index: 900;
+    }
+    .control-bar .ctrl-left {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .ctrl-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .c-btn {
+      padding: 6px 11px;
+      border-radius: 7px;
+      border: none;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .c-btn:hover { transform: translateY(-1px); box-shadow: 0 3px 8px rgba(0,0,0,0.2); }
+    .c-btn-gold { background: #f59e0b; color: #052e16; }
+    .c-btn-green { background: #059669; color: #fff; border: 1px solid #34d399; }
+    .c-btn-white { background: #ffffff; color: #052e16; }
+    .c-btn-blue { background: #0284c7; color: #ffffff; border: 1px solid #7dd3fc; }
+
+    /* Quick All-Links Navigation Bar */
+    .quick-links-strip {
+      max-width: 1460px;
+      margin: 0 auto 10px auto;
+      background: #ffffff;
+      border: 2px solid #059669;
+      border-radius: 10px;
+      padding: 8px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .ql-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .ql-pill {
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-decoration: none;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1.5px solid #6ee7b7;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .ql-pill:hover {
+      background: #059669;
+      color: #ffffff;
+      border-color: #047857;
+    }
+    .ql-pill.excel-pill {
+      background: #fef9c3;
+      color: #854d0e;
+      border-color: #facc15;
+    }
+    .ql-pill.excel-pill:hover {
+      background: #eab308;
+      color: #052e16;
+    }
+
+    /* MAIN VISUAL BOARD (Exact Replica of Uploaded Image Layout) */
+    .poster-board {
+      max-width: 1460px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #e0f7fa 0%, #f4fbf7 18%, #eef7f2 100%);
+      border: 3px solid #047857;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.22);
+    }
+
+    /* 1. PANORAMIC HEADER BANNER */
+    .hero-header {
+      background: linear-gradient(90deg, #d8f3dc 0%, #e0fbfc 35%, #fffdf0 50%, #e0fbfc 70%, #d8f3dc 100%);
+      border-bottom: 3px solid #15803d;
+      display: grid;
+      grid-template-columns: 335px 1fr 320px;
+      align-items: center;
+      min-height: 132px;
+      position: relative;
+    }
+    .hero-left-art {
+      height: 132px;
+      overflow-y: scroll;
+      overflow-x: auto;
+      border-right: 2px solid #86efac;
+      background: #e0f2fe;
+      cursor: pointer;
+    }
+    .hero-left-art img {
+      width: var(--img-zoom, 100%);
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .hero-center-titles {
+      text-align: center;
+      padding: 6px 12px;
+    }
+    .hero-main-title {
+      font-size: 2.75rem;
+      font-weight: 900;
+      color: #064e3b;
+      line-height: 1.08;
+      text-shadow: 0 2px 0 #ffffff, 0 3px 6px rgba(0,0,0,0.12);
+    }
+    .hero-sub-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #0f5132;
+      margin-top: 2px;
+    }
+    .hero-yellow-pill {
+      display: inline-block;
+      margin-top: 5px;
+      background: linear-gradient(180deg, #fef08a 0%, #facc15 100%);
+      color: #052e16;
+      border: 2px solid #064e3b;
+      border-radius: 999px;
+      padding: 3px 22px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.12);
+      cursor: pointer;
+    }
+    .hero-right-badge {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 6px 12px;
+    }
+    .green-ribbon-box {
+      background: linear-gradient(135deg, #15803d, #064e3b);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 2px solid #fde047;
+      text-align: center;
+      transform: rotate(-3deg);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+      cursor: pointer;
+    }
+    .green-ribbon-box strong {
+      display: block;
+      font-size: 1.02rem;
+      color: #fef08a;
+    }
+    .green-ribbon-box span {
+      font-size: 0.72rem;
+      color: #ecfdf5;
+      font-weight: 600;
+    }
+    .globe-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .globe-scroll-wrap {
+      width: 82px;
+      max-height: 98px;
+      overflow-y: scroll;
+      overflow-x: auto;
+      border-radius: 8px;
+      border: 1px solid #86efac;
+      background: #fff;
+      padding: 2px;
+    }
+    .globe-scroll-wrap img {
+      width: var(--img-zoom, 100%);
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .globe-quote {
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: #064e3b;
+      line-height: 1.25;
+    }
+
+    /* 2. THREE-COLUMN MAIN INFOGRAPHIC GRID */
+    .main-3col-grid {
+      display: grid;
+      grid-template-columns: 31% 37% 32%;
+      gap: 10px;
+      padding: 10px;
+      align-items: stretch;
+    }
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Universal Card Box */
+    .info-card {
+      background: #ffffff;
+      border-radius: 12px;
+      border: 2px solid #94a3b8;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .info-card:hover {
+      box-shadow: 0 6px 18px rgba(4, 120, 87, 0.18);
+    }
+    .card-head {
+      padding: 6px 12px;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.02rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .card-head-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .num-circle {
+      width: 26px;
+      height: 26px;
+      background: #ffffff;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+    }
+    .head-green { background: linear-gradient(90deg, #15803d, #22c55e); border-bottom: 2px solid #166534; }
+    .head-green .num-circle { color: #15803d; }
+    .info-card.border-green { border-color: #16a34a; }
+
+    .head-blue { background: linear-gradient(90deg, #0369a1, #0284c7); border-bottom: 2px solid #075985; }
+    .head-blue .num-circle { color: #0369a1; }
+    .info-card.border-blue { border-color: #0284c7; }
+
+    .head-orange { background: linear-gradient(90deg, #c2410c, #ea580c); border-bottom: 2px solid #9a3412; }
+    .head-orange .num-circle { color: #c2410c; }
+    .info-card.border-orange { border-color: #ea580c; }
+
+    .head-purple { background: linear-gradient(90deg, #6d28d9, #7c3aed); border-bottom: 2px solid #5b21b6; }
+    .head-purple .num-circle { color: #6d28d9; }
+    .info-card.border-purple { border-color: #7c3aed; }
+
+    .head-teal { background: linear-gradient(90deg, #0f766e, #0d9488); border-bottom: 2px solid #115e59; }
+    .head-teal .num-circle { color: #0f766e; }
+    .info-card.border-teal { border-color: #0d9488; }
+
+    .head-pink { background: linear-gradient(90deg, #be185d, #db2777); border-bottom: 2px solid #9d174d; }
+    .head-pink .num-circle { color: #be185d; }
+    .info-card.border-pink { border-color: #db2777; }
+
+    .card-body {
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      line-height: 1.42;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    /* Section 1 Specifics */
+    .levels-row {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .sub-panel {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 8px;
+    }
+    .sub-panel-title {
+      background: #065f46;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 99px;
+      display: inline-block;
+      margin-bottom: 5px;
+    }
+    .levels-3-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    /* Section 2 Specifics */
+    .zones-split {
+      display: grid;
+      grid-template-columns: 1.08fr 1.22fr;
+      gap: 8px;
+      align-items: start;
+    }
+    .zone-list {
+      list-style: none;
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1.44;
+    }
+    .zone-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+    .up-yellow-banner {
+      margin-top: 6px;
+      background: #fef9c3;
+      border: 1.5px solid #eab308;
+      border-radius: 7px;
+      padding: 5px 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #713f12;
+      cursor: pointer;
+    }
+    .up-yellow-banner:hover {
+      background: #fef08a;
+      border-color: #16a34a;
+    }
+
+    /* Section 3 Specifics: 8 Ecosystem Cards with Scrollable Uncropped Images */
+    .eco-grid-top6 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .eco-grid-bottom2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .eco-photo-card {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .eco-photo-card:hover {
+      border-color: #16a34a;
+      background: #f0fdf4;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(22, 163, 74, 0.18);
+    }
+    .eco-on-pill {
+      position: absolute;
+      top: 4px;
+      right: 12px;
+      background: rgba(21, 128, 61, 0.9);
+      color: #fef08a;
+      font-size: 0.58rem;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 99px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    body.hide-on-badges .eco-on-pill { display: none; }
+    .eco-img-scroll {
+      width: 100%;
+      max-height: 86px;
+      overflow-y: scroll;
+      overflow-x: auto;
+      background: #fff;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .eco-img-scroll img {
+      width: var(--img-zoom, 100%);
+      height: auto !important;
+      object-fit: contain !important;
+      display: block;
+      margin: 0 auto;
+    }
+    .eco-photo-card .eco-title {
+      font-weight: 800;
+      color: #0f172a;
+      font-size: 0.75rem;
+      padding: 3px 4px 1px 4px;
+    }
+    .eco-photo-card .eco-sub {
+      font-size: 0.67rem;
+      color: #334155;
+      padding: 0 4px 4px 4px;
+      font-weight: 600;
+    }
+
+    /* Center Bottom Row: Section 6 (UP) & Section 7 (Class 1-12) */
+    .center-bottom-split {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 8px;
+      flex: 1;
+    }
+
+    /* Class 1-12 Activity Rows */
+    .stage-row {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 6px;
+      align-items: center;
+      padding: 4px 4px;
+      border-bottom: 1px dashed #cbd5e1;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+    .stage-row:hover {
+      background: #fef9c3;
+    }
+    .stage-row:last-child { border-bottom: none; }
+    .stage-pill {
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.73rem;
+      padding: 3px 6px;
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    /* Section 4 Specifics */
+    .flora-fauna-split {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 7px;
+    }
+    .ff-box {
+      background: #fffaf5;
+      border: 1px solid #fed7aa;
+      border-radius: 8px;
+      padding: 6px 8px;
+    }
+    .ff-head {
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding-bottom: 3px;
+      margin-bottom: 4px;
+      border-bottom: 2px solid #fdba74;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+    }
+
+    /* Section 5 Specifics */
+    .sec5-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr 1fr 84px;
+      gap: 5px;
+      align-items: stretch;
+    }
+    .sec5-col {
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      font-size: 0.72rem;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .sec5-col:hover {
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+    .sec5-col-head {
+      color: #fff;
+      font-weight: 800;
+      padding: 4px 5px;
+      text-align: center;
+      font-size: 0.72rem;
+      line-height: 1.2;
+    }
+    .sec5-col ul {
+      padding: 5px 6px 5px 15px;
+      line-height: 1.38;
+      font-weight: 600;
+    }
+
+    /* Section 8: 19 Chapters - 5 Units */
+    .unit-row {
+      display: grid;
+      grid-template-columns: 24px 72px 1fr 68px;
+      gap: 6px;
+      align-items: center;
+      padding: 4px 6px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .unit-row:hover {
+      background: #fef9c3;
+      border-color: #16a34a;
+    }
+    .unit-badge {
+      color: #fff;
+      padding: 2px 6px;
+      border-radius: 5px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.73rem;
+    }
+
+    /* 3. BOTTOM FOOTER BAR */
+    .poster-footer {
+      background: linear-gradient(90deg, #052e16 0%, #064e3b 65%, #052e16 100%);
+      color: #ffffff;
+      padding: 7px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-top: 3px solid #eab308;
+    }
+    .footer-pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+    .footer-pillars span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+    .footer-pillars span:hover {
+      color: #fef08a;
+      text-decoration: underline;
+    }
+    .footer-quote-pill {
+      background: linear-gradient(180deg, #fef08a 0%, #facc15 100%);
+      color: #052e16;
+      padding: 4px 16px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      border: 1.5px solid #fff;
+      cursor: pointer;
+    }
+
+    /* 4. LIVE EXCEL & DASHBOARD DATA TABLE PANEL */
+    .excel-panel {
+      max-width: 1460px;
+      margin: 14px auto 0 auto;
+      background: #ffffff;
+      border: 3px solid #15803d;
+      border-radius: 14px;
+      padding: 14px 18px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+    .excel-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 2px solid #bbf7d0;
+    }
+    .excel-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .excel-input {
+      padding: 6px 10px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.84rem;
+    }
+    .excel-table-wrap {
+      max-height: 460px;
+      overflow-y: scroll;
+      overflow-x: auto;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+    }
+    table.live-excel-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+    table.live-excel-table th {
+      position: sticky;
+      top: 0;
+      background: #064e3b;
+      color: #fef08a;
+      padding: 8px 8px;
+      text-align: left;
+      z-index: 5;
+      border: 1px solid #047857;
+      white-space: nowrap;
+    }
+    table.live-excel-table td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      vertical-align: top;
+      background: #fff;
+    }
+    table.live-excel-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    table.live-excel-table tr:hover td {
+      background: #fef9c3;
+    }
+    .status-on-btn {
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-weight: 800;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+    .status-on-btn.off {
+      background: #dc2626;
+    }
+
+    /* 5. FULL ORIGINAL IMAGE & GALLERY SCROLL PANEL */
+    .full-scroll-panel {
+      max-width: 1460px;
+      margin: 14px auto 0 auto;
+      background: #ffffff;
+      border: 3px solid #047857;
+      border-radius: 14px;
+      padding: 12px 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    }
+    .full-scroll-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 2px solid #bbf7d0;
+    }
+    .full-chart-scroll-viewer {
+      width: 100%;
+      max-height: 520px;
+      overflow-y: scroll;
+      overflow-x: scroll;
+      border: 2px solid #15803d;
+      border-radius: 10px;
+      background: #f0fdf4;
+      padding: 8px;
+    }
+    .full-chart-scroll-viewer img {
+      width: var(--full-chart-zoom, 100%);
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 6px;
+    }
+
+    /* Interactive Modal for Item & Chapter Live Editing + Auto-Save */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 46, 22, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-window {
+      background: #fff;
+      width: 100%;
+      max-width: 1020px;
+      max-height: 90vh;
+      border-radius: 14px;
+      border: 3px solid #047857;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .modal-header {
+      background: linear-gradient(90deg, #052e16, #065f46);
+      color: #fef08a;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .modal-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      line-height: 1.6;
+    }
+    .m-field {
+      margin-bottom: 12px;
+    }
+    .m-field label {
+      display: block;
+      font-weight: 800;
+      color: #064e3b;
+      font-size: 0.86rem;
+      margin-bottom: 4px;
+    }
+    .m-input, .m-textarea {
+      width: 100%;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      background: #f8fafc;
+    }
+    .m-input:focus, .m-textarea:focus {
+      outline: none;
+      border-color: #059669;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
+    }
+
+    /* Save Toast Notification */
+    .save-toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #052e16;
+      color: #fef08a;
+      border: 2px solid #eab308;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      z-index: 10000;
+      display: none;
+    }
+
+    body.inline-edit-active [data-editable="true"] {
+      outline: 1.5px dashed #eab308;
+      background-color: rgba(254, 240, 138, 0.2);
+      cursor: text;
+    }
+
+    @media print {
+      .no-print, .control-bar, .quick-links-strip, .modal-backdrop, .full-scroll-panel, .excel-panel, .save-toast, .eco-on-pill { display: none !important; }
+      .active-item::after { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .poster-board { box-shadow: none; max-width: 100%; border-width: 2px; zoom: 0.73; page-break-inside: avoid; }
+      .img-scroll-box, .eco-img-scroll, .hero-left-art, .globe-scroll-wrap, .card-body {
+        overflow: visible !important;
+        max-height: none !important;
+      }
+    }
+  </style>
+
+  <!-- v6 Unified Ecosystem Tokens & PWA -->
+  <meta name="theme-color" content="#0f172a">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/css/tokens.css?v=20261221_eco">
+  <link rel="stylesheet" href="/css/modern-pages.css?v=20261221_eco">
+</head>
+<body>
+
+  <!-- 1. TOP STICKY COMMAND BAR -->
+  <div class="control-bar no-print">
+    <div class="ctrl-left">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <strong style="color:#fef08a;font-size:1.02rem;">🌿 भारत की जैव विविधता — इंटरैक्टिव लाइव डैशबोर्ड (सभी 45+ आइटम ON एवं एक्सेल ऑटो-सेव सक्रिय)</strong>
+        <span id="liveSaveStatusBadge" style="background:#16a34a;color:#fff;padding:2px 10px;border-radius:99px;font-size:0.74rem;font-weight:800;">🟢 सभी आइटम: ON | ऑटो-सेव: तैयार</span>
+      </div>
+      <span style="font-size:0.78rem;color:#a7f3d0;">डैशबोर्ड के किसी भी बिंदु (● ON), चित्र या बॉक्स पर क्लिक करके एडिट/सेव करें — सारा डेटा अपने-आप एक्सेल शीट में जुड़ता जाएगा!</span>
+    </div>
+    <div class="ctrl-btns">
+      <a href="book_reader.html" class="c-btn" style="background:#059669;color:#fef08a;border:1.5px solid #fde047;font-weight:900;text-decoration:none;">📖 पूरी किताब (एक जगह पढ़ें)</a>
+      <button class="c-btn c-btn-gold" onclick="downloadLiveDashboardExcel()">📥 एक्सेल शीट डाउनलोड (.xlsx)</button>
+      <button class="c-btn c-btn-green" onclick="downloadLiveDashboardCSV()">📊 CSV डाउनलोड</button>
+      <label class="c-btn c-btn-blue" style="margin:0;">
+        📤 एक्सेल अपलोड (.xlsx)
+        <input type="file" accept=".xlsx,.xls,.csv" style="display:none;" onchange="uploadDashboardExcel(event)" />
+      </label>
+      <button class="c-btn c-btn-white" onclick="openAddNewItemModal()">➕ नया आइटम जोड़ें</button>
+      <button class="c-btn c-btn-white" onclick="setImgZoom('135%')">🔍+ इमेज ज़ूम</button>
+      <button class="c-btn c-btn-white" onclick="setImgZoom('100%')">🔍 100%</button>
+      <button class="c-btn c-btn-gold" id="toggleEditBtn" onclick="toggleInlineEdit()">✏️ सीधा टेक्स्ट एडिट</button>
+      <button class="c-btn c-btn-white" onclick="window.print()">🖨️ PDF प्रिंट</button>
+    </div>
+  </div>
+
+  <!-- 2. ALL ACTIVE PROJECT LINKS BAR (1-CLICK ACCESS TO EVERY DASHBOARD, EXCEL & PDF) -->
+  <div class="quick-links-strip no-print">
+    <div class="ql-group">
+      <strong style="font-size:0.8rem;color:#052e16;">🔗 सभी सक्रिय लिंक्स (All Active Links):</strong>
+      <a href="book_reader.html" class="ql-pill" style="background:#b45309;color:#fef08a;border:1.5px solid #fde047;font-weight:800;font-size:0.82rem;box-shadow:0 2px 6px rgba(0,0,0,0.15);">📖 संपूर्ण 200-पृष्ठ पुस्तक (एक जगह खोलें व पढ़ें) ↗</a>
+      <a href="book_reader.html#media_ch_1" target="_blank" class="ql-pill" style="background:#dc2626;color:#fff;border:1px solid #fca5a5;font-weight:800;font-size:0.82rem;">🌐 डिजिटल लिंक्स, यूट्यूब व इमेज हब ↗</a>
+      <a href="visual_dashboard.html" class="ql-pill" style="background:#059669;color:#fff;">🌿 1. विजुअल मास्टर डैशबोर्ड (यही पेज)</a>
+      <a href="index.html" class="ql-pill">✍️ 2. 19-अध्याय राइटअप व बुक स्टूडियो</a>
+      <a href="work_dashboard.html" class="ql-pill">📊 3. प्रोजेक्ट वर्क ट्रैकर डैशबोर्ड</a>
+      <a href="#liveExcelSection" class="ql-pill excel-pill">📋 4. नीचे लाइव एक्सेल डेटा टेबल देखें ↓</a>
+      <a href="Biodiversity_Visual_Dashboard_Master.xlsx" download class="ql-pill excel-pill">📥 5. मास्टर एक्सेल (.xlsx) फाइल</a>
+    </div>
+    <div class="ql-group">
+      <strong style="font-size:0.78rem;color:#0f766e;">📄 सभी 7 तैयार PDF:</strong>
+      <a href="1_Biodiversity_Book_Cover_Page.pdf" target="_blank" class="ql-pill">PDF 1: कवर</a>
+      <a href="2_Biodiversity_Project_Poster.pdf" target="_blank" class="ql-pill">PDF 2: पोस्टर</a>
+      <a href="3_Biodiversity_India_Complete_Book_and_Dashboard.pdf" target="_blank" class="ql-pill">PDF 3: बुक+ट्रेनिंग</a>
+      <a href="4_Biodiversity_Point_to_Point_Master_Guide.pdf" target="_blank" class="ql-pill">PDF 4: Point-to-Point</a>
+      <a href="5_Complete_200_Page_Biodiversity_Book_Full_Text.pdf" target="_blank" class="ql-pill">PDF 5: 200-पृष्ठ फुल बुक</a>
+      <a href="6_Project_Work_Tracker_Dashboard.pdf" target="_blank" class="ql-pill">PDF 6: वर्क ट्रैकर</a>
+      <a href="7_Visual_Biodiversity_Master_Dashboard.pdf" target="_blank" class="ql-pill">PDF 7: विजुअल चार्ट</a>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN VISUAL INFOGRAPHIC DASHBOARD BOARD ==================== -->
+  <div class="poster-board">
+
+    <!-- 1. TOP PANORAMIC BANNER -->
+    <header class="hero-header">
+      <div class="hero-left-art" onclick="openItemModal('B1_DEF')" title="क्लिक कर विवरण खोलें या स्क्रॉलबार से ऊपर-नीचे करें">
+        <img src="assets/crops/header_left.jpg" alt="Indian Tiger and Wildlife" />
+      </div>
+
+      <div class="hero-center-titles">
+        <div class="hero-main-title" data-editable="true" id="txt_main_title">भारत की जैव विविधता</div>
+        <div class="hero-sub-title" data-editable="true" id="txt_sub_title">पहचान, अध्ययन एवं संरक्षण</div>
+        <div class="hero-yellow-pill" onclick="openItemModal('B7_ST1')" data-editable="true" id="txt_pill_title">(कक्षा 1 से 12 के लिए संदर्भ एवं गतिविधि पुस्तक)</div>
+      </div>
+
+      <div class="hero-right-badge">
+        <div class="green-ribbon-box" onclick="openItemModal('B5_C4')" data-editable="true">
+          <strong>जैव विविधता</strong>
+          <span>हमारी धरोहर, हमारा भविष्य</span>
+        </div>
+        <div class="globe-box" onclick="openItemModal('B1_IND1')">
+          <div class="globe-scroll-wrap" title="स्क्रॉलबार से ऊपर-नीचे स्क्रॉल करें">
+            <img src="assets/crops/header_globe.jpg" alt="Earth Globe" />
+          </div>
+          <div class="globe-quote" data-editable="true">जितनी विविधता<br>उतना जीवन<br>उतना भविष्य</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. THREE-COLUMN MAIN INFOGRAPHIC GRID (ALL 8 SECTIONS & ALL SUB-ITEMS ACTIVE) -->
+    <div class="main-3col-grid">
+
+      <!-- ==================== LEFT COLUMN: BOX 1 & BOX 2 ==================== -->
+      <div class="col-stack">
+
+        <!-- BOX 1: जैव विविधता क्या है? -->
+        <div class="info-card border-green">
+          <div class="card-head head-green" onclick="openItemModal('B1_DEF')">
+            <div class="card-head-left">
+              <span class="num-circle">1</span>
+              <span data-editable="true">जैव विविधता क्या है?</span>
+            </div>
+            <span style="font-size:0.72rem;opacity:0.95;" class="no-print">🟢 6 आइटम ON ↗</span>
+          </div>
+          <div class="card-body">
+            <ul style="padding-left:15px;font-weight:700;color:#0f172a;">
+              <li class="active-item" onclick="openItemModal('B1_DEF')" id="dom_B1_DEF">
+                <strong>जैव (Bio) = जीवन &nbsp;+&nbsp; विविधता (Diversity) = भिन्नता:</strong> पृथ्वी के जल, थल और वायु में पाए जाने वाले सभी जीवधारियों (पौधे, जीव-जंतु, कवक एवं सूक्ष्मजीव) की कुल विविधता।
+              </li>
+            </ul>
+
+            <div class="levels-row">
+              <div class="sub-panel">
+                <span class="sub-panel-title">3 स्तर (Levels — क्लिक करें)</span>
+                <div class="img-scroll-box" style="max-height:76px;" onclick="openItemModal('B1_LVL1')" title="स्क्रॉलबार से ऊपर-नीचे देखें">
+                  <img src="assets/crops/levels_3_icons.jpg" alt="3 Levels of Biodiversity" />
+                </div>
+                <div class="levels-3-grid">
+                  <div class="active-item" onclick="openItemModal('B1_LVL1')" id="dom_B1_LVL1">आनुवंशिक विविधता<br><span style="font-weight:500;font-size:0.65rem;">(Genetic)</span></div>
+                  <div class="active-item" onclick="openItemModal('B1_LVL2')" id="dom_B1_LVL2">प्रजातीय विविधता<br><span style="font-weight:500;font-size:0.65rem;">(Species)</span></div>
+                  <div class="active-item" onclick="openItemModal('B1_LVL3')" id="dom_B1_LVL3">पारिस्थितिकी तंत्र<br><span style="font-weight:500;font-size:0.65rem;">(Ecosystem)</span></div>
+                </div>
+              </div>
+
+              <div class="sub-panel" style="background:#f0fdf4;border-color:#86efac;">
+                <span class="sub-panel-title">भारत की स्थिति (क्लिक करें)</span>
+                <ul style="padding-left:13px;font-size:0.73rem;font-weight:700;line-height:1.38;">
+                  <li class="active-item" onclick="openItemModal('B1_IND1')" id="dom_B1_IND1">विश्व के <strong>17 मेगा-डायवर्स देशों</strong> में भारत शामिल (~8% वैश्विक जैव विविधता)</li>
+                  <li class="active-item" onclick="openItemModal('B1_IND2')" id="dom_B1_IND2"><strong>22 मई:</strong> अंतर्राष्ट्रीय जैव विविधता दिवस एवं <strong>1992:</strong> रियो पृथ्वी सम्मेलन (CBD)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOX 2: भारत के 10 जैव-भौगोलिक क्षेत्र एवं प्रमुख जैव विविधता स्थल (LIVE GOOGLE MAP WITH 29 PINS) -->
+        <div class="info-card border-green" style="flex:1;">
+          <div class="card-head head-green" onclick="openItemModal('B2_Z1')">
+            <div class="card-head-left">
+              <span class="num-circle">2</span>
+              <span data-editable="true">भारत के 10 जैव-भौगोलिक क्षेत्र व जैव विविधता स्थल (मैप)</span>
+            </div>
+            <span style="font-size:0.7rem;opacity:0.95;" class="no-print">📍 29 जैव विविधता स्थल ON ↗</span>
+          </div>
+          <div class="card-body">
+            <!-- Google Map Biodiversity Places Filter & Layer Bar -->
+            <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:5px;background:#ecfdf5;border:1px solid #86efac;padding:4px 6px;border-radius:6px;">
+              <div style="display:flex;gap:3px;flex-wrap:wrap;align-items:center;">
+                <button type="button" onclick="filterBioMapPlaces('ALL')" style="background:#052e16;color:#fef08a;border:1px solid #16a34a;border-radius:4px;padding:2px 6px;font-size:0.65rem;font-weight:800;cursor:pointer;">🇮🇳 सभी 29 स्थल</button>
+                <button type="button" onclick="filterBioMapPlaces('HOTSPOT')" style="background:#dc2626;color:#fff;border:none;border-radius:4px;padding:2px 6px;font-size:0.65rem;font-weight:700;cursor:pointer;">🔥 4 हॉटस्पॉट</button>
+                <button type="button" onclick="filterBioMapPlaces('NP')" style="background:#15803d;color:#fff;border:none;border-radius:4px;padding:2px 6px;font-size:0.65rem;font-weight:700;cursor:pointer;">🐯 नेशनल पार्क/टाइगर</button>
+                <button type="button" onclick="filterBioMapPlaces('UP')" style="background:#eab308;color:#052e16;border:none;border-radius:4px;padding:2px 6px;font-size:0.65rem;font-weight:800;cursor:pointer;">🗺️ उ.प्र. विशेष</button>
+              </div>
+              <div style="display:flex;gap:3px;align-items:center;">
+                <button type="button" onclick="setBox2MapType('h')" style="background:#065f46;color:#fff;border:none;border-radius:4px;padding:2px 5px;font-size:0.64rem;font-weight:700;cursor:pointer;">🛰️ सैटेलाइट</button>
+                <button type="button" onclick="setBox2MapType('p')" style="background:#0284c7;color:#fff;border:none;border-radius:4px;padding:2px 5px;font-size:0.64rem;font-weight:700;cursor:pointer;">⛰️ टेरेन</button>
+                <button type="button" onclick="setBox2MapType('m')" style="background:#0f766e;color:#fff;border:none;border-radius:4px;padding:2px 5px;font-size:0.64rem;font-weight:700;cursor:pointer;">🗺️ मैप</button>
+                <button type="button" onclick="toggleExpandBioMap()" id="expandBioMapBtn" style="background:#7c3aed;color:#fff;border:none;border-radius:4px;padding:2px 6px;font-size:0.64rem;font-weight:800;cursor:pointer;">⛶ बड़ा मैप</button>
+              </div>
+            </div>
+
+            <div id="activeMapZoneLabel" class="no-print" style="font-size:0.71rem;font-weight:800;color:#065f46;background:#f0fdf4;border:1px dashed #6ee7b7;border-radius:5px;padding:3px 6px;margin-bottom:5px;">
+              📍 <strong>भारत के 29 प्रमुख जैव विविधता स्थल मैप पर प्रदर्शित हैं</strong> — किसी भी पिन (Pin) या दाईं ओर के क्षेत्र पर क्लिक करें!
+            </div>
+
+            <div class="zones-split" id="box2ZonesSplitContainer">
+              <div style="text-align:center;">
+                <!-- INTERACTIVE GOOGLE MAP CANVAS WITH 29 BIODIVERSITY PLACES -->
+                <div id="indiaBioMapCanvas" style="width:100%;height:245px;border:2px solid #15803d;border-radius:8px;overflow:hidden;background:#cbe7f8;box-shadow:0 2px 8px rgba(0,0,0,0.14);z-index:1;"></div>
+
+                <div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:6px;padding:4px 6px;margin-top:5px;text-align:left;">
+                  <div style="background:#047857;color:#fff;font-size:0.7rem;font-weight:800;padding:1px 6px;border-radius:4px;display:inline-block;margin-bottom:2px;">4 जैव विविधता हॉटस्पॉट (मैप पिन देखें)</div>
+                  <ul style="padding-left:13px;font-size:0.7rem;font-weight:700;line-height:1.38;">
+                    <li class="active-item" onclick="focusBioPlaceByZone('B2_HS1', 29.2, 81.5, 5, 'हॉटस्पॉट 1: हिमालय क्षेत्र (फूलों की घाटी, कंचनजंगा, नामदफा)', event)" id="dom_B2_HS1">1. हिमालय क्षेत्र 📍</li>
+                    <li class="active-item" onclick="focusBioPlaceByZone('B2_HS2', 11.13, 76.43, 6, 'हॉटस्पॉट 2: पश्चिमी घाट एवं श्रीलंका (नीलगिरि, साइलेंट वैली, अगस्त्यमलाई)', event)" id="dom_B2_HS2">2. पश्चिमी घाट एवं श्रीलंका 📍</li>
+                    <li class="active-item" onclick="focusBioPlaceByZone('B2_HS3', 25.6, 93.2, 6, 'हॉटस्पॉट 3: इंडो-बर्मा क्षेत्र (काजीरंगा, लोकतक झील, मेघालय)', event)" id="dom_B2_HS3">3. इंडो-बर्मा क्षेत्र (पूर्वोत्तर) 📍</li>
+                    <li class="active-item" onclick="focusBioPlaceByZone('B2_HS4', 7.00, 93.82, 7, 'हॉटस्पॉट 4: सुंडालैंड (ग्रेट निकोबार बायोस्फीयर रिजर्व)', event)" id="dom_B2_HS4">4. सुंडालैंड (निकोबार द्वीप समूह) 📍</li>
+                  </ul>
+                </div>
+              </div>
+
+              <ul class="zone-list">
+                <li class="active-item" onclick="focusBioPlaceByZone('B2_Z1', 34.02, 77.38, 7, '1. ट्रांस-हिमालय क्षेत्र — हेमिस राष्ट्रीय उद्यान, लद्दाख (हिम तेंदुआ)', event)" id="dom_B2_Z1"><span class="zone-dot" style="background:#f97316;"></span>1. ट्रांस-हिमालय क्षेत्र 📍</li>
+                <li class="active-item" onclick="focusBioPlaceByZone('B2_Z2', 30.72, 79.60, 7, '2. हिमालय पर्वत शृंखला — फूलों की घाटी व नंदा देवी, उत्तराखंड', event)" id="dom_B2_Z2"><span class="zone-dot" style="background:#3b82f6;"></span>2. हिमालय पर्वत शृंखला 📍</li>
+                <li class="active-item" onclick="focusBioPlaceByZone('B2_Z3', 26.82, 70.62, 6, '3. भारतीय मरुस्थल — डेजर्ट नेशनल पार्क (जैसलमेर) व कच्छ का रण', event)" id="dom_B2_Z3"><span class="zone-dot" style="background:#eab308;"></span>3. भारतीय मरुस्थल (थार-कच्छ) 📍</li>
+                <li class="active-item" onclick="focusBioPlaceByZone('B2_Z4', 21.12, 70.82, 6, '4. अर्ध-शुष्क क्षेत्र — गिर राष्ट्रीय उद्यान (गुजरात) व रणथंभौर', event)" id="dom_B2_Z4"><span class="zone-dot" style="background:#a855f7;"></span>4. अर्ध-शुष्क क्षेत्र (Semi-Arid) 📍</li>
+                <li class="active-item" onclick="focusBioPlaceByZone('B2_Z5', 11.13, 76.43, 6, '5. पश्चिमी घाट — नीलगिरि बायोस्फीयर, साइलेंट वैली व पेरियार', event)" id="dom_B2_Z5"><span class="zone-dot" style="background:#16a34a;"></span>5. पश्चिमी घाट (सह्याद्रि) 📍</li>
+                <li class="active-item" onclick="focusBioPlaceByZone('B2_Z6', 22.33, 80.61, 6, '6. दक्कन प्रायद्वीप — कान्हा, बांधवगढ़, सिमलीपाल व नागार्जुनसागर', event)" id="dom_B2_Z6"><span class="zone-dot" style="background:#84cc16;"></span>6. दक्कन प्रायद्वीप (42% क्षेत्र) 📍</li>
+                <li class="active-item" onclick="focusBioPlaceByZone('B2_Z7', 28.50, 80.68, 6, '7. गंगा का मैदानी क्षेत्र — दुधवा, चंबल व विक्रमशिला डॉल्फिन अभयारण्य', event)" id="dom_B2_Z7"><span class="zone-dot" style="background:#06b6d4;"></span>7. गंगा का मैदानी क्षेत्र 📍</li>
+                <li class="active-item" onclick="focusBioPlaceByZone('B2_Z8', 26.57, 93.17, 6, '8. पूर्वोत्तर भारत — काजीरंगा (असम), लोकतक झील (मणिपुर) व मेघालय', event)" id="dom_B2_Z8"><span class="zone-dot" style="background:#ec4899;"></span>8. पूर्वोत्तर भारत (ब्रह्मपुत्र) 📍</li>
+                <li class="active-item" onclick="focusBioPlaceByZone('B2_Z9', 21.95, 88.90, 6, '9. तटीय क्षेत्र — सुंदरबन मैंग्रोव, चिल्का झील व मन्नार की खाड़ी', event)" id="dom_B2_Z9"><span class="zone-dot" style="background:#0284c7;"></span>9. तटीय क्षेत्र (पूर्वी व पश्चिमी तट) 📍</li>
+                <li class="active-item" onclick="focusBioPlaceByZone('B2_Z10', 11.58, 92.61, 6, '10. द्वीप समूह — अंडमान मरीन पार्क, ग्रेट निकोबार व लक्षद्वीप कोरल रीफ', event)" id="dom_B2_Z10"><span class="zone-dot" style="background:#dc2626;"></span>10. द्वीप समूह (अंडमान व लक्षद्वीप) 📍</li>
+              </ul>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;" class="up-yellow-banner active-item" onclick="filterBioMapPlaces('UP', event)" id="dom_B2_UP3">
+              <span><strong>UP विशेष:</strong> उ.प्र. के 3 जैव-भौगोलिक क्षेत्र व प्रमुख स्थल (दुधवा, पीलीभीत, अमानगढ़, रानीपुर, चंबल) 📍</span>
+              <button type="button" class="no-print" onclick="event.stopPropagation(); openItemModal('B2_UP3')" style="background:#065f46;color:#fff;border:none;border-radius:4px;padding:2px 7px;font-size:0.68rem;font-weight:700;cursor:pointer;flex-shrink:0;">✏️ विवरण/एडिट</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ==================== CENTER COLUMN: BOX 3, BOX 6 & BOX 7 ==================== -->
+      <div class="col-stack">
+
+        <!-- BOX 3: भारत के प्रमुख पारिस्थितिकी तंत्र -->
+        <div class="info-card border-blue">
+          <div class="card-head head-blue" onclick="openItemModal('B3_ECO1')">
+            <div class="card-head-left">
+              <span class="num-circle">3</span>
+              <span data-editable="true">भारत के प्रमुख पारिस्थितिकी तंत्र (क्लिक कर एडिट/सेव करें)</span>
+            </div>
+            <span style="font-size:0.72rem;opacity:0.95;" class="no-print">🟢 8 आइटम ON ↗</span>
+          </div>
+          <div class="card-body">
+            <div class="eco-grid-top6">
+              <div class="eco-photo-card" onclick="openItemModal('B3_ECO1')" id="dom_B3_ECO1">
+                <span class="eco-on-pill">● ON</span>
+                <div class="eco-img-scroll" title="ऊपर-नीचे स्क्रॉल करें">
+                  <img src="assets/crops/eco_1_himalaya.jpg" alt="Himalaya" />
+                </div>
+                <div class="eco-title">हिमालय एवं पर्वतीय वन</div>
+                <div class="eco-sub">(हिम तेंदुआ, लाल पांडा)</div>
+              </div>
+              <div class="eco-photo-card" onclick="openItemModal('B3_ECO2')" id="dom_B3_ECO2">
+                <span class="eco-on-pill">● ON</span>
+                <div class="eco-img-scroll" title="ऊपर-नीचे स्क्रॉल करें">
+                  <img src="assets/crops/eco_2_ganga.jpg" alt="Ganga Plain" />
+                </div>
+                <div class="eco-title">गंगा का मैदानी क्षेत्र</div>
+                <div class="eco-sub">(गंगा डॉल्फिन, सारस)</div>
+              </div>
+              <div class="eco-photo-card" onclick="openItemModal('B3_ECO3')" id="dom_B3_ECO3">
+                <span class="eco-on-pill">● ON</span>
+                <div class="eco-img-scroll" title="ऊपर-नीचे स्क्रॉल करें">
+                  <img src="assets/crops/eco_3_wghats.jpg" alt="Western Ghats" />
+                </div>
+                <div class="eco-title">पश्चिमी एवं पूर्वी घाट</div>
+                <div class="eco-sub">(सिंह-पूंछ बंदर, हॉर्नबिल)</div>
+              </div>
+              <div class="eco-photo-card" onclick="openItemModal('B3_ECO4')" id="dom_B3_ECO4">
+                <span class="eco-on-pill">● ON</span>
+                <div class="eco-img-scroll" title="ऊपर-नीचे स्क्रॉल करें">
+                  <img src="assets/crops/eco_4_thar.jpg" alt="Thar Desert" />
+                </div>
+                <div class="eco-title">थार मरुस्थल व घासभूमि</div>
+                <div class="eco-sub">(गोडावण, खेजड़ी)</div>
+              </div>
+              <div class="eco-photo-card" onclick="openItemModal('B3_ECO5')" id="dom_B3_ECO5">
+                <span class="eco-on-pill">● ON</span>
+                <div class="eco-img-scroll" title="ऊपर-नीचे स्क्रॉल करें">
+                  <img src="assets/crops/eco_5_northeast.jpg" alt="North East India" />
+                </div>
+                <div class="eco-title">पूर्वोत्तर भारत</div>
+                <div class="eco-sub">(एक सींग वाला गैंडा)</div>
+              </div>
+              <div class="eco-photo-card" onclick="openItemModal('B3_ECO6')" id="dom_B3_ECO6">
+                <span class="eco-on-pill">● ON</span>
+                <div class="eco-img-scroll" title="ऊपर-नीचे स्क्रॉल करें">
+                  <img src="assets/crops/eco_6_sundarban.jpg" alt="Sundarbans" />
+                </div>
+                <div class="eco-title">सुंदरबन एवं मैंग्रोव</div>
+                <div class="eco-sub">(रॉयल बंगाल टाइगर)</div>
+              </div>
+            </div>
+
+            <div class="eco-grid-bottom2">
+              <div class="eco-photo-card" onclick="openItemModal('B3_ECO7')" id="dom_B3_ECO7">
+                <span class="eco-on-pill">● ON</span>
+                <div class="eco-img-scroll" title="ऊपर-नीचे स्क्रॉल करें">
+                  <img src="assets/crops/eco_7_marine.jpg" alt="Marine Biodiversity" />
+                </div>
+                <div class="eco-title">समुद्री जैव विविधता</div>
+                <div class="eco-sub">(प्रवाल भित्ति, डुगोंग / समुद्री गाय)</div>
+              </div>
+              <div class="eco-photo-card" onclick="openItemModal('B3_ECO8')" id="dom_B3_ECO8">
+                <span class="eco-on-pill">● ON</span>
+                <div class="eco-img-scroll" title="ऊपर-नीचे स्क्रॉल करें">
+                  <img src="assets/crops/eco_8_islands.jpg" alt="Islands & Coral Reefs" />
+                </div>
+                <div class="eco-title">द्वीप एवं प्रवाल भित्तियाँ</div>
+                <div class="eco-sub">(अंडमान-निकोबार, लक्षद्वीप)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CENTER BOTTOM SPLIT: BOX 6 (UP) & BOX 7 (SCHOOL ACTIVITIES) -->
+        <div class="center-bottom-split">
+
+          <!-- BOX 6: उत्तर प्रदेश की जैव विविधता (विशेष अध्ययन) -->
+          <div class="info-card border-teal">
+            <div class="card-head head-teal" onclick="openItemModal('B6_UP1')">
+              <div class="card-head-left">
+                <span class="num-circle">6</span>
+                <span style="font-size:0.88rem;" data-editable="true">उत्तर प्रदेश की जैव विविधता</span>
+              </div>
+              <span style="font-size:0.68rem;" class="no-print">🟢 4 ON</span>
+            </div>
+            <div class="card-body">
+              <div style="display:grid;grid-template-columns:102px 1fr;gap:7px;align-items:start;">
+                <div class="img-scroll-box" style="max-height:145px;" onclick="openItemModal('B6_UP1')" title="उ.प्र. मानचित्र को ऊपर-नीचे स्क्रॉल करें">
+                  <img src="assets/crops/up_map_wildlife.jpg" alt="UP Biodiversity Map" />
+                </div>
+                <ul style="list-style:none;font-size:0.72rem;font-weight:700;line-height:1.38;">
+                  <li class="active-item" onclick="openItemModal('B6_UP1')" id="dom_B6_UP1">🔹 <strong>राजकीय प्रतीक:</strong> बारहसिंगा, सारस, अशोक, पलाश, गंगा डॉल्फिन, चीतल मछली</li>
+                  <li class="active-item" onclick="openItemModal('B6_UP2')" id="dom_B6_UP2">🔹 <strong>4 टाइगर रिजर्व:</strong> दुधवा, पीलीभीत, अमानगढ़, रानीपुर (चित्रकूट)</li>
+                  <li class="active-item" onclick="openItemModal('B6_UP3')" id="dom_B6_UP3">🔹 <strong>10 रामसर आर्द्रभूमियाँ</strong> व 26 वन्यजीव/पक्षी विहार</li>
+                  <li class="active-item" onclick="openItemModal('B6_UP4')" id="dom_B6_UP4">🔹 <strong>9 कृषि-जलवायु क्षेत्र</strong> (75 जिले)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- BOX 7: विद्यालय गतिविधियाँ (कक्षा 1-12) -->
+          <div class="info-card border-pink">
+            <div class="card-head head-pink" onclick="openItemModal('B7_ST1')">
+              <div class="card-head-left">
+                <span class="num-circle">7</span>
+                <span style="font-size:0.88rem;" data-editable="true">विद्यालय गतिविधियाँ (कक्षा 1–12)</span>
+              </div>
+              <span style="font-size:0.68rem;" class="no-print">🟢 4 ON</span>
+            </div>
+            <div class="card-body">
+              <div class="stage-row active-item" onclick="openItemModal('B7_ST1')" id="dom_B7_ST1">
+                <span class="stage-pill" style="background:#eab308;color:#052e16;">कक्षा 1–2</span>
+                <span>• रंग, कहानी, पत्ती छाप, चिड़िया पहचान व पानी सकोरा</span>
+              </div>
+              <div class="stage-row active-item" onclick="openItemModal('B7_ST2')" id="dom_B7_ST2">
+                <span class="stage-pill" style="background:#16a34a;">कक्षा 3–5</span>
+                <span>• प्रकृति डायरी, देशी बीज बॉक्स, तितली जीवन-चक्र अवलोकन</span>
+              </div>
+              <div class="stage-row active-item" onclick="openItemModal('B7_ST3')" id="dom_B7_ST3">
+                <span class="stage-pill" style="background:#0284c7;">कक्षा 6–8</span>
+                <span>• स्कूल इको-मैप, हर्बल गार्डन, वर्मीकम्पोस्ट, खाद्य जाल मॉडल</span>
+              </div>
+              <div class="stage-row active-item" onclick="openItemModal('B7_ST4')" id="dom_B7_ST4">
+                <span class="stage-pill" style="background:#be185d;">कक्षा 9–12</span>
+                <span>• वैज्ञानिक नाम (QR टैग), क्वाड्रेट गणना, PBR रजिस्टर व जल विश्लेषण</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- ==================== RIGHT COLUMN: BOX 4, BOX 5 & BOX 8 ==================== -->
+      <div class="col-stack">
+
+        <!-- BOX 4: भारत के वनस्पति एवं प्राणी संसार -->
+        <div class="info-card border-orange">
+          <div class="card-head head-orange" onclick="openItemModal('B4_FL1')">
+            <div class="card-head-left">
+              <span class="num-circle">4</span>
+              <span data-editable="true">भारत के वनस्पति एवं प्राणी संसार</span>
+            </div>
+            <span style="font-size:0.72rem;opacity:0.95;" class="no-print">🟢 9 आइटम ON ↗</span>
+          </div>
+          <div class="card-body">
+            <div class="flora-fauna-split">
+              <div class="ff-box">
+                <div class="ff-head" style="color:#15803d;">
+                  <span>🌿 वनस्पति जगत</span>
+                </div>
+                <ul style="padding-left:14px;font-size:0.73rem;font-weight:700;line-height:1.4;">
+                  <li class="active-item" onclick="openItemModal('B4_FL1')" id="dom_B4_FL1"><strong>पंचवटी वृक्ष</strong> (बरगद, पीपल, अशोक, बेल, आँवला)</li>
+                  <li class="active-item" onclick="openItemModal('B4_FL2')" id="dom_B4_FL2"><strong>औषधीय पौधे</strong> (तुलसी, गिलोय, अश्वगंधा, सर्पगंधा, नीम)</li>
+                  <li class="active-item" onclick="openItemModal('B4_FL3')" id="dom_B4_FL3"><strong>देशी बीज व कृषि जैव विविधता</strong> (काला नमक धान, श्री अन्न/मिलेट्स)</li>
+                </ul>
+              </div>
+
+              <div class="ff-box">
+                <div class="ff-head" style="color:#b45309;">
+                  <span>🐾 प्राणी जगत</span>
+                </div>
+                <ul style="padding-left:14px;font-size:0.72rem;font-weight:700;line-height:1.35;">
+                  <li class="active-item" onclick="openItemModal('B4_FN1')" id="dom_B4_FN1"><strong>स्तनधारी</strong> (बाघ, हाथी, हिरण, गैंडा)</li>
+                  <li class="active-item" onclick="openItemModal('B4_FN2')" id="dom_B4_FN2"><strong>पक्षी</strong> (मोर, सारस, गिद्ध, गौरैया)</li>
+                  <li class="active-item" onclick="openItemModal('B4_FN3')" id="dom_B4_FN3"><strong>सरीसृप</strong> (मगरमच्छ, घड़ियाल, कछुआ, साँप)</li>
+                  <li class="active-item" onclick="openItemModal('B4_FN4')" id="dom_B4_FN4"><strong>उभयचर</strong> (मेंढक, टोड — जैव-सूचक)</li>
+                  <li class="active-item" onclick="openItemModal('B4_FN5')" id="dom_B4_FN5"><strong>कीट व तितलियाँ</strong> (परागणक मधुमक्खियाँ, केंचुआ)</li>
+                  <li class="active-item" onclick="openItemModal('B4_FN6')" id="dom_B4_FN6"><strong>जलीय जीव</strong> (मछलियाँ, गंगा डॉल्फिन)</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="img-scroll-box" style="max-height:74px;margin-top:6px;" onclick="openItemModal('B4_FN5')" title="वनस्पति व प्राणी आइकन को ऊपर-नीचे स्क्रॉल करें">
+              <img src="assets/crops/flora_fauna_6_circles.jpg" alt="Flora and Fauna Icons" />
+            </div>
+          </div>
+        </div>
+
+        <!-- BOX 5: पारिस्थितिक संतुलन, संकट एवं संरक्षण -->
+        <div class="info-card border-purple">
+          <div class="card-head head-purple" onclick="openItemModal('B5_C1')">
+            <div class="card-head-left">
+              <span class="num-circle">5</span>
+              <span data-editable="true">पारिस्थितिक संतुलन, संकट एवं संरक्षण</span>
+            </div>
+            <span style="font-size:0.72rem;opacity:0.95;" class="no-print">🟢 4 आइटम ON ↗</span>
+          </div>
+          <div class="card-body">
+            <div class="sec5-grid">
+              <div class="sec5-col" onclick="openItemModal('B5_C1')" id="dom_B5_C1">
+                <div class="sec5-col-head" style="background:#15803d;">खाद्य शृंखला व सेवाएँ ● ON</div>
+                <ul>
+                  <li>उत्पादक–उपभोक्ता–अपघटक</li>
+                  <li>खाद्य जाल (Food Web)</li>
+                  <li>पारिस्थितिक पिरामिड</li>
+                  <li>कीस्टोन प्रजातियाँ</li>
+                </ul>
+              </div>
+
+              <div class="sec5-col" onclick="openItemModal('B5_C2')" id="dom_B5_C2">
+                <div class="sec5-col-head" style="background:#dc2626;">संकटग्रस्त प्रजातियाँ ● ON</div>
+                <ul>
+                  <li>IUCN रेड लिस्ट श्रेणियाँ</li>
+                  <li>आवास विनाश (HIPPO)</li>
+                  <li>प्रदूषण व कीटनाशक</li>
+                  <li>जलवायु परिवर्तन</li>
+                  <li>आक्रामक प्रजातियाँ</li>
+                </ul>
+              </div>
+
+              <div class="sec5-col" onclick="openItemModal('B5_C3')" id="dom_B5_C3">
+                <div class="sec5-col-head" style="background:#0284c7;">संरक्षण एवं कानून ● ON</div>
+                <ul>
+                  <li>106 राष्ट्रीय उद्यान</li>
+                  <li>18 बायोस्फीयर रिजर्व</li>
+                  <li>55 टाइगर रिजर्व</li>
+                  <li>जैव विविधता एक्ट 2002</li>
+                  <li>PBR रजिस्टर</li>
+                </ul>
+              </div>
+
+              <div onclick="openItemModal('B5_C4')" id="dom_B5_C4" style="cursor:pointer;text-align:center;display:flex;flex-direction:column;justify-content:space-between;align-items:center;background:#f0fdf4;border:1.5px solid #16a34a;border-radius:7px;padding:4px;">
+                <div class="img-scroll-box" style="max-height:92px;" title="पौधारोपण इमेज को ऊपर-नीचे स्क्रॉल करें">
+                  <img src="assets/crops/sapling_hands.jpg" alt="Conservation" />
+                </div>
+                <strong style="font-size:0.68rem;color:#15803d;line-height:1.15;margin-top:3px;">संरक्षण ही<br>समाधान है ● ON</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOX 8: 19 अध्याय - 5 इकाइयाँ (पृष्ठ 1-200) -->
+        <div class="info-card border-teal" style="flex:1;">
+          <div class="card-head head-teal" onclick="openItemModal('B8_U1')">
+            <div class="card-head-left">
+              <span class="num-circle">8</span>
+              <span data-editable="true">19 अध्याय – 5 इकाइयाँ (पृष्ठ 1–200)</span>
+            </div>
+            <span style="font-size:0.72rem;opacity:0.95;" class="no-print">🟢 5 इकाइयाँ ON ↗</span>
+          </div>
+          <div class="card-body">
+            <div class="unit-row active-item" onclick="openItemModal('B8_U1')" id="dom_B8_U1">
+              <span class="num-circle" style="width:20px;height:20px;font-size:0.75rem;background:#16a34a;color:#fff;">1</span>
+              <span class="unit-badge" style="background:#eab308;color:#052e16;">इकाई 1</span>
+              <span>(अध्याय 1–2: परिचय व 10 क्षेत्र)</span>
+              <span style="text-align:right;color:#0f766e;">पृ. 1–22</span>
+            </div>
+            <div class="unit-row active-item" onclick="openItemModal('B8_U2')" id="dom_B8_U2">
+              <span class="num-circle" style="width:20px;height:20px;font-size:0.75rem;background:#16a34a;color:#fff;">2</span>
+              <span class="unit-badge" style="background:#16a34a;">इकाई 2</span>
+              <span>(अध्याय 3–9: प्रमुख पारिस्थितिकी तंत्र)</span>
+              <span style="text-align:right;color:#0f766e;">पृ. 23–104</span>
+            </div>
+            <div class="unit-row active-item" onclick="openItemModal('B8_U3')" id="dom_B8_U3">
+              <span class="num-circle" style="width:20px;height:20px;font-size:0.75rem;background:#0284c7;color:#fff;">3</span>
+              <span class="unit-badge" style="background:#0284c7;">इकाई 3</span>
+              <span>(अध्याय 10–13: वनस्पति, प्राणी, कीट, कृषि)</span>
+              <span style="text-align:right;color:#0f766e;">पृ. 105–150</span>
+            </div>
+            <div class="unit-row active-item" onclick="openItemModal('B8_U4')" id="dom_B8_U4">
+              <span class="num-circle" style="width:20px;height:20px;font-size:0.75rem;background:#db2777;color:#fff;">4</span>
+              <span class="unit-badge" style="background:#db2777;">इकाई 4</span>
+              <span>(अध्याय 14–16: संतुलन, संकट व संरक्षण)</span>
+              <span style="text-align:right;color:#0f766e;">पृ. 151–180</span>
+            </div>
+            <div class="unit-row active-item" onclick="openItemModal('B8_U5')" id="dom_B8_U5">
+              <span class="num-circle" style="width:20px;height:20px;font-size:0.75rem;background:#1e3a8a;color:#fff;">5</span>
+              <span class="unit-badge" style="background:#1e3a8a;">इकाई 5</span>
+              <span>(अध्याय 17–19: उ.प्र. विशेष व कार्यपुस्तिका)</span>
+              <span style="text-align:right;color:#0f766e;">पृ. 181–200</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- 3. BOTTOM SLOGAN FOOTER BAR (ALL 4 PILLARS ACTIVE) -->
+    <footer class="poster-footer">
+      <div class="footer-pillars">
+        <span onclick="openItemModal('B5_C4')">🍃 जैव विविधता बचाएँ</span>
+        <span>|</span>
+        <span onclick="openItemModal('B7_ST2')">🌳 प्रकृति से जुड़ें</span>
+        <span>|</span>
+        <span onclick="openItemModal('B5_C3')">🤝 स्थानीय समुदाय का सहयोग</span>
+        <span>|</span>
+        <span onclick="openItemModal('B8_U5')">📖 ज्ञान से संरक्षण</span>
+      </div>
+      <div class="footer-quote-pill" onclick="openItemModal('B1_DEF')" data-editable="true">
+        “जैव विविधता का संरक्षण सिर्फ प्रकृति का नहीं, मानवता का भी संरक्षण है।”
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ==================== 4. LIVE INTERACTIVE EXCEL & DASHBOARD DATA TABLE (EDIT, SAVE & DOWNLOAD .XLSX) ==================== -->
+  <section class="excel-panel no-print" id="liveExcelSection">
+    <div class="excel-toolbar">
+      <div>
+        <h2 style="font-size:1.2rem;color:#052e16;">📊 डैशबोर्ड के सभी सक्रिय आइटम्स की लाइव एक्सेल शीट (Live Dashboard Data & Excel Sync Table)</h2>
+        <p style="font-size:0.82rem;color:#047857;font-weight:600;">यहाँ डैशबोर्ड के सभी 8 बॉक्स के प्रत्येक आइटम (55+ बिंदु) और 19 अध्यायों का डेटा जुड़ा है। आप यहाँ जो भी बदलेंगे या जोड़ेंगे, वह अपने-आप सेव हो जाएगा और एक क्लिक में एक्सेल (`.xlsx`) में डाउनलोड होगा!</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="c-btn c-btn-gold" onclick="downloadLiveDashboardExcel()">📥 अपडेटेड एक्सेल डाउनलोड करें (.xlsx)</button>
+        <button class="c-btn c-btn-green" onclick="downloadLiveDashboardCSV()">📊 CSV शीट डाउनलोड करें</button>
+        <button class="c-btn c-btn-blue" onclick="openAddNewItemModal()">➕ नया डैशबोर्ड आइटम जोड़ें</button>
+        <button class="c-btn c-btn-white" onclick="saveAllDashboardDataToDisk(true)">💾 अभी सर्वर/डिस्क पर सेव करें</button>
+      </div>
+    </div>
+
+    <div class="excel-filter-row">
+      <label style="font-weight:800;font-size:0.84rem;color:#052e16;">बॉक्स फ़िल्टर:</label>
+      <select id="boxFilterSelect" class="excel-input" onchange="renderLiveExcelTable()">
+        <option value="ALL">सभी 8 बॉक्स (All 55+ Active Items)</option>
+        <option value="1">बॉक्स 1: जैव विविधता क्या है? (6 आइटम)</option>
+        <option value="2">बॉक्स 2: भारत के 10 जैव-भौगोलिक क्षेत्र व 4 हॉटस्पॉट (15 आइटम)</option>
+        <option value="3">बॉक्स 3: भारत के 8 प्रमुख पारिस्थितिकी तंत्र (8 आइटम)</option>
+        <option value="4">बॉक्स 4: वनस्पति एवं प्राणी संसार (9 आइटम)</option>
+        <option value="5">बॉक्स 5: पारिस्थितिक संतुलन, संकट एवं संरक्षण (4 आइटम)</option>
+        <option value="6">बॉक्स 6: उत्तर प्रदेश की जैव विविधता (4 आइटम)</option>
+        <option value="7">बॉक्स 7: विद्यालय गतिविधियाँ कक्षा 1–12 (4 आइटम)</option>
+        <option value="8">बॉक्स 8: 19 अध्याय – 5 इकाइयाँ (5 आइटम)</option>
+      </select>
+
+      <input type="text" id="excelSearchInput" class="excel-input" style="min-width:260px;flex:1;" placeholder="🔍 किसी भी शब्द, जीव, क्षेत्र, अध्याय या गतिविधि को खोजें..." oninput="renderLiveExcelTable()" />
+
+      <span id="excelCountBadge" style="background:#dcfce7;color:#166534;padding:5px 12px;border-radius:99px;font-weight:800;font-size:0.8rem;">कुल 55 आइटम सक्रिय (ON)</span>
+    </div>
+
+    <div class="excel-table-wrap">
+      <table class="live-excel-table">
+        <thead>
+          <tr>
+            <th>क्र.</th>
+            <th>कोड</th>
+            <th>बॉक्स</th>
+            <th>श्रेणी (Category)</th>
+            <th>आइटम / बिंदु का नाम (Title)</th>
+            <th>डैशबोर्ड सारांश एवं विस्तृत राइटअप</th>
+            <th>उ.प्र. संदर्भ एवं कक्षा 1–12 गतिविधि</th>
+            <th>अध्याय / पृष्ठ</th>
+            <th>स्थिति (ON/OFF)</th>
+            <th>एक्शन (Edit)</th>
+          </tr>
+        </thead>
+        <tbody id="liveExcelTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== 5. FULL ORIGINAL IMAGE & BOOK COVER SCROLLABLE VIEWER ==================== -->
+  <section class="full-scroll-panel no-print" id="fullChartScrollSection">
+    <div class="full-scroll-header">
+      <div>
+        <h2 style="font-size:1.12rem;color:#052e16;">🖼️ फुल ओरिजिनल इन्फोग्राफिक इमेज, बुक कवर एवं पोस्टर — ऊपर-नीचे स्क्रॉलबार व्यू</h2>
+        <p style="font-size:0.8rem;color:#047857;font-weight:600;">दाएँ और नीचे के स्क्रॉलबार की मदद से आप पूरी ओरिजिनल इमेज को बिना कटे ऊपर-नीचे करके देख सकते हैं।</p>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="c-btn c-btn-green" onclick="setFullChartZoom('100%')">100% फिट</button>
+        <button class="c-btn c-btn-gold" onclick="setFullChartZoom('135%')">135% बड़ा करें</button>
+        <button class="c-btn c-btn-gold" onclick="setFullChartZoom('175%')">175% फुल ज़ूम</button>
+      </div>
+    </div>
+
+    <div class="full-chart-scroll-viewer" id="fullChartViewer">
+      <img src="assets/master_infographic_banner.jpg" alt="Full Master Infographic Image" />
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">
+      <div>
+        <strong style="display:block;margin-bottom:5px;color:#052e16;font-size:0.9rem;">📘 1. पुस्तक कवर इमेज (ऊपर-नीचे स्क्रॉलबार के साथ):</strong>
+        <div class="full-chart-scroll-viewer" style="max-height:340px;">
+          <img src="assets/book_cover.jpg" alt="Book Cover Image" />
+        </div>
+      </div>
+      <div>
+        <strong style="display:block;margin-bottom:5px;color:#052e16;font-size:0.9rem;">🖼️ 2. प्रोजेक्ट पोस्टर इमेज (ऊपर-नीचे स्क्रॉलबार के साथ):</strong>
+        <div class="full-chart-scroll-viewer" style="max-height:340px;">
+          <img src="assets/project_poster.jpg" alt="Project Poster Image" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE ITEM & CHAPTER EDITOR MODAL ==================== -->
+  <div class="modal-backdrop" id="itemEditorModal" onclick="if(event.target===this) closeItemModal()">
+    <div class="modal-window">
+      <div class="modal-header">
+        <div>
+          <strong id="modalItemHeaderTitle" style="font-size:1.18rem;">🌿 डैशबोर्ड आइटम विवरण एवं लाइव एडिटर</strong>
+          <div id="modalItemHeaderSub" style="font-size:0.8rem;color:#d1fae5;"></div>
+        </div>
+        <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;">
+          <select id="modalItemSelector" class="c-btn c-btn-white" style="max-width:260px;" onchange="openItemModal(this.value)"></select>
+          <button class="c-btn c-btn-gold" onclick="saveCurrentModalItem()">💾 सेव करें (Auto-Sync Excel)</button>
+          <button class="c-btn c-btn-green" onclick="openLinkedChapterInModal()">📖 पूरा अध्याय खोलें</button>
+          <button class="c-btn c-btn-white" onclick="closeItemModal()">✖ बंद करें</button>
+        </div>
+      </div>
+      <div class="modal-body" id="modalItemBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div class="save-toast" id="saveToastBanner">✅ डेटा सफलतापूर्वक सेव हो गया!</div>
+
+  <!-- Scripts: SheetJS + Master Book Data + All 55 Dashboard Items Data -->
+  <script src="leaflet.js"></script>
+  <script src="xlsx.full.min.js"></script>
+  <script src="book_data.js"></script>
+  <script src="dashboard_items_data.js"></script>
+  <script>
+    const STORAGE_KEY_ITEMS = 'BIODIVERSITY_DASHBOARD_ITEMS_V3_HOTSPOT';
+    const STORAGE_KEY_CHAPTERS = 'BIODIVERSITY_BOOK_CHAPTERS_V3_HOTSPOT';
+
+    let dashboardItems = [];
+    let activeModalItemId = null;
+    let inlineEditEnabled = false;
+    let currentBox2SelectedItemId = 'B2_Z1';
+    let bioMapInstance = null;
+    let bioTileLayer = null;
+    let bioMarkersLayer = null;
+    let bioMapExpanded = false;
+    let currentBioMapFilter = 'ALL';
+
+    // 29 Major Biodiversity Places of India plotted on the Map (10 Zones + 4 Hotspots + National Parks + UP Sites)
+    const INDIA_BIODIVERSITY_PLACES = [
+      // 1. Trans-Himalaya
+      { id: 'P1', name: 'हेमिस राष्ट्रीय उद्यान, लद्दाख', tag: '❄️ हेमिस (लद्दाख)', lat: 34.05, lng: 77.45, color: '#0284c7', zone: '1. ट्रांस-हिमालय', cat: ['ALL', 'NP'], itemId: 'B2_Z1', species: 'हिम तेंदुआ (Snow Leopard), तिब्बती भेड़िया, भरल, याक' },
+      // 2. Himalaya & Hotspot 1
+      { id: 'P2', name: 'फूलों की घाटी एवं नंदा देवी बायोस्फीयर, उत्तराखंड', tag: '🏔️ फूलों की घाटी', lat: 30.73, lng: 79.63, color: '#2563eb', zone: '2. हिमालय (हॉटस्पॉट)', cat: ['ALL', 'HOTSPOT', 'NP'], itemId: 'B2_Z2', species: 'कस्तूरी मृग, हिमालयी मोनाल, ब्रह्मकमल, भोजपत्र' },
+      { id: 'P3', name: 'कंचनजंगा बायोस्फीयर रिज़र्व, सिक्किम', tag: '🐼 कंचनजंगा (सिक्किम)', lat: 27.67, lng: 88.31, color: '#dc2626', zone: '2. पूर्वी हिमालय हॉटस्पॉट', cat: ['ALL', 'HOTSPOT', 'NP'], itemId: 'B2_HS1', species: 'लाल पांडा (Red Panda), हिम तेंदुआ, रोडोडेंड्रोन, ऑर्किड' },
+      { id: 'P4', name: 'नामदफा राष्ट्रीय उद्यान, अरुणाचल प्रदेश', tag: '🐆 नामदफा (अरुणाचल)', lat: 27.49, lng: 96.39, color: '#dc2626', zone: '2. पूर्वी हिमालय हॉटस्पॉट', cat: ['ALL', 'HOTSPOT', 'NP'], itemId: 'B2_HS1', species: 'धूमिल तेंदुआ (Clouded Leopard), हूलॉक गिब्बन, हॉर्नबिल' },
+      // 3. Indian Desert
+      { id: 'P5', name: 'मरुभूमि राष्ट्रीय उद्यान (Desert NP), जैसलमेर', tag: '🐪 थार मरुस्थल (जैसलमेर)', lat: 26.82, lng: 70.52, color: '#d97706', zone: '3. भारतीय मरुस्थल', cat: ['ALL', 'NP'], itemId: 'B2_Z3', species: 'ग्रेट इंडियन बस्टर्ड (गोडावण), चिंकारा, खेजड़ी, नागफनी' },
+      { id: 'P6', name: 'कच्छ का रण (जंगली गधा अभयारण्य), गुजरात', tag: '🦩 कच्छ का रण', lat: 23.83, lng: 70.21, color: '#d97706', zone: '3. कच्छ मरुस्थल', cat: ['ALL', 'NP'], itemId: 'B2_Z3', species: 'भारतीय जंगली गधा (Wild Ass), फ्लेमिंगो (हंसावर)' },
+      // 4. Semi-Arid
+      { id: 'P7', name: 'गिर राष्ट्रीय उद्यान, गुजरात', tag: '🦁 गिर (एशियाई शेर)', lat: 21.12, lng: 70.82, color: '#ca8a04', zone: '4. अर्ध-शुष्क क्षेत्र', cat: ['ALL', 'NP'], itemId: 'B2_Z4', species: 'एशियाई शेर (Asiatic Lion), चौसिंगा, तेंदुआ, बबूल-बेर वन' },
+      { id: 'P8', name: 'रणथंभौर एवं सरिस्का टाइगर रिज़र्व, राजस्थान', tag: '🐯 रणथंभौर (राजस्थान)', lat: 26.01, lng: 76.50, color: '#ca8a04', zone: '4. अर्ध-शुष्क (अरावली)', cat: ['ALL', 'NP'], itemId: 'B2_Z4', species: 'रॉयल बंगाल टाइगर, सांभर, नीलगाय, धौक वन' },
+      // 5. Western Ghats & Hotspot 2
+      { id: 'P9', name: 'नीलगिरि बायोस्फीयर एवं साइलेंट वैली, केरल-तमिलनाडु', tag: '🐒 नीलगिरि / साइलेंट वैली', lat: 11.22, lng: 76.53, color: '#15803d', zone: '5. पश्चिमी घाट हॉटस्पॉट', cat: ['ALL', 'HOTSPOT', 'NP'], itemId: 'B2_Z5', species: 'सिंह-पूँछ मकाक (Lion-tailed Macaque), नीलगिरि तहर, शोला वन' },
+      { id: 'P10', name: 'अगस्त्यमलाई एवं पेरियार टाइगर रिज़र्व, केरल', tag: '🐘 पेरियार / अगस्त्यमलाई', lat: 9.46, lng: 77.24, color: '#dc2626', zone: '5. पश्चिमी घाट हॉटस्पॉट', cat: ['ALL', 'HOTSPOT', 'NP'], itemId: 'B2_HS2', species: 'भारतीय हाथी, मालाबार सिवेट, पर्पल फ्रॉग, इलायची-काली मिर्च' },
+      { id: 'P11', name: 'सह्याद्रि एवं कास पठार, महाराष्ट्र-कर्नाटक', tag: '🌿 सह्याद्रि (पश्चिमी घाट)', lat: 17.32, lng: 73.76, color: '#15803d', zone: '5. उत्तरी पश्चिमी घाट', cat: ['ALL', 'HOTSPOT'], itemId: 'B2_Z5', species: 'किंग कोबरा, ग्रेट हॉर्नबिल, स्थानिक पुष्प प्रजातियाँ' },
+      // 6. Deccan Peninsula
+      { id: 'P12', name: 'कान्हा एवं बांधवगढ़ टाइगर रिज़र्व, मध्य प्रदेश', tag: '🦌 कान्हा-बांधवगढ़ (म.प्र.)', lat: 22.33, lng: 80.61, color: '#7c2d12', zone: '6. दक्कन प्रायद्वीप', cat: ['ALL', 'NP'], itemId: 'B2_Z6', species: 'बारहसिंगा (हार्ड ग्राउंड), रॉयल बंगाल टाइगर, साल एवं सागौन वन' },
+      { id: 'P13', name: 'नागार्जुनसागर-श्रीशैलम टाइगर रिज़र्व, आंध्र-तेलंगाना', tag: '🐅 श्रीशैलम (दक्कन)', lat: 16.08, lng: 78.86, color: '#7c2d12', zone: '6. दक्कन पठार', cat: ['ALL', 'NP'], itemId: 'B2_Z6', species: 'बाघ, तेंदुआ, पैंगोलिन, चंदन एवं लाल चंदन वन' },
+      { id: 'P14', name: 'सिमलीपाल बायोस्फीयर रिज़र्व, ओडिशा', tag: '🐘 सिमलीपाल (ओडिशा)', lat: 21.84, lng: 86.34, color: '#7c2d12', zone: '6. पूर्वी घाट / दक्कन', cat: ['ALL', 'NP'], itemId: 'B2_Z6', species: 'मेलेनिस्टिक (काला) बाघ, एशियाई हाथी, साल वन, ऑर्किड' },
+      // 7. Gangetic Plain + UTTAR PRADESH SPECIAL SITES
+      { id: 'P15', name: 'दुधवा राष्ट्रीय उद्यान एवं टाइगर रिज़र्व, लखीमपुर खीरी (उ.प्र.)', tag: '🐯 दुधवा टाइगर रिज़र्व (उ.प्र.)', lat: 28.49, lng: 80.64, color: '#0d9488', zone: '7. गंगा का मैदान (उ.प्र. तराई)', cat: ['ALL', 'NP', 'UP'], itemId: 'B2_Z7', species: 'बाघ, बारहसिंगा (Swamp Deer), एक सींग वाला गैंडा, बंगाल फ्लोरिकन' },
+      { id: 'P16', name: 'पीलीभीत टाइगर रिज़र्व, पीलीभीत (उ.प्र.)', tag: '🌲 पीलीभीत टाइगर रिज़र्व (उ.प्र.)', lat: 28.69, lng: 80.12, color: '#0d9488', zone: '7. गंगा का मैदान (उ.प्र.)', cat: ['ALL', 'NP', 'UP'], itemId: 'B6_UP1', species: 'रॉयल बंगाल टाइगर (TX2 अवार्ड), दलदली हिरण, साल वन' },
+      { id: 'P17', name: 'अमानगढ़ टाइगर रिज़र्व, बिजनौर (उ.प्र.)', tag: '🐘 अमानगढ़ (बिजनौर, उ.प्र.)', lat: 29.40, lng: 78.79, color: '#0d9488', zone: '7. उ.प्र. भाबर-तराई', cat: ['ALL', 'NP', 'UP'], itemId: 'B6_UP1', species: 'बाघ, एशियाई हाथी, चीतल, हॉग डियर' },
+      { id: 'P18', name: 'रानीपुर टाइगर रिज़र्व, चित्रकूट (बुंदेलखंड, उ.प्र.)', tag: '🐆 रानीपुर (चित्रकूट, उ.प्र.)', lat: 25.06, lng: 81.09, color: '#0d9488', zone: '6/7. विंध्य-बुंदेलखंड (उ.प्र.)', cat: ['ALL', 'NP', 'UP'], itemId: 'B6_UP1', species: 'बाघ, तेंदुआ, स्लॉथ बियर, चिंकारा, शुष्क पर्णपाती वन' },
+      { id: 'P19', name: 'राष्ट्रीय चंबल अभयारण्य, इटावा-आगरा (उ.प्र.)', tag: '🐊 चंबल अभयारण्य (उ.प्र.)', lat: 26.69, lng: 78.93, color: '#0d9488', zone: '7. गंगा-यमुना-चंबल (उ.प्र.)', cat: ['ALL', 'NP', 'UP'], itemId: 'B6_UP2', species: 'घड़ियाल (Gharial), गंगा डॉल्फिन, रेड-क्राउन्ड रूफ टर्टल, इंडियन स्किमर' },
+      { id: 'P20', name: 'नवाबगंज (उन्नाव), हैदरपुर एवं बखीरा रामसर आर्द्रभूमि (उ.प्र.)', tag: '🦢 नवाबगंज/रामसर (उ.प्र.)', lat: 26.61, lng: 80.65, color: '#0d9488', zone: '7. गंगा का मैदान (उ.प्र. आर्द्रभूमि)', cat: ['ALL', 'UP'], itemId: 'B6_UP3', species: 'सारस क्रेन (उ.प्र. राजकीय पक्षी), प्रवासी पक्षी, आर्द्रभूमि जीव' },
+      { id: 'P21', name: 'विक्रमशिला गंगा डॉल्फिन अभयारण्य, भागलपुर (बिहार)', tag: '🐬 विक्रमशिला (गंगा डॉल्फिन)', lat: 25.27, lng: 87.02, color: '#0d9488', zone: '7. गंगा का मैदान', cat: ['ALL', 'NP'], itemId: 'B2_Z7', species: 'राष्ट्रीय जलीय जीव — गंगा डॉल्फिन (सूस), ऊदबिलाव' },
+      // 8. Coasts
+      { id: 'P22', name: 'सुंदरबन बायोस्फीयर एवं मैंग्रोव वन, पश्चिम बंगाल', tag: '🌊 सुंदरबन मैंग्रोव', lat: 21.94, lng: 88.89, color: '#0369a1', zone: '8. तटीय क्षेत्र (मैंग्रोव)', cat: ['ALL', 'NP'], itemId: 'B2_Z8', species: 'रॉयल बंगाल टाइगर, सुंदरी वृक्ष (मैंग्रोव), खारे पानी का मगरमच्छ' },
+      { id: 'P23', name: 'चिल्का झील एवं गहिरमाथा समुद्री अभयारण्य, ओडिशा', tag: '🐢 चिल्का / गहिरमाथा', lat: 19.72, lng: 85.32, color: '#0369a1', zone: '8. पूर्वी तटीय क्षेत्र', cat: ['ALL', 'NP'], itemId: 'B2_Z8', species: 'ओलिव रिडले समुद्री कछुआ, इरावदी डॉल्फिन, प्रवासी पक्षी' },
+      { id: 'P24', name: 'मन्नार की खाड़ी समुद्री बायोस्फीयर रिज़र्व, तमिलनाडु', tag: '🪸 मन्नार की खाड़ी', lat: 9.13, lng: 79.13, color: '#0369a1', zone: '8. तटीय एवं प्रवाल भित्ति', cat: ['ALL', 'NP'], itemId: 'B2_Z8', species: 'डुगोंग (समुद्री गाय / Sea Cow), प्रवाल भित्ति (Coral Reefs), समुद्री घास' },
+      // 9. North-East India & Hotspot 3 (Indo-Burma)
+      { id: 'P25', name: 'काजीरंगा एवं मानस राष्ट्रीय उद्यान, असम', tag: '🦏 काजीरंगा (असम)', lat: 26.58, lng: 93.17, color: '#166534', zone: '9. पूर्वोत्तर भारत (इंडो-बर्मा हॉटस्पॉट)', cat: ['ALL', 'HOTSPOT', 'NP'], itemId: 'B2_Z9', species: 'एक सींग वाला गैंडा (One-horned Rhino), गोल्डन लंगूर, पिग्मी हॉग' },
+      { id: 'P26', name: 'केइबुल लामजाओ (लोकटक झील) एवं मावफलांग पवित्र उपवन, मणिपुर-मेघालय', tag: '🦌 लोकटक / मेघालय', lat: 24.50, lng: 93.82, color: '#dc2626', zone: '9. इंडो-बर्मा हॉटस्पॉट', cat: ['ALL', 'HOTSPOT', 'NP'], itemId: 'B2_HS3', species: 'संगाई (नाचता हिरण), घटपर्णी (Pitcher Plant), जीवित जड़ पुल' },
+      // 10. Islands & Hotspot 4 (Sundaland)
+      { id: 'P27', name: 'महात्मा गांधी समुद्री राष्ट्रीय उद्यान, अंडमान द्वीप समूह', tag: '🏝️ अंडमान द्वीप', lat: 11.62, lng: 92.65, color: '#4f46e5', zone: '10. द्वीप समूह', cat: ['ALL', 'NP'], itemId: 'B2_Z10', species: 'अंडमान टील, कोरल रीफ, विशाल क्लैम, मैंग्रोव वन' },
+      { id: 'P28', name: 'ग्रेट निकोबार बायोस्फीयर रिज़र्व (सुंडालैंड हॉटस्पॉट)', tag: '🔥 ग्रेट निकोबार (सुंडालैंड)', lat: 7.03, lng: 93.79, color: '#dc2626', zone: '10. सुंडालैंड हॉटस्पॉट', cat: ['ALL', 'HOTSPOT', 'NP'], itemId: 'B2_HS4', species: 'निकोबार मेगापोड, विशाल लेदरबैक कछुआ, कोकोनट क्रैब' },
+      { id: 'P29', name: 'लक्षद्वीप प्रवाल द्वीप समूह (Coral Atolls)', tag: '🐚 लक्षद्वीप प्रवाल द्वीप', lat: 10.57, lng: 72.64, color: '#4f46e5', zone: '10. अरब सागर द्वीप समूह', cat: ['ALL'], itemId: 'B2_Z10', species: 'प्रवाल भित्ति (Coral Atolls), क्लाउनफ़िश, समुद्री कछुए' }
+    ];
+
+    function initIndiaBioMap() {
+      const container = document.getElementById('indiaBioMapCanvas');
+      if (!container || typeof L === 'undefined') return;
+
+      bioMapInstance = L.map('indiaBioMapCanvas', {
+        center: [22.8, 80.2],
+        zoom: 4,
+        minZoom: 3,
+        maxZoom: 16,
+        zoomControl: true
+      });
+
+      setBox2MapType('y', false);
+      bioMarkersLayer = L.layerGroup().addTo(bioMapInstance);
+      renderBioMarkers('ALL');
+
+      // Auto-fly to pin if passed in URL query e.g. ?pin=P15 or hash #P15
+      const urlParams = new URLSearchParams(window.location.search);
+      const targetPin = urlParams.get('pin') || (window.location.hash ? window.location.hash.replace('#', '') : null);
+      if (targetPin) {
+        setTimeout(() => {
+          focusPlaceByPinId(targetPin);
+        }, 700);
+      }
+    }
+
+    function focusPlaceByPinId(pinId) {
+      if (typeof INDIA_BIODIVERSITY_PLACES === 'undefined' || !bioMapInstance) return;
+      const p = INDIA_BIODIVERSITY_PLACES.find(x => x.id === pinId || x.itemId === pinId);
+      if (!p) return;
+      bioMapInstance.flyTo([p.lat, p.lng], 9, { duration: 1.2 });
+      setTimeout(() => {
+        if (bioMarkersLayer) {
+          bioMarkersLayer.eachLayer(layer => {
+            if (layer.getLatLng && Math.abs(layer.getLatLng().lat - p.lat) < 0.01 && Math.abs(layer.getLatLng().lng - p.lng) < 0.01) {
+              if (layer.openPopup) layer.openPopup();
+            }
+          });
+        }
+      }, 1300);
+      const lbl = document.getElementById('activeMapZoneLabel');
+      if (lbl) {
+        lbl.innerHTML = `📍 <strong>${p.name}</strong> (${p.zone}) <a href="https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}" target="_blank" style="margin-left:8px;background:#dc2626;color:#fff;border-radius:4px;padding:2px 8px;font-size:0.7rem;text-decoration:none;">🌍 लाइव Google Maps ↗</a>`;
+      }
+    }
+
+    function setBox2MapType(typeCode, notify = true) {
+      if (!bioMapInstance || typeof L === 'undefined') return;
+      const lyrs = (typeCode === 'h' || typeCode === 'y') ? 'y' : (typeCode === 'p' ? 'p' : 'm');
+      if (bioTileLayer) {
+        bioMapInstance.removeLayer(bioTileLayer);
+      }
+      bioTileLayer = L.tileLayer(`https://mt1.google.com/vt/lyrs=${lyrs}&hl=hi&x={x}&y={y}&z={z}`, {
+        maxZoom: 18,
+        attribution: 'Google Maps India Biodiversity'
+      }).addTo(bioMapInstance);
+
+      if (notify) {
+        showToast('🗺️ गूगल मैप लेयर अपडेट हो गई!');
+      }
+    }
+
+    function renderBioMarkers(filterType) {
+      if (!bioMarkersLayer || typeof L === 'undefined') return;
+      bioMarkersLayer.clearLayers();
+      currentBioMapFilter = filterType || 'ALL';
+
+      const places = INDIA_BIODIVERSITY_PLACES.filter(p => p.cat.includes(currentBioMapFilter));
+
+      places.forEach(p => {
+        // Highlight circle around hotspot or zone
+        const radiusMeters = p.cat.includes('HOTSPOT') ? 135000 : (p.cat.includes('UP') ? 65000 : 95000);
+        L.circle([p.lat, p.lng], {
+          radius: radiusMeters,
+          color: p.color,
+          weight: 1.5,
+          fillColor: p.color,
+          fillOpacity: p.cat.includes('HOTSPOT') ? 0.24 : 0.14
+        }).addTo(bioMarkersLayer);
+
+        const icon = L.divIcon({
+          className: 'custom-bio-div-icon',
+          html: `<div class="bio-pin-wrap">
+                   <div class="bio-pin-dot" style="background:${p.color};"></div>
+                   <div class="bio-pin-tag" style="border-color:${p.color};color:${p.color};">${p.tag}</div>
+                 </div>`,
+          iconSize: [120, 34],
+          iconAnchor: [60, 14],
+          popupAnchor: [0, -14]
+        });
+
+        const popupHtml = `
+          <div style="font-family:'Noto Sans Devanagari',sans-serif;min-width:210px;">
+            <div style="background:${p.color};color:#fff;padding:4px 8px;border-radius:5px;font-weight:800;font-size:0.8rem;margin-bottom:5px;">
+              📍 ${p.name}
+            </div>
+            <div style="font-size:0.74rem;color:#0f766e;font-weight:800;margin-bottom:3px;">
+              🗺️ क्षेत्र: ${p.zone}
+            </div>
+            <div style="font-size:0.73rem;color:#1e293b;margin-bottom:7px;line-height:1.35;">
+              <strong>🐾 प्रमुख प्रजातियाँ:</strong> ${p.species}
+            </div>
+            <button type="button" onclick="openItemModal('${p.itemId}')" style="width:100%;background:#f59e0b;color:#052e16;border:none;border-radius:5px;padding:4px 8px;font-size:0.74rem;font-weight:800;cursor:pointer;">
+              ✏️ पूरा विवरण एवं एक्सेल एडिट खोलें
+            </button>
+          </div>
+        `;
+
+        const marker = L.marker([p.lat, p.lng], { icon }).addTo(bioMarkersLayer);
+        marker.bindPopup(popupHtml);
+        marker.on('click', () => {
+          currentBox2SelectedItemId = p.itemId;
+          const lbl = document.getElementById('activeMapZoneLabel');
+          if (lbl) {
+            lbl.innerHTML = `📍 <strong>${p.name}</strong> (${p.zone}) <button type="button" onclick="openItemModal('${p.itemId}')" style="margin-left:5px;background:#f59e0b;color:#052e16;border:none;border-radius:4px;padding:1px 7px;font-size:0.68rem;font-weight:800;cursor:pointer;">✏️ विवरण खोलें</button>`;
+          }
+        });
+      });
+
+      if (bioMapInstance) {
+        if (currentBioMapFilter === 'UP') {
+          bioMapInstance.flyTo([27.2, 80.1], 6, { duration: 1.0 });
+        } else {
+          bioMapInstance.flyTo([22.8, 80.2], 4, { duration: 1.0 });
+        }
+      }
+    }
+
+    function filterBioMapPlaces(filterType, ev) {
+      if (ev) {
+        document.querySelectorAll('.map-filter-btn').forEach(b => b.classList.remove('active'));
+        ev.currentTarget.classList.add('active');
+      }
+      renderBioMarkers(filterType);
+      const labels = {
+        'ALL': 'भारत के सभी 29 जैव विविधता स्थल (10 क्षेत्र + 4 हॉटस्पॉट + नेशनल पार्क)',
+        'HOTSPOT': 'भारत के 4 वैश्विक जैव विविधता हॉटस्पॉट (हिमालय, पश्चिमी घाट, इंडो-बर्मा, सुंडालैंड)',
+        'NP': 'भारत के प्रमुख राष्ट्रीय उद्यान, टाइगर रिज़र्व एवं बायोस्फीयर रिज़र्व',
+        'UP': 'उत्तर प्रदेश के 6 प्रमुख जैव विविधता स्थल (दुधवा, पीलीभीत, अमानगढ़, रानीपुर, चंबल, रामसर)'
+      };
+      const lbl = document.getElementById('activeMapZoneLabel');
+      if (lbl) {
+        lbl.innerHTML = `📍 <strong>${labels[filterType] || labels.ALL}</strong>`;
+      }
+      showToast(`🗺️ मैप पर ${labels[filterType] || ''} दिखाए जा रहे हैं!`);
+    }
+
+    function focusBioPlaceByZone(itemId, lat, lng, zoom, labelText, ev) {
+      if (ev) ev.stopPropagation();
+      currentBox2SelectedItemId = itemId;
+      if (bioMapInstance) {
+        if (currentBioMapFilter !== 'ALL') {
+          renderBioMarkers('ALL');
+        }
+        bioMapInstance.flyTo([lat, lng], zoom || 6, { duration: 1.1 });
+        // Find matching marker and open popup
+        const match = INDIA_BIODIVERSITY_PLACES.find(p => p.itemId === itemId) ||
+                      INDIA_BIODIVERSITY_PLACES.reduce((best, p) => {
+                        const d = Math.hypot(p.lat - lat, p.lng - lng);
+                        return (!best || d < best.d) ? { p, d } : best;
+                      }, null)?.p;
+        if (match && bioMarkersLayer) {
+          bioMarkersLayer.eachLayer(layer => {
+            if (layer.getLatLng && Math.abs(layer.getLatLng().lat - match.lat) < 0.01 && Math.abs(layer.getLatLng().lng - match.lng) < 0.01) {
+              layer.openPopup();
+            }
+          });
+        }
+      }
+      const lbl = document.getElementById('activeMapZoneLabel');
+      if (lbl) {
+        lbl.innerHTML = `📍 <strong>${labelText}</strong> <button type="button" onclick="openItemModal('${itemId}')" style="margin-left:6px;background:#f59e0b;color:#052e16;border:none;border-radius:4px;padding:1px 7px;font-size:0.68rem;font-weight:800;cursor:pointer;">✏️ विवरण/एक्सेल एडिट खोलें</button>`;
+      }
+      showToast(`📍 मैप ज़ूम: ${labelText}`);
+    }
+
+    function toggleExpandBioMap() {
+      const container = document.getElementById('indiaBioMapCanvas');
+      if (!container) return;
+      bioMapExpanded = !bioMapExpanded;
+      container.style.height = bioMapExpanded ? '460px' : '245px';
+      setTimeout(() => {
+        if (bioMapInstance) bioMapInstance.invalidateSize();
+      }, 220);
+      showToast(bioMapExpanded ? '⛶ मैप बड़ा किया गया!' : '🗺️ मैप सामान्य आकार में किया गया!');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('saveToastBanner');
+      if (!t) return;
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3200);
+    }
+
+    function setImgZoom(pct) {
+      document.documentElement.style.setProperty('--img-zoom', pct);
+    }
+
+    function setFullChartZoom(pct) {
+      document.documentElement.style.setProperty('--full-chart-zoom', pct);
+    }
+
+    function toggleInlineEdit() {
+      inlineEditEnabled = !inlineEditEnabled;
+      document.body.classList.toggle('inline-edit-active', inlineEditEnabled);
+      document.querySelectorAll('[data-editable="true"]').forEach(el => {
+        el.contentEditable = inlineEditEnabled ? "true" : "false";
+      });
+      const btn = document.getElementById('toggleEditBtn');
+      btn.textContent = inlineEditEnabled
+        ? "✅ सीधा एडिट: चालू"
+        : "✏️ सीधा टेक्स्ट एडिट";
+    }
+
+    // Load items from localStorage or backend server, fallback to DEFAULT_DASHBOARD_ITEMS
+    async function initDashboardData() {
+      let loadedItems = null;
+      try {
+        const localRaw = localStorage.getItem(STORAGE_KEY_ITEMS);
+        if (localRaw) {
+          loadedItems = JSON.parse(localRaw);
+        }
+      } catch (e) {}
+
+      // Also check server disk file
+      try {
+        const res = await fetch('/api/load-dashboard-data');
+        if (res.ok) {
+          const json = await res.json();
+          if (json.hasData && json.data && Array.isArray(json.data.items) && json.data.items.length > 0) {
+            if (!loadedItems || loadedItems.length < json.data.items.length) {
+              loadedItems = json.data.items;
+            }
+          }
+        }
+      } catch (e) {}
+
+      if (loadedItems && Array.isArray(loadedItems) && loadedItems.length > 0) {
+        dashboardItems = loadedItems;
+      } else {
+        dashboardItems = JSON.parse(JSON.stringify(DEFAULT_DASHBOARD_ITEMS));
+      }
+
+      populateModalItemSelector();
+      renderLiveExcelTable();
+      initIndiaBioMap();
+    }
+
+    function populateModalItemSelector() {
+      const sel = document.getElementById('modalItemSelector');
+      if (!sel) return;
+      sel.innerHTML = dashboardItems.map(it =>
+        `<option value="${it.itemId}">[बॉक्स ${it.boxNo}] ${it.title.substring(0, 48)}</option>`
+      ).join('');
+    }
+
+    // Build Excel Workbook object (SheetJS) from current live dashboardItems + BOOK_CHAPTERS
+    function buildLiveWorkbook() {
+      const wb = XLSX.utils.book_new();
+
+      const sheet1Rows = dashboardItems.map((it, idx) => ({
+        'क्र.सं. (S.No.)': idx + 1,
+        'आइटम कोड (Item_ID)': it.itemId,
+        'बॉक्स संख्या (Box_No)': `बॉक्स ${it.boxNo}`,
+        'बॉक्स शीर्षक (Box_Title)': it.boxTitle,
+        'श्रेणी (Category)': it.category,
+        'आइटम / बिंदु का नाम (Item_Title)': it.title,
+        'संक्षिप्त विवरण (Dashboard_Summary)': it.shortText,
+        'विस्तृत पाठ / नोट्स (Detailed_Writeup)': it.detailedWriteup,
+        'उत्तर प्रदेश संदर्भ (UP_Reference)': it.upConnect,
+        'विद्यालय गतिविधि कक्षा 1-12 (Class_Activity)': it.classActivity,
+        'संबद्ध अध्याय (Chapter_No)': `अध्याय ${it.chapterRef}`,
+        'पृष्ठ संख्या (Pages)': it.pages,
+        'इमेज पाथ (Image_Path)': it.image,
+        'सक्रिय स्थिति (Status_ON_OFF)': it.activeStatus || 'ON',
+        'टिप्पणी / कार्य स्थिति (Notes)': it.notes || ''
+      }));
+
+      const boxSummaryMap = {};
+      dashboardItems.forEach(it => {
+        if (!boxSummaryMap[it.boxNo]) {
+          boxSummaryMap[it.boxNo] = {
+            'बॉक्स संख्या (Box_No)': `बॉक्स ${it.boxNo}`,
+            'बॉक्स का नाम (Box_Title)': it.boxTitle,
+            'कुल सक्रिय आइटम (Active_Items_Count)': 0,
+            'डैशबोर्ड स्थिति (Status)': '100% ON (Active)'
+          };
+        }
+        boxSummaryMap[it.boxNo]['कुल सक्रिय आइटम (Active_Items_Count)'] += 1;
+      });
+      const sheet2Rows = Object.values(boxSummaryMap);
+
+      const sheet3Rows = (typeof BOOK_CHAPTERS !== 'undefined' ? BOOK_CHAPTERS : []).map(ch => ({
+        'अध्याय संख्या (Chapter_No)': ch.id,
+        'इकाई (Unit)': ch.unit,
+        'अध्याय का नाम (Chapter_Title)': ch.title,
+        'पृष्ठ से (Page_Start)': ch.pages[0],
+        'पृष्ठ तक (Page_End)': ch.pages[1],
+        'क्षेत्र (Region)': ch.region,
+        'अध्याय सारांश (Summary)': ch.summary,
+        'विस्तृत पाठ्यसामग्री (Detailed_Writeup)': ch.detailedWriteup || ch.summary,
+        'उत्तर प्रदेश विशेष (UP_Connect)': ch.upConnect || '',
+        'स्थिति (Status)': 'Ready (ON)'
+      }));
+
+      const ws1 = XLSX.utils.json_to_sheet(sheet1Rows);
+      const ws2 = XLSX.utils.json_to_sheet(sheet2Rows);
+      const ws3 = XLSX.utils.json_to_sheet(sheet3Rows);
+
+      ws1['!cols'] = [
+        { wch: 7 }, { wch: 11 }, { wch: 10 }, { wch: 28 }, { wch: 24 },
+        { wch: 38 }, { wch: 45 }, { wch: 65 }, { wch: 42 }, { wch: 42 },
+        { wch: 12 }, { wch: 11 }, { wch: 26 }, { wch: 12 }, { wch: 24 }
+      ];
+
+      XLSX.utils.book_append_sheet(wb, ws1, '1_Dashboard_All_Items');
+      XLSX.utils.book_append_sheet(wb, ws2, '2_Dashboard_8_Boxes');
+      XLSX.utils.book_append_sheet(wb, ws3, '3_Chapters_1_to_19');
+
+      if (typeof BOOK_200_PAGES_INDEX !== 'undefined' && BOOK_200_PAGES_INDEX.length > 0) {
+        const ws4 = XLSX.utils.json_to_sheet(BOOK_200_PAGES_INDEX);
+        XLSX.utils.book_append_sheet(wb, ws4, '4_Pages_1_to_200');
+      }
+      if (typeof TEACHER_GROUPS_20 !== 'undefined' && TEACHER_GROUPS_20.length > 0) {
+        const ws5 = XLSX.utils.json_to_sheet(TEACHER_GROUPS_20);
+        XLSX.utils.book_append_sheet(wb, ws5, '5_Teachers_20_Groups');
+      }
+      if (typeof INDIA_BIODIVERSITY_PLACES !== 'undefined' && INDIA_BIODIVERSITY_PLACES.length > 0) {
+        const sheet6Rows = INDIA_BIODIVERSITY_PLACES.map((p, i) => ({
+          'क्र.सं. (S.No.)': i + 1,
+          'स्थल कोड (Place_ID)': p.id,
+          'जैव विविधता स्थल का नाम (Biodiversity_Place)': p.name,
+          'मैप टैग (Map_Label)': p.tag,
+          'जैव-भौगोलिक क्षेत्र (Biogeographic_Zone)': p.zone,
+          'अक्षांश (Latitude)': p.lat,
+          'देशांतर (Longitude)': p.lng,
+          'प्रमुख प्रजातियाँ (Key_Species)': p.species,
+          'डैशबोर्ड आइटम कोड (Dashboard_Item_ID)': p.itemId
+        }));
+        const ws6 = XLSX.utils.json_to_sheet(sheet6Rows);
+        XLSX.utils.book_append_sheet(wb, ws6, '6_Map_29_Bio_Places');
+      }
+
+      return { wb, ws1 };
+    }
+
+    // Auto-Save to localStorage AND sync to disk via server.py
+    async function saveAllDashboardDataToDisk(showNotification = false) {
+      try {
+        localStorage.setItem(STORAGE_KEY_ITEMS, JSON.stringify(dashboardItems));
+        if (typeof BOOK_CHAPTERS !== 'undefined') {
+          localStorage.setItem(STORAGE_KEY_CHAPTERS, JSON.stringify(BOOK_CHAPTERS));
+        }
+      } catch (e) {}
+
+      const badge = document.getElementById('liveSaveStatusBadge');
+      if (badge) {
+        const nowStr = new Date().toLocaleTimeString('hi-IN');
+        badge.textContent = `🟢 सभी ${dashboardItems.length} आइटम: ON | ऑटो-सेव: ${nowStr}`;
+      }
+
+      try {
+        let excelBase64 = null;
+        let csvText = null;
+        if (typeof XLSX !== 'undefined') {
+          const { wb, ws1 } = buildLiveWorkbook();
+          excelBase64 = XLSX.write(wb, { bookType: 'xlsx', type: 'base64' });
+          csvText = XLSX.utils.sheet_to_csv(ws1);
+        }
+
+        await fetch('/api/save-dashboard-data', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            items: dashboardItems,
+            chapters: typeof BOOK_CHAPTERS !== 'undefined' ? BOOK_CHAPTERS : [],
+            excelBase64,
+            csvText
+          })
+        });
+      } catch (e) {}
+
+      if (showNotification) {
+        showToast('✅ डैशबोर्ड डेटा और एक्सेल फाइल (Biodiversity_Visual_Dashboard_Master.xlsx) सेव हो गई!');
+      }
+    }
+
+    // Download Live Excel (.xlsx)
+    function downloadLiveDashboardExcel() {
+      if (typeof XLSX === 'undefined') {
+        window.location.href = 'Biodiversity_Visual_Dashboard_Master.xlsx';
+        return;
+      }
+      const { wb } = buildLiveWorkbook();
+      XLSX.writeFile(wb, 'Biodiversity_Visual_Dashboard_Master.xlsx');
+      saveAllDashboardDataToDisk(false);
+      showToast('📥 एक्सेल शीट (Biodiversity_Visual_Dashboard_Master.xlsx) डाउनलोड हो गई!');
+    }
+
+    // Download Live CSV (.csv)
+    function downloadLiveDashboardCSV() {
+      if (typeof XLSX === 'undefined') {
+        window.location.href = 'Biodiversity_Visual_Dashboard_Items.csv';
+        return;
+      }
+      const { ws1 } = buildLiveWorkbook();
+      const csv = '\uFEFF' + XLSX.utils.sheet_to_csv(ws1);
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Biodiversity_Visual_Dashboard_Items.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('📊 CSV फाइल डाउनलोड हो गई!');
+    }
+
+    // Upload Excel (.xlsx / .csv) and update Dashboard live
+    function uploadDashboardExcel(event) {
+      const file = event.target.files[0];
+      if (!file || typeof XLSX === 'undefined') return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = new Uint8Array(e.target.result);
+          const workbook = XLSX.read(data, { type: 'array' });
+          const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+          const rows = XLSX.utils.sheet_to_json(firstSheet);
+          if (rows && rows.length > 0) {
+            rows.forEach((r, idx) => {
+              const id = r['आइटम कोड (Item_ID)'] || r['Item_ID'] || `CUSTOM_${idx + 1}`;
+              const existing = dashboardItems.find(i => i.itemId === id);
+              const boxNoRaw = String(r['बॉक्स संख्या (Box_No)'] || r['Box_No'] || '1').replace(/[^\d]/g, '');
+              const itemObj = {
+                itemId: id,
+                boxNo: parseInt(boxNoRaw, 10) || 1,
+                boxTitle: r['बॉक्स शीर्षक (Box_Title)'] || (existing ? existing.boxTitle : 'बॉक्स 1'),
+                category: r['श्रेणी (Category)'] || (existing ? existing.category : 'सामान्य'),
+                title: r['आइटम / बिंदु का नाम (Item_Title)'] || (existing ? existing.title : ''),
+                shortText: r['संक्षिप्त विवरण (Dashboard_Summary)'] || (existing ? existing.shortText : ''),
+                detailedWriteup: r['विस्तृत पाठ / नोट्स (Detailed_Writeup)'] || (existing ? existing.detailedWriteup : ''),
+                upConnect: r['उत्तर प्रदेश संदर्भ (UP_Reference)'] || (existing ? existing.upConnect : ''),
+                classActivity: r['विद्यालय गतिविधि कक्षा 1-12 (Class_Activity)'] || (existing ? existing.classActivity : ''),
+                chapterRef: parseInt(String(r['संबद्ध अध्याय (Chapter_No)'] || '1').replace(/[^\d]/g, ''), 10) || 1,
+                pages: r['पृष्ठ संख्या (Pages)'] || (existing ? existing.pages : '1–10'),
+                image: r['इमेज पाथ (Image_Path)'] || (existing ? existing.image : 'assets/crops/header_left.jpg'),
+                activeStatus: r['सक्रिय स्थिति (Status_ON_OFF)'] || 'ON',
+                notes: r['टिप्पणी / कार्य स्थिति (Notes)'] || ''
+              };
+              if (existing) {
+                Object.assign(existing, itemObj);
+              } else {
+                dashboardItems.push(itemObj);
+              }
+            });
+            populateModalItemSelector();
+            renderLiveExcelTable();
+            saveAllDashboardDataToDisk(true);
+            showToast(`✅ एक्सेल से ${rows.length} आइटम सफलतापूर्वक लोड और सिंक हो गए!`);
+          }
+        } catch (err) {
+          alert('एक्सेल फाइल पढ़ने में त्रुटि: ' + err.message);
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    // Render the Live Interactive Excel Table at the bottom of the dashboard
+    function renderLiveExcelTable() {
+      const tbody = document.getElementById('liveExcelTableBody');
+      if (!tbody) return;
+      const boxFilter = document.getElementById('boxFilterSelect').value;
+      const q = (document.getElementById('excelSearchInput').value || '').trim().toLowerCase();
+
+      const filtered = dashboardItems.filter(it => {
+        if (boxFilter !== 'ALL' && String(it.boxNo) !== String(boxFilter)) return false;
+        if (!q) return true;
+        return (
+          (it.title || '').toLowerCase().includes(q) ||
+          (it.category || '').toLowerCase().includes(q) ||
+          (it.shortText || '').toLowerCase().includes(q) ||
+          (it.detailedWriteup || '').toLowerCase().includes(q) ||
+          (it.upConnect || '').toLowerCase().includes(q) ||
+          (it.itemId || '').toLowerCase().includes(q)
+        );
+      });
+
+      const countBadge = document.getElementById('excelCountBadge');
+      if (countBadge) {
+        countBadge.textContent = `दिख रहे हैं: ${filtered.length} / कुल ${dashboardItems.length} सक्रिय आइटम (ON)`;
+      }
+
+      tbody.innerHTML = filtered.map((it, idx) => `
+        <tr>
+          <td style="font-weight:800;color:#064e3b;">${idx + 1}</td>
+          <td><span style="background:#e0f2fe;color:#0369a1;padding:2px 6px;border-radius:4px;font-weight:800;font-size:0.72rem;">${it.itemId}</span></td>
+          <td style="font-weight:800;white-space:nowrap;">बॉक्स ${it.boxNo}</td>
+          <td style="font-weight:700;color:#0f766e;">${it.category}</td>
+          <td style="font-weight:800;color:#052e16;min-width:180px;">
+            <div style="display:flex;gap:6px;align-items:center;">
+              <img src="${it.image}" alt="" style="width:38px;height:38px;object-fit:contain;border:1px solid #86efac;border-radius:4px;background:#fff;flex-shrink:0;" />
+              <span>${it.title}</span>
+            </div>
+          </td>
+          <td style="min-width:250px;">
+            <div style="font-weight:700;color:#1e293b;margin-bottom:3px;">${it.shortText}</div>
+            <div style="font-size:0.74rem;color:#475569;">${(it.detailedWriteup || '').substring(0, 140)}...</div>
+          </td>
+          <td style="min-width:210px;font-size:0.75rem;">
+            <div><strong>🗺️ UP:</strong> ${it.upConnect}</div>
+            <div style="margin-top:3px;color:#047857;"><strong>🎓 गतिविधि:</strong> ${it.classActivity}</div>
+          </td>
+          <td style="white-space:nowrap;font-weight:700;">अध्याय ${it.chapterRef}<br><span style="font-size:0.72rem;color:#64748b;">पृ. ${it.pages}</span></td>
+          <td style="text-align:center;">
+            <button class="status-on-btn ${it.activeStatus === 'OFF' ? 'off' : ''}" onclick="toggleItemStatus('${it.itemId}')">
+              ${it.activeStatus === 'OFF' ? 'OFF' : '● ON'}
+            </button>
+          </td>
+          <td style="white-space:nowrap;">
+            <button class="c-btn c-btn-gold" style="padding:4px 9px;font-size:0.74rem;" onclick="openItemModal('${it.itemId}')">✏️ खोलें / बदलें</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function toggleItemStatus(itemId) {
+      const it = dashboardItems.find(i => i.itemId === itemId);
+      if (!it) return;
+      it.activeStatus = it.activeStatus === 'OFF' ? 'ON' : 'OFF';
+      renderLiveExcelTable();
+      saveAllDashboardDataToDisk(true);
+    }
+
+    // Open any of the 55 Dashboard Items in the Live Editor Modal
+    function openItemModal(itemId) {
+      if (inlineEditEnabled) return;
+      const it = dashboardItems.find(i => i.itemId === itemId) || dashboardItems[0];
+      if (!it) return;
+      activeModalItemId = it.itemId;
+
+      const sel = document.getElementById('modalItemSelector');
+      if (sel) sel.value = it.itemId;
+
+      document.getElementById('modalItemHeaderTitle').textContent = `${it.boxTitle} — ${it.title}`;
+      document.getElementById('modalItemHeaderSub').textContent = `आइटम कोड: ${it.itemId} • श्रेणी: ${it.category} • संबद्ध अध्याय ${it.chapterRef} (पृष्ठ ${it.pages}) • स्थिति: ${it.activeStatus || 'ON'}`;
+
+      const linkedCh = (typeof BOOK_CHAPTERS !== 'undefined')
+        ? BOOK_CHAPTERS.find(c => c.id === Number(it.chapterRef))
+        : null;
+
+      document.getElementById('modalItemBody').innerHTML = `
+        <div style="display:grid;grid-template-columns:240px 1fr;gap:16px;align-items:start;margin-bottom:14px;">
+          <div style="background:#f0fdf4;border:2px solid #86efac;border-radius:10px;padding:10px;text-align:center;">
+            <div class="img-scroll-box" style="max-height:170px;margin-bottom:8px;">
+              <img id="modalItemImgPreview" src="${it.image}" alt="${it.title}" />
+            </div>
+            <label class="c-btn c-btn-green" style="width:100%;justify-content:center;cursor:pointer;margin-bottom:6px;">
+              📷 नई इमेज अपलोड करें
+              <input type="file" accept="image/*" style="display:none;" onchange="handleModalImageUpload(event)" />
+            </label>
+            <div style="font-size:0.74rem;color:#065f46;font-weight:700;">आइटम स्थिति: <span style="color:#15803d;">🟢 ${it.activeStatus || 'ON'} (सक्रिय)</span></div>
+          </div>
+
+          <div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div class="m-field">
+                <label>📌 आइटम / बिंदु का शीर्षक (Item Title — डैशबोर्ड व एक्सेल में):</label>
+                <input type="text" id="editItemTitle" class="m-input" value="${(it.title || '').replace(/"/g, '&quot;')}" />
+              </div>
+              <div class="m-field">
+                <label>📂 श्रेणी एवं संबद्ध अध्याय (Category & Chapter):</label>
+                <div style="display:grid;grid-template-columns:1fr 110px 100px;gap:6px;">
+                  <input type="text" id="editItemCategory" class="m-input" value="${(it.category || '').replace(/"/g, '&quot;')}" />
+                  <input type="number" id="editItemChapter" class="m-input" min="1" max="19" value="${it.chapterRef || 1}" title="अध्याय संख्या (1-19)" />
+                  <input type="text" id="editItemPages" class="m-input" value="${it.pages || ''}" title="पृष्ठ संख्या" />
+                </div>
+              </div>
+            </div>
+
+            <div class="m-field">
+              <label>📝 संक्षिप्त डैशबोर्ड विवरण (Short Summary on Dashboard & Excel):</label>
+              <textarea id="editItemShort" class="m-textarea" rows="2">${it.shortText || ''}</textarea>
+            </div>
+
+            <div class="m-field">
+              <label>📖 विस्तृत पाठ्यसामग्री / राइटअप (Detailed Writeup for Book & Excel):</label>
+              <textarea id="editItemDetailed" class="m-textarea" rows="5">${it.detailedWriteup || ''}</textarea>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="m-field">
+            <label>🗺️ उत्तर प्रदेश विशेष संदर्भ (UP Special Connect):</label>
+            <textarea id="editItemUP" class="m-textarea" rows="2">${it.upConnect || ''}</textarea>
+          </div>
+          <div class="m-field">
+            <label>🎓 विद्यालय गतिविधि कक्षा 1 से 12 (School Activity):</label>
+            <textarea id="editItemActivity" class="m-textarea" rows="2">${it.classActivity || ''}</textarea>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end;">
+          <div class="m-field" style="margin-bottom:0;">
+            <label>🗒️ कार्य टिप्पणी / नोट्स (Work Notes for Excel):</label>
+            <input type="text" id="editItemNotes" class="m-input" value="${(it.notes || '').replace(/"/g, '&quot;')}" />
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="c-btn c-btn-gold" style="padding:10px 18px;font-size:0.9rem;" onclick="saveCurrentModalItem()">💾 बदलाव सेव करें व एक्सेल अपडेट करें</button>
+            <button class="c-btn c-btn-green" style="padding:10px 14px;font-size:0.9rem;" onclick="downloadLiveDashboardExcel()">📥 एक्सेल डाउनलोड (.xlsx)</button>
+          </div>
+        </div>
+
+        ${linkedCh ? `
+        <div id="linkedChapterPreviewBox" style="margin-top:16px;padding-top:14px;border-top:2px dashed #86efac;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="color:#052e16;font-size:1rem;">📚 संबद्ध पुस्तक अध्याय ${linkedCh.id}: ${linkedCh.title} (${linkedCh.unit} | पृष्ठ ${linkedCh.pages[0]}–${linkedCh.pages[1]})</strong>
+            <a href="index.html" class="c-btn c-btn-blue">✍️ फुल 19-अध्याय बुक स्टूडियो में खोलें ↗</a>
+          </div>
+          <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:12px;max-height:220px;overflow-y:auto;font-size:0.88rem;">
+            ${(linkedCh.detailedWriteup || linkedCh.summary).replace(/\n/g, '<br>')}
+          </div>
+        </div>
+        ` : ''}
+      `;
+
+      document.getElementById('itemEditorModal').classList.add('open');
+    }
+
+    function handleModalImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const dataUrl = e.target.result;
+        const preview = document.getElementById('modalItemImgPreview');
+        if (preview) preview.src = dataUrl;
+        const it = dashboardItems.find(i => i.itemId === activeModalItemId);
+        if (it) {
+          it.image = dataUrl;
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveCurrentModalItem() {
+      const it = dashboardItems.find(i => i.itemId === activeModalItemId);
+      if (!it) return;
+
+      it.title = document.getElementById('editItemTitle').value.trim();
+      it.category = document.getElementById('editItemCategory').value.trim();
+      it.chapterRef = parseInt(document.getElementById('editItemChapter').value, 10) || 1;
+      it.pages = document.getElementById('editItemPages').value.trim();
+      it.shortText = document.getElementById('editItemShort').value.trim();
+      it.detailedWriteup = document.getElementById('editItemDetailed').value.trim();
+      it.upConnect = document.getElementById('editItemUP').value.trim();
+      it.classActivity = document.getElementById('editItemActivity').value.trim();
+      it.notes = document.getElementById('editItemNotes').value.trim();
+
+      populateModalItemSelector();
+      renderLiveExcelTable();
+      saveAllDashboardDataToDisk(true);
+    }
+
+    function openLinkedChapterInModal() {
+      const box = document.getElementById('linkedChapterPreviewBox');
+      if (box) {
+        box.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function openAddNewItemModal() {
+      const newId = 'CUSTOM_' + (dashboardItems.length + 1);
+      const newItem = {
+        itemId: newId,
+        boxNo: 1,
+        boxTitle: '1. जैव विविधता क्या है?',
+        category: 'नया जोड़ा गया बिंदु',
+        title: 'नया जैव विविधता बिंदु #' + (dashboardItems.length + 1),
+        shortText: 'यहाँ संक्षिप्त विवरण लिखें...',
+        detailedWriteup: 'यहाँ इस बिंदु का विस्तृत विवरण, तथ्य एवं उदाहरण लिखें...',
+        upConnect: 'उत्तर प्रदेश संदर्भ यहाँ लिखें...',
+        classActivity: 'कक्षा 1–12 हेतु गतिविधि यहाँ लिखें...',
+        chapterRef: 1,
+        pages: '1–10',
+        image: 'assets/crops/header_left.jpg',
+        activeStatus: 'ON',
+        notes: 'नया सक्रिय बिंदु'
+      };
+      dashboardItems.push(newItem);
+      populateModalItemSelector();
+      renderLiveExcelTable();
+      saveAllDashboardDataToDisk(false);
+      openItemModal(newId);
+    }
+
+    function closeItemModal() {
+      document.getElementById('itemEditorModal').classList.remove('open');
+    }
+
+    initDashboardData();
+  </script>
+<a href="/" class="v6-back-home-fab" aria-label="Back to English Phonics Lab Home">← Main Hub</a>
+</body>
+</html>

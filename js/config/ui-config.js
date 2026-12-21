@@ -31,7 +31,11 @@ window.PHONICS_UI_CONFIG = {
     { icon: '🧱', title: 'Sound Wall Portal', sub: 'Interactive sound wall & login', url: '/sound-wall' },
     { icon: '📚', title: 'Reading Corner', sub: 'Stories, lessons & practice', url: '/reading-corner' },
     { icon: '✅', title: '44 Sounds Test', sub: 'Interactive phoneme quiz', url: '/44-sounds-test' },
-    { icon: '🫁', title: 'Human Vocal Tract 3D Guide', sub: 'Full HD speech articulation diagram', actionKey: 'openAnatomyModal' }
+    { icon: '🫁', title: 'Human Vocal Tract 3D Guide', sub: 'Full HD speech articulation diagram', actionKey: 'openAnatomyModal' },
+    { icon: '🌿', title: 'Biodiversity India Hub', sub: 'Training module, Book Reader & Visual Dashboard', url: '/modules/biodiversity/index.html' },
+    { icon: '📖', title: 'Biodiversity Book Reader (200 Pages)', sub: 'Interactive Hindi/English book reader', url: '/modules/biodiversity/book_reader.html' },
+    { icon: '🚀', title: 'UDGAM Dashboard Portal', sub: 'Teacher search, UP map, analytics & reports', url: '/modules/udgam/index.html' },
+    { icon: '🗺️', title: 'UDGAM UP 75-District Map', sub: 'Interactive district visualization', url: '/modules/udgam/map.html' }
   ],
 
   workshop: [

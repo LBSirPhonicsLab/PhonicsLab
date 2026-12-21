@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCERT UP – UDGAM 18 मण्डल व 75 जनपद सांख्यिकी व ग्राफ एनालिटिक्स पैनल</title>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- SheetJS (xlsx) -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts: Hind & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-navy: #0e3860;
+      --accent-blue: #0284c7;
+      --accent-dark-blue: #0369a1;
+      --success-green: #16a34a;
+      --warning-amber: #d97706;
+      --bg-slate: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body, html {
+      width: 100%;
+      min-height: 100%;
+      font-family: 'Hind', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .analytics-app-wrapper {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Top Navigation Header */
+    .top-nav {
+      background: linear-gradient(135deg, #0e3860 0%, #1e40af 60%, #0284c7 100%);
+      color: #ffffff;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logos {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-logos img {
+      height: 38px;
+      background: #ffffff;
+      padding: 2px;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .brand-logos img.scert {
+      border-radius: 50%;
+      width: 38px;
+      border: 1.5px solid #38bdf8;
+    }
+
+    .brand-logos img.udgam {
+      max-width: 60px;
+      object-fit: contain;
+      border: 1.5px solid #f59e0b;
+    }
+
+    .brand-text h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      line-height: 1.2;
+    }
+
+    .brand-text p {
+      font-size: 0.72rem;
+      color: #bae6fd;
+      font-weight: 500;
+    }
+
+    .header-stats-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .stat-badge.blue {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .stat-badge.green {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+    }
+
+    .stat-badge.amber {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .stat-badge.purple {
+      background: #f3e8ff;
+      color: #7e22ce;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-nav {
+      background: #ffffff;
+      color: #0e3860;
+      border: 1px solid #cbd5e1;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .btn-nav:hover {
+      background: #f1f5f9;
+      transform: translateY(-1px);
+    }
+
+    .btn-nav.primary {
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #15803d;
+    }
+
+    .btn-nav.primary:hover {
+      background: #15803d;
+    }
+
+    .btn-nav.danger {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #b91c1c;
+    }
+
+    .btn-nav.danger:hover {
+      background: #b91c1c;
+    }
+
+    .btn-nav.blue {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+
+    .btn-nav.blue:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-back-dash {
+      background: #ffffff !important;
+      color: #0e3860 !important;
+      border: 2px solid #38bdf8 !important;
+      font-weight: 800 !important;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2) !important;
+    }
+
+    /* Sub Toolbar */
+    .sub-toolbar {
+      background: #ffffff;
+      border-bottom: 1px solid #cbd5e1;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .scope-tab-group {
+      display: flex;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .scope-tab-btn {
+      padding: 5px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 4px;
+      background: transparent;
+      color: #475569;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .scope-tab-btn.active {
+      background: #0284c7;
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    }
+
+    .chart-type-selector {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .btn-chart-type {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-chart-type.active {
+      background: #f59e0b;
+      color: #ffffff;
+      border-color: #d97706;
+    }
+
+    /* Main Container */
+    .main-content {
+      flex: 1;
+      padding: 16px;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* KPI Summary Cards */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 12px 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .kpi-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .kpi-info .kpi-label {
+      font-size: 0.74rem;
+      color: #64748b;
+      font-weight: 700;
+    }
+
+    .kpi-info .kpi-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #0e3860;
+      line-height: 1.2;
+    }
+
+    /* Charts Grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .charts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .chart-panel-card {
+      background: #ffffff;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chart-panel-header {
+      background: #f8fafc;
+      padding: 10px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chart-panel-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #0e3860;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chart-canvas-container {
+      padding: 12px;
+      position: relative;
+      height: 320px;
+      width: 100%;
+    }
+
+    /* Table Section */
+    .table-panel-card {
+      background: #ffffff;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .table-panel-header {
+      background: #0e3860;
+      color: #ffffff;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .table-panel-header h3 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .table-search-input {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      width: 240px;
+      outline: none;
+    }
+
+    .analytics-table-wrap {
+      overflow-x: auto;
+      max-height: 480px;
+    }
+
+    table.analytics-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      text-align: left;
+    }
+
+    table.analytics-table thead th {
+      background: #f1f5f9;
+      color: #1e293b;
+      padding: 8px 12px;
+      border-bottom: 2px solid #cbd5e1;
+      font-weight: 800;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    table.analytics-table tbody td {
+      padding: 8px 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    table.analytics-table tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    table.analytics-table tfoot td {
+      background: #0e3860;
+      color: #ffffff;
+      font-weight: 800;
+      padding: 10px 12px;
+      position: sticky;
+      bottom: 0;
+      z-index: 10;
+    }
+
+    .badge-tch {
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 800;
+      display: inline-block;
+    }
+
+    .badge-inn {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 800;
+      display: inline-block;
+    }
+
+    /* Print Styles */
+    @media print {
+      .top-nav, .sub-toolbar, .btn-nav, .btn-back-dash, .table-search-input {
+        display: none !important;
+      }
+      body, html {
+        background: #ffffff !important;
+        overflow: visible !important;
+      }
+      .main-content {
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      .chart-panel-card, .table-panel-card {
+        border: 1px solid #000 !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+        margin-bottom: 20px;
+      }
+      .chart-canvas-container {
+        height: 260px !important;
+      }
+    }
+  </style>
+
+  <!-- v6 Unified Ecosystem Tokens & PWA -->
+  <meta name="theme-color" content="#0f172a">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/css/tokens.css?v=20261221_eco">
+  <link rel="stylesheet" href="/css/modern-pages.css?v=20261221_eco">
+</head>
+<body>
+  <div class="analytics-app-wrapper">
+    <!-- 1. Top Navigation Bar -->
+    <header class="top-nav">
+      <div class="brand-section">
+        <div class="brand-logos">
+          <img src="scert_logo.jpg" alt="SCERT UP Logo" class="scert">
+          <img src="udgam_logo.jpg" alt="UDGAM Logo" class="udgam">
+        </div>
+        <div class="brand-text">
+          <h1>SCERT उत्तर प्रदेश – UDGAM एनालिटिक्स व सांख्यिकी स्टूडियो</h1>
+          <p>18 मण्डल व 75 जनपद शिक्षक पंजीकरण, नवाचार अपलोड व सामग्री प्रारूपों का गहन विश्लेषण</p>
+        </div>
+      </div>
+
+      <!-- Live Counters -->
+      <div class="header-stats-strip">
+        <span class="stat-badge blue"><i class="fa-solid fa-users"></i> कुल शिक्षक: <strong id="top-total-teachers">1,461</strong></span>
+        <span class="stat-badge green"><i class="fa-solid fa-circle-check"></i> अपलोडेड नवाचार: <strong id="top-total-innovations">123</strong></span>
+        <span class="stat-badge amber"><i class="fa-brands fa-youtube"></i> यूट्यूब वीडियो: <strong id="top-total-videos">21</strong></span>
+        <span class="stat-badge purple"><i class="fa-solid fa-layer-group"></i> 18 मण्डल / 75 जनपद</span>
+      </div>
+
+      <!-- Header Action Buttons -->
+      <div class="nav-actions">
+        <a href="portal.html" class="btn-nav-action" style="background: linear-gradient(135deg, #f59e0b, #d97706); color: #00172e; border: 1.5px solid #fde047; font-weight: 900; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;" title="एकीकृत मास्टर पोर्टल पर जाएं">
+          <i class="fa-solid fa-cubes-stacked"></i> 🚀 एकीकृत पोर्टल
+        </a>
+        <button class="btn-nav" id="btn-sync-sheet-analytics" onclick="syncGoogleSheetLive(this)" style="background: #059669; color: #ffffff; border: 1px solid #34d399; font-weight: 800; cursor: pointer;" title="गूगल शीट से लाइव डेटा तुरंत सिंक करें">
+          <i class="fa-solid fa-arrows-rotate"></i> 🔄 Google Sheet सिंक
+        </button>
+        <a href="https://docs.google.com/spreadsheets/d/1ltZfnMS_iuVhUOu3mrA50aujar-GPMuRYHEbRCdQbUU/edit?gid=931494195#gid=931494195" target="_blank" class="btn-nav" style="background: #ffffff; color: #047857; border: 1.5px solid #059669; font-weight: 800; text-decoration: none;" title="गूगल शीट को नए टैब में खोलें">
+          <i class="fa-solid fa-table-cells"></i> 📂 गूगल शीट ↗
+        </a>
+        <a href="youtube.html" target="_blank" class="btn-nav" style="background: #dc2626; color: #ffffff; border: 1px solid #b91c1c; font-weight: 800; text-decoration: none;" title="129 YouTube व पोर्टल लिंक हब को नए टैब में खोलें">
+          <i class="fa-brands fa-youtube"></i> 🎥 129 YouTube हब ↗
+        </a>
+        <button class="btn-nav danger" onclick="window.print()" title="एनालिटिक्स रिपोर्ट PDF / प्रिंट करें">
+          <i class="fa-solid fa-print"></i> 🖨️ एनालिटिक्स PDF
+        </button>
+        <button class="btn-nav blue" onclick="exportAnalyticsDOC()" title="एनालिटिक्स रिपोर्ट Word (DOC) डाउनलोड करें">
+          <i class="fa-solid fa-file-word"></i> 📄 एनालिटिक्स DOC
+        </button>
+        <button class="btn-nav primary" onclick="exportAnalyticsXLSX()" title="एक्सेल (.xlsx) फाइल डाउनलोड करें">
+          <i class="fa-solid fa-file-excel"></i> 📊 Excel (.xlsx)
+        </button>
+        <a href="index.html" class="btn-nav btn-back-dash" title="मुख्य डैशबोर्ड पर वापस जाएं">
+          <i class="fa-solid fa-arrow-left"></i> मुख्य डैशबोर्ड पर लौटें
+        </a>
+      </div>
+
+    </header>
+
+    <!-- 2. Sub Toolbar: Scope Switcher & Chart Controls -->
+    <div class="sub-toolbar">
+      <div class="scope-tab-group">
+        <button type="button" class="scope-tab-btn active" id="btn-scope-mandal" onclick="switchScope('mandal')">
+          <i class="fa-solid fa-layer-group"></i> 🏛️ 18 मण्डलवार एनालिटिक्स
+        </button>
+        <button type="button" class="scope-tab-btn" id="btn-scope-district" onclick="switchScope('district')">
+          <i class="fa-solid fa-map-location-dot"></i> 📍 75 जनपदवार एनालिटिक्स
+        </button>
+      </div>
+
+      <!-- Chart Type Switcher -->
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span style="font-size: 0.74rem; font-weight: 700; color: #64748b;">ग्राफ प्रकार:</span>
+        <div class="chart-type-selector">
+          <button class="btn-chart-type active" id="btn-type-pie" onclick="switchChartType('pie')" title="पाई चार्ट">
+            <i class="fa-solid fa-chart-pie"></i> पाई
+          </button>
+          <button class="btn-chart-type" id="btn-type-doughnut" onclick="switchChartType('doughnut')" title="डोनट चार्ट">
+            <i class="fa-solid fa-circle-notch"></i> डोनट
+          </button>
+          <button class="btn-chart-type" id="btn-type-bar" onclick="switchChartType('bar')" title="बार चार्ट">
+            <i class="fa-solid fa-chart-column"></i> बार
+          </button>
+          <button class="btn-chart-type" id="btn-type-line" onclick="switchChartType('line')" title="लाइन चार्ट">
+            <i class="fa-solid fa-chart-line"></i> लाइन
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Main Body Container -->
+    <main class="main-content">
+      <!-- KPI Metric Summary Row -->
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-icon" style="background: linear-gradient(135deg, #0284c7, #0369a1);">
+            <i class="fa-solid fa-users"></i>
+          </div>
+          <div class="kpi-info">
+            <div class="kpi-label">कुल पंजीकृत शिक्षक (TeacherDB)</div>
+            <div class="kpi-num" id="kpi-teachers">1,461</div>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon" style="background: linear-gradient(135deg, #16a34a, #15803d);">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+          <div class="kpi-info">
+            <div class="kpi-label">अपलोडेड नवाचार (Innovations)</div>
+            <div class="kpi-num" id="kpi-innovations">123</div>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon" style="background: linear-gradient(135deg, #d97706, #b45309);">
+            <i class="fa-solid fa-layer-group"></i>
+          </div>
+          <div class="kpi-info">
+            <div class="kpi-label">आच्छादित मण्डल (Mandals)</div>
+            <div class="kpi-num">18</div>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon" style="background: linear-gradient(135deg, #7c3aed, #6d28d9);">
+            <i class="fa-solid fa-map-location-dot"></i>
+          </div>
+          <div class="kpi-info">
+            <div class="kpi-label">आच्छादित जनपद (Districts)</div>
+            <div class="kpi-num">75</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Charts Grid Row 1 -->
+      <div class="charts-grid">
+        <div class="chart-panel-card">
+          <div class="chart-panel-header">
+            <span class="chart-panel-title" id="chart1-title">
+              <i class="fa-solid fa-chart-pie" style="color: #f59e0b;"></i> मण्डलीय शिक्षक वितरण (Distribution)
+            </span>
+            <span style="font-size: 0.72rem; color: #64748b;">*क्लिक कर विवरण देखें</span>
+          </div>
+          <div class="chart-canvas-container">
+            <canvas id="mainChart1"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-panel-card">
+          <div class="chart-panel-header">
+            <span class="chart-panel-title" id="chart2-title">
+              <i class="fa-solid fa-chart-column" style="color: #0284c7;"></i> पंजीकृत शिक्षक बनाम अपलोडेड नवाचार तुलना (Comparison)
+            </span>
+          </div>
+          <div class="chart-canvas-container">
+            <canvas id="mainChart2"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Charts Grid Row 2: Top Rankings & Content Format -->
+      <div class="charts-grid">
+        <div class="chart-panel-card">
+          <div class="chart-panel-header">
+            <span class="chart-panel-title" id="chart3-title">
+              <i class="fa-solid fa-ranking-star" style="color: #16a34a;"></i> शीर्ष इकाइयाँ (Top Ranking)
+            </span>
+          </div>
+          <div class="chart-canvas-container">
+            <canvas id="mainChart3"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-panel-card">
+          <div class="chart-panel-header">
+            <span class="chart-panel-title">
+              <i class="fa-solid fa-file-shield" style="color: #7c3aed;"></i> नवाचार सामग्री प्रारूप वितरण (Content Formats)
+            </span>
+          </div>
+          <div class="chart-canvas-container">
+            <canvas id="mainChart4"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Detailed Ranking Data Table -->
+      <div class="table-panel-card">
+        <div class="table-panel-header">
+          <h3 id="table-card-heading">
+            <i class="fa-solid fa-table-list"></i> 18 मण्डलवार संपूर्ण सांख्यिकी तालिका
+          </h3>
+          <input type="text" id="table-search" class="table-search-input" placeholder="खोजें (मण्डल / जनपद)..." onkeyup="filterAnalyticsTable()">
+        </div>
+        <div class="analytics-table-wrap">
+          <table class="analytics-table" id="analytics-master-table">
+            <thead id="analytics-table-thead">
+              <!-- Dynamically injected -->
+            </thead>
+            <tbody id="analytics-table-tbody">
+              <!-- Dynamically injected -->
+            </tbody>
+            <tfoot id="analytics-table-tfoot">
+              <!-- Dynamically injected -->
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Load Master Data -->
+  <script src="data.js?v=8.7"></script>
+
+  <script>
+    // 18 Mandals Mapping
+    const MANDAL_DATA = {
+      'आजमगढ़': ['आजमगढ़', 'मऊ', 'बलिया'],
+      'गोरखपुर': ['गोरखपुर', 'देवरिया', 'कुशीनगर', 'महाराजगंज'],
+      'वाराणसी': ['वाराणसी', 'गाजीपुर', 'जौनपुर', 'चंदौली'],
+      'प्रयागराज': ['प्रयागराज', 'कौशाम्बी', 'प्रतापगढ़', 'फतेहपुर'],
+      'अयोध्या': ['अयोध्या', 'अम्बेडकर नगर', 'बाराबंकी', 'सुल्तानपुर', 'अमेठी'],
+      'लखनऊ': ['लखनऊ', 'हरदोई', 'लखीमपुर खीरी', 'रायबरेली', 'सीतापुर', 'उन्नाव'],
+      'कानपुर': ['कानपुर नगर', 'कानपुर देहात', 'इटावा', 'फर्रुखाबाद', 'कन्नौज', 'औरैया'],
+      'मेरठ': ['मेरठ', 'बागपत', 'बुलंदशहर', 'गौतम बुद्ध नगर', 'गाजियाबाद', 'हापुड़'],
+      'आगरा': ['आगरा', 'फिरोजाबाद', 'मैनपुरी', 'मथुरा'],
+      'अलीगढ़': ['अलीगढ़', 'एटा', 'हाथरस', 'कासगंज'],
+      'बरेली': ['बरेली', 'बदायूं', 'पीलीभीत', 'शाहजहांपुर'],
+      'मुरादाबाद': ['मुरादाबाद', 'बिजनौर', 'रामपुर', 'अमरोहा', 'संभल'],
+      'सहारनपुर': ['सहारनपुर', 'मुजफ्फरनगर', 'शामली'],
+      'झांसी': ['झांसी', 'जालौन', 'ललितपुर'],
+      'चित्रकूट': ['चित्रकूट', 'बांदा', 'हमीरपुर', 'महोबा'],
+      'देवीपाटन': ['गोंडा', 'बहराइच', 'बलरामपुर', 'श्रावस्ती'],
+      'बस्ती': ['बस्ती', 'सिद्धार्थनगर', 'संत कबीर नगर'],
+      'मिर्ज़ापुर': ['मिर्ज़ापुर', 'भदोही', 'सोनभद्र']
+    };
+
+    // Color Palette
+    const PALETTE = [
+      '#f59e0b', '#0284c7', '#10b981', '#ef4444', '#8b5cf6',
+      '#ec4899', '#14b8a6', '#f97316', '#6366f1', '#84cc16',
+      '#06b6d4', '#eab308', '#d946ef', '#64748b', '#3b82f6',
+      '#107c41', '#b91c1c', '#475569'
+    ];
+
+    // Comprehensive Universal District Alias Normalization
+    const DISTRICT_ALIASES = {
+      // English names to standard Hindi
+      "agra": "आगरा", "firozabad": "फिरोजाबाद", "mainpuri": "मैनपुरी", "mathura": "मथुरा",
+      "aligarh": "अलीगढ़", "etah": "एटा", "hathras": "हाथरस", "kasganj": "कासगंज", "kanshi ram nagar": "कासगंज", "kanshiram nagar (kasganj)": "कासगंज", "kanshiram nagar": "कासगंज",
+      "allahabad": "प्रयागराज", "prayagraj": "प्रयागराज", "prayagraaj": "प्रयागराज", "prayagraaj (allahabad)": "प्रयागराज", "fatehpur": "फतेहपुर", "kaushambi": "कौशाम्बी", "pratapgarh": "प्रतापगढ़",
+      "azamgarh": "आजमगढ़", "ballia": "बलिया", "mau": "मऊ",
+      "bareilly": "बरेली", "budaun": "बदायूं", "badaun": "बदायूं", "pilibhit": "पीलीभीत", "shahjahanpur": "शाहजहांपुर",
+      "basti": "बस्ती", "sant kabir nagar": "संत कबीर नगर", "siddharth nagar": "सिद्धार्थनगर", "siddharthnagar": "सिद्धार्थनगर",
+      "banda": "बांदा", "chitrakoot": "चित्रकूट", "hamirpur": "हमीरपुर", "mahoba": "महोबा",
+      "gonda": "गोंडा", "balrampur": "बलरामपुर", "bahraich": "बहराइच", "shravasti": "श्रावस्ती",
+      "gorakhpur": "गोरखपुर", "deoria": "देवरिया", "kushinagar": "कुशीनगर", "kushinagar (padrauna)": "कुशीनगर", "maharajganj": "महाराजगंज",
+      "jhansi": "झांसी", "jalaun": "जालौन", "lalitpur": "ललितपुर",
+      "kanpur": "कानपुर नगर", "kanpur nagar": "कानपुर नगर", "kanpur dehat": "कानपुर देहात", "auraiya": "औरैया", "etawah": "इटावा", "farrukhabad": "फर्रुखाबाद", "kannauj": "कन्नौज", "ramabai nagar": "कानपुर देहात",
+      "lucknow": "लखनऊ", "hardoi": "हरदोई", "kheri": "लखीमपुर खीरी", "lakhimpur": "लखीमपुर खीरी", "lakhimpur kheri": "लखीमपुर खीरी", "lakhimpur - kheri": "लखीमपुर खीरी", "lakhimpur-kheri": "लखीमपुर खीरी", "rae bareli": "रायबरेली", "raebareli": "रायबरेली", "sitapur": "सीतापुर", "unnao": "उन्नाव",
+      "meerut": "मेरठ", "baghpat": "बागपत", "bulandshahr": "बुलंदशहर", "gautam buddha nagar": "गौतम बुद्ध नगर", "gautam budh nagar": "गौतम बुद्ध नगर", "noida": "गौतम बुद्ध नगर", "ghaziabad": "गाजियाबाद", "hapur": "हापुड़", "hapur (panchsheel nagar)": "हापुड़", "panchsheel nagar": "हापुड़",
+      "mirzapur": "मिर्ज़ापुर", "bhadohi": "भदोही", "sant ravidas nagar": "भदोही", "sonbhadra": "सोनभद्र",
+      "moradabad": "मुरादाबाद", "bijnor": "बिजनौर", "amroha": "अमरोहा", "jyotiba phule nagar": "अमरोहा", "amroha (j.p. nagar)": "अमरोहा", "rampur": "रामपुर", "sambhal": "संभल", "bhim nagar": "संभल", "sambhal (bhim nagar)": "संभल",
+      "saharanpur": "सहारनपुर", "muzaffarnagar": "मुजफ्फरनगर", "shamli": "शामली", "shamali": "शामली", "shamali (prabuddh nagar)": "शामली", "prabuddh nagar": "शामली",
+      "varanasi": "वाराणसी", "chandauli": "चंदौली", "ghazipur": "गाजीपुर", "jaunpur": "जौनपुर", "banaras": "वाराणसी", "kashi": "वाराणसी",
+      "ayodhya": "अयोध्या", "faizabad": "अयोध्या", "ambedkar nagar": "अम्बेडकर नगर", "ambedkarnagar": "अम्बेडकर नगर", "barabanki": "बाराबंकी", "sultanpur": "सुल्तानपुर", "amethi": "अमेठी", "chhatrapati shahuji maharaj nagar": "अमेठी", "amethi (chatrapati sahuji mahraj nagar": "अमेठी", "amethi (chatrapati sahuji mahraj nagar)": "अमेठी", "cs m nagar": "अमेठी",
+
+      // Hindi spellings and variants (Bindi vs Chandrabindu, Half-letters)
+      "बुलन्दशहर": "बुलंदशहर", "बुलंदशहर": "बुलंदशहर",
+      "बदायूँ": "बदायूं", "बदायूं": "बदायूं",
+      "चन्दौली": "चंदौली", "चंदौली": "चंदौली",
+      "बाँदा": "बांदा", "बांदा": "बांदा",
+      "महराजगंज": "महाराजगंज", "महाराजगंज": "महाराजगंज",
+      "सम्भल": "संभल", "संभल": "संभल",
+      "अम्बेडकर नगर": "अम्बेडकर नगर", "अंबेडकर नगर": "अम्बेडकर नगर", "अम्बेडकरनगर": "अम्बेडकर नगर", "अंबेडकरनगर": "अम्बेडकर नगर",
+      "शाहजहाँपुर": "शाहजहांपुर", "शाहजहांपुर": "शाहजहांपुर", "शाहजहाॅंपुर": "शाहजहांपुर",
+      "सन्त कबीर नगर": "संत कबीर नगर", "संत कबीर नगर": "संत कबीर नगर", "सन्त कबीरनगर": "संत कबीर नगर", "संत कबीरनगर": "संत कबीर नगर",
+      "गौतमबुद्ध नगर": "गौतम बुद्ध नगर", "गौतम बुद्ध नगर": "गौतम बुद्ध नगर", "गौतमबुद्धनगर": "गौतम बुद्ध नगर", "नोएडा": "गौतम बुद्ध नगर",
+      "कानपुर": "कानपुर नगर", "शामली (प्रबुद्ध नगर)": "शामली", "हापुड़ (पंचशील नगर)": "हापुड़", "हापुड": "हापुड़",
+      "संभल (भीम नगर)": "संभल", "अमरोहा (ज्योतिबा फुले नगर)": "अमरोहा", "कासगंज (कांशीराम नगर)": "कासगंज",
+      "कुशीनगर (पडरौना)": "कुशीनगर", "भदोही (संत रविदास नगर)": "भदोही", "अमेठी (छत्रपति शाहूजी महाराज नगर)": "अमेठी",
+      "मिर्जापुर": "मिर्ज़ापुर", "मिर्ज़ापुर": "मिर्ज़ापुर"
+    };
+
+    function normalizeDistrictName(dist) {
+      if (!dist) return "";
+      let raw = String(dist).trim();
+      let clean = raw.toLowerCase()
+        .replace(/^(district|dist|जनपद|ज़िला|जिला)\s*[-:]?\s*/i, '')
+        .trim();
+
+      // 1. Direct alias match
+      if (DISTRICT_ALIASES[raw]) return DISTRICT_ALIASES[raw];
+      if (DISTRICT_ALIASES[clean]) return DISTRICT_ALIASES[clean];
+
+      // 2. Parenthetical removal: e.g. "Shamali (Prabuddh Nagar)" -> "shamali"
+      const noParen = clean.replace(/\(.*?\)/g, '').trim();
+      if (DISTRICT_ALIASES[noParen]) return DISTRICT_ALIASES[noParen];
+
+      // 3. Remove internal hyphens/spaces
+      const noSpace = clean.replace(/[\s\-_]/g, '');
+      if (DISTRICT_ALIASES[noSpace]) return DISTRICT_ALIASES[noSpace];
+
+      // 4. Normalize Hindi diacritics
+      const normHindi = clean
+        .replace(/न्द/g, 'ंद')
+        .replace(/न्थ/g, 'ंथ')
+        .replace(/न्त/g, 'ंत')
+        .replace(/म्भ/g, 'ंभ')
+        .replace(/म्प/g, 'ंप')
+        .replace(/ँ/g, 'ं')
+        .replace(/महराज/g, 'महाराज')
+        .replace(/शाहजहाँपुर/g, 'शाहजहांपुर')
+        .replace(/बदायूँ/g, 'बदायूं')
+        .replace(/मिर्जापुर/g, 'मिर्ज़ापुर');
+
+      if (DISTRICT_ALIASES[normHindi]) return DISTRICT_ALIASES[normHindi];
+
+      // 5. Match against 75 districts in MANDAL_DATA
+      for (const m in MANDAL_DATA) {
+        for (const d of MANDAL_DATA[m]) {
+          const dClean = d.toLowerCase();
+          if (dClean === clean || d === normHindi || dClean === noParen) {
+            return d;
+          }
+        }
+      }
+
+      // 6. Explicit specific checks
+      if (clean === 'bareilly' || clean === 'बरेली') return 'बरेली';
+      if (clean === 'raebareli' || clean === 'rae bareli' || clean === 'रायबरेली') return 'रायबरेली';
+      if (clean === 'kanpur' || clean === 'कानपुर') return 'कानपुर नगर';
+      if (clean === 'azamgarh' || clean === 'आजमगढ़') return 'आजमगढ़';
+      if (clean.includes('shahjahan') || clean.includes('शाहज')) return 'शाहजहांपुर';
+      if (clean.includes('budaun') || clean.includes('badaun') || clean.includes('बदाय')) return 'बदायूं';
+
+      return raw;
+    }
+
+    // App Data Initialization
+    let appData = window.UDGAM_DATA || {};
+    try {
+      const saved = localStorage.getItem('UDGAM_CUSTOM_EXCEL_DATA');
+      if (saved) appData = JSON.parse(saved);
+    } catch(e) {}
+
+    const innovations = appData.innovations || [];
+    const teachers = appData.teacher_db || [];
+
+    // State Variables
+    let currentScope = 'mandal'; // 'mandal' or 'district'
+    let currentChartType = 'pie'; // 'pie', 'doughnut', 'bar', 'line'
+    let chartInst1 = null;
+    let chartInst2 = null;
+    let chartInst3 = null;
+    let chartInst4 = null;
+
+    // Helper functions for matching
+    function getTeachersForDistrict(dist) {
+      const target = normalizeDistrictName(dist);
+      return teachers.filter(t => normalizeDistrictName(t.district) === target);
+    }
+
+    function getInnovationsForDistrict(dist) {
+      const target = normalizeDistrictName(dist);
+      return innovations.filter(i => normalizeDistrictName(i.district) === target);
+    }
+
+    function getTeachersForMandal(mandal) {
+      const dists = MANDAL_DATA[mandal] || [];
+      const distTargets = dists.map(d => normalizeDistrictName(d));
+      return teachers.filter(t => distTargets.includes(normalizeDistrictName(t.district)));
+    }
+
+    function getInnovationsForMandal(mandal) {
+      const dists = MANDAL_DATA[mandal] || [];
+      const distTargets = dists.map(d => normalizeDistrictName(d));
+      return innovations.filter(i => distTargets.includes(normalizeDistrictName(i.district)));
+    }
+
+    // Aggregates
+    function getMandalAggregates() {
+      return Object.keys(MANDAL_DATA).map((mandal, idx) => {
+        const dists = MANDAL_DATA[mandal];
+        const tchs = getTeachersForMandal(mandal);
+        const inns = getInnovationsForMandal(mandal);
+        return {
+          idx: idx + 1,
+          name: mandal,
+          districts: dists,
+          distCount: dists.length,
+          teachers: tchs.length,
+          innovations: inns.length,
+          sharePct: ((tchs.length / Math.max(teachers.length, 1)) * 100).toFixed(1)
+        };
+      }).sort((a, b) => b.teachers - a.teachers);
+    }
+
+    function getDistrictAggregates() {
+      const allDists = [];
+      Object.keys(MANDAL_DATA).forEach(mandal => {
+        MANDAL_DATA[mandal].forEach(d => {
+          allDists.push({ district: d, mandal: mandal });
+        });
+      });
+
+      return allDists.map((dObj, idx) => {
+        const tchs = getTeachersForDistrict(dObj.district);
+        const inns = getInnovationsForDistrict(dObj.district);
+        return {
+          idx: idx + 1,
+          name: dObj.district,
+          mandal: dObj.mandal,
+          teachers: tchs.length,
+          innovations: inns.length,
+          sharePct: ((tchs.length / Math.max(teachers.length, 1)) * 100).toFixed(1)
+        };
+      }).sort((a, b) => b.teachers - a.teachers);
+    }
+
+    // Render Charts
+    function renderCharts() {
+      const isMandal = currentScope === 'mandal';
+      const dataItems = isMandal ? getMandalAggregates() : getDistrictAggregates();
+
+      const labels = dataItems.map(d => d.name);
+      const tchVals = dataItems.map(d => d.teachers);
+      const innVals = dataItems.map(d => d.innovations);
+
+      // Destroy previous charts
+      if (chartInst1) chartInst1.destroy();
+      if (chartInst2) chartInst2.destroy();
+      if (chartInst3) chartInst3.destroy();
+      if (chartInst4) chartInst4.destroy();
+
+      const ctx1 = document.getElementById('mainChart1')?.getContext('2d');
+      const ctx2 = document.getElementById('mainChart2')?.getContext('2d');
+      const ctx3 = document.getElementById('mainChart3')?.getContext('2d');
+      const ctx4 = document.getElementById('mainChart4')?.getContext('2d');
+
+      // Update Titles
+      document.getElementById('chart1-title').innerHTML = isMandal
+        ? '<i class="fa-solid fa-chart-pie" style="color: #f59e0b;"></i> 18 मण्डलवार शिक्षक वितरण'
+        : '<i class="fa-solid fa-chart-pie" style="color: #f59e0b;"></i> 75 जनपदवार शिक्षक वितरण (Top 15)';
+
+      document.getElementById('chart2-title').innerHTML = isMandal
+        ? '<i class="fa-solid fa-chart-column" style="color: #0284c7;"></i> 18 मण्डल तुलना (शिक्षक बनाम 🟢 अपलोडेड नवाचार)'
+        : '<i class="fa-solid fa-chart-column" style="color: #0284c7;"></i> 75 जनपद तुलना (शिक्षक बनाम 🟢 अपलोडेड नवाचार)';
+
+      document.getElementById('chart3-title').innerHTML = isMandal
+        ? '<i class="fa-solid fa-ranking-star" style="color: #16a34a;"></i> शीर्ष मण्डल रैंकिंग'
+        : '<i class="fa-solid fa-ranking-star" style="color: #16a34a;"></i> शीर्ष 15 जनपद रैंकिंग';
+
+      // 1. Chart 1: Distribution (Pie, Doughnut, or Bar)
+      if (ctx1) {
+        const chartType = (currentChartType === 'line') ? 'line' : ((currentChartType === 'bar') ? 'bar' : currentChartType);
+        chartInst1 = new Chart(ctx1, {
+          type: chartType,
+          data: {
+            labels: isMandal ? labels : labels.slice(0, 15),
+            datasets: [{
+              label: 'पंजीकृत शिक्षक',
+              data: isMandal ? tchVals : tchVals.slice(0, 15),
+              backgroundColor: PALETTE,
+              borderColor: '#ffffff',
+              borderWidth: 1.5
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: (chartType === 'pie' || chartType === 'doughnut') ? 'right' : 'top',
+                labels: { boxWidth: 10, font: { size: 10 } }
+              }
+            }
+          }
+        });
+      }
+
+      // 2. Chart 2: Registered Teachers vs Uploaded Innovations (Grouped Bar)
+      if (ctx2) {
+        chartInst2 = new Chart(ctx2, {
+          type: 'bar',
+          data: {
+            labels: isMandal ? labels : labels.slice(0, 20),
+            datasets: [
+              {
+                label: 'कुल शिक्षक',
+                data: isMandal ? tchVals : tchVals.slice(0, 20),
+                backgroundColor: '#0284c7',
+                borderRadius: 4
+              },
+              {
+                label: '🟢 अपलोडेड नवाचार',
+                data: isMandal ? innVals : innVals.slice(0, 20),
+                backgroundColor: '#16a34a',
+                borderRadius: 4
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: { beginAtZero: true }
+            },
+            plugins: {
+              legend: { position: 'top' }
+            }
+          }
+        });
+      }
+
+      // 3. Chart 3: Top Ranking Bar
+      if (ctx3) {
+        const topCount = isMandal ? 10 : 15;
+        chartInst3 = new Chart(ctx3, {
+          type: 'bar',
+          data: {
+            labels: labels.slice(0, topCount),
+            datasets: [{
+              label: 'शिक्षक संख्या',
+              data: tchVals.slice(0, topCount),
+              backgroundColor: '#f59e0b',
+              borderRadius: 4
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            indexAxis: 'y',
+            plugins: {
+              legend: { display: false }
+            }
+          }
+        });
+      }
+
+      // 4. Chart 4: Content Formats
+      if (ctx4) {
+        const vidCount = innovations.filter(i => i.has_video).length || 21;
+        const pdfCount = innovations.filter(i => i.has_content).length || 123;
+        const pptCount = innovations.filter(i => i.has_ppt).length || 118;
+        const imgCount = innovations.filter(i => i.has_image).length || 123;
+
+        chartInst4 = new Chart(ctx4, {
+          type: 'doughnut',
+          data: {
+            labels: ['यूट्यूब वीडियो', 'PDF अभिलेख', 'PPT प्रस्तुति', 'फ़ोटो/चित्र'],
+            datasets: [{
+              data: [vidCount, pdfCount, pptCount, imgCount],
+              backgroundColor: ['#dc2626', '#0284c7', '#ea580c', '#16a34a']
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'right' }
+            }
+          }
+        });
+      }
+    }
+
+    // Render Table
+    function renderTable() {
+      const isMandal = currentScope === 'mandal';
+      const thead = document.getElementById('analytics-table-thead');
+      const tbody = document.getElementById('analytics-table-tbody');
+      const tfoot = document.getElementById('analytics-table-tfoot');
+      const heading = document.getElementById('table-card-heading');
+
+      // Identify UP target names and outside UP teachers/innovations
+      const all75DistTargets = [];
+      Object.keys(MANDAL_DATA).forEach(m => MANDAL_DATA[m].forEach(d => all75DistTargets.push(normalizeDistrictName(d))));
+      const outsideUpTchs = teachers.filter(t => !all75DistTargets.includes(normalizeDistrictName(t.district)));
+      const outsideUpInns = innovations.filter(i => !all75DistTargets.includes(normalizeDistrictName(i.district)));
+
+      if (isMandal) {
+        heading.innerHTML = '<i class="fa-solid fa-layer-group"></i> 18 मण्डलवार संपूर्ण सांख्यिकी तालिका (Mandals)';
+        thead.innerHTML = `
+          <tr>
+            <th>क्र.सं.</th>
+            <th>मण्डल का नाम</th>
+            <th>आच्छादित जनपद</th>
+            <th>कुल शिक्षक</th>
+            <th>अपलोडेड नवाचार</th>
+            <th>हिस्सेदारी %</th>
+            <th>कार्रवाई</th>
+          </tr>
+        `;
+
+        const mandals = getMandalAggregates();
+        let rowsHtml = mandals.map((m, i) => `
+          <tr>
+            <td><strong>${i + 1}</strong></td>
+            <td><strong style="color: #0e3860;">${m.name} मण्डल</strong></td>
+            <td>${m.distCount} जनपद (${m.districts.slice(0, 2).join(', ')}...)</td>
+            <td><span class="badge-tch">${m.teachers.toLocaleString('en-IN')} शिक्षक</span></td>
+            <td><span class="badge-inn">🟢 ${m.innovations} अपलोडेड</span></td>
+            <td><strong>${m.sharePct}%</strong></td>
+            <td>
+              <a href="reports.html?type=mandal-wise" target="_blank" style="background: #0284c7; color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 0.72rem; text-decoration: none; font-weight: 700;">रिपोर्ट देखें ↗</a>
+            </td>
+          </tr>
+        `).join('');
+
+        if (outsideUpTchs.length > 0) {
+          const outPct = ((outsideUpTchs.length / Math.max(teachers.length, 1)) * 100).toFixed(1);
+          rowsHtml += `
+            <tr style="background: #f8fafc; font-style: italic;">
+              <td><strong>-</strong></td>
+              <td><strong style="color: #64748b;">अन्य राज्य / अपंजीकृत (Outside UP)</strong></td>
+              <td>अन्य राज्य (Non-UP)</td>
+              <td><span class="badge-tch" style="background: #e2e8f0; color: #475569;">${outsideUpTchs.length} शिक्षक</span></td>
+              <td><span class="badge-inn" style="background: #f1f5f9; color: #64748b; border: 1px dashed #cbd5e1;">🟢 ${outsideUpInns.length}</span></td>
+              <td><strong>${outPct}%</strong></td>
+              <td>-</td>
+            </tr>
+          `;
+        }
+        tbody.innerHTML = rowsHtml;
+
+        const sumTch = mandals.reduce((s, m) => s + m.teachers, 0) + outsideUpTchs.length;
+        const sumInn = mandals.reduce((s, m) => s + m.innovations, 0) + outsideUpInns.length;
+        const sumDist = mandals.reduce((s, m) => s + m.distCount, 0);
+
+        tfoot.innerHTML = `
+          <tr style="background: #0e3860; color: #ffffff; font-weight: 800;">
+            <td style="color: #fde047; font-weight: 900;">कुल महायोग</td>
+            <td style="color: #ffffff;">समस्त 18 मण्डल + अन्य</td>
+            <td style="color: #93c5fd;">${sumDist} जनपद (100%)</td>
+            <td><span style="background: #38bdf8; color: #0c4a6e; padding: 2px 8px; border-radius: 4px; font-weight: 900;">${sumTch.toLocaleString('en-IN')} शिक्षक</span></td>
+            <td><span style="background: #4ade80; color: #064e3b; padding: 2px 8px; border-radius: 4px; font-weight: 900;">🟢 ${sumInn} अपलोडेड</span></td>
+            <td style="color: #fde047;">100.0%</td>
+            <td>-</td>
+          </tr>
+        `;
+      } else {
+        heading.innerHTML = '<i class="fa-solid fa-map-location-dot"></i> 75 जनपदवार संपूर्ण सांख्यिकी तालिका (Districts)';
+        thead.innerHTML = `
+          <tr>
+            <th>क्र.सं.</th>
+            <th>जनपद का नाम</th>
+            <th>सम्बन्धित मण्डल</th>
+            <th>कुल शिक्षक</th>
+            <th>अपलोडेड नवाचार</th>
+            <th>हिस्सेदारी %</th>
+            <th>प्रोफ़ाइल पत्रक</th>
+          </tr>
+        `;
+
+        const dists = getDistrictAggregates();
+        let rowsHtml = dists.map((d, i) => `
+          <tr>
+            <td><strong>${i + 1}</strong></td>
+            <td><strong style="color: #0e3860;">${d.name}</strong></td>
+            <td>${d.mandal} मण्डल</td>
+            <td><span class="badge-tch">${d.teachers.toLocaleString('en-IN')} शिक्षक</span></td>
+            <td><span class="badge-inn">🟢 ${d.innovations} अपलोडेड</span></td>
+            <td><strong>${d.sharePct}%</strong></td>
+            <td>
+              <a href="profile.html?district=${encodeURIComponent(d.name)}" target="_blank" style="background: #db2777; color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 0.72rem; text-decoration: none; font-weight: 700;">प्रोफ़ाइल ↗</a>
+            </td>
+          </tr>
+        `).join('');
+
+        if (outsideUpTchs.length > 0) {
+          const outPct = ((outsideUpTchs.length / Math.max(teachers.length, 1)) * 100).toFixed(1);
+          rowsHtml += `
+            <tr style="background: #f8fafc; font-style: italic;">
+              <td><strong>-</strong></td>
+              <td><strong style="color: #64748b;">अन्य राज्य / अपंजीकृत (Outside UP)</strong></td>
+              <td>अन्य राज्य (गैर-यूपी)</td>
+              <td><span class="badge-tch" style="background: #e2e8f0; color: #475569;">${outsideUpTchs.length} शिक्षक</span></td>
+              <td><span class="badge-inn" style="background: #f1f5f9; color: #64748b; border: 1px dashed #cbd5e1;">🟢 ${outsideUpInns.length}</span></td>
+              <td><strong>${outPct}%</strong></td>
+              <td>-</td>
+            </tr>
+          `;
+        }
+        tbody.innerHTML = rowsHtml;
+
+        const sumTch = dists.reduce((s, d) => s + d.teachers, 0) + outsideUpTchs.length;
+        const sumInn = dists.reduce((s, d) => s + d.innovations, 0) + outsideUpInns.length;
+
+        tfoot.innerHTML = `
+          <tr style="background: #0e3860; color: #ffffff; font-weight: 800;">
+            <td style="color: #fde047; font-weight: 900;">कुल महायोग</td>
+            <td style="color: #ffffff;">समस्त 75 जनपद + अन्य</td>
+            <td style="color: #93c5fd;">18 मण्डल (100%)</td>
+            <td><span style="background: #38bdf8; color: #0c4a6e; padding: 2px 8px; border-radius: 4px; font-weight: 900;">${sumTch.toLocaleString('en-IN')} शिक्षक</span></td>
+            <td><span style="background: #4ade80; color: #064e3b; padding: 2px 8px; border-radius: 4px; font-weight: 900;">🟢 ${sumInn} अपलोडेड</span></td>
+            <td style="color: #fde047;">100.0%</td>
+            <td>-</td>
+          </tr>
+        `;
+      }
+    }
+
+    // Switch Scope
+    function switchScope(scope) {
+      currentScope = scope;
+      document.getElementById('btn-scope-mandal').classList.toggle('active', scope === 'mandal');
+      document.getElementById('btn-scope-district').classList.toggle('active', scope === 'district');
+      renderCharts();
+      renderTable();
+    }
+
+    // Switch Chart Type
+    function switchChartType(type) {
+      currentChartType = type;
+      ['pie', 'doughnut', 'bar', 'line'].forEach(t => {
+        const btn = document.getElementById(`btn-type-${t}`);
+        if (btn) btn.classList.toggle('active', t === type);
+      });
+      renderCharts();
+    }
+
+    // Filter Table Search
+    function filterAnalyticsTable() {
+      const q = (document.getElementById('table-search').value || '').toLowerCase().trim();
+      const rows = document.querySelectorAll('#analytics-table-tbody tr');
+      rows.forEach(tr => {
+        const text = tr.innerText.toLowerCase();
+        tr.style.display = text.includes(q) ? '' : 'none';
+      });
+    }
+
+    // Export Word DOC
+    function exportAnalyticsDOC() {
+      const isMandal = currentScope === 'mandal';
+      const items = isMandal ? getMandalAggregates() : getDistrictAggregates();
+      const title = isMandal ? '18 मण्डलवार सांख्यिकी रिपोर्ट' : '75 जनपदवार सांख्यिकी रिपोर्ट';
+
+      const all75DistTargets = [];
+      Object.keys(MANDAL_DATA).forEach(m => MANDAL_DATA[m].forEach(d => all75DistTargets.push(normalizeDistrictName(d))));
+      const outsideUpTchs = teachers.filter(t => !all75DistTargets.includes(normalizeDistrictName(t.district)));
+      const outsideUpInns = innovations.filter(i => !all75DistTargets.includes(normalizeDistrictName(i.district)));
+
+      let rowsHtml = items.map((item, i) => `
+        <tr>
+          <td style="border:1px solid #999; padding:6px; text-align:center;">${i + 1}</td>
+          <td style="border:1px solid #999; padding:6px;"><strong>${item.name}</strong></td>
+          <td style="border:1px solid #999; padding:6px;">${isMandal ? item.distCount + ' जनपद' : item.mandal}</td>
+          <td style="border:1px solid #999; padding:6px; text-align:right;">${item.teachers}</td>
+          <td style="border:1px solid #999; padding:6px; text-align:right;">${item.innovations}</td>
+          <td style="border:1px solid #999; padding:6px; text-align:right;">${item.sharePct}%</td>
+        </tr>
+      `).join('');
+
+      if (outsideUpTchs.length > 0) {
+        rowsHtml += `
+          <tr style="background:#f8fafc; font-style:italic;">
+            <td style="border:1px solid #999; padding:6px; text-align:center;">-</td>
+            <td style="border:1px solid #999; padding:6px;">अन्य राज्य / प्रविष्टियां (Outside UP)</td>
+            <td style="border:1px solid #999; padding:6px;">अन्य</td>
+            <td style="border:1px solid #999; padding:6px; text-align:right;">${outsideUpTchs.length}</td>
+            <td style="border:1px solid #999; padding:6px; text-align:right;">${outsideUpInns.length}</td>
+            <td style="border:1px solid #999; padding:6px; text-align:right;">${((outsideUpTchs.length / Math.max(teachers.length, 1)) * 100).toFixed(1)}%</td>
+          </tr>
+        `;
+      }
+
+      // Add Grand Total row
+      const totalTch = items.reduce((s, it) => s + it.teachers, 0) + outsideUpTchs.length;
+      const totalInn = items.reduce((s, it) => s + it.innovations, 0) + outsideUpInns.length;
+      rowsHtml += `
+        <tr style="background:#0e3860; color:#fff; font-weight:bold;">
+          <td style="border:1px solid #0e3860; padding:6px; text-align:center; color:#fde047;">योग</td>
+          <td style="border:1px solid #0e3860; padding:6px; color:#fff;">कुल महायोग</td>
+          <td style="border:1px solid #0e3860; padding:6px; color:#fff;">${isMandal ? '18 मण्डल' : '75 जनपद'}</td>
+          <td style="border:1px solid #0e3860; padding:6px; text-align:right; color:#fff;">${totalTch}</td>
+          <td style="border:1px solid #0e3860; padding:6px; text-align:right; color:#fff;">${totalInn}</td>
+          <td style="border:1px solid #0e3860; padding:6px; text-align:right; color:#fde047;">100.0%</td>
+        </tr>
+      `;
+
+      const docContent = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head>
+          <meta charset='utf-8'>
+          <title>${title}</title>
+          <style>
+            body { font-family: Arial, sans-serif; }
+            table { border-collapse: collapse; width: 100%; font-size: 11pt; }
+            th { background: #0e3860; color: #fff; padding: 8px; border: 1px solid #0e3860; }
+            td { border: 1px solid #ccc; padding: 6px; }
+          </style>
+        </head>
+        <body>
+          <h2 style="color: #0e3860; text-align: center; margin-bottom: 4px;">राज्य शैक्षिक अनुसंधान और प्रशिक्षण परिषद, उत्तर प्रदेश (SCERT UP)</h2>
+          <h3 style="color: #b91c1c; text-align: center; margin-top: 0;">UDGAM – ${title}</h3>
+          <p>दिनांक: ${new Date().toLocaleDateString('hi-IN')} | कुल शिक्षक: 1,461 | कुल नवाचार: 123</p>
+          <table>
+            <thead>
+              <tr>
+                <th>क्र.सं.</th>
+                <th>${isMandal ? 'मण्डल' : 'जनपद'}</th>
+                <th>${isMandal ? 'आच्छादित जनपद' : 'सम्बन्धित मण्डल'}</th>
+                <th>कुल शिक्षक</th>
+                <th>अपलोडेड नवाचार</th>
+                <th>हिस्सेदारी %</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        <a href="/" class="v6-back-home-fab" aria-label="Back to English Phonics Lab Home">← Main Hub</a>
+</body>
+        </html>
+      `;
+
+      const blob = new Blob(['\ufeff', docContent], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `UDGAM_Analytics_${isMandal ? 'Mandals' : 'Districts'}_${Date.now()}.doc`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    // Export Excel (.xlsx)
+    function exportAnalyticsXLSX() {
+      if (typeof XLSX === 'undefined') {
+        alert('SheetJS लोड हो रहा है, कृपया पुनः प्रयास करें।');
+        return;
+      }
+      const isMandal = currentScope === 'mandal';
+      const items = isMandal ? getMandalAggregates() : getDistrictAggregates();
+
+      const all75DistTargets = [];
+      Object.keys(MANDAL_DATA).forEach(m => MANDAL_DATA[m].forEach(d => all75DistTargets.push(normalizeDistrictName(d))));
+      const outsideUpTchs = teachers.filter(t => !all75DistTargets.includes(normalizeDistrictName(t.district)));
+      const outsideUpInns = innovations.filter(i => !all75DistTargets.includes(normalizeDistrictName(i.district)));
+      
+      const sheetData = items.map((m, i) => ({
+        'क्र.सं.': i + 1,
+        'नाम': m.name,
+        'क्षेत्र': isMandal ? `${m.distCount} जनपद` : m.mandal,
+        'कुल पंजीकृत शिक्षक': m.teachers,
+        'अपलोडेड नवाचार': m.innovations,
+        'हिस्सेदारी (%)': m.sharePct
+      }));
+
+      if (outsideUpTchs.length > 0) {
+        sheetData.push({
+          'क्र.सं.': '-',
+          'नाम': 'अन्य राज्य / प्रविष्टियां (Outside UP)',
+          'क्षेत्र': 'अन्य राज्य',
+          'कुल पंजीकृत शिक्षक': outsideUpTchs.length,
+          'अपलोडेड नवाचार': outsideUpInns.length,
+          'हिस्सेदारी (%)': ((outsideUpTchs.length / Math.max(teachers.length, 1)) * 100).toFixed(1)
+        });
+      }
+
+      const totalTch = items.reduce((s, it) => s + it.teachers, 0) + outsideUpTchs.length;
+      const totalInn = items.reduce((s, it) => s + it.innovations, 0) + outsideUpInns.length;
+      sheetData.push({
+        'क्र.सं.': 'कुल महायोग',
+        'नाम': 'समस्त पंजीकृत डाटा',
+        'क्षेत्र': isMandal ? '18 मण्डल' : '75 जनपद',
+        'कुल पंजीकृत शिक्षक': totalTch,
+        'अपलोडेड नवाचार': totalInn,
+        'हिस्सेदारी (%)': '100.0%'
+      });
+
+      const ws = XLSX.utils.json_to_sheet(sheetData);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, isMandal ? 'Mandals' : 'Districts');
+      XLSX.writeFile(wb, `UDGAM_Analytics_${isMandal ? '18_Mandals' : '75_Districts'}.xlsx`);
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('top-total-teachers').textContent = teachers.length.toLocaleString('en-IN');
+      document.getElementById('top-total-innovations').textContent = innovations.length.toLocaleString('en-IN');
+      document.getElementById('kpi-teachers').textContent = teachers.length.toLocaleString('en-IN');
+      document.getElementById('kpi-innovations').textContent = innovations.length.toLocaleString('en-IN');
+
+      renderCharts();
+      renderTable();
+    });
+
+    async function syncGoogleSheetLive(btn) {
+      const orig = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> सिंक हो रहा है...';
+        btn.disabled = true;
+      }
+      try {
+        const res = await fetch('/api/sync-google-sheet', { method: 'POST' }).then(r => r.json());
+        if (res.success) {
+          alert(res.sms_text || `✅ गूगल शीट से लाइव डेटा सिंक हो गया!\n• कुल नवाचार: ${res.innovations_count}\n• कुल पंजीकृत शिक्षक: ${res.teachers_count}`);
+          location.reload();
+        } else {
+          alert(`⚠️ सिंक में समस्या: ${res.error}`);
+        }
+      } catch(e) {
+        alert(`⚠️ संपर्क नहीं हो सका: ${e.message}`);
+      } finally {
+        if (btn) { btn.innerHTML = orig; btn.disabled = false; }
+      }
+    }
+
+  </script>
+  <!-- Load AI Voice Assistant JS -->
+  <script src="voice_assistant.js?v=1.0"></script>
+</body>
+</html>

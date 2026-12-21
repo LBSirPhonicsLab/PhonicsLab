@@ -1,0 +1,2146 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCERT UP – UDGAM 75 Districts Google Map | All Teacher Numbers & Uploads</title>
+
+  <!-- Leaflet CSS & JS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts: Hind & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-navy: #0e3860;
+      --accent-blue: #0284c7;
+      --accent-dark-blue: #0369a1;
+      --success-green: #16a34a;
+      --warning-amber: #d97706;
+      --bg-slate: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      font-family: 'Hind', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      overflow: hidden;
+    }
+
+    /* Full App Layout */
+    .map-app-wrapper {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* Top Navigation Header */
+    .map-top-nav {
+      background: linear-gradient(135deg, #0e3860 0%, #1e40af 60%, #0284c7 100%);
+      color: #ffffff;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      z-index: 1000;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon-emblem {
+      width: 40px;
+      height: 40px;
+      background: #ffffff;
+      color: #0e3860;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .brand-text h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      line-height: 1.2;
+    }
+
+    .brand-text p {
+      font-size: 0.72rem;
+      color: #bae6fd;
+      font-weight: 500;
+    }
+
+    /* Stats Strip in Header */
+    .header-stats-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+    }
+
+    .stat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 700;
+    }
+
+    .stat-badge.blue {
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .stat-badge.green {
+      background: #dcfce7;
+      color: #15803d;
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid #86efac;
+    }
+
+    /* Nav Actions */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-nav-action {
+      background: #ffffff;
+      color: #0e3860;
+      border: 1px solid #cbd5e1;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .btn-nav-action:hover {
+      background: #f1f5f9;
+      transform: translateY(-1px);
+    }
+
+    .btn-nav-action.primary {
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #15803d;
+    }
+
+    .btn-nav-action.primary:hover {
+      background: #15803d;
+    }
+
+    /* Sub Toolbar */
+    .map-sub-toolbar {
+      background: #ffffff;
+      border-bottom: 1px solid #cbd5e1;
+      padding: 6px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 999;
+      flex-wrap: wrap;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+
+    .layer-selector-group {
+      display: flex;
+      background: #e2e8f0;
+      border-radius: 6px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .btn-layer-toggle {
+      border: none;
+      background: transparent;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #475569;
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-layer-toggle.active {
+      background: #0284c7;
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .district-search-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .select-district-input {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      border: 1.5px solid #0284c7;
+      border-radius: 6px;
+      outline: none;
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 700;
+      min-width: 220px;
+    }
+
+    .quick-district-btn {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1.5px solid #86efac;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .quick-district-btn:hover {
+      background: #bbf7d0;
+    }
+
+    /* Main Workspace: Map + Side Drawer */
+    .map-content-area {
+      display: flex;
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #full-google-map-container {
+      flex: 1;
+      height: 100%;
+      width: 100%;
+      background: #e2e8f0;
+    }
+
+    /* Leaflet Icon Clear Fix */
+    .custom-gmap-icon-wrap,
+    .custom-leaflet-div-icon,
+    .leaflet-div-icon {
+      background: transparent !important;
+      border: none !important;
+      overflow: visible !important;
+    }
+
+    /* 75 Districts Pill Badge (Matching Image 1 & 2) */
+    .up-district-map-pill {
+      background: #ffffff !important;
+      color: #0e3860 !important;
+      border: 2px solid #0284c7 !important;
+      border-radius: 8px !important;
+      padding: 3px 8px !important;
+      font-family: 'Hind', 'Inter', sans-serif !important;
+      font-size: 0.76rem !important;
+      font-weight: 800 !important;
+      white-space: nowrap !important;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3) !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 5px !important;
+      cursor: pointer !important;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease !important;
+    }
+
+    .up-district-map-pill:hover {
+      transform: scale(1.18) translateY(-2px) !important;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.6) !important;
+      border-color: #0369a1 !important;
+      z-index: 999999 !important;
+    }
+
+    .up-district-map-pill.active-pill {
+      background: #fef3c7 !important;
+      border: 2.5px solid #ea580c !important;
+      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.45), 0 8px 20px rgba(0,0,0,0.35) !important;
+      animation: pulse-pin 1.5s infinite !important;
+      z-index: 999999 !important;
+    }
+
+    @keyframes pulse-pin {
+      0%, 100% { transform: scale(1.1); }
+      50% { transform: scale(1.22); }
+    }
+
+    .gmap-pill-name {
+      font-weight: 800;
+      color: #0e3860;
+      font-size: 0.76rem;
+      letter-spacing: -0.2px;
+    }
+
+    .gmap-pill-tch-badge {
+      background: #0284c7;
+      color: #ffffff;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      box-shadow: 0 1px 3px rgba(2, 132, 199, 0.4);
+    }
+
+    .gmap-pill-up-badge {
+      background: #16a34a;
+      color: #ffffff;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      box-shadow: 0 1px 3px rgba(22, 163, 74, 0.4);
+    }
+
+    .gmap-pill-up-dot {
+      width: 6px;
+      height: 6px;
+      background: #ffffff;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 4px #ffffff;
+    }
+
+    /* Individual Teacher Markers on Google Map */
+    .teacher-map-pin {
+      background: #ffffff;
+      border: 1.5px solid #0284c7;
+      border-radius: 16px;
+      padding: 2px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #0e3860;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.22);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+    .teacher-map-pin:hover {
+      transform: scale(1.12);
+      border-color: #ea580c;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      z-index: 99999 !important;
+    }
+    .teacher-map-pin.has-upload {
+      border-color: #16a34a;
+      background: #f0fdf4;
+      color: #14532d;
+    }
+    .teacher-map-pin.focused-pin {
+      border-color: #ea580c;
+      background: #fef3c7;
+      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.4), 0 4px 12px rgba(0,0,0,0.3);
+      animation: pulse-pin 1.2s infinite;
+      z-index: 100000 !important;
+    }
+    .teacher-pin-icon {
+      font-size: 0.8rem;
+    }
+
+    /* Global Teacher Search on Map Toolbar */
+    .map-teacher-search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-width: 250px;
+    }
+    .map-teacher-search-input {
+      width: 100%;
+      padding: 5px 28px 5px 28px;
+      border: 1.5px solid #0284c7;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      background: #ffffff;
+      outline: none;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .map-teacher-search-input:focus {
+      border-color: #0369a1;
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.25);
+    }
+    .map-teacher-search-icon {
+      position: absolute;
+      left: 8px;
+      color: #0284c7;
+      font-size: 0.78rem;
+      pointer-events: none;
+    }
+    .map-teacher-search-clear {
+      position: absolute;
+      right: 8px;
+      background: none;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 0.78rem;
+      padding: 0;
+    }
+    .map-teacher-search-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      max-height: 320px;
+      overflow-y: auto;
+      z-index: 2000;
+      margin-top: 4px;
+      display: none;
+    }
+    .map-teacher-search-item {
+      padding: 8px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background 0.15s;
+    }
+    .map-teacher-search-item:hover {
+      background: #e0f2fe;
+    }
+    .map-teacher-search-item .m-name {
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: #0e3860;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .map-teacher-search-item .m-sub {
+      font-size: 0.72rem;
+      color: #64748b;
+    }
+
+    /* Side Drawer for District Teachers */
+    .district-side-drawer {
+      width: 420px;
+      max-width: 90vw;
+      background: #ffffff;
+      border-left: 2px solid #cbd5e1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -4px 0 15px rgba(0, 0, 0, 0.15);
+      z-index: 998;
+      transition: transform 0.25s ease;
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+    }
+
+    .district-side-drawer.collapsed {
+      transform: translateX(100%);
+    }
+
+    .drawer-header {
+      background: linear-gradient(135deg, #0e3860, #0284c7);
+      color: #ffffff;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-header h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .drawer-close-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: #ffffff;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    .drawer-close-btn:hover {
+      background: #dc2626;
+    }
+
+    .drawer-tabs {
+      display: flex;
+      background: #f1f5f9;
+      border-bottom: 1px solid #cbd5e1;
+      padding: 6px 10px;
+      gap: 6px;
+    }
+
+    .drawer-tab-btn {
+      flex: 1;
+      padding: 6px 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #475569;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .drawer-tab-btn.active {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #0369a1;
+    }
+
+    .drawer-search-box {
+      padding: 8px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      background: #fafafa;
+    }
+
+    .drawer-search-input {
+      width: 100%;
+      padding: 6px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      outline: none;
+    }
+
+    .drawer-list-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px;
+    }
+
+    .teacher-item-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .teacher-item-card:hover {
+      border-color: #0284c7;
+      background: #f0f9ff;
+      transform: translateY(-1px);
+    }
+
+    .teacher-item-card.has-upload {
+      border-left: 4px solid #16a34a;
+      background: #fcfdfc;
+    }
+
+    .teacher-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .teacher-card-name {
+      font-weight: 800;
+      font-size: 0.86rem;
+      color: #0e3860;
+    }
+
+    .teacher-badge-tag {
+      font-size: 0.68rem;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .teacher-badge-tag.up {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+    }
+
+    .teacher-badge-tag.reg {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .teacher-card-meta {
+      font-size: 0.74rem;
+      color: #64748b;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .teacher-card-inn {
+      font-size: 0.74rem;
+      color: #15803d;
+      font-weight: 700;
+      margin-top: 4px;
+      background: #f0fdf4;
+      padding: 4px 6px;
+      border-radius: 4px;
+    }
+
+    /* Toggle Drawer Floating Button */
+    .drawer-floating-toggle {
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      z-index: 997;
+      background: #0e3860;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .drawer-floating-toggle:hover {
+      background: #0284c7;
+    }
+
+    /* Modal for Teacher Full Profile */
+    .prof-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(3px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+    }
+
+    .prof-modal-overlay.active {
+      display: flex;
+    }
+
+    .prof-modal-box {
+      background: #ffffff;
+      border-radius: 12px;
+      width: 600px;
+      max-width: 95vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      overflow: hidden;
+    }
+
+    .prof-modal-header {
+      background: linear-gradient(135deg, #0e3860, #0284c7);
+      color: #ffffff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .prof-modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      font-size: 0.84rem;
+    }
+
+    /* Mobile Responsive for Map App */
+    @media (max-width: 768px) {
+      .map-top-nav {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 8px 10px;
+        gap: 8px;
+      }
+
+      .brand-section {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .header-stats-strip {
+        justify-content: center;
+        flex-wrap: wrap;
+        font-size: 0.72rem;
+      }
+
+      .nav-actions {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+      }
+
+      .nav-actions button,
+      .nav-actions a {
+        flex: 1 1 45%;
+        justify-content: center;
+        font-size: 0.75rem;
+      }
+
+      .map-sub-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 6px 8px;
+        gap: 6px;
+      }
+
+      .layer-selector-group {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .district-search-bar {
+        width: 100%;
+      }
+
+      .select-district-input {
+        flex: 1;
+        min-width: 120px;
+      }
+
+      .district-side-drawer {
+        width: 100vw;
+        max-width: 100vw;
+      }
+
+      .drawer-floating-toggle {
+        top: 6px;
+        right: 6px;
+        padding: 6px 10px;
+        font-size: 0.75rem;
+      }
+    }
+  </style>
+
+  <!-- v6 Unified Ecosystem Tokens & PWA -->
+  <meta name="theme-color" content="#0f172a">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/css/tokens.css?v=20261221_eco">
+  <link rel="stylesheet" href="/css/modern-pages.css?v=20261221_eco">
+</head>
+<body>
+
+  <div class="map-app-wrapper">
+
+    <!-- Top Brand Header -->
+    <header class="map-top-nav">
+      <div class="brand-section">
+        <img src="scert_logo.jpg" alt="SCERT UP Logo" style="width: 38px; height: 38px; border-radius: 50%; background: #ffffff; padding: 2px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); border: 1.5px solid #38bdf8;">
+        <img src="udgam_logo.jpg" alt="UDGAM Logo" style="height: 36px; max-width: 60px; object-fit: contain; border-radius: 6px; background: #ffffff; padding: 2px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); border: 1.5px solid #f59e0b;">
+        <div class="brand-text">
+          <h1>SCERT उत्तर प्रदेश – UDGAM 75 जनपद Google Maps</h1>
+          <p>समस्त 75 जनपदों के शिक्षक संख्या (🔵) एवं अपलोडेड नवाचार (🟢) लाइव मैपिंग</p>
+        </div>
+      </div>
+
+      <!-- Live Counters -->
+      <div class="header-stats-strip">
+        <span class="stat-badge blue"><i class="fa-solid fa-users"></i> कुल शिक्षक: <strong id="top-total-teachers">1,461</strong></span>
+        <span class="stat-badge green"><i class="fa-solid fa-circle-check"></i> अपलोडेड: <strong id="top-total-innovations">123</strong></span>
+        <span class="stat-badge blue"><i class="fa-solid fa-map"></i> जनपद: <strong>75</strong></span>
+      </div>
+
+      <div class="nav-actions">
+        <a href="portal.html" class="btn-nav-action" style="background: linear-gradient(135deg, #f59e0b, #d97706); color: #00172e; border: 1.5px solid #fde047; font-weight: 900; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;" title="एकीकृत मास्टर पोर्टल पर जाएं">
+          <i class="fa-solid fa-cubes-stacked"></i> 🚀 एकीकृत पोर्टल
+        </a>
+        <button class="btn-nav-action" onclick="syncGoogleSheetLive(this)" style="background: #059669; color: #ffffff; border: 1px solid #34d399; font-weight: 800; cursor: pointer;" title="गूगल शीट से लाइव डेटा तुरंत सिंक करें">
+          <i class="fa-solid fa-arrows-rotate"></i> 🔄 Google Sheet सिंक
+        </button>
+        <a href="https://docs.google.com/spreadsheets/d/1ltZfnMS_iuVhUOu3mrA50aujar-GPMuRYHEbRCdQbUU/edit?gid=931494195#gid=931494195" target="_blank" class="btn-nav-action" style="background: #ffffff; color: #047857; border: 1.5px solid #059669; font-weight: 800; text-decoration: none;" title="गूगल शीट को नए टैब में खोलें">
+          <i class="fa-solid fa-table-cells"></i> 📂 गूगल शीट ↗
+        </a>
+        <button class="btn-nav-action" onclick="printMapReportPDF()" style="background: #dc2626; color: #fff; font-weight: 800; border-color: #b91c1c;" title="75 जनपद शिक्षक मानचित्र PDF / प्रिंट करें">
+          <i class="fa-solid fa-file-pdf"></i> 🖨️ मैप PDF
+        </button>
+        <button class="btn-nav-action" onclick="exportMapReportDOC()" style="background: #2563eb; color: #fff; font-weight: 800; border-color: #1d4ed8;" title="75 जनपद शिक्षक मानचित्र Word (DOC) में डाउनलोड करें">
+          <i class="fa-solid fa-file-word"></i> 📄 मैप DOC
+        </button>
+        <button class="btn-nav-action primary" onclick="focusDistrict('आजमगढ़')">
+          <i class="fa-solid fa-location-crosshairs"></i> आजमगढ़ (63 | 🟢 5)
+        </button>
+        <a href="youtube.html" target="_blank" class="btn-nav-action" style="background: #dc2626; color: #fff; font-weight: 800; border-color: #b91c1c; text-decoration: none;" title="नए टैब (New Tab) में 129 YouTube व पोर्टल लिंक खोलें">
+          <i class="fa-brands fa-youtube"></i> 🎥 129 YouTube हब ↗
+        </a>
+        <a href="index.html" class="btn-nav-action">
+          <i class="fa-solid fa-gauge-high"></i> मुख्य डैशबोर्ड
+        </a>
+      </div>
+    </header>
+
+    <!-- Sub Toolbar with Layers, Teacher Pins Toggle & Live Search -->
+    <div class="map-sub-toolbar">
+      <!-- Google Map Layers -->
+      <div class="layer-selector-group">
+        <button id="btn-layer-roadmap" class="btn-layer-toggle active" onclick="switchMapLayer('roadmap')">
+          <i class="fa-solid fa-map"></i> Roadmap
+        </button>
+        <button id="btn-layer-satellite" class="btn-layer-toggle" onclick="switchMapLayer('satellite')">
+          <i class="fa-solid fa-satellite"></i> Satellite
+        </button>
+        <button id="btn-layer-terrain" class="btn-layer-toggle" onclick="switchMapLayer('terrain')">
+          <i class="fa-solid fa-mountain"></i> Terrain
+        </button>
+        <button id="btn-toggle-teacher-pins" class="btn-layer-toggle" onclick="toggleTeacherPinsOnMap()" title="Google Map पर व्यक्तिगत शिक्षक पिन चालू / बंद करें" style="background: #f0fdf4; border-color: #86efac; color: #166534; font-weight: 800;">
+          <i class="fa-solid fa-person-chalkboard"></i> 📍 शिक्षक पिन <span id="teacher-pins-status-badge" style="background: #16a34a; color: #fff; font-size: 0.65rem; padding: 1px 5px; border-radius: 4px; margin-left: 2px;">चालू</span>
+        </button>
+      </div>
+
+      <!-- Live Global Teacher Search Bar -->
+      <div class="map-teacher-search-wrap">
+        <i class="fa-solid fa-magnifying-glass map-teacher-search-icon"></i>
+        <input type="text" id="map-global-search-input" class="map-teacher-search-input" placeholder="शिक्षक / ID / विद्यालय खोजें 🔍" oninput="onGlobalMapSearchInput(this.value)" autocomplete="off">
+        <button id="map-clear-search-btn" class="map-teacher-search-clear" onclick="clearGlobalMapSearch()" style="display:none;" title="सर्च साफ़ करें">✕</button>
+        <div id="map-search-results-dropdown" class="map-teacher-search-dropdown"></div>
+      </div>
+
+      <!-- District Selector Dropdown -->
+      <div class="district-search-bar">
+        <label style="font-size: 0.8rem; font-weight: 700; color: #0e3860;">
+          <i class="fa-solid fa-location-dot text-blue"></i> जनपद:
+        </label>
+        <select id="district-select-dropdown" class="select-district-input" onchange="onDistrictDropdownChange(this.value)">
+          <option value="">-- सम्पूर्ण उत्तर प्रदेश (75 जनपद) --</option>
+        </select>
+        <button class="quick-district-btn" onclick="resetToWholeUP()">
+          <i class="fa-solid fa-globe"></i> संपूर्ण UP
+        </button>
+      </div>
+    </div>
+
+    <!-- Map & Side Drawer Content Area -->
+    <div class="map-content-area">
+      <!-- Map Container -->
+      <div id="full-google-map-container"></div>
+
+      <!-- Floating Drawer Open Button -->
+      <button class="drawer-floating-toggle" id="drawer-toggle-btn" onclick="toggleSideDrawer()">
+        <i class="fa-solid fa-list-ul"></i> शिक्षक सूची देखें
+      </button>
+
+      <!-- District Teachers Side Drawer -->
+      <aside class="district-side-drawer" id="district-side-drawer">
+        <div class="drawer-header">
+          <div>
+            <h3 id="drawer-district-title"><i class="fa-solid fa-location-dot"></i> आजमगढ़ जनपद</h3>
+            <span id="drawer-district-subtitle" style="font-size: 0.72rem; color: #bae6fd;">63 शिक्षक पंजीकृत &bull; 🟢 5 अपलोडेड</span>
+          </div>
+          <button class="drawer-close-btn" onclick="toggleSideDrawer(false)"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="drawer-tabs">
+          <button class="drawer-tab-btn active" id="tab-all" onclick="setDrawerFilter('all')">सभी (<span id="cnt-tab-all">63</span>)</button>
+          <button class="drawer-tab-btn" id="tab-up" onclick="setDrawerFilter('uploaded')">🟢 अपलोडेड (<span id="cnt-tab-up">5</span>)</button>
+          <button class="drawer-tab-btn" id="tab-reg" onclick="setDrawerFilter('registered')">पंजीकृत (<span id="cnt-tab-reg">58</span>)</button>
+        </div>
+
+        <!-- Search Input -->
+        <div class="drawer-search-box">
+          <input type="text" id="drawer-search-input" class="drawer-search-input" placeholder="शिक्षक नाम / मोबाइल / ID से खोजें 🔍" oninput="renderDrawerTeacherList()">
+        </div>
+
+        <!-- Teacher Cards List -->
+        <div class="drawer-list-body" id="drawer-teacher-list-container">
+          <!-- Injected via JS -->
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Teacher Profile Modal -->
+  <div class="prof-modal-overlay" id="prof-modal-overlay">
+    <div class="prof-modal-box">
+      <div class="prof-modal-header">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <i class="fa-solid fa-id-badge" style="font-size: 1.2rem;"></i>
+          <div>
+            <h3 id="modal-prof-name" style="font-size: 1rem; font-weight: 800;">शिक्षक नाम</h3>
+            <span id="modal-prof-id" style="font-size: 0.74rem; color: #bae6fd;">UDTEC0000000</span>
+          </div>
+        </div>
+        <button class="drawer-close-btn" onclick="closeProfileModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="prof-modal-body" id="modal-prof-body">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Load Embedded Logos & Extracted Data -->
+  <script src="logos_b64.js?v=6.6"></script>
+  <script src="data.js?v=6.6"></script>
+
+  <script>
+    // Global Datasets extracted from UDGAM_DATA
+    const UDGAM_SRC = window.UDGAM_DATA || {};
+    const allTeachers = UDGAM_SRC.teacher_db || [];
+    const allInnovations = UDGAM_SRC.innovations || [];
+    window.allTeachers = allTeachers;
+    window.allInnovations = allInnovations;
+
+    let map = null;
+    let markersLayer = null;
+    let teacherMarkersLayer = null;
+    let currentTileLayer = null;
+    let currentDistrict = "";
+    let currentFilterTab = "all";
+    let showTeacherPinsMode = true;
+    let focusedTeacherMarker = null;
+
+    // 75 District Coordinates (Including aliases)
+    const UP_DISTRICT_COORDS = {
+      "आजमगढ़": [26.0687, 83.1859],
+      "आगरा": [27.1767, 78.0081],
+      "अलीगढ़": [27.8974, 78.0880],
+      "प्रयागराज": [25.4358, 81.8463],
+      "अम्बेडकर नगर": [26.4070, 82.6840],
+      "अंबेडकर नगर": [26.4070, 82.6840],
+      "अमेठी": [26.1557, 81.8152],
+      "अमरोहा": [26.0638, 78.4716],
+      "औरैया": [26.4655, 79.5161],
+      "अयोध्या": [26.7922, 82.1998],
+      "बदायूं": [28.0319, 79.1272],
+      "बदायूँ": [28.0319, 79.1272],
+      "बागपत": [28.9450, 77.2200],
+      "बहराइच": [27.5750, 81.5940],
+      "बलिया": [25.7570, 84.1490],
+      "बलरामपुर": [27.4300, 82.1800],
+      "बांदा": [25.4750, 80.3350],
+      "बाराबंकी": [26.9270, 81.1850],
+      "बरेली": [28.3670, 79.4304],
+      "बस्ती": [26.7990, 82.7480],
+      "भदोही": [25.3950, 82.5700],
+      "बिजनौर": [29.3730, 78.1350],
+      "बुलंदशहर": [28.4070, 77.8500],
+      "चंदौली": [25.2600, 83.2700],
+      "चित्रकूट": [25.2000, 80.9000],
+      "देवरिया": [26.5020, 83.7790],
+      "एटा": [27.6300, 78.6650],
+      "इटावा": [26.7850, 79.0250],
+      "फर्रुखाबाद": [27.3850, 79.5800],
+      "फतेहपुर": [25.9300, 80.8100],
+      "फिरोजाबाद": [27.1500, 78.3950],
+      "गौतम बुद्ध नगर": [28.3500, 77.5500],
+      "गाजियाबाद": [28.6692, 77.4538],
+      "गाजीपुर": [25.5800, 83.5800],
+      "गोंडा": [27.1300, 81.9600],
+      "गोरखपुर": [26.7606, 83.3732],
+      "हापुड़": [28.7300, 77.7800],
+      "हरदोई": [27.3950, 80.1300],
+      "हाथरस": [27.6000, 78.0500],
+      "हमीरपुर": [25.9547, 80.1517],
+      "जालौन": [26.1450, 79.3500],
+      "जौनपुर": [25.7500, 82.6850],
+      "झांसी": [25.4484, 78.5685],
+      "कन्नौज": [27.0550, 79.9150],
+      "कानपुर देहात": [26.3500, 79.9500],
+      "कानपुर नगर": [26.4499, 80.3319],
+      "कासगंज": [27.8100, 78.6500],
+      "कौशाम्बी": [25.5300, 81.4000],
+      "कुशीनगर": [26.9000, 83.8900],
+      "लखीमपुर खीरी": [27.9500, 80.7800],
+      "ललितपुर": [24.6900, 78.4100],
+      "लखनऊ": [26.8467, 80.9462],
+      "महाराजगंज": [27.1450, 83.5600],
+      "महोबा": [25.2900, 79.8700],
+      "मैनपुरी": [27.2300, 79.0300],
+      "मथुरा": [27.4924, 77.6737],
+      "मऊ": [25.9500, 83.5600],
+      "मेरठ": [28.9845, 77.7064],
+      "मिर्ज़ापुर": [25.1500, 82.5800],
+      "मिर्जापुर": [25.1500, 82.5800],
+      "मुरादाबाद": [28.8386, 78.7733],
+      "मुजफ्फरनगर": [29.4727, 77.7085],
+      "पीलीभीत": [28.6300, 79.8000],
+      "प्रतापगढ़": [25.9000, 81.9900],
+      "रायबरेली": [26.2300, 81.2400],
+      "रामपुर": [28.8100, 79.0300],
+      "सहारनपुर": [29.9679, 77.5511],
+      "संभल": [28.5800, 78.5700],
+      "संत कबीर नगर": [26.7800, 83.0700],
+      "शाहजहांपुर": [27.8800, 79.9100],
+      "शाहजहाँपुर": [27.8800, 79.9100],
+      "शामली": [29.4500, 77.3100],
+      "श्रावस्ती": [27.7000, 81.9500],
+      "सिद्धार्थनगर": [27.3000, 82.8200],
+      "सीतापुर": [27.5700, 80.6800],
+      "सोनभद्र": [24.6850, 83.0650],
+      "सुल्तानपुर": [26.2600, 82.0700],
+      "उन्नाव": [26.5450, 80.4900],
+      "वाराणसी": [25.3176, 82.9739]
+    };
+
+    // 18 Mandals Mapping
+    const MANDAL_DATA = {
+      'आजमगढ़': ['आजमगढ़', 'मऊ', 'बलिया'],
+      'गोरखपुर': ['गोरखपुर', 'देवरिया', 'कुशीनगर', 'महाराजगंज'],
+      'वाराणसी': ['वाराणसी', 'गाजीपुर', 'जौनपुर', 'चंदौली'],
+      'प्रयागराज': ['प्रयागराज', 'कौशाम्बी', 'प्रतापगढ़', 'फतेहपुर'],
+      'अयोध्या': ['अयोध्या', 'अम्बेडकर नगर', 'बाराबंकी', 'सुल्तानपुर', 'अमेठी'],
+      'लखनऊ': ['लखनऊ', 'हरदोई', 'लखीमपुर खीरी', 'रायबरेली', 'सीतापुर', 'उन्नाव'],
+      'कानपुर': ['कानपुर नगर', 'कानपुर देहात', 'इटावा', 'फर्रुखाबाद', 'कन्नौज', 'औरैया'],
+      'मेरठ': ['मेरठ', 'बागपत', 'बुलंदशहर', 'गौतम बुद्ध नगर', 'गाजियाबाद', 'हापुड़'],
+      'आगरा': ['आगरा', 'फिरोजाबाद', 'मैनपुरी', 'मथुरा'],
+      'अलीगढ़': ['अलीगढ़', 'एटा', 'हाथरस', 'कासगंज'],
+      'बरेली': ['बरेली', 'बदायूं', 'पीलीभीत', 'शाहजहांपुर'],
+      'मुरादाबाद': ['मुरादाबाद', 'बिजनौर', 'रामपुर', 'अमरोहा', 'संभल'],
+      'सहारनपुर': ['सहारनपुर', 'मुजफ्फरनगर', 'शामली'],
+      'झांसी': ['झांसी', 'जालौन', 'ललितपुर'],
+      'चित्रकूट': ['चित्रकूट', 'बांदा', 'हमीरपुर', 'महोबा'],
+      'देवीपाटन': ['गोंडा', 'बहराइच', 'बलरामपुर', 'श्रावस्ती'],
+      'बस्ती': ['बस्ती', 'सिद्धार्थनगर', 'संत कबीर नगर'],
+      'मिर्ज़ापुर': ['मिर्ज़ापुर', 'भदोही', 'सोनभद्र']
+    };
+
+    // Comprehensive Universal District Alias Normalization
+    const DISTRICT_ALIASES = {
+      // English names to standard Hindi
+      "agra": "आगरा", "firozabad": "फिरोजाबाद", "mainpuri": "मैनपुरी", "mathura": "मथुरा",
+      "aligarh": "अलीगढ़", "etah": "एटा", "hathras": "हाथरस", "kasganj": "कासगंज", "kanshi ram nagar": "कासगंज", "kanshiram nagar (kasganj)": "कासगंज", "kanshiram nagar": "कासगंज",
+      "allahabad": "प्रयागराज", "prayagraj": "प्रयागराज", "prayagraaj": "प्रयागराज", "prayagraaj (allahabad)": "प्रयागराज", "fatehpur": "फतेहपुर", "kaushambi": "कौशाम्बी", "pratapgarh": "प्रतापगढ़",
+      "azamgarh": "आजमगढ़", "ballia": "बलिया", "mau": "मऊ",
+      "bareilly": "बरेली", "budaun": "बदायूं", "badaun": "बदायूं", "pilibhit": "पीलीभीत", "शाहजहाँपुर": "शाहजहांपुर", "shahjahanpur": "शाहजहांपुर",
+      "basti": "बस्ती", "sant kabir nagar": "संत कबीर नगर", "siddharth nagar": "सिद्धार्थनगर", "siddharthnagar": "सिद्धार्थनगर",
+      "banda": "बांदा", "chitrakoot": "चित्रकूट", "hamirpur": "हमीरपुर", "mahoba": "महोबा",
+      "gonda": "गोंडा", "balrampur": "बलरामपुर", "bahraich": "बहराइच", "shravasti": "श्रावस्ती",
+      "gorakhpur": "गोरखपुर", "deoria": "देवरिया", "kushinagar": "कुशीनगर", "kushinagar (padrauna)": "कुशीनगर", "maharajganj": "महाराजगंज",
+      "jhansi": "झांसी", "jalaun": "जालौन", "lalitpur": "ललितपुर",
+      "kanpur": "कानपुर नगर", "kanpur nagar": "कानपुर नगर", "kanpur dehat": "कानपुर देहात", "auraiya": "औरैया", "etawah": "इटावा", "farrukhabad": "फर्रुखाबाद", "kannauj": "कन्नौज", "ramabai nagar": "कानपुर देहात",
+      "lucknow": "लखनऊ", "hardoi": "हरदोई", "kheri": "लखीमपुर खीरी", "lakhimpur": "लखीमपुर खीरी", "lakhimpur kheri": "लखीमपुर खीरी", "lakhimpur - kheri": "लखीमपुर खीरी", "lakhimpur-kheri": "लखीमपुर खीरी", "rae bareli": "रायबरेली", "raebareli": "रायबरेली", "sitapur": "सीतापुर", "unnao": "उन्नाव",
+      "meerut": "मेरठ", "baghpat": "बागपत", "bulandshahr": "बुलंदशहर", "gautam buddha nagar": "गौतम बुद्ध नगर", "gautam budh nagar": "गौतम बुद्ध नगर", "noida": "गौतम बुद्ध नगर", "ghaziabad": "गाजियाबाद", "hapur": "हापुड़", "hapur (panchsheel nagar)": "हापुड़", "panchsheel nagar": "हापुड़",
+      "mirzapur": "मिर्ज़ापुर", "bhadohi": "भदोही", "sant ravidas nagar": "भदोही", "sonbhadra": "सोनभद्र",
+      "moradabad": "मुरादाबाद", "bijnor": "बिजनौर", "amroha": "अमरोहा", "jyotiba phule nagar": "अमरोहा", "amroha (j.p. nagar)": "अमरोहा", "rampur": "रामपुर", "sambhal": "संभल", "bhim nagar": "संभल", "sambhal (bhim nagar)": "संभल",
+      "saharanpur": "सहारनपुर", "muzaffarnagar": "मुजफ्फरनगर", "shamli": "शामली", "shamali": "शामली", "shamali (prabuddh nagar)": "शामली", "prabuddh nagar": "शामली",
+      "varanasi": "वाराणसी", "chandauli": "चंदौली", "ghazipur": "गाजीपुर", "jaunpur": "जौनपुर", "banaras": "वाराणसी", "kashi": "वाराणसी",
+      "ayodhya": "अयोध्या", "faizabad": "अयोध्या", "ambedkar nagar": "अम्बेडकर नगर", "ambedkarnagar": "अम्बेडकर नगर", "barabanki": "बाराबंकी", "sultanpur": "सुल्तानपुर", "amethi": "अमेठी", "chhatrapati shahuji maharaj nagar": "अमेठी", "amethi (chatrapati sahuji mahraj nagar": "अमेठी", "amethi (chatrapati sahuji mahraj nagar)": "अमेठी", "cs m nagar": "अमेठी",
+
+      // Hindi spellings and variants (Bindi vs Chandrabindu, Half-letters)
+      "बुलन्दशहर": "बुलंदशहर", "बुलंदशहर": "बुलंदशहर",
+      "बदायूँ": "बदायूं", "बदायूं": "बदायूं",
+      "चन्दौली": "चंदौली", "चंदौली": "चंदौली",
+      "बाँदा": "बांदा", "बांदा": "बांदा",
+      "महराजगंज": "महाराजगंज", "महाराजगंज": "महाराजगंज",
+      "सम्भल": "संभल", "संभल": "संभल",
+      "अम्बेडकर नगर": "अम्बेडकर नगर", "अंबेडकर नगर": "अम्बेडकर नगर", "अम्बेडकरनगर": "अम्बेडकर नगर", "अंबेडकरनगर": "अम्बेडकर नगर",
+      "शाहजहाँपुर": "शाहजहांपुर", "शाहजहांपुर": "शाहजहांपुर", "शाहजहाॅंपुर": "शाहजहांपुर",
+      "सन्त कबीर नगर": "संत कबीर नगर", "संत कबीर नगर": "संत कबीर नगर", "सन्त कबीरनगर": "संत कबीर नगर", "संत कबीरनगर": "संत कबीर नगर",
+      "गौतमबुद्ध नगर": "गौतम बुद्ध नगर", "गौतम बुद्ध नगर": "गौतम बुद्ध नगर", "गौतमबुद्धनगर": "गौतम बुद्ध नगर", "नोएडा": "गौतम बुद्ध नगर",
+      "कानपुर": "कानपुर नगर", "शामली (प्रबुद्ध नगर)": "शामली", "हापुड़ (पंचशील नगर)": "हापुड़", "हापुड": "हापुड़",
+      "संभल (भीम नगर)": "संभल", "अमरोहा (ज्योतिबा फुले नगर)": "अमरोहा", "कासगंज (कांशीराम नगर)": "कासगंज",
+      "कुशीनगर (पडरौना)": "कुशीनगर", "भदोही (संत रविदास नगर)": "भदोही", "अमेठी (छत्रपति शाहूजी महाराज नगर)": "अमेठी",
+      "मिर्जापुर": "मिर्ज़ापुर", "मिर्ज़ापुर": "मिर्ज़ापुर"
+    };
+
+    function normalizeDistrictName(dist) {
+      if (!dist) return "";
+      let raw = String(dist).trim();
+      let clean = raw.toLowerCase()
+        .replace(/^(district|dist|जनपद|ज़िला|जिला)\s*[-:]?\s*/i, '')
+        .trim();
+
+      // 1. Direct alias match
+      if (DISTRICT_ALIASES[raw]) return DISTRICT_ALIASES[raw];
+      if (DISTRICT_ALIASES[clean]) return DISTRICT_ALIASES[clean];
+
+      // 2. Parenthetical removal: e.g. "Shamali (Prabuddh Nagar)" -> "shamali"
+      const noParen = clean.replace(/\(.*?\)/g, '').trim();
+      if (DISTRICT_ALIASES[noParen]) return DISTRICT_ALIASES[noParen];
+
+      // 3. Remove internal hyphens/spaces
+      const noSpace = clean.replace(/[\s\-_]/g, '');
+      if (DISTRICT_ALIASES[noSpace]) return DISTRICT_ALIASES[noSpace];
+
+      // 4. Normalize Hindi diacritics
+      const normHindi = clean
+        .replace(/न्द/g, 'ंद')
+        .replace(/न्थ/g, 'ंथ')
+        .replace(/न्त/g, 'ंत')
+        .replace(/म्भ/g, 'ंभ')
+        .replace(/म्प/g, 'ंप')
+        .replace(/ँ/g, 'ं')
+        .replace(/महराज/g, 'महाराज')
+        .replace(/शाहजहाँपुर/g, 'शाहजहांपुर')
+        .replace(/बदायूँ/g, 'बदायूं')
+        .replace(/मिर्जापुर/g, 'मिर्ज़ापुर');
+
+      if (DISTRICT_ALIASES[normHindi]) return DISTRICT_ALIASES[normHindi];
+
+      // 5. Match against 75 districts in MANDAL_DATA
+      for (const m in MANDAL_DATA) {
+        for (const d of MANDAL_DATA[m]) {
+          const dClean = d.toLowerCase();
+          if (dClean === clean || d === normHindi || dClean === noParen) {
+            return d;
+          }
+        }
+      }
+
+      // 6. Explicit specific checks
+      if (clean === 'bareilly' || clean === 'बरेली') return 'बरेली';
+      if (clean === 'raebareli' || clean === 'rae bareli' || clean === 'रायबरेली') return 'रायबरेली';
+      if (clean === 'kanpur' || clean === 'कानपुर') return 'कानपुर नगर';
+      if (clean === 'azamgarh' || clean === 'आजमगढ़') return 'आजमगढ़';
+      if (clean.includes('shahjahan') || clean.includes('शाहज')) return 'शाहजहांपुर';
+      if (clean.includes('budaun') || clean.includes('badaun') || clean.includes('बदाय')) return 'बदायूं';
+
+      return raw;
+    }
+
+    function normalizeDistrict(name) {
+      return normalizeDistrictName(name);
+    }
+
+    function getMandalForDistrict(dist) {
+      const norm = normalizeDistrictName(dist);
+      for (const m in MANDAL_DATA) {
+        if (MANDAL_DATA[m].map(d => normalizeDistrictName(d)).includes(norm)) return m;
+      }
+      return 'UP';
+    }
+
+    function getTeachersOfDistrict(dist) {
+      const norm = normalizeDistrictName(dist);
+      return allTeachers.filter(t => normalizeDistrictName(t.district) === norm);
+    }
+    function getTeachersForDistrict(dist) { return getTeachersOfDistrict(dist); }
+
+    function getInnovationsOfDistrict(dist) {
+      const norm = normalizeDistrictName(dist);
+      return allInnovations.filter(i => normalizeDistrictName(i.district) === norm);
+    }
+    function getInnovationsForDistrict(dist) { return getInnovationsOfDistrict(dist); }
+
+    // Initialize Map
+    function initMap() {
+      const mapContainer = document.getElementById('full-google-map-container');
+      if (mapContainer && mapContainer._leaflet_id) {
+        mapContainer._leaflet_id = null;
+      }
+      try {
+        map = L.map('full-google-map-container', {
+          center: [27.0, 80.8],
+          zoom: 7,
+          zoomControl: true,
+          scrollWheelZoom: true
+        });
+      } catch (err) {
+        console.warn('Map container reset fallback:', err);
+        if (mapContainer) mapContainer._leaflet_id = null;
+        map = L.map('full-google-map-container', {
+          center: [27.0, 80.8],
+          zoom: 7,
+          zoomControl: true,
+          scrollWheelZoom: true
+        });
+      }
+
+      // Google Roadmap Layer (Default)
+      currentTileLayer = L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+        maxZoom: 19,
+        attribution: '&copy; Google Maps &bull; Basic Education Dept UP'
+      }).addTo(map);
+
+      // Fallback
+      currentTileLayer.on('tileerror', () => {
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+          maxZoom: 19,
+          subdomains: 'abcd'
+        }).addTo(map);
+      });
+
+      markersLayer = L.layerGroup().addTo(map);
+      teacherMarkersLayer = L.layerGroup().addTo(map);
+
+      // Populate Dropdown
+      const sel = document.getElementById('district-select-dropdown');
+      const distKeys = Object.keys(UP_DISTRICT_COORDS).sort((a,b) => a.localeCompare(b, 'hi'));
+      
+      distKeys.forEach(d => {
+        const tch = getTeachersOfDistrict(d).length;
+        const inn = getInnovationsOfDistrict(d).length;
+        const opt = document.createElement('option');
+        opt.value = d;
+        opt.textContent = `${d} (${tch} शिक्षक | 🟢 ${inn} अपलोडेड)`;
+        sel.appendChild(opt);
+      });
+
+      // Render 75 District Pills
+      renderAllDistrictPills();
+
+      // Check URL parameters for teacher or district jump (e.g. ?teacher=रेशमी&district=प्रतापगढ़)
+      const urlParams = new URLSearchParams(window.location.search);
+      const qTeacher = urlParams.get('teacher');
+      const qDist = urlParams.get('district');
+      const qSearch = urlParams.get('search') || urlParams.get('q');
+
+      if (qTeacher) {
+        focusTeacherByNameOrId(qTeacher);
+      } else if (qDist) {
+        focusDistrict(qDist);
+      } else if (qSearch) {
+        onGlobalMapSearchInput(qSearch);
+      } else {
+        focusDistrict("आजमगढ़");
+      }
+    }
+
+    // Render Pills on Map
+    function renderAllDistrictPills() {
+      markersLayer.clearLayers();
+
+      Object.entries(UP_DISTRICT_COORDS).forEach(([dist, coords]) => {
+        const tchList = getTeachersOfDistrict(dist);
+        const innList = getInnovationsOfDistrict(dist);
+        const tchCount = tchList.length;
+        const innCount = innList.length;
+
+        const isSelected = dist === currentDistrict;
+        const pillClass = isSelected ? 'up-district-map-pill active-pill' : 'up-district-map-pill';
+
+        const customIcon = L.divIcon({
+          className: 'custom-gmap-icon-wrap',
+          html: `
+            <div class="${pillClass}" title="${dist}: ${tchCount} शिक्षक पंजीकृत, ${innCount} नवाचार अपलोडेड">
+              <span class="gmap-pill-name">${dist}</span>
+              <span class="gmap-pill-tch-badge" title="कुल पंजीकृत शिक्षक">${tchCount}</span>
+              ${innCount > 0 ? `<span class="gmap-pill-up-badge" title="अपलोडेड नवाचार"><span class="gmap-pill-up-dot"></span> ${innCount}</span>` : ''}
+            </div>
+          `,
+          iconSize: [115, 28],
+          iconAnchor: [57, 14]
+        });
+
+        const marker = L.marker(coords, { icon: customIcon });
+
+        const popupHtml = `
+          <div style="font-family: 'Hind', sans-serif; min-width: 250px;">
+            <div style="background: linear-gradient(135deg, #0e3860, #0284c7); padding: 8px 12px; color: #fff; border-radius: 6px 6px 0 0;">
+              <div style="font-size: 0.95rem; font-weight: 800; display: flex; justify-content: space-between; align-items: center;">
+                <span>📍 ${dist} जनपद</span>
+                <span style="font-size: 0.72rem; background: rgba(255,255,255,0.25); padding: 1px 6px; border-radius: 4px;">UP</span>
+              </div>
+            </div>
+            <div style="padding: 10px; background: #fff; border-radius: 0 0 6px 6px;">
+              <div style="display: flex; gap: 6px; margin-bottom: 8px;">
+                <span style="background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 700;">
+                  <i class="fa-solid fa-users"></i> ${tchCount} कुल शिक्षक
+                </span>
+                <span style="background: #dcfce7; color: #15803d; border: 1px solid #86efac; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 800;">
+                  <i class="fa-solid fa-circle-check"></i> 🟢 ${innCount} अपलोडेड
+                </span>
+              </div>
+
+              ${innCount > 0 ? `
+                <div style="font-size: 0.72rem; color: #15803d; margin-bottom: 8px; background: #f0fdf4; padding: 6px; border-radius: 6px; border-left: 3px solid #16a34a;">
+                  <strong>🟢 अपलोडेड शिक्षक:</strong><br>
+                  ${innList.map(i => `&bull; <strong>${i.teacher_name}</strong>: ${i.innovation_title}`).join('<br>')}
+                </div>
+              ` : `
+                <div style="font-size: 0.72rem; color: #64748b; margin-bottom: 8px;">
+                  नवाचार अपलोड प्रतीक्षारत (${tchCount} शिक्षक पंजीकृत)
+                </div>
+              `}
+
+              <button onclick="focusDistrict('${dist}'); toggleSideDrawer(true);" style="width: 100%; background: #0284c7; color: #fff; border: none; padding: 6px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.15);">
+                <i class="fa-solid fa-list-check"></i> इस जनपद के सभी ${tchCount} शिक्षक खोलें ➔
+              </button>
+            </div>
+          </div>
+        `;
+
+        marker.bindPopup(popupHtml, { maxWidth: 300 });
+
+        marker.on('click', () => {
+          focusDistrict(dist);
+        });
+
+        markersLayer.addLayer(marker);
+      });
+    }
+
+    // Render Individual Teacher Pins for Focused District
+    function renderTeacherMarkersOnMap(normDistrict, optTeacherToHighlight) {
+      if (!teacherMarkersLayer) return;
+      teacherMarkersLayer.clearLayers();
+      if (!showTeacherPinsMode) return;
+
+      const coords = UP_DISTRICT_COORDS[normDistrict];
+      if (!coords) return;
+
+      const tchList = getTeachersOfDistrict(normDistrict);
+      const innList = getInnovationsOfDistrict(normDistrict);
+      if (!tchList || tchList.length === 0) return;
+
+      let targetMarkerToOpen = null;
+
+      tchList.forEach((t, idx) => {
+        const inn = innList.find(i => i.teacher_id === t.teacher_id || i.teacher_name === t.name || (i.mobile && i.mobile === t.mobile));
+        const hasUpload = !!inn;
+        const isFocused = optTeacherToHighlight && (
+          (t.name && t.name.toLowerCase().includes(optTeacherToHighlight.toLowerCase())) ||
+          (t.teacher_id && t.teacher_id.toLowerCase().includes(optTeacherToHighlight.toLowerCase()))
+        );
+
+        // Calculate golden angle spiral offset around district center
+        const radius = 0.022 + ((idx % 4) * 0.018) + (Math.floor(idx / 12) * 0.015);
+        const angle = (idx * 2.39996) + ((idx % 2) * 0.4);
+        const tLat = coords[0] + radius * Math.sin(angle);
+        const tLng = coords[1] + (radius * 1.15) * Math.cos(angle);
+
+        const pinClass = `teacher-map-pin ${hasUpload ? 'has-upload' : ''} ${isFocused ? 'focused-pin' : ''}`;
+        const pinIcon = L.divIcon({
+          className: 'custom-teacher-map-icon-wrap',
+          html: `
+            <div class="${pinClass}" id="t-pin-${t.teacher_id || idx}" title="${t.name} (${t.school || 'बेसिक शिक्षा परिषद'})">
+              <span class="teacher-pin-icon">${hasUpload ? '💡' : '👨‍🏫'}</span>
+              <span>${t.name}</span>
+              ${hasUpload ? '<span style="background:#16a34a;color:#fff;border-radius:3px;font-size:0.6rem;padding:0 3px;">नवाचार</span>' : ''}
+            </div>
+          `,
+          iconSize: [120, 24],
+          iconAnchor: [60, 12]
+        });
+
+        const tMarker = L.marker([tLat, tLng], { icon: pinIcon, zIndexOffset: isFocused ? 5000 : (hasUpload ? 2000 : 1000) });
+
+        const popHtml = `
+          <div style="font-family: 'Hind', sans-serif; min-width: 260px;">
+            <div style="background: ${hasUpload ? 'linear-gradient(135deg, #15803d, #16a34a)' : 'linear-gradient(135deg, #0e3860, #0284c7)'}; color: #ffffff; padding: 8px 12px; border-radius: 6px 6px 0 0;">
+              <div style="font-size: 0.95rem; font-weight: 800; display: flex; justify-content: space-between; align-items: center;">
+                <span>${hasUpload ? '💡 नवाचार शिक्षक' : '👨‍🏫 पंजीकृत शिक्षक'}</span>
+                <span style="font-size: 0.72rem; background: rgba(255,255,255,0.25); padding: 1px 6px; border-radius: 4px;">${normDistrict}</span>
+              </div>
+            </div>
+            <div style="padding: 10px; background: #ffffff; border-radius: 0 0 6px 6px;">
+              <div style="font-size: 1rem; font-weight: 800; color: #0e3860; margin-bottom: 2px;">${t.name}</div>
+              <div style="font-size: 0.76rem; color: #64748b; margin-bottom: 6px;">
+                <strong>ID:</strong> ${t.teacher_id || 'ID Pending'} &bull; 📱 ${t.mobile || '-'}
+              </div>
+              <div style="font-size: 0.78rem; color: #334155; margin-bottom: 8px; background: #f8fafc; padding: 6px; border-radius: 4px; border: 1px solid #e2e8f0;">
+                🏫 <strong>विद्यालय:</strong> ${t.school || 'बेसिक शिक्षा विद्यालय'}<br>
+                📍 <strong>ब्लॉक:</strong> ${t.block || '-'}
+              </div>
+
+              ${hasUpload ? `
+                <div style="font-size: 0.76rem; color: #166534; margin-bottom: 8px; background: #f0fdf4; padding: 6px; border-radius: 6px; border-left: 3px solid #16a34a; font-weight: 700;">
+                  💡 <strong>नवाचार:</strong> ${inn.innovation_title}
+                </div>
+              ` : `
+                <div style="font-size: 0.72rem; color: #64748b; margin-bottom: 8px;">
+                  🔵 पंजीकरण पूर्ण, नवाचार अपलोड प्रतीक्षारत
+                </div>
+              `}
+
+              <div style="display: flex; gap: 6px;">
+                <button onclick="openTeacherProfileModalByObj('${t.teacher_id || t.name}')" style="flex: 1; background: #0284c7; color: #fff; border: none; padding: 6px; border-radius: 5px; font-weight: 700; font-size: 0.76rem; cursor: pointer;">
+                  <i class="fa-solid fa-id-card"></i> पूर्ण विवरण ↗
+                </button>
+                <button onclick="highlightTeacherInDrawer('${t.teacher_id || t.name}')" style="background: #f1f5f9; color: #0e3860; border: 1px solid #cbd5e1; padding: 6px 10px; border-radius: 5px; font-weight: 700; font-size: 0.76rem; cursor: pointer;">
+                  <i class="fa-solid fa-list"></i> सूची
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        tMarker.bindPopup(popHtml, { maxWidth: 320 });
+        tMarker.on('click', () => {
+          highlightTeacherInDrawer(t.teacher_id || t.name);
+        });
+
+        teacherMarkersLayer.addLayer(tMarker);
+
+        if (isFocused) {
+          targetMarkerToOpen = tMarker;
+        }
+      });
+
+      if (targetMarkerToOpen) {
+        setTimeout(() => {
+          targetMarkerToOpen.openPopup();
+        }, 500);
+      }
+    }
+
+    // Focus on District
+    function focusDistrict(distName, optTeacherToHighlight) {
+      const norm = normalizeDistrict(distName);
+      currentDistrict = norm;
+
+      const sel = document.getElementById('district-select-dropdown');
+      if (sel) sel.value = norm;
+
+      // Update Drawer Header
+      const tchList = getTeachersOfDistrict(norm);
+      const innList = getInnovationsOfDistrict(norm);
+
+      document.getElementById('drawer-district-title').innerHTML = `<i class="fa-solid fa-location-dot"></i> ${norm} जनपद`;
+      document.getElementById('drawer-district-subtitle').innerHTML = `${tchList.length} शिक्षक पंजीकृत &bull; 🟢 ${innList.length} अपलोडेड`;
+
+      document.getElementById('cnt-tab-all').textContent = tchList.length;
+      document.getElementById('cnt-tab-up').textContent = innList.length;
+      document.getElementById('cnt-tab-reg').textContent = Math.max(0, tchList.length - innList.length);
+
+      renderAllDistrictPills();
+      renderDrawerTeacherList();
+      renderTeacherMarkersOnMap(norm, optTeacherToHighlight);
+
+      if (UP_DISTRICT_COORDS[norm] && map) {
+        map.flyTo(UP_DISTRICT_COORDS[norm], optTeacherToHighlight ? 11 : 10, { duration: 1.0 });
+      }
+
+      toggleSideDrawer(true);
+      if (optTeacherToHighlight) {
+        setTimeout(() => {
+          highlightTeacherInDrawer(optTeacherToHighlight);
+        }, 600);
+      }
+    }
+
+    // Focus on Specific Teacher
+    function focusTeacherByNameOrId(query) {
+      if (!query) return;
+      const clean = String(query).toLowerCase().trim();
+      const teacher = allTeachers.find(t => 
+        (t.teacher_id && t.teacher_id.toLowerCase() === clean) ||
+        (t.name && t.name.toLowerCase() === clean) ||
+        (t.teacher_id && t.teacher_id.toLowerCase().includes(clean)) ||
+        (t.name && t.name.toLowerCase().includes(clean))
+      );
+
+      if (teacher) {
+        const norm = normalizeDistrict(teacher.district);
+        focusDistrict(norm, teacher.name);
+        const searchInput = document.getElementById('map-global-search-input');
+        if (searchInput) searchInput.value = teacher.name;
+      } else {
+        const inn = allInnovations.find(i => 
+          (i.teacher_id && i.teacher_id.toLowerCase().includes(clean)) ||
+          (i.teacher_name && i.teacher_name.toLowerCase().includes(clean))
+        );
+        if (inn) {
+          const norm = normalizeDistrict(inn.district);
+          focusDistrict(norm, inn.teacher_name);
+          const searchInput = document.getElementById('map-global-search-input');
+          if (searchInput) searchInput.value = inn.teacher_name;
+        }
+      }
+    }
+
+    function locateTeacherOnMap(idOrName) {
+      focusTeacherByNameOrId(idOrName);
+    }
+
+    function highlightTeacherInDrawer(idOrName) {
+      if (!idOrName) return;
+      toggleSideDrawer(true);
+      const clean = String(idOrName).toLowerCase().trim();
+      const teacher = allTeachers.find(t => 
+        (t.teacher_id && t.teacher_id.toLowerCase() === clean) ||
+        (t.name && t.name.toLowerCase() === clean) ||
+        (t.teacher_id && t.teacher_id.toLowerCase().includes(clean)) ||
+        (t.name && t.name.toLowerCase().includes(clean))
+      );
+      if (!teacher) return;
+
+      const cardId = `drawer-card-${teacher.teacher_id || teacher.name}`;
+      const el = document.getElementById(cardId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.style.transition = 'all 0.3s ease';
+        el.style.background = '#fef3c7';
+        el.style.borderColor = '#ea580c';
+        el.style.boxShadow = '0 0 0 3px rgba(234, 88, 12, 0.4)';
+        setTimeout(() => {
+          el.style.background = '';
+          el.style.borderColor = '';
+          el.style.boxShadow = '';
+        }, 3000);
+      }
+    }
+
+    function toggleTeacherPinsOnMap() {
+      showTeacherPinsMode = !showTeacherPinsMode;
+      const badge = document.getElementById('teacher-pins-status-badge');
+      const btn = document.getElementById('btn-toggle-teacher-pins');
+      if (badge) {
+        badge.textContent = showTeacherPinsMode ? 'चालू' : 'बंद';
+        badge.style.background = showTeacherPinsMode ? '#16a34a' : '#64748b';
+      }
+      if (btn) {
+        btn.style.background = showTeacherPinsMode ? '#f0fdf4' : '#f8fafc';
+        btn.style.borderColor = showTeacherPinsMode ? '#86efac' : '#cbd5e1';
+        btn.style.color = showTeacherPinsMode ? '#166534' : '#64748b';
+      }
+      if (currentDistrict) {
+        renderTeacherMarkersOnMap(currentDistrict);
+      }
+    }
+
+    // Global Search Handlers
+    function onGlobalMapSearchInput(val) {
+      const dropdown = document.getElementById('map-search-results-dropdown');
+      const clearBtn = document.getElementById('map-clear-search-btn');
+      if (!dropdown) return;
+
+      const q = String(val || '').trim().toLowerCase();
+      if (!q) {
+        dropdown.style.display = 'none';
+        if (clearBtn) clearBtn.style.display = 'none';
+        return;
+      }
+      if (clearBtn) clearBtn.style.display = 'block';
+
+      // Search matching districts
+      const matchedDists = Object.keys(UP_DISTRICT_COORDS)
+        .filter(d => d.toLowerCase().includes(q))
+        .slice(0, 4);
+
+      // Search matching teachers
+      const matchedTchs = allTeachers.filter(t => 
+        (t.name && t.name.toLowerCase().includes(q)) ||
+        (t.teacher_id && t.teacher_id.toLowerCase().includes(q)) ||
+        (t.school && t.school.toLowerCase().includes(q)) ||
+        (t.mobile && t.mobile.includes(q))
+      ).slice(0, 8);
+
+      if (matchedDists.length === 0 && matchedTchs.length === 0) {
+        dropdown.innerHTML = `
+          <div style="padding: 10px; text-align: center; color: #64748b; font-size: 0.76rem;">
+            कोई शिक्षक या जनपद नहीं मिला
+          </div>
+        `;
+        dropdown.style.display = 'block';
+        return;
+      }
+
+      let html = '';
+      if (matchedDists.length > 0) {
+        html += '<div style="background:#f1f5f9;padding:4px 8px;font-size:0.68rem;font-weight:800;color:#0e3860;">📍 जनपद (Districts)</div>';
+        matchedDists.forEach(d => {
+          const tCnt = getTeachersOfDistrict(d).length;
+          const iCnt = getInnovationsOfDistrict(d).length;
+          html += `
+            <div class="map-teacher-search-item" onclick="selectSearchDistrict('${d}')">
+              <div class="m-name">
+                <span>📍 ${d} जनपद</span>
+                <span style="font-size:0.68rem;background:#0284c7;color:#fff;padding:1px 6px;border-radius:4px;">${tCnt} शिक्षक &bull; 🟢 ${iCnt}</span>
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      if (matchedTchs.length > 0) {
+        html += '<div style="background:#f1f5f9;padding:4px 8px;font-size:0.68rem;font-weight:800;color:#0e3860;">👨‍🏫 शिक्षक (Teachers)</div>';
+        matchedTchs.forEach(t => {
+          const inn = allInnovations.find(i => i.teacher_id === t.teacher_id || i.teacher_name === t.name || (i.mobile && i.mobile === t.mobile));
+          const hasUpload = !!inn;
+          html += `
+            <div class="map-teacher-search-item" onclick="selectSearchTeacher('${t.teacher_id || t.name}')">
+              <div class="m-name">
+                <span>${hasUpload ? '💡' : '👨‍🏫'} ${t.name}</span>
+                <span style="font-size:0.68rem;color:${hasUpload ? '#15803d' : '#0284c7'};font-weight:800;">${hasUpload ? '🟢 अपलोडेड' : '🔵 पंजीकृत'}</span>
+              </div>
+              <div class="m-sub">
+                📍 ${t.district || '-'} &bull; 🏫 ${t.school || 'बेसिक विद्यालय'} &bull; ID: ${t.teacher_id || '-'}
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      dropdown.innerHTML = html;
+      dropdown.style.display = 'block';
+    }
+
+    function selectSearchDistrict(dist) {
+      const dropdown = document.getElementById('map-search-results-dropdown');
+      if (dropdown) dropdown.style.display = 'none';
+      focusDistrict(dist);
+    }
+
+    function selectSearchTeacher(idOrName) {
+      const dropdown = document.getElementById('map-search-results-dropdown');
+      if (dropdown) dropdown.style.display = 'none';
+      focusTeacherByNameOrId(idOrName);
+    }
+
+    function clearGlobalMapSearch() {
+      const inp = document.getElementById('map-global-search-input');
+      const dropdown = document.getElementById('map-search-results-dropdown');
+      const clearBtn = document.getElementById('map-clear-search-btn');
+      if (inp) inp.value = '';
+      if (dropdown) dropdown.style.display = 'none';
+      if (clearBtn) clearBtn.style.display = 'none';
+    }
+
+    function openTeacherProfileModalByObj(idOrName) {
+      if (!idOrName) return;
+      const clean = String(idOrName).toLowerCase().trim();
+      const teacher = allTeachers.find(t => 
+        (t.teacher_id && t.teacher_id.toLowerCase() === clean) ||
+        (t.name && t.name.toLowerCase() === clean) ||
+        (t.teacher_id && t.teacher_id.toLowerCase().includes(clean)) ||
+        (t.name && t.name.toLowerCase().includes(clean))
+      );
+      if (!teacher) return;
+      const inn = allInnovations.find(i => 
+        i.teacher_id === teacher.teacher_id || 
+        i.teacher_name === teacher.name || 
+        (i.mobile && i.mobile === teacher.mobile)
+      );
+      openTeacherProfileModal(teacher, inn);
+    }
+
+    function resetToWholeUP() {
+      currentDistrict = "";
+      const sel = document.getElementById('district-select-dropdown');
+      if (sel) sel.value = "";
+
+      if (teacherMarkersLayer) teacherMarkersLayer.clearLayers();
+      renderAllDistrictPills();
+      if (map) {
+        map.flyTo([27.0, 80.8], 7, { duration: 1.0 });
+      }
+      toggleSideDrawer(false);
+    }
+
+    function onDistrictDropdownChange(val) {
+      if (val) {
+        focusDistrict(val);
+      } else {
+        resetToWholeUP();
+      }
+    }
+
+    // Switch Base Layers
+    function switchMapLayer(type) {
+      document.querySelectorAll('.btn-layer-toggle').forEach(b => b.classList.remove('active'));
+      const btn = document.getElementById(`btn-layer-${type}`);
+      if (btn) btn.classList.add('active');
+
+      if (currentTileLayer && map) {
+        map.removeLayer(currentTileLayer);
+      }
+
+      let tileUrl = 'https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}'; // roadmap
+      if (type === 'satellite') {
+        tileUrl = 'https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}'; // hybrid
+      } else if (type === 'terrain') {
+        tileUrl = 'https://mt1.google.com/vt/lyrs=p&x={x}&y={y}&z={z}'; // terrain
+      }
+
+      currentTileLayer = L.tileLayer(tileUrl, {
+        maxZoom: 19,
+        attribution: '&copy; Google Maps &bull; Basic Education Dept UP'
+      }).addTo(map);
+
+      currentTileLayer.bringToBack();
+    }
+
+    // Toggle Side Drawer
+    function toggleSideDrawer(open) {
+      const drawer = document.getElementById('district-side-drawer');
+      const btn = document.getElementById('drawer-toggle-btn');
+      if (open === undefined) {
+        drawer.classList.toggle('collapsed');
+      } else if (open) {
+        drawer.classList.remove('collapsed');
+      } else {
+        drawer.classList.add('collapsed');
+      }
+
+      if (drawer.classList.contains('collapsed')) {
+        btn.style.display = 'inline-flex';
+      } else {
+        btn.style.display = 'none';
+      }
+    }
+
+    function setDrawerFilter(tab) {
+      currentFilterTab = tab;
+      document.querySelectorAll('.drawer-tab-btn').forEach(b => b.classList.remove('active'));
+      const btn = document.getElementById(`tab-${tab === 'uploaded' ? 'up' : tab === 'registered' ? 'reg' : 'all'}`);
+      if (btn) btn.classList.add('active');
+      renderDrawerTeacherList();
+    }
+
+    function renderDrawerTeacherList() {
+      const container = document.getElementById('drawer-teacher-list-container');
+      if (!container) return;
+
+      const norm = currentDistrict;
+      let tchList = getTeachersOfDistrict(norm);
+      const innList = getInnovationsOfDistrict(norm);
+
+      // Filter by search query
+      const search = (document.getElementById('drawer-search-input')?.value || '').toLowerCase().trim();
+      if (search) {
+        tchList = tchList.filter(t => 
+          (t.name && t.name.toLowerCase().includes(search)) ||
+          (t.mobile && t.mobile.includes(search)) ||
+          (t.teacher_id && t.teacher_id.toLowerCase().includes(search)) ||
+          (t.school && t.school.toLowerCase().includes(search))
+        );
+      }
+
+      // Filter by tab
+      if (currentFilterTab === 'uploaded') {
+        tchList = tchList.filter(t => innList.some(i => i.teacher_id === t.teacher_id || i.teacher_name === t.name || (i.mobile && i.mobile === t.mobile)));
+      } else if (currentFilterTab === 'registered') {
+        tchList = tchList.filter(t => !innList.some(i => i.teacher_id === t.teacher_id || i.teacher_name === t.name || (i.mobile && i.mobile === t.mobile)));
+      }
+
+      if (tchList.length === 0) {
+        container.innerHTML = `
+          <div style="text-align: center; padding: 2rem 1rem; color: #64748b; font-size: 0.85rem;">
+            <i class="fa-solid fa-circle-question" style="font-size: 2rem; color: #cbd5e1; margin-bottom: 0.5rem;"></i>
+            <p>कोई शिक्षक नहीं मिला।</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = '';
+      tchList.forEach((t, idx) => {
+        const inn = innList.find(i => i.teacher_id === t.teacher_id || i.teacher_name === t.name || (i.mobile && i.mobile === t.mobile));
+        const hasUpload = !!inn;
+
+        const card = document.createElement('div');
+        card.id = `drawer-card-${t.teacher_id || t.name || idx}`;
+        card.className = `teacher-item-card ${hasUpload ? 'has-upload' : ''}`;
+        card.innerHTML = `
+          <div class="teacher-card-top">
+            <span class="teacher-card-name">${idx + 1}. ${t.name}</span>
+            <span class="teacher-badge-tag ${hasUpload ? 'up' : 'reg'}">
+              ${hasUpload ? '🟢 नवाचार अपलोडेड' : '🔵 पंजीकृत'}
+            </span>
+          </div>
+          <div class="teacher-card-meta">
+            <span><i class="fa-solid fa-id-card text-blue"></i> ID: <strong>${t.teacher_id || 'ID Pending'}</strong> &bull; 📱 ${t.mobile || '-'}</span>
+            <span><i class="fa-solid fa-school text-orange"></i> ${t.school || 'बेसिक शिक्षा परिषद विद्यालय'} (${t.block || '-'})</span>
+          </div>
+          ${hasUpload ? `
+            <div class="teacher-card-inn">
+              <i class="fa-solid fa-lightbulb"></i> ${inn.innovation_title}
+            </div>
+          ` : ''}
+          <div style="display: flex; gap: 6px; margin-top: 6px;">
+            <button onclick="event.stopPropagation(); locateTeacherOnMap('${t.teacher_id || t.name}');" style="flex: 1; background: #e0f2fe; color: #0284c7; border: 1px solid #bae6fd; border-radius: 4px; padding: 4px 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px;">
+              <i class="fa-solid fa-location-dot"></i> नक्शे पर पिन देखें
+            </button>
+            <button onclick="event.stopPropagation(); openTeacherProfileModalByObj('${t.teacher_id || t.name}');" style="background: #0284c7; color: #fff; border: none; border-radius: 4px; padding: 4px 8px; font-size: 0.72rem; font-weight: 700; cursor: pointer;">
+              विवरण ↗
+            </button>
+          </div>
+        `;
+
+        card.onclick = () => openTeacherProfileModal(t, inn);
+        container.appendChild(card);
+      });
+    }
+
+    function openTeacherProfileModal(teacher, inn) {
+      const modal = document.getElementById('prof-modal-overlay');
+      const title = document.getElementById('modal-prof-name');
+      const idTag = document.getElementById('modal-prof-id');
+      const body = document.getElementById('modal-prof-body');
+
+      title.textContent = teacher.name;
+      idTag.textContent = teacher.teacher_id || inn?.teacher_id || 'ID Pending';
+
+      body.innerHTML = `
+        <div style="display: flex; gap: 12px; margin-bottom: 12px; background: #f8fafc; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0;">
+          <div style="flex: 1;">
+            <div><strong>जनपद:</strong> ${teacher.district || inn?.district || '-'}</div>
+            <div><strong>विकासखंड / ब्लॉक:</strong> ${teacher.block || '-'}</div>
+            <div><strong>विद्यालय:</strong> ${teacher.school || 'बेसिक शिक्षा विद्यालय'}</div>
+          </div>
+          <div style="flex: 1;">
+            <div><strong>मोबाइल:</strong> ${teacher.mobile || inn?.mobile || '-'}</div>
+            <div><strong>ईमेल:</strong> ${teacher.email || 'उपलब्ध नहीं'}</div>
+            <div><strong>पंजीकरण तिथि:</strong> ${teacher.reg_date || '2024-11-20'}</div>
+          </div>
+        </div>
+
+        <div style="background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 8px; padding: 10px; margin-bottom: 12px;">
+          <h4 style="color: #15803d; font-size: 0.9rem; margin-bottom: 4px; display: flex; align-items: center; gap: 5px;">
+            <i class="fa-solid fa-lightbulb"></i> नवाचार विवरण
+          </h4>
+          <div><strong>शीर्षक:</strong> ${inn ? `<span style="color: #15803d; font-weight: 700;">🟢 ${inn.innovation_title}</span>` : '<span style="color: #64748b;">अपलोड प्रतीक्षारत</span>'}</div>
+          <div><strong>मुख्य विषय:</strong> ${inn?.main_topic || 'ACADEMIC'} &bull; <strong>उप विषय:</strong> ${inn?.sub_topic || 'PEDAGOGY & TLM'}</div>
+        </div>
+
+        <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+          <div style="flex: 1; background: #f1f5f9; padding: 6px; border-radius: 6px; text-align: center; font-size: 0.76rem;">
+            Video: <strong>${inn?.has_video ? '🟢 अपलोड' : '⚪ नहीं'}</strong>
+          </div>
+          <div style="flex: 1; background: #f1f5f9; padding: 6px; border-radius: 6px; text-align: center; font-size: 0.76rem;">
+            PDF: <strong>${(inn?.has_content || inn) ? '🟢 अपलोड' : '⚪ नहीं'}</strong>
+          </div>
+          <div style="flex: 1; background: #f1f5f9; padding: 6px; border-radius: 6px; text-align: center; font-size: 0.76rem;">
+            PPT: <strong>${inn?.has_ppt ? '🟢 अपलोड' : '⚪ नहीं'}</strong>
+          </div>
+          <div style="flex: 1; background: #f1f5f9; padding: 6px; border-radius: 6px; text-align: center; font-size: 0.76rem;">
+            Image: <strong>${inn?.has_image ? '🟢 अपलोड' : '⚪ नहीं'}</strong>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 8px;">
+          ${teacher.drive_link ? `
+            <a href="${teacher.drive_link}" target="_blank" style="flex: 1; background: #0284c7; color: #fff; text-decoration: none; padding: 8px; border-radius: 6px; text-align: center; font-weight: 700;">
+              <i class="fa-solid fa-globe"></i> UDGAM पोर्टल पर नवाचार देखें
+            </a>
+          ` : ''}
+          <button onclick="closeProfileModal()" style="padding: 8px 16px; background: #64748b; color: #fff; border: none; border-radius: 6px; font-weight: 700; cursor: pointer;">
+            बंद करें
+          </button>
+        </div>
+      `;
+
+      modal.classList.add('active');
+    }
+
+    function closeProfileModal() {
+      document.getElementById('prof-modal-overlay').classList.remove('active');
+    }
+
+    // Map Print & DOC Export Functions
+    function printMapReportPDF() {
+      const allDists = [];
+      Object.keys(MANDAL_DATA).forEach(m => MANDAL_DATA[m].forEach(d => allDists.push(d)));
+      allDists.sort((a,b) => a.localeCompare(b, 'hi'));
+
+      let sumT = 0, sumI = 0;
+      let rows = allDists.map((d, idx) => {
+        const tCnt = getTeachersForDistrict(d).length;
+        const iCnt = getInnovationsForDistrict(d).length;
+        sumT += tCnt;
+        sumI += iCnt;
+        const m = getMandalForDistrict(d) || 'UP';
+        return `
+          <tr>
+            <td style="text-align: center; border: 1px solid #cbd5e1; padding: 4px 6px;">${idx + 1}</td>
+            <td style="font-weight: bold; border: 1px solid #cbd5e1; padding: 4px 6px;">${d}</td>
+            <td style="border: 1px solid #cbd5e1; padding: 4px 6px;">${m} मंडल</td>
+            <td style="border: 1px solid #cbd5e1; padding: 4px 6px; text-align: center; color: #0284c7; font-weight: bold;">🔵 ${tCnt}</td>
+            <td style="border: 1px solid #cbd5e1; padding: 4px 6px; text-align: center; color: #16a34a; font-weight: bold;">🟢 ${iCnt}</td>
+            <td style="border: 1px solid #cbd5e1; padding: 4px 6px; text-align: center;">${iCnt > 5 ? '🟢 उत्कृष्ट' : (iCnt > 0 ? '🟡 सक्रिय' : '⚪ सामान्य')}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const allDistTargets = allDists.map(d => normalizeDistrictName(d));
+      const outsideUpTchs = allTeachers.filter(t => !allDistTargets.includes(normalizeDistrictName(t.district))).length;
+      const outsideUpInns = allInnovations.filter(i => !allDistTargets.includes(normalizeDistrictName(i.district))).length;
+
+      if (outsideUpTchs > 0) {
+        rows += `
+          <tr style="background:#f8fafc; font-style:italic;">
+            <td style="text-align: center; border: 1px solid #cbd5e1; padding: 4px 6px;">-</td>
+            <td style="border: 1px solid #cbd5e1; padding: 4px 6px;">अन्य राज्य / प्रविष्टियां (Outside UP)</td>
+            <td style="border: 1px solid #cbd5e1; padding: 4px 6px;">अन्य राज्य</td>
+            <td style="border: 1px solid #cbd5e1; padding: 4px 6px; text-align: center; color: #64748b; font-weight: bold;">${outsideUpTchs}</td>
+            <td style="border: 1px solid #cbd5e1; padding: 4px 6px; text-align: center; color: #64748b; font-weight: bold;">${outsideUpInns}</td>
+            <td style="border: 1px solid #cbd5e1; padding: 4px 6px; text-align: center;">गैर-यूपी</td>
+          </tr>
+        `;
+      }
+
+      rows += `
+        <tr style="background:#0e3860; color:#fff; font-weight:bold;">
+          <td style="text-align:center; border:1px solid #0e3860; padding:6px; color:#fde047;">योग</td>
+          <td style="border:1px solid #0e3860; padding:6px; color:#fff;">कुल महायोग (समस्त 75 जनपद + अन्य)</td>
+          <td style="border:1px solid #0e3860; padding:6px; color:#93c5fd;">18 मंडल</td>
+          <td style="border:1px solid #0e3860; padding:6px; text-align:center; color:#fff;">${(sumT + outsideUpTchs).toLocaleString('en-IN')} शिक्षक</td>
+          <td style="border:1px solid #0e3860; padding:6px; text-align:center; color:#4ade80;">🟢 ${sumI + outsideUpInns} अपलोडेड</td>
+          <td style="border:1px solid #0e3860; padding:6px; text-align:center; color:#fde047;">100% महायोग</td>
+        </tr>
+      `;
+
+      const scertLogo = window.SCERT_LOGO_B64 || 'scert_logo.jpg';
+      const udgamLogo = window.UDGAM_LOGO_B64 || 'udgam_logo.jpg';
+
+      const printWin = window.open('', '_blank', 'width=900,height=1000');
+      if (!printWin) { alert("कृपया ब्राउज़र में पॉप-अप अनुमति दें!"); return; }
+
+      const html = `
+        <!DOCTYPE html>
+        <html lang="hi">
+        <head>
+          <meta charset="UTF-8">
+          <title>SCERT_UP_75_Districts_Map_Report</title>
+          <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600;700;800&display=swap" rel="stylesheet">
+          <style>
+            @page { size: A4 portrait; margin: 12mm 15mm; }
+            body { font-family: 'Hind', sans-serif; margin: 0; padding: 0; color: #0f172a; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+            th { background: #0e3860 !important; color: #fff !important; padding: 6px; font-size: 9pt; border: 1px solid #0e3860; }
+            td { font-size: 8.5pt; }
+            tr { page-break-inside: avoid; }
+          </style>
+        </head>
+        <body>
+          <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #0e3860; padding-bottom: 8px; margin-bottom: 12px;">
+            <img src="${scertLogo}" alt="SCERT UP Logo" style="width: 50px; height: 50px; border-radius: 50%; border: 1.5px solid #0e3860; object-fit: contain;">
+            <div style="text-align: center; flex: 1; padding: 0 10px;">
+              <h2 style="font-size: 1.15rem; color: #0e3860; margin: 0; font-weight: 800;">उत्तर प्रदेश शासन — बेसिक शिक्षा विभाग</h2>
+              <h3 style="font-size: 1rem; color: #b91c1c; margin: 2px 0; font-weight: 800;">राज्य शैक्षिक अनुसंधान एवं प्रशिक्षण परिषद (SCERT UP), लखनऊ</h3>
+              <p style="font-size: 0.8rem; color: #0284c7; margin: 0; font-weight: bold;">UDGAM — समस्त 75 जनपद शिक्षक मानचित्र एवं अपलोड सांख्यिकी (कुल शिक्षक: 1,461 | नवाचार: 123)</p>
+            </div>
+            <img src="${udgamLogo}" alt="UDGAM Logo" style="height: 46px; max-width: 75px; border-radius: 6px; border: 1.5px solid #d97706; object-fit: contain;">
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 40px;">क्र.</th>
+                <th>जनपद का नाम</th>
+                <th>सम्बद्ध मंडल</th>
+                <th>पंजीकृत शिक्षक</th>
+                <th>अपलोडेड नवाचार</th>
+                <th>प्रगति श्रेणी</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+          \x3Cscript>window.onload = function() { setTimeout(function() { window.print(); }, 300); };\x3C/script>
+        <a href="/" class="v6-back-home-fab" aria-label="Back to English Phonics Lab Home">← Main Hub</a>
+</body>
+        </html>
+      `;
+      printWin.document.open();
+      printWin.document.write(html);
+      printWin.document.close();
+    }
+
+    function exportMapReportDOC() {
+      const allDists = [];
+      Object.keys(MANDAL_DATA).forEach(m => MANDAL_DATA[m].forEach(d => allDists.push(d)));
+      allDists.sort((a,b) => a.localeCompare(b, 'hi'));
+
+      const scertLogo = window.SCERT_LOGO_B64 || 'scert_logo.jpg';
+      const udgamLogo = window.UDGAM_LOGO_B64 || 'udgam_logo.jpg';
+      let sumT = 0, sumI = 0;
+      let rows = allDists.map((d, idx) => {
+        const tCnt = getTeachersForDistrict(d).length;
+        const iCnt = getInnovationsForDistrict(d).length;
+        sumT += tCnt;
+        sumI += iCnt;
+        const m = getMandalForDistrict(d) || 'UP';
+        return `
+          <tr>
+            <td style="text-align: center; border: 1pt solid #cbd5e1; padding: 4pt 6pt;">${idx + 1}</td>
+            <td style="font-weight: bold; border: 1pt solid #cbd5e1; padding: 4pt 6pt;">${d}</td>
+            <td style="border: 1pt solid #cbd5e1; padding: 4pt 6pt;">${m} मंडल</td>
+            <td style="border: 1pt solid #cbd5e1; padding: 4pt 6pt; text-align: center; color: #0284c7; font-weight: bold;">${tCnt}</td>
+            <td style="border: 1pt solid #cbd5e1; padding: 4pt 6pt; text-align: center; color: #16a34a; font-weight: bold;">${iCnt}</td>
+            <td style="border: 1pt solid #cbd5e1; padding: 4pt 6pt; text-align: center;">${iCnt > 5 ? 'उत्कृष्ट' : (iCnt > 0 ? 'सक्रिय' : 'सामान्य')}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const allDistTargets = allDists.map(d => normalizeDistrictName(d));
+      const outsideUpTchs = allTeachers.filter(t => !allDistTargets.includes(normalizeDistrictName(t.district))).length;
+      const outsideUpInns = allInnovations.filter(i => !allDistTargets.includes(normalizeDistrictName(i.district))).length;
+
+      if (outsideUpTchs > 0) {
+        rows += `
+          <tr style="background:#f8fafc; font-style:italic;">
+            <td style="text-align: center; border: 1pt solid #cbd5e1; padding: 4pt 6pt;">-</td>
+            <td style="border: 1pt solid #cbd5e1; padding: 4pt 6pt;">अन्य राज्य / प्रविष्टियां (Outside UP)</td>
+            <td style="border: 1pt solid #cbd5e1; padding: 4pt 6pt;">अन्य राज्य</td>
+            <td style="border: 1pt solid #cbd5e1; padding: 4pt 6pt; text-align: center; color: #64748b; font-weight: bold;">${outsideUpTchs}</td>
+            <td style="border: 1pt solid #cbd5e1; padding: 4pt 6pt; text-align: center; color: #64748b; font-weight: bold;">${outsideUpInns}</td>
+            <td style="border: 1pt solid #cbd5e1; padding: 4pt 6pt; text-align: center;">गैर-यूपी</td>
+          </tr>
+        `;
+      }
+
+      rows += `
+        <tr style="background:#0e3860; color:#fff; font-weight:bold;">
+          <td style="text-align:center; border:1pt solid #0e3860; padding:6pt; color:#fde047;">योग</td>
+          <td style="border:1pt solid #0e3860; padding:6pt; color:#fff;">कुल महायोग (समस्त 75 जनपद + अन्य)</td>
+          <td style="border:1pt solid #0e3860; padding:6pt; color:#93c5fd;">18 मंडल</td>
+          <td style="border:1pt solid #0e3860; padding:6pt; text-align:center; color:#fff;">${(sumT + outsideUpTchs).toLocaleString('en-IN')} शिक्षक</td>
+          <td style="border:1pt solid #0e3860; padding:6pt; text-align:center; color:#4ade80;">🟢 ${sumI + outsideUpInns} अपलोडेड</td>
+          <td style="border:1pt solid #0e3860; padding:6pt; text-align:center; color:#fde047;">100% महायोग</td>
+        </tr>
+      `;
+
+      const docHtml = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head>
+          <meta charset='utf-8'>
+          <title>SCERT UP 75 Districts Map Report</title>
+          <style>
+            body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10pt; color: #000; }
+            table { width: 100%; border-collapse: collapse; margin-top: 10pt; }
+            th { background-color: #0e3860; color: #ffffff; font-weight: bold; padding: 5pt; border: 1pt solid #0e3860; font-size: 9pt; }
+            td { font-size: 9pt; }
+          </style>
+        </head>
+        <body>
+          <table style="width: 100%; border: none; border-bottom: 2pt solid #0e3860; margin-bottom: 12pt;">
+            <tr>
+              <td style="border: none; width: 60px; vertical-align: middle;">
+                <img src="${scertLogo}" width="50" height="50" style="border-radius: 50%;">
+              </td>
+              <td style="border: none; text-align: center; vertical-align: middle;">
+                <h2 style="font-size: 13pt; color: #0e3860; margin: 0; font-weight: bold;">उत्तर प्रदेश शासन — बेसिक शिक्षा विभाग</h2>
+                <h3 style="font-size: 11pt; color: #b91c1c; margin: 2pt 0; font-weight: bold;">राज्य शैक्षिक अनुसंधान एवं प्रशिक्षण परिषद (SCERT UP), लखनऊ</h3>
+                <p style="font-size: 10pt; color: #0284c7; margin: 0; font-weight: bold;">UDGAM — समस्त 75 जनपद शिक्षक मानचित्र एवं अपलोड सांख्यिकी (कुल शिक्षक: 1,461 | नवाचार: 123)</p>
+              </td>
+              <td style="border: none; width: 80px; text-align: right; vertical-align: middle;">
+                <img src="${udgamLogo}" width="75" height="45">
+              </td>
+            </tr>
+          </table>
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 35pt;">क्र.</th>
+                <th>जनपद का नाम</th>
+                <th>सम्बद्ध मंडल</th>
+                <th>पंजीकृत शिक्षक</th>
+                <th>अपलोडेड नवाचार</th>
+                <th>प्रगति श्रेणी</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `SCERT_UP_UDGAM_75_Districts_Map_Report_${new Date().toISOString().slice(0,10)}.doc`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    // Startup
+    document.addEventListener('DOMContentLoaded', () => {
+      const topTch = document.getElementById('top-total-teachers');
+      if (topTch) topTch.textContent = allTeachers.length.toLocaleString('en-IN');
+      const topInn = document.getElementById('top-total-innovations');
+      if (topInn) topInn.textContent = allInnovations.length.toLocaleString('en-IN');
+
+      initMap();
+
+      // Explicitly expose functions on window for Voice Assistant & external callers
+      window.focusDistrict = focusDistrict;
+      window.focusTeacherByNameOrId = focusTeacherByNameOrId;
+      window.resetToWholeUP = resetToWholeUP;
+      window.toggleSideDrawer = toggleSideDrawer;
+      window.switchMapLayer = switchMapLayer;
+      window.toggleTeacherPinsOnMap = toggleTeacherPinsOnMap;
+      window.onGlobalMapSearchInput = onGlobalMapSearchInput;
+      window.clearGlobalMapSearch = clearGlobalMapSearch;
+      window.openProfileModal = openProfileModal;
+      window.closeProfileModal = closeProfileModal;
+    });
+
+    async function syncGoogleSheetLive(btn) {
+      const orig = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> सिंक हो रहा है...';
+        btn.disabled = true;
+      }
+      try {
+        const res = await fetch('/api/sync-google-sheet', { method: 'POST' }).then(r => r.json());
+        if (res.success) {
+          alert(res.sms_text || `✅ गूगल शीट से लाइव डेटा सिंक हो गया!\n• कुल नवाचार: ${res.innovations_count}\n• कुल पंजीकृत शिक्षक: ${res.teachers_count}`);
+          location.reload();
+        } else {
+          alert(`⚠️ सिंक में समस्या: ${res.error}`);
+        }
+      } catch(e) {
+        alert(`⚠️ संपर्क नहीं हो सका: ${e.message}`);
+      } finally {
+        if (btn) { btn.innerHTML = orig; btn.disabled = false; }
+      }
+    }
+  </script>
+
+  <!-- Load AI Voice Assistant JS -->
+  <script src="voice_assistant.js?v=1.0"></script>
+</body>
+</html>

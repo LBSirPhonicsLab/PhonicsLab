@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCERT UP – UDGAM आधिकारिक रिपोर्ट व प्रिंट केंद्र | Official Print & Export Center</title>
+
+  <!-- SheetJS (xlsx) -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts: Hind & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-navy: #0e3860;
+      --accent-blue: #0284c7;
+      --report-red: #b91c1c;
+      --report-light-red: #fef2f2;
+      --success-green: #16a34a;
+      --warning-amber: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body, html {
+      width: 100%;
+      min-height: 100%;
+      font-family: 'Hind', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .reports-app-wrapper {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Top Navigation Header */
+    .top-nav {
+      background: linear-gradient(135deg, #0e3860 0%, #991b1b 60%, #dc2626 100%);
+      color: #ffffff;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logos {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-logos img {
+      height: 38px;
+      background: #ffffff;
+      padding: 2px;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .brand-logos img.scert {
+      border-radius: 50%;
+      width: 38px;
+      border: 1.5px solid #38bdf8;
+    }
+
+    .brand-logos img.udgam {
+      max-width: 60px;
+      object-fit: contain;
+      border: 1.5px solid #f59e0b;
+    }
+
+    .brand-text h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      line-height: 1.2;
+    }
+
+    .brand-text p {
+      font-size: 0.72rem;
+      color: #fecaca;
+      font-weight: 500;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-nav {
+      background: #ffffff;
+      color: #0e3860;
+      border: 1px solid #cbd5e1;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .btn-nav:hover {
+      background: #f1f5f9;
+      transform: translateY(-1px);
+    }
+
+    .btn-nav.danger {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #b91c1c;
+    }
+
+    .btn-nav.danger:hover {
+      background: #b91c1c;
+    }
+
+    .btn-nav.blue {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+
+    .btn-nav.blue:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-nav.primary {
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #15803d;
+    }
+
+    .btn-nav.primary:hover {
+      background: #15803d;
+    }
+
+    .btn-back-dash {
+      background: #ffffff !important;
+      color: #991b1b !important;
+      border: 2px solid #f87171 !important;
+      font-weight: 800 !important;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2) !important;
+    }
+
+    /* Sub Toolbar: Report Tabs */
+    .report-tabs-bar {
+      background: #ffffff;
+      border-bottom: 2px solid #e2e8f0;
+      padding: 6px 16px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .report-tab-btn {
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #f8fafc;
+      color: #475569;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .report-tab-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .report-tab-btn.active {
+      background: #b91c1c;
+      color: #ffffff;
+      border-color: #991b1b;
+      box-shadow: 0 2px 4px rgba(185,28,28,0.25);
+    }
+
+    /* Filters Toolbar */
+    .filter-toolbar {
+      background: #f8fafc;
+      border-bottom: 1px solid #cbd5e1;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .form-ctrl {
+      padding: 4px 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #0e3860;
+      outline: none;
+      background: #ffffff;
+    }
+
+    .form-ctrl:focus {
+      border-color: #b91c1c;
+    }
+
+    .kpi-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+    }
+
+    .kpi-pill {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    /* Main Report Area */
+    .main-report-container {
+      flex: 1;
+      padding: 16px;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Official Printable Document Canvas */
+    .report-paper-canvas {
+      background: #ffffff;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      padding: 24px;
+    }
+
+    /* Paper Header */
+    .paper-header {
+      border-bottom: 2px solid #0e3860;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .paper-header-logos {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .paper-header h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #0e3860;
+      text-align: center;
+      margin-bottom: 2px;
+    }
+
+    .paper-header h4 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #b91c1c;
+      text-align: center;
+      margin-bottom: 2px;
+    }
+
+    .paper-header-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: #475569;
+      margin-top: 6px;
+      background: #f8fafc;
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Report Data Table */
+    .report-table-wrap {
+      overflow-x: auto;
+      margin-bottom: 20px;
+    }
+
+    table.report-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+
+    table.report-table thead th {
+      background: #0e3860;
+      color: #ffffff;
+      padding: 8px 10px;
+      font-weight: 800;
+      border: 1px solid #0e3860;
+      text-align: left;
+    }
+
+    table.report-table tbody td {
+      padding: 6px 10px;
+      border: 1px solid #cbd5e1;
+    }
+
+    table.report-table tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    table.report-table tfoot td {
+      background: #0e3860;
+      color: #ffffff;
+      font-weight: 900;
+      padding: 8px 10px;
+      border: 1px solid #0e3860;
+    }
+
+    /* Print Styles */
+    @media print {
+      .top-nav, .report-tabs-bar, .filter-toolbar, .btn-nav, .btn-back-dash {
+        display: none !important;
+      }
+      body, html {
+        background: #ffffff !important;
+        overflow: visible !important;
+      }
+      .main-report-container {
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      .report-paper-canvas {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+      table.report-table thead th {
+        background: #0e3860 !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+      }
+      table.report-table tfoot td {
+        background: #0e3860 !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+      }
+    }
+  </style>
+
+  <!-- v6 Unified Ecosystem Tokens & PWA -->
+  <meta name="theme-color" content="#0f172a">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/css/tokens.css?v=20261221_eco">
+  <link rel="stylesheet" href="/css/modern-pages.css?v=20261221_eco">
+</head>
+<body>
+  <div class="reports-app-wrapper">
+    <!-- 1. Top Navigation Bar -->
+    <header class="top-nav">
+      <div class="brand-section">
+        <div class="brand-logos">
+          <img src="scert_logo.jpg" alt="SCERT UP Logo" class="scert">
+          <img src="udgam_logo.jpg" alt="UDGAM Logo" class="udgam">
+        </div>
+        <div class="brand-text">
+          <h1>SCERT उत्तर प्रदेश – आधिकारिक रिपोर्ट व प्रिंट केंद्र</h1>
+          <p>राज्य शैक्षिक अनुसंधान और प्रशिक्षण परिषद, उत्तर प्रदेश – UDGAM आधिकारिक रिपोर्ट एवं प्रमाणन अभिलेख</p>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="nav-actions">
+        <a href="portal.html" class="btn-nav-action" style="background: linear-gradient(135deg, #f59e0b, #d97706); color: #00172e; border: 1.5px solid #fde047; font-weight: 900; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;" title="एकीकृत मास्टर पोर्टल पर जाएं">
+          <i class="fa-solid fa-cubes-stacked"></i> 🚀 एकीकृत पोर्टल
+        </a>
+        <button class="btn-nav" id="btn-sync-sheet-reports" onclick="syncGoogleSheetLive(this)" style="background: #059669; color: #ffffff; border: 1px solid #34d399; font-weight: 800; cursor: pointer;" title="गूगल शीट से लाइव डेटा तुरंत सिंक करें">
+          <i class="fa-solid fa-arrows-rotate"></i> 🔄 Google Sheet सिंक
+        </button>
+        <a href="https://docs.google.com/spreadsheets/d/1ltZfnMS_iuVhUOu3mrA50aujar-GPMuRYHEbRCdQbUU/edit?gid=931494195#gid=931494195" target="_blank" class="btn-nav" style="background: #ffffff; color: #047857; border: 1.5px solid #059669; font-weight: 800; text-decoration: none;" title="गूगल शीट को नए टैब में खोलें">
+          <i class="fa-solid fa-table-cells"></i> 📂 गूगल शीट ↗
+        </a>
+        <button class="btn-nav danger" onclick="window.print()" title="रिपोर्ट को PDF में सेव / प्रिंट करें">
+          <i class="fa-solid fa-print"></i> 🖨️ PDF / प्रिंट करें
+        </button>
+        <button class="btn-nav blue" onclick="exportReportDOC()" title="रिपोर्ट Word (DOC) फॉर्मेट में डाउनलोड करें">
+          <i class="fa-solid fa-file-word"></i> 📄 Word (DOC) डाउनलोड
+        </button>
+        <button class="btn-nav primary" onclick="exportReportXLSX()" title="रिपोर्ट Excel (.xlsx) फॉर्मेट में डाउनलोड करें">
+          <i class="fa-solid fa-file-excel"></i> 📊 Excel (.xlsx)
+        </button>
+        <a href="youtube.html" target="_blank" class="btn-nav" style="background: #dc2626; color: #ffffff; border-color: #b91c1c; font-weight: 800; text-decoration: none;" title="नए टैब (New Tab) में 129 YouTube व पोर्टल लिंक हब खोलें">
+          <i class="fa-brands fa-youtube"></i> 🎥 129 YouTube हब ↗
+        </a>
+        <a href="index.html" class="btn-nav btn-back-dash" title="मुख्य डैशबोर्ड पर वापस जाएं">
+          <i class="fa-solid fa-arrow-left"></i> मुख्य डैशबोर्ड पर लौटें
+        </a>
+      </div>
+    </header>
+
+    <!-- 2. Report Type Switcher Tabs -->
+    <div class="report-tabs-bar">
+      <button class="report-tab-btn active" id="tab-all-teachers" onclick="switchReportType('all-teachers')">
+        <i class="fa-solid fa-users"></i> 1. संपूर्ण शिक्षक सूची (1,461)
+      </button>
+      <button class="report-tab-btn" id="tab-uploaded-innovations" onclick="switchReportType('uploaded-innovations')">
+        <i class="fa-solid fa-circle-check"></i> 2. अपलोडेड नवाचार सूची (123)
+      </button>
+      <button class="report-tab-btn" id="tab-mandal-wise" onclick="switchReportType('mandal-wise')">
+        <i class="fa-solid fa-layer-group"></i> 3. 18 मंडल वार सारांश (18)
+      </button>
+      <button class="report-tab-btn" id="tab-district-wise" onclick="switchReportType('district-wise')">
+        <i class="fa-solid fa-map-location-dot"></i> 4. 75 जनपद वार सारांश (75)
+      </button>
+      <button class="report-tab-btn" id="tab-id-pending" onclick="switchReportType('id-pending')">
+        <i class="fa-solid fa-id-card-clip"></i> 5. शिक्षक ID लंबित रिकॉर्ड
+      </button>
+      <button class="report-tab-btn" id="tab-district-map" onclick="switchReportType('district-map')">
+        <i class="fa-solid fa-map"></i> 6. 75 जनपद शिक्षक मानचित्र ग्रिड
+      </button>
+    </div>
+
+    <!-- 3. Filter Toolbar -->
+    <div class="filter-toolbar">
+      <div class="filter-group">
+        <select id="report-filter-mandal" class="form-ctrl" onchange="onFilterChange()">
+          <option value="">-- सभी 18 मण्डल --</option>
+        </select>
+
+        <select id="report-filter-district" class="form-ctrl" onchange="onFilterChange()">
+          <option value="">-- सभी 75 जनपद --</option>
+        </select>
+
+        <input type="text" id="report-search" class="form-ctrl" placeholder="नाम / ID / विद्यालय खोजें..." onkeyup="onFilterChange()" style="width: 220px;">
+
+        <button class="report-tab-btn" onclick="resetFilters()" title="सभी फ़िल्टर साफ़ करें">
+          <i class="fa-solid fa-rotate-left"></i> फ़िल्टर हटाएं
+        </button>
+      </div>
+
+      <!-- Live Counters -->
+      <div class="kpi-strip">
+        <span class="kpi-pill"><i class="fa-solid fa-list-ol text-blue"></i> प्रदर्शित रिकॉर्ड्स: <strong id="kpi-rec-count">0</strong></span>
+        <span class="kpi-pill"><i class="fa-solid fa-users text-green"></i> कुल शिक्षक: <strong id="kpi-total-teachers">1,461</strong></span>
+        <span class="kpi-pill"><i class="fa-solid fa-circle-check text-orange"></i> अपलोडेड नवाचार: <strong id="kpi-total-innovations">123</strong></span>
+      </div>
+    </div>
+
+    <!-- 4. Printable Report Document Canvas -->
+    <main class="main-report-container">
+      <div class="report-paper-canvas" id="printable-report-canvas">
+        <!-- Paper Letterhead -->
+        <div class="paper-header">
+          <div class="paper-header-logos">
+            <img src="scert_logo.jpg" alt="SCERT UP Logo" style="height: 48px; width: 48px; border-radius: 50%; border: 1.5px solid #0e3860;">
+            <div style="text-align: center; flex: 1;">
+              <h2>राज्य शैक्षिक अनुसंधान और प्रशिक्षण परिषद, उत्तर प्रदेश (SCERT UP)</h2>
+              <h4 id="paper-report-title">UDGAM – संपूर्ण पंजीकृत शिक्षक मास्टर रिपोर्ट</h4>
+              <p style="font-size: 0.74rem; color: #475569;">जे.बी.टीसी. कैम्पस, निशातगंज, लखनऊ - 226007</p>
+            </div>
+            <img src="udgam_logo.jpg" alt="UDGAM Logo" style="height: 46px; max-width: 75px; object-fit: contain;">
+          </div>
+
+          <div class="paper-header-meta">
+            <div><strong>फ़िल्टर मापदंड:</strong> <span id="meta-filter-text">समस्त उत्तर प्रदेश (सभी 18 मण्डल व 75 जनपद)</span></div>
+            <div><strong>दिनांक:</strong> <span id="meta-date">-</span> | <strong>समय:</strong> <span id="meta-time">-</span></div>
+          </div>
+        </div>
+
+        <!-- Report Table -->
+        <div class="report-table-wrap">
+          <table class="report-table" id="master-report-table">
+            <thead id="report-thead"></thead>
+            <tbody id="report-tbody"></tbody>
+            <tfoot id="report-tfoot"></tfoot>
+          </table>
+        </div>
+
+        <!-- Official Signatures Footer -->
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; padding-top: 24px; border-top: 1px solid #cbd5e1; font-size: 0.76rem; color: #475569;">
+          <div style="text-align: center;">
+            <div style="width: 140px; border-bottom: 1px solid #94a3b8; margin-bottom: 4px;"></div>
+            <div>तैयारकर्ता / कंप्यूटर ऑपरेटर</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="font-weight: 800; color: #0e3860;">SCERT उत्तर प्रदेश – UDGAM पोर्टल अनुभाग</div>
+            <div style="font-size: 0.7rem;">आधिकारिक प्रमाणित प्रतिलिपि</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="width: 140px; border-bottom: 1px solid #94a3b8; margin-bottom: 4px;"></div>
+            <div>अधिकृत हस्ताक्षर / नोडल अधिकारी</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Load Master Data -->
+  <script src="data.js?v=8.7"></script>
+
+  <script>
+    const MANDAL_DATA = {
+      'आजमगढ़': ['आजमगढ़', 'मऊ', 'बलिया'],
+      'गोरखपुर': ['गोरखपुर', 'देवरिया', 'कुशीनगर', 'महाराजगंज'],
+      'वाराणसी': ['वाराणसी', 'गाजीपुर', 'जौनपुर', 'चंदौली'],
+      'प्रयागराज': ['प्रयागराज', 'कौशाम्बी', 'प्रतापगढ़', 'फतेहपुर'],
+      'अयोध्या': ['अयोध्या', 'अम्बेडकर नगर', 'बाराबंकी', 'सुल्तानपुर', 'अमेठी'],
+      'लखनऊ': ['लखनऊ', 'हरदोई', 'लखीमपुर खीरी', 'रायबरेली', 'सीतापुर', 'उन्नाव'],
+      'कानपुर': ['कानपुर नगर', 'कानपुर देहात', 'इटावा', 'फर्रुखाबाद', 'कन्नौज', 'औरैया'],
+      'मेरठ': ['मेरठ', 'बागपत', 'बुलंदशहर', 'गौतम बुद्ध नगर', 'गाजियाबाद', 'हापुड़'],
+      'आगरा': ['आगरा', 'फिरोजाबाद', 'मैनपुरी', 'मथुरा'],
+      'अलीगढ़': ['अलीगढ़', 'एटा', 'हाथरस', 'कासगंज'],
+      'बरेली': ['बरेली', 'बदायूं', 'पीलीभीत', 'शाहजहांपुर'],
+      'मुरादाबाद': ['मुरादाबाद', 'बिजनौर', 'रामपुर', 'अमरोहा', 'संभल'],
+      'सहारनपुर': ['सहारनपुर', 'मुजफ्फरनगर', 'शामली'],
+      'झांसी': ['झांसी', 'जालौन', 'ललितपुर'],
+      'चित्रकूट': ['चित्रकूट', 'बांदा', 'हमीरपुर', 'महोबा'],
+      'देवीपाटन': ['गोंडा', 'बहराइच', 'बलरामपुर', 'श्रावस्ती'],
+      'बस्ती': ['बस्ती', 'सिद्धार्थनगर', 'संत कबीर नगर'],
+      'मिर्ज़ापुर': ['मिर्ज़ापुर', 'भदोही', 'सोनभद्र']
+    };
+
+    // Comprehensive Universal District Alias Normalization
+    const DISTRICT_ALIASES = {
+      // English names to standard Hindi
+      "agra": "आगरा", "firozabad": "फिरोजाबाद", "mainpuri": "मैनपुरी", "mathura": "मथुरा",
+      "aligarh": "अलीगढ़", "etah": "एटा", "hathras": "हाथरस", "kasganj": "कासगंज", "kanshi ram nagar": "कासगंज", "kanshiram nagar (kasganj)": "कासगंज", "kanshiram nagar": "कासगंज",
+      "allahabad": "प्रयागराज", "prayagraj": "प्रयागराज", "prayagraaj": "प्रयागराज", "prayagraaj (allahabad)": "प्रयागराज", "fatehpur": "फतेहपुर", "kaushambi": "कौशाम्बी", "pratapgarh": "प्रतापगढ़",
+      "azamgarh": "आजमगढ़", "ballia": "बलिया", "mau": "मऊ",
+      "bareilly": "बरेली", "budaun": "बदायूं", "badaun": "बदायूं", "pilibhit": "पीलीभीत", "shahjahanpur": "शाहजहांपुर",
+      "basti": "बस्ती", "sant kabir nagar": "संत कबीर नगर", "siddharth nagar": "सिद्धार्थनगर", "siddharthnagar": "सिद्धार्थनगर",
+      "banda": "बांदा", "chitrakoot": "चित्रकूट", "hamirpur": "हमीरपुर", "mahoba": "महोबा",
+      "gonda": "गोंडा", "balrampur": "बलरामपुर", "bahraich": "बहराइच", "shravasti": "श्रावस्ती",
+      "gorakhpur": "गोरखपुर", "deoria": "देवरिया", "kushinagar": "कुशीनगर", "kushinagar (padrauna)": "कुशीनगर", "maharajganj": "महाराजगंज",
+      "jhansi": "झांसी", "jalaun": "जालौन", "lalitpur": "ललितपुर",
+      "kanpur": "कानपुर नगर", "kanpur nagar": "कानपुर नगर", "kanpur dehat": "कानपुर देहात", "auraiya": "औरैया", "etawah": "इटावा", "farrukhabad": "फर्रुखाबाद", "kannauj": "कन्नौज", "ramabai nagar": "कानपुर देहात",
+      "lucknow": "लखनऊ", "hardoi": "हरदोई", "kheri": "लखीमपुर खीरी", "lakhimpur": "लखीमपुर खीरी", "lakhimpur kheri": "लखीमपुर खीरी", "lakhimpur - kheri": "लखीमपुर खीरी", "lakhimpur-kheri": "लखीमपुर खीरी", "rae bareli": "रायबरेली", "raebareli": "रायबरेली", "sitapur": "सीतापुर", "unnao": "उन्नाव",
+      "meerut": "मेरठ", "baghpat": "बागपत", "bulandshahr": "बुलंदशहर", "gautam buddha nagar": "गौतम बुद्ध नगर", "gautam budh nagar": "गौतम बुद्ध नगर", "noida": "गौतम बुद्ध नगर", "ghaziabad": "गाजियाबाद", "hapur": "हापुड़", "hapur (panchsheel nagar)": "हापुड़", "panchsheel nagar": "हापुड़",
+      "mirzapur": "मिर्ज़ापुर", "bhadohi": "भदोही", "sant ravidas nagar": "भदोही", "sonbhadra": "सोनभद्र",
+      "moradabad": "मुरादाबाद", "bijnor": "बिजनौर", "amroha": "अमरोहा", "jyotiba phule nagar": "अमरोहा", "amroha (j.p. nagar)": "अमरोहा", "rampur": "रामपुर", "sambhal": "संभल", "bhim nagar": "संभल", "sambhal (bhim nagar)": "संभल",
+      "saharanpur": "सहारनपुर", "muzaffarnagar": "मुजफ्फरनगर", "shamli": "शामली", "shamali": "शामली", "shamali (prabuddh nagar)": "शामली", "prabuddh nagar": "शामली",
+      "varanasi": "वाराणसी", "chandauli": "चंदौली", "ghazipur": "गाजीपुर", "jaunpur": "जौनपुर", "banaras": "वाराणसी", "kashi": "वाराणसी",
+      "ayodhya": "अयोध्या", "faizabad": "अयोध्या", "ambedkar nagar": "अम्बेडकर नगर", "ambedkarnagar": "अम्बेडकर नगर", "barabanki": "बाराबंकी", "sultanpur": "सुल्तानपुर", "amethi": "अमेठी", "chhatrapati shahuji maharaj nagar": "अमेठी", "amethi (chatrapati sahuji mahraj nagar": "अमेठी", "amethi (chatrapati sahuji mahraj nagar)": "अमेठी", "cs m nagar": "अमेठी",
+
+      // Hindi spellings and variants (Bindi vs Chandrabindu, Half-letters)
+      "बुलन्दशहर": "बुलंदशहर", "बुलंदशहर": "बुलंदशहर",
+      "बदायूँ": "बदायूं", "बदायूं": "बदायूं",
+      "चन्दौली": "चंदौली", "चंदौली": "चंदौली",
+      "बाँदा": "बांदा", "बांदा": "बांदा",
+      "महराजगंज": "महाराजगंज", "महाराजगंज": "महाराजगंज",
+      "सम्भल": "संभल", "संभल": "संभल",
+      "अम्बेडकर नगर": "अम्बेडकर नगर", "अंबेडकर नगर": "अम्बेडकर नगर", "अम्बेडकरनगर": "अम्बेडकर नगर", "अंबेडकरनगर": "अम्बेडकर नगर",
+      "शाहजहाँपुर": "शाहजहांपुर", "शाहजहांपुर": "शाहजहांपुर", "शाहजहाॅंपुर": "शाहजहांपुर",
+      "सन्त कबीर नगर": "संत कबीर नगर", "संत कबीर नगर": "संत कबीर नगर", "सन्त कबीरनगर": "संत कबीर नगर", "संत कबीरनगर": "संत कबीर नगर",
+      "गौतमबुद्ध नगर": "गौतम बुद्ध नगर", "गौतम बुद्ध नगर": "गौतम बुद्ध नगर", "गौतमबुद्धनगर": "गौतम बुद्ध नगर", "नोएडा": "गौतम बुद्ध नगर",
+      "कानपुर": "कानपुर नगर", "शामली (प्रबुद्ध नगर)": "शामली", "हापुड़ (पंचशील नगर)": "हापुड़", "हापुड": "हापुड़",
+      "संभल (भीम नगर)": "संभल", "अमरोहा (ज्योतिबा फुले नगर)": "अमरोहा", "कासगंज (कांशीराम नगर)": "कासगंज",
+      "कुशीनगर (पडरौना)": "कुशीनगर", "भदोही (संत रविदास नगर)": "भदोही", "अमेठी (छत्रपति शाहूजी महाराज नगर)": "अमेठी",
+      "मिर्जापुर": "मिर्ज़ापुर", "मिर्ज़ापुर": "मिर्ज़ापुर"
+    };
+
+    function normalizeDistrictName(dist) {
+      if (!dist) return "";
+      let raw = String(dist).trim();
+      let clean = raw.toLowerCase()
+        .replace(/^(district|dist|जनपद|ज़िला|जिला)\s*[-:]?\s*/i, '')
+        .trim();
+
+      // 1. Direct alias match
+      if (DISTRICT_ALIASES[raw]) return DISTRICT_ALIASES[raw];
+      if (DISTRICT_ALIASES[clean]) return DISTRICT_ALIASES[clean];
+
+      // 2. Parenthetical removal: e.g. "Shamali (Prabuddh Nagar)" -> "shamali"
+      const noParen = clean.replace(/\(.*?\)/g, '').trim();
+      if (DISTRICT_ALIASES[noParen]) return DISTRICT_ALIASES[noParen];
+
+      // 3. Remove internal hyphens/spaces
+      const noSpace = clean.replace(/[\s\-_]/g, '');
+      if (DISTRICT_ALIASES[noSpace]) return DISTRICT_ALIASES[noSpace];
+
+      // 4. Normalize Hindi diacritics
+      const normHindi = clean
+        .replace(/न्द/g, 'ंद')
+        .replace(/न्थ/g, 'ंथ')
+        .replace(/न्त/g, 'ंत')
+        .replace(/म्भ/g, 'ंभ')
+        .replace(/म्प/g, 'ंप')
+        .replace(/ँ/g, 'ं')
+        .replace(/महराज/g, 'महाराज')
+        .replace(/शाहजहाँपुर/g, 'शाहजहांपुर')
+        .replace(/बदायूँ/g, 'बदायूं')
+        .replace(/मिर्जापुर/g, 'मिर्ज़ापुर');
+
+      if (DISTRICT_ALIASES[normHindi]) return DISTRICT_ALIASES[normHindi];
+
+      // 5. Match against 75 districts in MANDAL_DATA
+      for (const m in MANDAL_DATA) {
+        for (const d of MANDAL_DATA[m]) {
+          const dClean = d.toLowerCase();
+          if (dClean === clean || d === normHindi || dClean === noParen) {
+            return d;
+          }
+        }
+      }
+
+      // 6. Explicit specific checks
+      if (clean === 'bareilly' || clean === 'बरेली') return 'बरेली';
+      if (clean === 'raebareli' || clean === 'rae bareli' || clean === 'रायबरेली') return 'रायबरेली';
+      if (clean === 'kanpur' || clean === 'कानपुर') return 'कानपुर नगर';
+      if (clean === 'azamgarh' || clean === 'आजमगढ़') return 'आजमगढ़';
+      if (clean.includes('shahjahan') || clean.includes('शाहज')) return 'शाहजहांपुर';
+      if (clean.includes('budaun') || clean.includes('badaun') || clean.includes('बदाय')) return 'बदायूं';
+
+      return raw;
+    }
+
+    // App Data
+    let appData = window.UDGAM_DATA || {};
+    try {
+      const saved = localStorage.getItem('UDGAM_CUSTOM_EXCEL_DATA');
+      if (saved) appData = JSON.parse(saved);
+    } catch(e) {}
+
+    const innovations = appData.innovations || [];
+    const teachers = appData.teacher_db || [];
+
+    let currentReportType = 'all-teachers';
+
+    // Populate Filters
+    function populateFilters() {
+      const mandalSel = document.getElementById('report-filter-mandal');
+      mandalSel.innerHTML = '<option value="">-- सभी 18 मण्डल --</option>';
+      Object.keys(MANDAL_DATA).forEach(m => {
+        const opt = document.createElement('option');
+        opt.value = m;
+        opt.textContent = `${m} मण्डल`;
+        mandalSel.appendChild(opt);
+      });
+
+      const distSel = document.getElementById('report-filter-district');
+      const distSet = new Set();
+      Object.keys(MANDAL_DATA).forEach(m => MANDAL_DATA[m].forEach(d => distSet.add(d)));
+      const sortedDists = Array.from(distSet).sort((a,b) => a.localeCompare(b, 'hi'));
+
+      distSel.innerHTML = '<option value="">-- सभी 75 जनपद --</option>';
+      sortedDists.forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d;
+        opt.textContent = d;
+        distSel.appendChild(opt);
+      });
+    }
+
+    // Switch Report Type
+    function switchReportType(type) {
+      currentReportType = type;
+      document.querySelectorAll('.report-tab-btn').forEach(b => b.classList.remove('active'));
+      const activeBtn = document.getElementById(`tab-${type}`);
+      if (activeBtn) activeBtn.classList.add('active');
+      renderActiveReport();
+    }
+
+    function onFilterChange() {
+      renderActiveReport();
+    }
+
+    function resetFilters() {
+      document.getElementById('report-filter-mandal').value = '';
+      document.getElementById('report-filter-district').value = '';
+      document.getElementById('report-search').value = '';
+      renderActiveReport();
+    }
+
+    // Render Active Report
+    function renderActiveReport() {
+      const mandalFilter = document.getElementById('report-filter-mandal').value;
+      const distFilter = document.getElementById('report-filter-district').value;
+      const search = (document.getElementById('report-search').value || '').toLowerCase().trim();
+
+      const titleEl = document.getElementById('paper-report-title');
+      const thead = document.getElementById('report-thead');
+      const tbody = document.getElementById('report-tbody');
+      const tfoot = document.getElementById('report-tfoot');
+      const countEl = document.getElementById('kpi-rec-count');
+
+      // Update Meta Info
+      let metaText = 'समस्त उत्तर प्रदेश';
+      if (distFilter) metaText = `जनपद: ${distFilter}`;
+      else if (mandalFilter) metaText = `मण्डल: ${mandalFilter}`;
+      if (search) metaText += ` | खोज: "${search}"`;
+      document.getElementById('meta-filter-text').textContent = metaText;
+
+      // 1. ALL TEACHERS
+      if (currentReportType === 'all-teachers') {
+        titleEl.textContent = 'UDGAM – संपूर्ण पंजीकृत शिक्षक मास्टर रिपोर्ट (All Teachers)';
+        thead.innerHTML = `
+          <tr>
+            <th>क्र.सं.</th>
+            <th>शिक्षक ID</th>
+            <th>शिक्षक का नाम</th>
+            <th>पदनाम</th>
+            <th>विद्यालय / संस्था</th>
+            <th>जनपद</th>
+            <th>विकास खंड</th>
+            <th>मोबाइल नंबर</th>
+            <th>नवाचार स्थिति</th>
+          </tr>
+        `;
+
+        let list = teachers.filter(t => {
+          if (distFilter && normalizeDistrictName(t.district) !== normalizeDistrictName(distFilter)) return false;
+          if (mandalFilter) {
+            const mandalDists = MANDAL_DATA[mandalFilter] || [];
+            if (!mandalDists.map(d => normalizeDistrictName(d)).includes(normalizeDistrictName(t.district))) return false;
+          }
+          if (search) {
+            const matchStr = `${t.teacher_id} ${t.name} ${t.school} ${t.district}`.toLowerCase();
+            if (!matchStr.includes(search)) return false;
+          }
+          return true;
+        });
+
+        countEl.textContent = list.length.toLocaleString('en-IN');
+
+        tbody.innerHTML = list.map((t, i) => {
+          const hasInn = innovations.some(inn => (t.teacher_id && inn.teacher_id === t.teacher_id) || (inn.teacher_name && inn.teacher_name.trim() === t.name.trim()));
+          return `
+            <tr>
+              <td>${i + 1}</td>
+              <td><code>${t.teacher_id || 'ID N/A'}</code></td>
+              <td><strong>${t.name}</strong></td>
+              <td>${t.designation || 'सहायक अध्यापक'}</td>
+              <td>${t.school || '-'}</td>
+              <td><strong>${t.district || '-'}</strong></td>
+              <td>${t.block || t.city || '-'}</td>
+              <td>${t.mobile || t.phone || '-'}</td>
+              <td>${hasInn ? '<span style="color:#15803d; font-weight:800;">🟢 अपलोडेड</span>' : '<span style="color:#64748b;">⚪ प्रतीक्षारत</span>'}</td>
+            </tr>
+          `;
+        }).join('');
+
+        tfoot.innerHTML = `
+          <tr>
+            <td colspan="5">कुल पंजीकृत शिक्षक (दिखाए गए)</td>
+            <td colspan="4">${list.length.toLocaleString('en-IN')} शिक्षक</td>
+          </tr>
+        `;
+      }
+
+      // 2. UPLOADED INNOVATIONS (123)
+      else if (currentReportType === 'uploaded-innovations') {
+        titleEl.textContent = 'UDGAM – अपलोडेड नवाचार मास्टर सूची (Uploaded Innovations)';
+        thead.innerHTML = `
+          <tr>
+            <th>क्र.सं.</th>
+            <th>शिक्षक ID</th>
+            <th>शिक्षक का नाम</th>
+            <th>जनपद</th>
+            <th>विद्यालय</th>
+            <th>नवाचार शीर्षक</th>
+            <th>मुख्य विषय</th>
+            <th>YouTube वीडियो</th>
+            <th>पोर्टल लिंक</th>
+          </tr>
+        `;
+
+        let list = innovations.filter(i => {
+          if (distFilter && normalizeDistrictName(i.district) !== normalizeDistrictName(distFilter)) return false;
+          if (mandalFilter) {
+            const mandalDists = MANDAL_DATA[mandalFilter] || [];
+            if (!mandalDists.map(d => normalizeDistrictName(d)).includes(normalizeDistrictName(i.district))) return false;
+          }
+          if (search) {
+            const matchStr = `${i.teacher_id} ${i.teacher_name} ${i.innovation_title} ${i.district} ${i.school}`.toLowerCase();
+            if (!matchStr.includes(search)) return false;
+          }
+          return true;
+        });
+
+        countEl.textContent = list.length.toLocaleString('en-IN');
+
+        tbody.innerHTML = list.map((inv, idx) => `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><code>${inv.teacher_id || 'UDTEC-' + (idx+1)}</code></td>
+            <td><strong>${inv.teacher_name}</strong></td>
+            <td><strong>${inv.district || '-'}</strong></td>
+            <td>${inv.school || '-'}</td>
+            <td style="color:#0e3860; font-weight:700;">${inv.innovation_title || '-'}</td>
+            <td>${inv.subject || '-'}</td>
+            <td>${inv.youtube_link ? `<a href="${inv.youtube_link}" target="_blank" style="color:#dc2626; font-weight:800; text-decoration:none;"><i class="fa-brands fa-youtube"></i> देखें ↗</a>` : '<span style="color:#94a3b8;">-</span>'}</td>
+            <td>${(inv.drive_link || inv.portal_link) ? `<a href="${inv.drive_link || inv.portal_link}" target="_blank" style="color:#0284c7; font-weight:800; text-decoration:none;"><i class="fa-solid fa-file-pdf"></i> लिंक ↗</a>` : '<span style="color:#94a3b8;">-</span>'}</td>
+          </tr>
+        `).join('');
+
+        tfoot.innerHTML = `
+          <tr>
+            <td colspan="5">कुल अपलोडेड नवाचार (दिखाए गए)</td>
+            <td colspan="4">${list.length} नवाचार</td>
+          </tr>
+        `;
+      }
+
+      // 3. MANDAL-WISE SUMMARY (18)
+      else if (currentReportType === 'mandal-wise') {
+        titleEl.textContent = 'UDGAM – 18 मण्डलवार शिक्षक एवं नवाचार सारांश रिपोर्ट';
+        thead.innerHTML = `
+          <tr>
+            <th>क्र.सं.</th>
+            <th>मण्डल का नाम</th>
+            <th>आच्छादित जनपद</th>
+            <th>कुल शिक्षक संख्या</th>
+            <th>अपलोडेड नवाचार</th>
+            <th>प्रतिशत हिस्सेदारी</th>
+          </tr>
+        `;
+
+        const all75DistTargets = [];
+        Object.keys(MANDAL_DATA).forEach(m => MANDAL_DATA[m].forEach(d => all75DistTargets.push(normalizeDistrictName(d))));
+        const outsideUpTchs = teachers.filter(t => !all75DistTargets.includes(normalizeDistrictName(t.district)));
+        const outsideUpInns = innovations.filter(i => !all75DistTargets.includes(normalizeDistrictName(i.district)));
+
+        const mandalRows = Object.keys(MANDAL_DATA).map((m, idx) => {
+          const dists = MANDAL_DATA[m];
+          const distTargets = dists.map(d => normalizeDistrictName(d));
+          const tchs = teachers.filter(t => distTargets.includes(normalizeDistrictName(t.district)));
+          const inns = innovations.filter(i => distTargets.includes(normalizeDistrictName(i.district)));
+          return {
+            idx: idx + 1,
+            mandal: m,
+            districts: dists.join(', '),
+            teachers: tchs.length,
+            innovations: inns.length,
+            share: ((tchs.length / Math.max(teachers.length, 1)) * 100).toFixed(1)
+          };
+        }).sort((a,b) => b.teachers - a.teachers);
+
+        countEl.textContent = mandalRows.length + (outsideUpTchs.length > 0 ? 1 : 0);
+
+        let rowsHtml = mandalRows.map((m, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td><strong>${m.mandal} मण्डल</strong></td>
+            <td>${m.districts}</td>
+            <td><strong style="color:#0369a1;">${m.teachers.toLocaleString('en-IN')}</strong></td>
+            <td><strong style="color:#15803d;">🟢 ${m.innovations}</strong></td>
+            <td><strong>${m.share}%</strong></td>
+          </tr>
+        `).join('');
+
+        if (outsideUpTchs.length > 0) {
+          const outPct = ((outsideUpTchs.length / Math.max(teachers.length, 1)) * 100).toFixed(1);
+          rowsHtml += `
+            <tr style="background:#f8fafc; font-style:italic;">
+              <td>-</td>
+              <td><strong style="color:#64748b;">अन्य राज्य / प्रविष्टियां (Outside UP)</strong></td>
+              <td>अन्य राज्य (Non-UP)</td>
+              <td><strong style="color:#475569;">${outsideUpTchs.length}</strong></td>
+              <td><strong style="color:#64748b;">🟢 ${outsideUpInns.length}</strong></td>
+              <td><strong>${outPct}%</strong></td>
+            </tr>
+          `;
+        }
+        tbody.innerHTML = rowsHtml;
+
+        const sumT = mandalRows.reduce((s, m) => s + m.teachers, 0) + outsideUpTchs.length;
+        const sumI = mandalRows.reduce((s, m) => s + m.innovations, 0) + outsideUpInns.length;
+
+        tfoot.innerHTML = `
+          <tr style="background:#0e3860; color:#fff; font-weight:800;">
+            <td style="color:#fde047;">योग</td>
+            <td>कुल महायोग (समस्त 18 मण्डल + अन्य)</td>
+            <td style="color:#93c5fd;">75 जनपद (100%)</td>
+            <td style="color:#fff;"><strong style="background:#0284c7; padding:2px 6px; border-radius:4px;">${sumT.toLocaleString('en-IN')} शिक्षक</strong></td>
+            <td style="color:#fff;"><strong style="background:#16a34a; padding:2px 6px; border-radius:4px;">🟢 ${sumI} अपलोडेड नवाचार</strong></td>
+            <td style="color:#fde047;">100.0%</td>
+          </tr>
+        `;
+      }
+
+      // 4. DISTRICT-WISE SUMMARY (75)
+      else if (currentReportType === 'district-wise') {
+        titleEl.textContent = 'UDGAM – 75 जनपदवार शिक्षक एवं नवाचार सारांश रिपोर्ट';
+        thead.innerHTML = `
+          <tr>
+            <th>क्र.सं.</th>
+            <th>जनपद का नाम</th>
+            <th>सम्बन्धित मण्डल</th>
+            <th>कुल शिक्षक संख्या</th>
+            <th>अपलोडेड नवाचार</th>
+            <th>प्रतिशत हिस्सेदारी</th>
+          </tr>
+        `;
+
+        const all75DistTargets = [];
+        Object.keys(MANDAL_DATA).forEach(m => MANDAL_DATA[m].forEach(d => all75DistTargets.push(normalizeDistrictName(d))));
+        const outsideUpTchs = teachers.filter(t => !all75DistTargets.includes(normalizeDistrictName(t.district)));
+        const outsideUpInns = innovations.filter(i => !all75DistTargets.includes(normalizeDistrictName(i.district)));
+
+        const distList = [];
+        Object.keys(MANDAL_DATA).forEach(m => {
+          MANDAL_DATA[m].forEach(d => {
+            distList.push({ district: d, mandal: m });
+          });
+        });
+
+        const distRows = distList.map((dObj, idx) => {
+          const norm = normalizeDistrictName(dObj.district);
+          const tchs = teachers.filter(t => normalizeDistrictName(t.district) === norm);
+          const inns = innovations.filter(i => normalizeDistrictName(i.district) === norm);
+          return {
+            idx: idx + 1,
+            district: dObj.district,
+            mandal: dObj.mandal,
+            teachers: tchs.length,
+            innovations: inns.length,
+            share: ((tchs.length / Math.max(teachers.length, 1)) * 100).toFixed(1)
+          };
+        }).sort((a,b) => b.teachers - a.teachers);
+
+        countEl.textContent = distRows.length + (outsideUpTchs.length > 0 ? 1 : 0);
+
+        let rowsHtml = distRows.map((d, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td><strong>${d.district}</strong></td>
+            <td>${d.mandal} मण्डल</td>
+            <td><strong style="color:#0369a1;">${d.teachers.toLocaleString('en-IN')}</strong></td>
+            <td><strong style="color:#15803d;">🟢 ${d.innovations}</strong></td>
+            <td><strong>${d.share}%</strong></td>
+          </tr>
+        `).join('');
+
+        if (outsideUpTchs.length > 0) {
+          const outPct = ((outsideUpTchs.length / Math.max(teachers.length, 1)) * 100).toFixed(1);
+          rowsHtml += `
+            <tr style="background:#f8fafc; font-style:italic;">
+              <td>-</td>
+              <td><strong style="color:#64748b;">अन्य राज्य / प्रविष्टियां (Outside UP)</strong></td>
+              <td>अन्य राज्य (गैर-यूपी)</td>
+              <td><strong style="color:#475569;">${outsideUpTchs.length}</strong></td>
+              <td><strong style="color:#64748b;">🟢 ${outsideUpInns.length}</strong></td>
+              <td><strong>${outPct}%</strong></td>
+            </tr>
+          `;
+        }
+        tbody.innerHTML = rowsHtml;
+
+        const sumT = distRows.reduce((s, d) => s + d.teachers, 0) + outsideUpTchs.length;
+        const sumI = distRows.reduce((s, d) => s + d.innovations, 0) + outsideUpInns.length;
+
+        tfoot.innerHTML = `
+          <tr style="background:#0e3860; color:#fff; font-weight:800;">
+            <td style="color:#fde047;">योग</td>
+            <td>कुल महायोग (समस्त 75 जनपद + अन्य)</td>
+            <td style="color:#93c5fd;">18 मण्डल (100%)</td>
+            <td style="color:#fff;"><strong style="background:#0284c7; padding:2px 6px; border-radius:4px;">${sumT.toLocaleString('en-IN')} शिक्षक</strong></td>
+            <td style="color:#fff;"><strong style="background:#16a34a; padding:2px 6px; border-radius:4px;">🟢 ${sumI} अपलोडेड नवाचार</strong></td>
+            <td style="color:#fde047;">100.0%</td>
+          </tr>
+        `;
+      }
+
+      // 5. ID PENDING
+      else if (currentReportType === 'id-pending') {
+        titleEl.textContent = 'UDGAM – शिक्षक ID लंबित (ID Pending Audit Report)';
+        thead.innerHTML = `
+          <tr>
+            <th>क्र.सं.</th>
+            <th>शिक्षक का नाम</th>
+            <th>विद्यालय</th>
+            <th>जनपद</th>
+            <th>मोबाइल नंबर</th>
+            <th>लंबित कारण</th>
+          </tr>
+        `;
+
+        const list = teachers.filter(t => !t.teacher_id || t.teacher_id.trim() === '' || t.teacher_id === 'PENDING');
+        countEl.textContent = list.length;
+
+        tbody.innerHTML = list.map((t, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td><strong>${t.name}</strong></td>
+            <td>${t.school || '-'}</td>
+            <td><strong>${t.district || '-'}</strong></td>
+            <td>${t.mobile || t.phone || '-'}</td>
+            <td style="color:#dc2626; font-weight:700;">UDGAM आईडी आवंटन प्रक्रिया में लंबित</td>
+          </tr>
+        `).join('');
+
+        tfoot.innerHTML = `
+          <tr>
+            <td colspan="3">कुल ID लंबित रिकॉर्ड्स</td>
+            <td colspan="3">${list.length} शिक्षक</td>
+          </tr>
+        `;
+      }
+
+      // 6. DISTRICT MAP GRID
+      else if (currentReportType === 'district-map') {
+        titleEl.textContent = 'UDGAM – 75 जनपद शिक्षक मानचित्र ग्रिड (Heatmap Matrix)';
+        thead.innerHTML = `
+          <tr>
+            <th>क्र.सं.</th>
+            <th>जनपद का नाम</th>
+            <th>मण्डल</th>
+            <th>पंजीकृत शिक्षक</th>
+            <th>अपलोडेड नवाचार</th>
+            <th>स्थिति श्रेणी</th>
+          </tr>
+        `;
+
+        const distList = [];
+        Object.keys(MANDAL_DATA).forEach(m => MANDAL_DATA[m].forEach(d => distList.push({ district: d, mandal: m })));
+
+        const distRows = distList.map((dObj, idx) => {
+          const norm = normalizeDistrictName(dObj.district);
+          const tchs = teachers.filter(t => normalizeDistrictName(t.district) === norm);
+          const inns = innovations.filter(i => normalizeDistrictName(i.district) === norm);
+          let cat = 'कम (Low)';
+          if (tchs.length >= 40) cat = 'उच्च (High)';
+          else if (tchs.length >= 15) cat = 'मध्यम (Medium)';
+          return {
+            idx: idx + 1,
+            district: dObj.district,
+            mandal: dObj.mandal,
+            teachers: tchs.length,
+            innovations: inns.length,
+            cat: cat
+          };
+        }).sort((a,b) => b.teachers - a.teachers);
+
+        countEl.textContent = distRows.length;
+
+        tbody.innerHTML = distRows.map((d, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td><strong>${d.district}</strong></td>
+            <td>${d.mandal}</td>
+            <td>${d.teachers}</td>
+            <td>🟢 ${d.innovations}</td>
+            <td><strong>${d.cat}</strong></td>
+          </tr>
+        `).join('');
+
+        const sumT = distRows.reduce((s, d) => s + d.teachers, 0);
+        const sumI = distRows.reduce((s, d) => s + d.innovations, 0);
+
+        tfoot.innerHTML = `
+          <tr>
+            <td>योग</td>
+            <td>समस्त 75 जनपद</td>
+            <td>18 मण्डल</td>
+            <td>${sumT.toLocaleString('en-IN')} शिक्षक</td>
+            <td>🟢 ${sumI} नवाचार</td>
+            <td>100% कवरेज</td>
+          </tr>
+        `;
+      }
+    }
+
+    // Export Word DOC
+    function exportReportDOC() {
+      const content = document.getElementById('printable-report-canvas').innerHTML;
+      const title = document.getElementById('paper-report-title').innerText;
+
+      const docHtml = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head>
+          <meta charset='utf-8'>
+          <title>${title}</title>
+          <style>
+            body { font-family: Arial, sans-serif; padding: 20px; }
+            table { border-collapse: collapse; width: 100%; font-size: 10pt; margin-bottom: 15px; }
+            th { background: #0e3860; color: #fff; padding: 6px; border: 1px solid #0e3860; }
+            td { border: 1px solid #ccc; padding: 5px; }
+            h2, h4 { text-align: center; margin: 4px 0; }
+          </style>
+        </head>
+        <body>${content}<a href="/" class="v6-back-home-fab" aria-label="Back to English Phonics Lab Home">← Main Hub</a>
+</body>
+        </html>
+      `;
+
+      const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `UDGAM_Report_${currentReportType}_${Date.now()}.doc`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    // Export Excel (.xlsx)
+    function exportReportXLSX() {
+      if (typeof XLSX === 'undefined') {
+        alert('SheetJS लोड हो रहा है, कृपया पुनः प्रयास करें।');
+        return;
+      }
+      const table = document.getElementById('master-report-table');
+      const wb = XLSX.utils.table_to_book(table, { sheet: currentReportType.slice(0, 31) });
+      XLSX.writeFile(wb, `UDGAM_Report_${currentReportType}.xlsx`);
+    }
+
+    // Initialize on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('meta-date').textContent = new Date().toLocaleDateString('hi-IN');
+      document.getElementById('meta-time').textContent = new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit' });
+      document.getElementById('kpi-total-teachers').textContent = teachers.length.toLocaleString('en-IN');
+      document.getElementById('kpi-total-innovations').textContent = innovations.length.toLocaleString('en-IN');
+
+      populateFilters();
+
+      // Check URL Params
+      const urlParams = new URLSearchParams(window.location.search);
+      const type = urlParams.get('type');
+      const dist = urlParams.get('district');
+      const mandal = urlParams.get('mandal');
+
+      if (dist) document.getElementById('report-filter-district').value = dist;
+      if (mandal) document.getElementById('report-filter-mandal').value = mandal;
+      if (type) currentReportType = type;
+
+      switchReportType(currentReportType);
+    });
+
+    async function syncGoogleSheetLive(btn) {
+      const orig = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> सिंक हो रहा है...';
+        btn.disabled = true;
+      }
+      try {
+        const res = await fetch('/api/sync-google-sheet', { method: 'POST' }).then(r => r.json());
+        if (res.success) {
+          alert(res.sms_text || `✅ गूगल शीट से लाइव डेटा सिंक हो गया!\n• कुल नवाचार: ${res.innovations_count}\n• कुल पंजीकृत शिक्षक: ${res.teachers_count}`);
+          location.reload();
+        } else {
+          alert(`⚠️ सिंक में समस्या: ${res.error}`);
+        }
+      } catch(e) {
+        alert(`⚠️ संपर्क नहीं हो सका: ${e.message}`);
+      } finally {
+        if (btn) { btn.innerHTML = orig; btn.disabled = false; }
+      }
+    }
+  </script>
+
+  <!-- Load AI Voice Assistant JS -->
+  <script src="voice_assistant.js?v=1.0"></script>
+</body>
+</html>
