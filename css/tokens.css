@@ -1,26 +1,87 @@
-/* English Phonics Lab v6 — Design Tokens (Dark default + Light theme) */
+/* =====================================================================
+   English Phonics Lab v6 — Unified Design Tokens (Single Source of Truth)
+   Change ANY variable here to update colors, button sizes, cards, modals,
+   spacing, typography, or animations across the ENTIRE website at once.
+   ===================================================================== */
+
 :root {
+  /* Typography */
   --v6-font: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+  --v6-font-display: 'Plus Jakarta Sans', 'Space Grotesk', 'Noto Sans Devanagari', sans-serif;
+  --v6-text-xs: 0.72rem;
+  --v6-text-sm: 0.82rem;
+  --v6-text-base: 0.94rem;
+  --v6-text-lg: 1.08rem;
+  --v6-text-xl: 1.32rem;
+  --v6-text-2xl: 1.75rem;
+  --v6-text-3xl: clamp(1.9rem, 3.4vw, 2.85rem);
+
+  /* Spacing Scale */
+  --v6-space-1: 4px;
+  --v6-space-2: 8px;
+  --v6-space-3: 12px;
+  --v6-space-4: 16px;
+  --v6-space-5: 20px;
+  --v6-space-6: 24px;
+  --v6-space-8: 32px;
+
+  /* Radii */
   --v6-radius-sm: 10px;
   --v6-radius-md: 14px;
   --v6-radius-lg: 20px;
+  --v6-radius-xl: 24px;
   --v6-radius-pill: 999px;
 
-  /* Clean Dark Theme (default) */
+  /* Button Size System (Touch-friendly & Consistent) */
+  --v6-btn-sm-h: 36px;
+  --v6-btn-sm-px: 13px;
+  --v6-btn-sm-fs: 0.8rem;
+  --v6-btn-md-h: 42px;
+  --v6-btn-md-px: 18px;
+  --v6-btn-md-fs: 0.88rem;
+  --v6-btn-lg-h: 48px;
+  --v6-btn-lg-px: 24px;
+  --v6-btn-lg-fs: 0.96rem;
+  --v6-btn-radius: 12px;
+
+  /* Card System */
+  --v6-card-pad: 18px;
+  --v6-card-pad-lg: 22px;
+  --v6-card-radius: var(--v6-radius-md);
+
+  /* Motion & Transitions */
+  --v6-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --v6-dur-fast: 160ms;
+  --v6-dur-med: 260ms;
+
+  /* Z-Index Layers */
+  --v6-z-header: 1000;
+  --v6-z-dropdown: 1200;
+  --v6-z-bottom-nav: 1500;
+  --v6-z-drawer: 200000;
+  --v6-z-toast: 999999;
+
+  /* Clean Dark Theme (Default) */
   --v6-bg: #081120;
   --v6-bg-soft: #0f1a2e;
   --v6-surface: #111f36;
-  --v6-surface-hover: #172947;
-  --v6-header-bg: rgba(8, 17, 32, 0.84);
+  --v6-surface-2: #152540;
+  --v6-surface-hover: #1a2d4d;
+  --v6-header-bg: rgba(8, 17, 32, 0.86);
+  --v6-modal-bg: #0f1c32;
+  --v6-modal-backdrop: rgba(2, 6, 23, 0.72);
+  --v6-input-bg: #0c172a;
   --v6-border: rgba(148, 163, 184, 0.16);
   --v6-border-strong: rgba(148, 163, 184, 0.28);
   --v6-text: #f1f5f9;
   --v6-text-muted: #94a3b8;
   --v6-text-soft: #cbd5e1;
 
+  /* Brand & Semantic Palette */
   --v6-primary: #3b82f6;
   --v6-primary-hover: #2563eb;
   --v6-accent: #f43f5e;
+  --v6-accent-hover: #e11d48;
   --v6-accent-soft: rgba(244, 63, 94, 0.14);
   --v6-emerald: #10b981;
   --v6-amber: #f59e0b;
@@ -31,17 +92,23 @@
   --v6-magenta: #ec4899;
   --v6-lime: #84cc16;
 
+  /* Elevation Shadows */
   --v6-shadow-sm: 0 4px 14px rgba(2, 6, 23, 0.28);
-  --v6-shadow-md: 0 12px 32px rgba(2, 6, 23, 0.4);
-  --v6-shadow-lg: 0 22px 54px rgba(2, 6, 23, 0.55);
+  --v6-shadow-md: 0 12px 32px rgba(2, 6, 23, 0.42);
+  --v6-shadow-lg: 0 24px 60px rgba(2, 6, 23, 0.6);
+  --v6-ring-focus: 0 0 0 3px rgba(59, 130, 246, 0.45);
 }
 
 html[data-theme="light"] {
   --v6-bg: #f4f7fb;
   --v6-bg-soft: #e9eff7;
   --v6-surface: #ffffff;
-  --v6-surface-hover: #f8fafc;
-  --v6-header-bg: rgba(255, 255, 255, 0.88);
+  --v6-surface-2: #f8fafc;
+  --v6-surface-hover: #f1f5f9;
+  --v6-header-bg: rgba(255, 255, 255, 0.9);
+  --v6-modal-bg: #ffffff;
+  --v6-modal-backdrop: rgba(15, 23, 42, 0.5);
+  --v6-input-bg: #f8fafc;
   --v6-border: rgba(15, 23, 42, 0.1);
   --v6-border-strong: rgba(15, 23, 42, 0.18);
   --v6-text: #0f172a;
@@ -50,5 +117,5 @@ html[data-theme="light"] {
 
   --v6-shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.06);
   --v6-shadow-md: 0 10px 28px rgba(15, 23, 42, 0.09);
-  --v6-shadow-lg: 0 18px 44px rgba(15, 23, 42, 0.14);
+  --v6-shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.16);
 }

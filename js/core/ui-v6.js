@@ -1,47 +1,28 @@
-// English Phonics Lab v6 — Modular UI Controller (Search, Theme, Drawers, Menus, Toast, A11y)
+// English Phonics Lab v6 — Modular UI Controller (Reads Single Source of Truth from PHONICS_UI_CONFIG)
 (function () {
-  const SEARCH_ITEMS = [
-    // Learning Labs
-    { cat: 'Learning Labs', icon: '🗣️', title: 'Phonetics (44 IPA Sounds)', sub: 'Vocal tract, AI mic check, minimal pairs', action: () => window.openDashboard && openDashboard('phonetics') },
-    { cat: 'Learning Labs', icon: '📘', title: 'Basics of Grammar', sub: 'Parts of speech, 12 tenses, syntax', action: () => window.openDashboard && openDashboard('grammar') },
-    { cat: 'Learning Labs', icon: '🎧', title: 'Listening & Audio Lab', sub: 'Acoustic waveforms, ear training', action: () => window.openDashboard && openDashboard('listening') },
-    { cat: 'Learning Labs', icon: '🎙️', title: 'Speaking & Fluency Lab', sub: 'Tongue twisters, dialogue simulator', action: () => window.openDashboard && openDashboard('speaking') },
-    { cat: 'Learning Labs', icon: '📖', title: 'Reading Lab', sub: 'Karaoke read-along, speed reading', action: () => window.openDashboard && openDashboard('reading') },
-    { cat: 'Learning Labs', icon: '✍️', title: 'Writing Studio', sub: 'Essay scaffolding, email templates', action: () => window.openDashboard && openDashboard('writing') },
-    { cat: 'Learning Labs', icon: '🔤', title: 'Vocabulary Builder', sub: '520+ words, flashcards, root words', action: () => window.openDashboard && openDashboard('vocabulary') },
-    { cat: 'Learning Labs', icon: '🌟', title: 'Soft Skills & Life Skills', sub: 'Public speaking, body language', action: () => window.openDashboard && openDashboard('softskills') },
-
-    // Practice & Portals
-    { cat: 'Practice & Portals', icon: '🧱', title: 'Sound Wall Portal', sub: 'Interactive sound wall & login', url: '/sound-wall' },
-    { cat: 'Practice & Portals', icon: '📚', title: 'Reading Corner', sub: 'Stories, lessons & practice', url: '/reading-corner' },
-    { cat: 'Practice & Portals', icon: '✅', title: '44 Sounds Test', sub: 'Interactive phoneme test', url: '/44-sounds-test' },
-    { cat: 'Practice & Portals', icon: '🫁', title: 'Human Vocal Tract 3D Guide', sub: 'Full HD speech articulation diagram', action: () => window.openAnatomyModal && openAnatomyModal() },
-
-    // Workshop & Forms
-    { cat: 'Workshop & Forms', icon: '📋', title: 'DIET प्रवक्ता पंजीकरण (75 Districts)', sub: '11-point official registration form', action: () => window.openDietRegistrationModal && openDietRegistrationModal() },
-    { cat: 'Workshop & Forms', icon: '📝', title: '25 Pre-Test (प्रारंभिक मूल्यांकन)', sub: 'Online pre-training assessment', action: () => window.openAssessmentModal && openAssessmentModal('pre') },
-    { cat: 'Workshop & Forms', icon: '🏆', title: '25 Final Post-Test', sub: 'Post-training certificate test', action: () => window.openAssessmentModal && openAssessmentModal('final') },
-    { cat: 'Workshop & Forms', icon: '🏛️', title: '75 जनपद ग्रुप व पंजिका', sub: 'District-wise lecturer register', url: '/district-register' },
-    { cat: 'Workshop & Forms', icon: '🎤', title: 'शिक्षक वॉइस टेस्ट', sub: '5-sound & sentence recording form', url: '/teacher-voice-test.html' },
-    { cat: 'Workshop & Forms', icon: '🌟', title: 'All Forms Hub (सभी फॉर्म्स)', sub: 'Google Forms & sharing links', action: () => window.openAllFormsModal && openAllFormsModal() },
-
-    // Library & Downloads
-    { cat: 'Library & Downloads', icon: '📘', title: 'ELTI Handbook (Web Reader)', sub: 'Complete Phonetics Handbook online', url: '/elti-handbook' },
-    { cat: 'Library & Downloads', icon: '📄', title: 'ELTI Handbook PDF Download', sub: 'Printable 34-page PDF booklet', url: '/ELTI_Handbook_Phonetics_2026.pdf' },
-    { cat: 'Library & Downloads', icon: '📥', title: 'ELTI Word Book (.doc)', sub: 'Editable MS Word handbook', action: () => window.downloadPhonicsAsWordDoc && downloadPhonicsAsWordDoc() },
-    { cat: 'Library & Downloads', icon: '📜', title: '3-दिवसीय समय-सारणी (Schedule)', sub: 'Session-wise schedule & scroll', action: () => window.openScheduleEditorModal && openScheduleEditorModal() },
-    { cat: 'Library & Downloads', icon: '🎨', title: '3D शैक्षिक पोस्टर गैलरी', sub: 'HD printable phonics posters', action: () => window.openPostersModal && openPostersModal() },
-    { cat: 'Library & Downloads', icon: '▶️', title: 'Web Portal & YouTube Playlist', sub: 'Official links & video lessons', action: () => window.openWebYoutubeHubModal && openWebYoutubeHubModal() },
-
-    // Trainer / Admin
-    { cat: 'Trainer / Admin', icon: '✏️', title: 'Test Question Editor', sub: 'Edit or add Pre/Post questions', action: () => window.openAssessmentEditor && openAssessmentEditor('pre') },
-    { cat: 'Trainer / Admin', icon: '🔑', title: 'Pre-Test Answer Key', sub: 'Set correct answers & points', url: '/pretest-answer-key.html' },
-    { cat: 'Trainer / Admin', icon: '🎧', title: 'Trainer Audio Review Hub', sub: 'Evaluate teacher voice links', url: '/teacher-voice-test.html?mode=admin' },
-    { cat: 'Trainer / Admin', icon: '📈', title: 'Teacher Test Results & Feedback', sub: 'View submitted scores & records', action: () => window.openTeacherSubmissionsModal && openTeacherSubmissionsModal() },
-    { cat: 'Trainer / Admin', icon: '👥', title: 'Teacher Profiles & Cards', sub: '360° profiles & print cards', url: '/teacher-profiles.html' },
-    { cat: 'Trainer / Admin', icon: '☁️', title: 'Google Sheets Sync Center', sub: 'Cloud sync & live responses', action: () => window.openGoogleAccountSyncModal && openGoogleAccountSyncModal() },
-    { cat: 'Trainer / Admin', icon: '⚙️', title: 'Local Server Setup', sub: 'Hotspot IP & local launcher', action: () => window.openServerSetupModal && openServerSetupModal() }
-  ];
+  function getSearchItems() {
+    const cfg = window.PHONICS_UI_CONFIG;
+    if (!cfg) return [];
+    const out = [];
+    const pushGroup = (cat, arr) => {
+      (arr || []).forEach((it) => {
+        out.push({
+          cat,
+          icon: it.icon,
+          title: it.title,
+          sub: it.sub || '',
+          url: it.url || null,
+          action: it.actionKey ? () => cfg.runAction(it.actionKey) : null
+        });
+      });
+    };
+    pushGroup('Learning Labs', cfg.labs);
+    pushGroup('Practice & Portals', cfg.portals);
+    pushGroup('Workshop & Forms', cfg.workshop);
+    pushGroup('Library & Downloads', cfg.library);
+    pushGroup('Trainer / Admin', cfg.admin);
+    return out;
+  }
 
   window.showV6Toast = function (msg, type = 'info', duration = 3500) {
     let wrap = document.getElementById('v6ToastContainer');
@@ -101,10 +82,11 @@
   function renderSearchResults(query) {
     const box = document.getElementById('v6SearchResults');
     if (!box) return;
+    const items = getSearchItems();
     const q = (query || '').trim().toLowerCase();
     const hits = !q
-      ? SEARCH_ITEMS
-      : SEARCH_ITEMS.filter((it) =>
+      ? items
+      : items.filter((it) =>
           (it.title + ' ' + it.sub + ' ' + it.cat).toLowerCase().includes(q)
         );
 

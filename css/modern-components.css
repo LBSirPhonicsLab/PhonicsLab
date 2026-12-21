@@ -1,0 +1,234 @@
+/* =====================================================================
+   English Phonics Lab v6 — Unified Modern Components Layer
+   Applies cohesive, token-driven modern UI to #mainDashboardView (8 Labs)
+   and ALL 17 modals without breaking any existing JS handlers or IDs.
+   ===================================================================== */
+
+/* ---------- 1. Global Typography, Scrollbars & Reduced Motion ---------- */
+body.v6-active {
+  font-family: var(--v6-font);
+  background: var(--v6-bg);
+  color: var(--v6-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+body.v6-active ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+body.v6-active ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+body.v6-active ::-webkit-scrollbar-thumb {
+  background: var(--v6-border-strong);
+  border-radius: var(--v6-radius-pill);
+}
+
+body.v6-active ::-webkit-scrollbar-thumb:hover {
+  background: var(--v6-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- 2. Reusable Modern Button Scale ---------- */
+.v6-btn-sm {
+  min-height: var(--v6-btn-sm-h);
+  padding: 0 var(--v6-btn-sm-px);
+  font-size: var(--v6-btn-sm-fs);
+  border-radius: var(--v6-btn-radius);
+}
+
+.v6-btn-md {
+  min-height: var(--v6-btn-md-h);
+  padding: 0 var(--v6-btn-md-px);
+  font-size: var(--v6-btn-md-fs);
+  border-radius: var(--v6-btn-radius);
+}
+
+.v6-btn-lg {
+  min-height: var(--v6-btn-lg-h);
+  padding: 0 var(--v6-btn-lg-px);
+  font-size: var(--v6-btn-lg-fs);
+  border-radius: var(--v6-btn-radius);
+}
+
+/* Consistent touch-friendly upgrade for dashboard buttons */
+#mainDashboardView button,
+#mainDashboardView .cta-btn,
+#mainDashboardView .action-btn-accent,
+#mainDashboardView .nav-assessment-btn,
+#mainDashboardView .nav-youtube-hub-btn,
+#mainDashboardView .view-anatomy-btn,
+.grammar-quiz-modal button,
+.anatomy-modal button,
+.phonics-video-modal button,
+.web-youtube-modal button,
+.assessment-modal button,
+.elti-hub-modal button {
+  font-family: var(--v6-font);
+  border-radius: var(--v6-btn-radius);
+  transition: transform var(--v6-dur-fast) var(--v6-ease),
+              box-shadow var(--v6-dur-fast) var(--v6-ease),
+              background-color var(--v6-dur-fast) var(--v6-ease),
+              border-color var(--v6-dur-fast) var(--v6-ease);
+}
+
+#mainDashboardView button:active,
+.elti-hub-modal button:active,
+.assessment-modal button:active {
+  transform: scale(0.98);
+}
+
+#mainDashboardView button:focus-visible,
+#mainDashboardView a:focus-visible,
+.elti-hub-modal button:focus-visible,
+.assessment-modal button:focus-visible {
+  outline: none;
+  box-shadow: var(--v6-ring-focus);
+}
+
+/* ---------- 3. Inner Dashboard (#mainDashboardView) Modernization ---------- */
+body.v6-active #mainDashboardView {
+  background:
+    radial-gradient(900px 460px at 8% -5%, rgba(59, 130, 246, 0.14), transparent 60%),
+    radial-gradient(760px 420px at 95% 0%, rgba(244, 63, 94, 0.1), transparent 55%),
+    var(--v6-bg);
+  color: var(--v6-text);
+  font-family: var(--v6-font);
+}
+
+/* Top bar inside dashboard */
+body.v6-active #mainDashboardView .top-nav,
+body.v6-active #mainDashboardView .dashboard-header,
+body.v6-active #mainDashboardView .dashboard-top-bar {
+  background: var(--v6-header-bg) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--v6-border) !important;
+  box-shadow: var(--v6-shadow-sm);
+}
+
+/* Sidebar module buttons (calm, unified, zero harsh neon border noise) */
+body.v6-active #mainDashboardView .module-btn {
+  border-radius: var(--v6-btn-radius) !important;
+  border: 1px solid var(--v6-border) !important;
+  background: var(--v6-surface) !important;
+  color: var(--v6-text-soft) !important;
+  min-height: var(--v6-btn-md-h);
+  padding: 10px 14px !important;
+  box-shadow: none !important;
+}
+
+body.v6-active #mainDashboardView .module-btn:hover {
+  background: var(--v6-surface-hover) !important;
+  color: var(--v6-text) !important;
+  border-color: var(--v6-border-strong) !important;
+  transform: translateX(2px);
+}
+
+body.v6-active #mainDashboardView .module-btn.active {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(244, 63, 94, 0.14)) !important;
+  border-color: rgba(96, 165, 250, 0.55) !important;
+  color: var(--v6-text) !important;
+  box-shadow: var(--v6-shadow-sm) !important;
+}
+
+/* Metric cards & lab cards */
+body.v6-active #mainDashboardView .metric-card,
+body.v6-active #mainDashboardView .module-card,
+body.v6-active #mainDashboardView .lab-card,
+body.v6-active #mainDashboardView .phoneme-card {
+  border-radius: var(--v6-card-radius) !important;
+  border-color: var(--v6-border) !important;
+  box-shadow: var(--v6-shadow-sm);
+  transition: transform var(--v6-dur-fast) var(--v6-ease),
+              border-color var(--v6-dur-fast) var(--v6-ease),
+              box-shadow var(--v6-dur-fast) var(--v6-ease);
+}
+
+body.v6-active #mainDashboardView .metric-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--v6-border-strong) !important;
+  box-shadow: var(--v6-shadow-md);
+}
+
+/* Form controls inside dashboard & modals */
+body.v6-active input[type="text"],
+body.v6-active input[type="email"],
+body.v6-active input[type="tel"],
+body.v6-active input[type="number"],
+body.v6-active input[type="search"],
+body.v6-active input[type="password"],
+body.v6-active select,
+body.v6-active textarea {
+  font-family: var(--v6-font);
+  border-radius: var(--v6-radius-sm);
+  transition: border-color var(--v6-dur-fast) var(--v6-ease),
+              box-shadow var(--v6-dur-fast) var(--v6-ease);
+}
+
+body.v6-active input:focus,
+body.v6-active select:focus,
+body.v6-active textarea:focus {
+  outline: none;
+  box-shadow: var(--v6-ring-focus);
+}
+
+/* ---------- 4. Unified Glassmorphic Styling for ALL 17 Modals ---------- */
+@keyframes v6ModalPop {
+  from { opacity: 0; transform: translateY(12px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.grammar-quiz-modal,
+.anatomy-modal,
+.phonics-video-modal,
+.web-youtube-modal,
+.assessment-modal,
+.elti-hub-modal {
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+.grammar-quiz-modal > div,
+.anatomy-modal > div,
+.phonics-video-modal > div,
+.web-youtube-modal > div,
+.assessment-modal > div,
+.elti-hub-modal > div {
+  border-radius: var(--v6-radius-xl) !important;
+  box-shadow: var(--v6-shadow-lg) !important;
+  animation: v6ModalPop var(--v6-dur-med) var(--v6-ease);
+}
+
+/* Crisp responsive modal padding on phones */
+@media (max-width: 640px) {
+  .grammar-quiz-modal > div,
+  .anatomy-modal > div,
+  .phonics-video-modal > div,
+  .web-youtube-modal > div,
+  .assessment-modal > div,
+  .elti-hub-modal > div {
+    max-width: 96vw !important;
+    width: 96vw !important;
+    max-height: 92vh !important;
+    border-radius: var(--v6-radius-lg) !important;
+  }
+
+  #mainDashboardView .metric-card {
+    padding: 14px !important;
+  }
+}
+
+/* Modern light-theme harmony for key inner areas */
+html[data-theme="light"] #mainDashboardView .module-btn.active {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(244, 63, 94, 0.08)) !important;
+  color: #0f172a !important;
+}
