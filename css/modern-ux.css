@@ -243,6 +243,27 @@ html {
   scroll-padding-top: 76px;
 }
 
+/* ---------- 60fps Scroll-Reveal Animations (Mobile + Desktop) ---------- */
+.v6-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 520ms var(--v6-ease), transform 520ms var(--v6-ease);
+  will-change: opacity, transform;
+}
+
+.v6-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v6-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 /* ---------- Ultra-Clean Mobile & Tablet Header (ZERO Clipping!) ---------- */
 @media (max-width: 768px) {
   #v6HomeShell .v6-header {

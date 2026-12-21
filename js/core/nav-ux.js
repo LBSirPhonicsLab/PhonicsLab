@@ -183,11 +183,38 @@
     }, { passive: true });
   }
 
+  // Smooth 60fps Scroll-Reveal using IntersectionObserver
+  function setupScrollReveal() {
+    if (!('IntersectionObserver' in window)) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const targets = document.querySelectorAll(
+      '#v6HomeShell .v6-section, #v6HomeShell .v6-quick-card, #v6HomeShell .v6-lab-card, #v6HomeShell .v6-hub-card, #v6HomeShell .v6-visual-card'
+    );
+    if (!targets.length) return;
+
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+    targets.forEach((el, idx) => {
+      el.classList.add('v6-reveal');
+      el.style.transitionDelay = Math.min((idx % 4) * 55, 180) + 'ms';
+      observer.observe(el);
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     ensureBreadcrumbBar();
     hookNavigationFunctions();
     optimizeImages();
     setupHoverPrefetch();
+    setupScrollReveal();
 
     // Support direct deep link like https://lbsirphonicslab.web.app/#lab=phonetics
     const m = location.hash.match(/^#lab=([a-z]+)/i);
