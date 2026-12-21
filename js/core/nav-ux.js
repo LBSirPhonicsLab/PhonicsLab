@@ -51,7 +51,7 @@
 
     bar.innerHTML = `
       <div class="v6-bc-trail">
-        <button type="button" class="v6-bc-home" id="v6BcHomeBtn">← Home</button>
+        <button type="button" class="v6-bc-home" id="v6BcHomeBtn" aria-label="Home" title="Home" style="width:36px;height:36px;padding:0;border-radius:50%;justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg></button>
         <span class="v6-bc-sep v6-bc-sep-mid">›</span>
         <span class="v6-bc-mid-label">Learning Labs</span>
         <span class="v6-bc-sep">›</span>
