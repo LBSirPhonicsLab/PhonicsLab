@@ -47,6 +47,47 @@
     });
   }
 
+  const UI_I18N = {
+    en: {
+      nav_labs: 'Labs ▾',
+      nav_portals: 'Portals ▾',
+      nav_workshop: 'Workshop ▾',
+      nav_library: 'Library ▾',
+      cta_sounds: 'Explore 44 Sounds →',
+      cta_wall: '🧱 Open Sound Wall',
+      sec_labs: 'Core 8 Learning Labs',
+      sec_eco: 'Integrated SCERT UP Portals'
+    },
+    hi: {
+      nav_labs: 'लैब्स ▾',
+      nav_portals: 'पोर्टल ▾',
+      nav_workshop: 'कार्यशाला ▾',
+      nav_library: 'पुस्तकालय ▾',
+      cta_sounds: '44 ध्वनियाँ देखें →',
+      cta_wall: '🧱 साउंड वॉल खोलें',
+      sec_labs: 'मुख्य 8 लर्निंग लैब्स',
+      sec_eco: 'एकीकृत SCERT UP पोर्टल'
+    }
+  };
+
+  function applyLang(lang) {
+    const l = lang === 'hi' ? 'hi' : 'en';
+    document.documentElement.setAttribute('data-ui-lang', l);
+    try { localStorage.setItem('phonics_v6_lang', l); } catch (e) {}
+    const lbl = document.getElementById('v6LangLabel');
+    if (lbl) lbl.textContent = l === 'hi' ? 'H' : 'E';
+    const dict = UI_I18N[l];
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const k = el.getAttribute('data-i18n');
+      if (dict && dict[k]) el.textContent = dict[k];
+    });
+  }
+
+  window.toggleV6Lang = function () {
+    const cur = document.documentElement.getAttribute('data-ui-lang') || 'en';
+    applyLang(cur === 'en' ? 'hi' : 'en');
+  };
+
   window.toggleV6Theme = function () {
     const current = document.documentElement.getAttribute('data-theme') || 'dark';
     applyTheme(current === 'light' ? 'dark' : 'light');
@@ -196,6 +237,9 @@
     let saved = 'dark';
     try { saved = localStorage.getItem('phonics_v6_theme') || 'dark'; } catch (e) {}
     applyTheme(saved);
+    let savedLang = 'en';
+    try { savedLang = localStorage.getItem('phonics_v6_lang') || 'en'; } catch (e) {}
+    applyLang(savedLang);
 
     const inp = document.getElementById('v6SearchInput');
     if (inp) {
