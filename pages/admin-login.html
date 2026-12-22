@@ -111,6 +111,10 @@
       alertBox.className = "adm-alert show " + type;
     };
 
+    if (new URLSearchParams(location.search).get("reason") === "timeout") {
+      showAlert("सुरक्षा हेतु 30 मिनट की निष्क्रियता के बाद आपका सत्र ऑटोमैटिक लॉगआउट हो गया है। कृपया पुनः साइन-इन करें।", "info");
+    }
+
     const tabLogin = document.getElementById("tabLogin");
     const tabSignup = document.getElementById("tabSignup");
     const loginForm = document.getElementById("loginForm");

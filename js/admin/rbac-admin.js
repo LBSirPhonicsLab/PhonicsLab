@@ -21,6 +21,60 @@ const app = initializeApp(FIREBASE_CONFIG);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
+const MODULE_OPTIONS = [
+  { id: "phonetics", label: "Phonics Lab" },
+  { id: "biodiversity", label: "Biodiversity" },
+  { id: "udgam", label: "UDGAM" },
+  { id: "workshop", label: "Workshop" },
+  { id: "library", label: "Library" }
+];
+
+// ================= 30-Minute Inactivity Auto-Logout =================
+const IDLE_LIMIT_MS = 30 * 60 * 1000;
+const IDLE_WARN_MS = 28 * 60 * 1000;
+let idleRemainingMs = IDLE_LIMIT_MS;
+let idleWarned = false;
+let idleInterval = null;
+
+function formatMmSs(ms) {
+  const totalSec = Math.max(0, Math.ceil(ms / 1000));
+  const m = String(Math.floor(totalSec / 60)).padStart(2, "0");
+  const s = String(totalSec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function resetIdleTimer() {
+  idleRemainingMs = IDLE_LIMIT_MS;
+  idleWarned = false;
+  const badge = document.getElementById("idleTimerBadge");
+  if (badge) badge.textContent = "⏱ " + formatMmSs(idleRemainingMs);
+}
+
+function startIdleMonitor() {
+  if (idleInterval) clearInterval(idleInterval);
+  ["mousemove", "mousedown", "keydown", "touchstart", "scroll"].forEach((ev) => {
+    window.addEventListener(ev, resetIdleTimer, { passive: true });
+  });
+  resetIdleTimer();
+  idleInterval = setInterval(async () => {
+    idleRemainingMs -= 1000;
+    const badge = document.getElementById("idleTimerBadge");
+    if (badge) badge.textContent = "⏱ " + formatMmSs(idleRemainingMs);
+    if (idleRemainingMs <= (IDLE_LIMIT_MS - IDLE_WARN_MS) && !idleWarned) {
+      idleWarned = true;
+      showAlert("⚠️ सुरक्षा चेतावनी: 2 मिनट में ऑटोमैटिक लॉगआउट हो जाएगा। जारी रखने के लिए माउस/कीबोर्ड का उपयोग करें।", "err");
+    }
+    if (idleRemainingMs <= 0) {
+      clearInterval(idleInterval);
+      if (currentUser && myProfile) {
+        await writeAudit("auto_logout_idle", currentUser.uid, "Session expired after 30 minutes of inactivity");
+      }
+      await signOut(auth);
+      location.href = "/admin-login?reason=timeout";
+    }
+  }, 1000);
+}
+
 let currentUser = null;
 let myProfile = null;
 let allUsers = [];
@@ -91,6 +145,14 @@ function renderUsersTable(filterText = "") {
     const managerName = managerObj ? managerObj.name : (u.managedBy ? u.managedBy.slice(0, 6) + "…" : "Unassigned");
 
     let actions = "";
+    const curMods = Array.isArray(u.scope?.modules) ? u.scope.modules : [];
+    const checkboxesHtml = isL1 && u.id !== currentUser.uid
+      ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+          ${MODULE_OPTIONS.map((m) => `<label style="display:inline-flex;align-items:center;gap:4px;font-size:0.72rem;cursor:pointer;color:var(--v6-text-soft);"><input type="checkbox" data-mod-chk="${u.id}" value="${m.id}" ${curMods.includes(m.id) ? "checked" : ""}> ${m.label}</label>`).join("")}
+          <button class="adm-btn sm primary" data-act="savemods" data-id="${u.id}">Save Access</button>
+        </div>`
+      : "";
+
     if (isL1 && u.id !== currentUser.uid) {
       const assignOptions = ['<option value="">Assign L2 Sub-Admin…</option>']
         .concat(subAdmins.map((s) => `<option value="${s.id}" ${s.id === u.managedBy ? "selected" : ""}>${escapeHtml(s.name)}</option>`))
@@ -103,7 +165,7 @@ function renderUsersTable(filterText = "") {
           ${u.role === "user" ? `<button class="adm-btn sm primary" data-act="promote" data-id="${u.id}">Make L2</button>` : ""}
           ${u.role === "sub_admin" ? `<button class="adm-btn sm danger" data-act="demote" data-id="${u.id}">Revoke L2</button>` : ""}
           ${u.role === "user" ? `<select class="adm-select" style="width:auto;min-height:32px;font-size:0.74rem;" data-act="assign" data-id="${u.id}">${assignOptions}</select>` : ""}
-        </div>`;
+        </div>${checkboxesHtml}`;
     } else if (myProfile.role === "sub_admin" && u.role === "user" && u.managedBy === currentUser.uid) {
       actions = `
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -136,6 +198,19 @@ function renderUsersTable(filterText = "") {
       el.addEventListener("click", () => updateUserRole(id, "sub_admin"));
     } else if (act === "demote") {
       el.addEventListener("click", () => updateUserRole(id, "user"));
+    } else if (act === "savemods") {
+      el.addEventListener("click", async () => {
+        const checked = Array.from(tbody.querySelectorAll(`input[data-mod-chk="${id}"]:checked`)).map((c) => c.value);
+        const target = allUsers.find((x) => x.id === id) || {};
+        const districts = Array.isArray(target.scope?.districts) ? target.scope.districts : (target.district ? [target.district] : []);
+        await updateDoc(doc(db, "users", id), {
+          scope: { districts, modules: checked },
+          updatedAt: serverTimestamp()
+        });
+        await writeAudit("update_modules", id, `Authorized modules: ${checked.join(", ") || "NONE"}`);
+        showAlert("Module access checkboxes saved!", "ok");
+        await loadAdminData();
+      });
     }
   });
 }
@@ -278,6 +353,7 @@ onAuthStateChanged(auth, async (user) => {
     return;
   }
   currentUser = user;
+  startIdleMonitor();
   document.getElementById("whoamiSubtitle").textContent = user.email || user.uid;
 
   try {
