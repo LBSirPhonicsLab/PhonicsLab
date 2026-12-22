@@ -121,6 +121,9 @@ function switchTab(tab) {
   document.querySelectorAll("#viewTabs button").forEach((b) => {
     b.classList.toggle("primary", b.dataset.tab === tab);
   });
+  document.querySelectorAll("[data-side-tab]").forEach((b) => {
+    b.classList.toggle("active", b.dataset.sideTab === tab);
+  });
   document.getElementById("usersSection").style.display = tab === "users" ? "" : "none";
   document.getElementById("l2Section").style.display = tab === "l2" ? "" : "none";
   document.getElementById("previewSection").style.display = tab === "preview" ? "" : "none";
@@ -390,6 +393,9 @@ document.getElementById("userSearchInput").addEventListener("input", (e) => {
 document.querySelectorAll("#viewTabs button").forEach((b) => {
   b.addEventListener("click", () => switchTab(b.dataset.tab));
 });
+document.querySelectorAll("[data-side-tab]").forEach((b) => {
+  b.addEventListener("click", () => switchTab(b.dataset.sideTab));
+});
 
 const prevSel = document.getElementById("previewUserSelect");
 if (prevSel) prevSel.addEventListener("change", (e) => openUserPreview(e.target.value));
@@ -426,14 +432,17 @@ onAuthStateChanged(auth, async (user) => {
     }
 
     myProfile = { id: snap.id, ...snap.data() };
+    const fullNameEl = document.getElementById("sidebarFullName");
+    if (fullNameEl) fullNameEl.textContent = myProfile.name || user.displayName || user.email || "User";
     document.getElementById("roleBadgeHeader").outerHTML = roleLabel(myProfile.role);
 
     if (myProfile.role === "super_admin" || (myProfile.role === "sub_admin" && myProfile.status === "approved")) {
       document.getElementById("statsRow").style.display = "";
-      document.getElementById("viewTabs").style.display = "flex";
       document.getElementById("usersSection").style.display = "";
       if (myProfile.role === "super_admin") {
         document.getElementById("tabL2Btn").style.display = "";
+        const sideL2 = document.getElementById("sideL2Btn");
+        if (sideL2) sideL2.style.display = "";
         document.getElementById("usersHeading").textContent = "All Users & Approvals (Owner Override Active)";
       } else {
         document.getElementById("usersHeading").textContent = "My Assigned Level 3 Users";

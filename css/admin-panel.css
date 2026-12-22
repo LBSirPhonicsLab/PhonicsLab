@@ -360,3 +360,118 @@
   .adm-stats { grid-template-columns: 1fr; }
   .adm-card { padding: 14px; }
 }
+
+/* ================= A-GRADE MODERN SIDEBAR SHELL ================= */
+.adm-shell {
+  display: grid;
+  grid-template-columns: 268px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.adm-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 14px;
+  background: var(--v6-surface);
+  border-right: 1px solid var(--v6-border);
+}
+
+.adm-profile-box {
+  padding: 14px;
+  border-radius: var(--v6-radius-md);
+  background: linear-gradient(145deg, rgba(59, 130, 246, 0.14), rgba(244, 63, 94, 0.08));
+  margin-bottom: 14px;
+}
+
+.adm-profile-box strong {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--v6-text);
+  line-height: 1.3;
+}
+
+.adm-profile-box small {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--v6-text-muted);
+  margin: 2px 0 8px;
+  word-break: break-all;
+}
+
+.adm-side-label {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--v6-text-muted);
+  padding: 4px 10px 6px;
+}
+
+.adm-side-divider {
+  height: 1px;
+  background: var(--v6-border);
+  margin: 12px 6px;
+}
+
+.adm-side-link {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-bottom: 3px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--v6-text-soft);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.adm-side-link:hover {
+  background: rgba(148, 163, 184, 0.12);
+  color: var(--v6-text);
+  transform: translateX(2px);
+}
+
+.adm-side-link.active {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.24), rgba(99, 102, 241, 0.16));
+  color: #fff;
+}
+
+.adm-side-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--v6-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.adm-main-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 960px) {
+  .adm-shell {
+    grid-template-columns: 1fr;
+  }
+  .adm-sidebar {
+    position: relative;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--v6-border);
+  }
+}
