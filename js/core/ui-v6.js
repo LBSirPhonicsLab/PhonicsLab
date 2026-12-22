@@ -138,6 +138,32 @@
     });
   }
 
+  window.startV6VoiceSearch = function () {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      window.showV6Toast('इस ब्राउज़र में वॉइस सर्च समर्थित नहीं है (Chrome/Edge उपयोग करें)।', 'info');
+      return;
+    }
+    const btn = document.getElementById('v6VoiceSearchBtn');
+    const inp = document.getElementById('v6SearchInput');
+    const rec = new SR();
+    rec.lang = 'hi-IN';
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+    if (btn) btn.textContent = '🔴';
+    window.showV6Toast('🎤 बोलिए… (हिंदी या English)', 'info', 2500);
+    rec.onresult = (ev) => {
+      const spoken = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : '';
+      if (inp && spoken) {
+        inp.value = spoken;
+        renderSearchResults(spoken);
+      }
+    };
+    rec.onerror = () => window.showV6Toast('आवाज़ स्पष्ट नहीं मिली, कृपया दोबारा बोलें।', 'info');
+    rec.onend = () => { if (btn) btn.textContent = '🎤'; };
+    rec.start();
+  };
+
   window.openV6Search = function () {
     window.closeAllV6Dropdowns();
     window.openV6Drawer('v6SearchOverlay');

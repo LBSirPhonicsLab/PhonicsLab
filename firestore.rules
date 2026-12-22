@@ -88,5 +88,11 @@ service cloud.firestore {
       allow read: if isSignedIn();
       allow write: if isSuperAdmin();
     }
+
+    // Future-ready Email Queue (ZERO artificial daily limit; respects your connected SMTP/provider limit)
+    match /mail/{mailId} {
+      allow create: if isSuperAdmin() || isSubAdmin();
+      allow read, update, delete: if isSuperAdmin();
+    }
   }
 }

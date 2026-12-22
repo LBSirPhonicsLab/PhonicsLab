@@ -405,7 +405,8 @@
         <div class="v6-search-input-wrap">
           <span>🔍</span>
           <input id="v6SearchInput" type="text" placeholder="Search Labs, 44 Sounds, Forms, PDF, Admin tools..." autocomplete="off">
-          <button type="button" class="v6-icon-btn" onclick="closeV6Drawer('v6SearchOverlay')" style="height:30px; padding:0 9px;">Esc</button>
+          <button type="button" class="v6-icon-btn" id="v6VoiceSearchBtn" onclick="startV6VoiceSearch()" title="Speak in Hindi or English" aria-label="Voice search" style="height:32px; padding:0 9px;">🎤</button>
+          <button type="button" class="v6-icon-btn" onclick="closeV6Drawer('v6SearchOverlay')" style="height:32px; padding:0 9px;">Esc</button>
         </div>
         <div id="v6SearchResults" class="v6-search-results"></div>
       </div>

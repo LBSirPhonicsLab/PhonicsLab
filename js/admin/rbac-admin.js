@@ -665,6 +665,26 @@ document.getElementById("userSearchInput").addEventListener("input", (e) => {
   renderUsersTable(e.target.value);
 });
 
+const admVoiceBtn = document.getElementById("admVoiceSearchBtn");
+if (admVoiceBtn) {
+  admVoiceBtn.addEventListener("click", () => {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { showAlert("Voice search is supported on Chrome/Edge.", "info"); return; }
+    const rec = new SR();
+    rec.lang = "hi-IN";
+    rec.interimResults = false;
+    admVoiceBtn.textContent = "🔴";
+    showAlert("🎤 बोलिए… (नाम, ईमेल या जनपद)", "info");
+    rec.onresult = (ev) => {
+      const spoken = ev.results?.[0]?.[0]?.transcript || "";
+      const inp = document.getElementById("userSearchInput");
+      if (inp && spoken) { inp.value = spoken; renderUsersTable(spoken); }
+    };
+    rec.onend = () => { admVoiceBtn.textContent = "🎤"; };
+    rec.start();
+  });
+}
+
 document.querySelectorAll("#viewTabs button").forEach((b) => {
   b.addEventListener("click", () => switchTab(b.dataset.tab));
 });
