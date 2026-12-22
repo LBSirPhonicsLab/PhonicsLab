@@ -23,6 +23,18 @@ function formatSmartDisplayName(rawName) {
   return clean.length > 10 ? clean.slice(0, 9) + "…" : clean;
 }
 
+function updateSidebarUserCard(fullName, email, roleLabel) {
+  document.querySelectorAll("[data-sidebar-user-card]").forEach((card) => {
+    card.style.display = "block";
+    const n = card.querySelector("[data-sidebar-full-name]");
+    const e = card.querySelector("[data-sidebar-email]");
+    const r = card.querySelector("[data-sidebar-role]");
+    if (n) n.textContent = fullName || "User";
+    if (e) e.textContent = email || "";
+    if (r) r.textContent = roleLabel || "User";
+  });
+}
+
 function updateSmartAccountButton(label, icon, href, title) {
   document.querySelectorAll("[data-smart-account-btn]").forEach((btn) => {
     btn.href = href;
@@ -96,6 +108,7 @@ try {
       if (isOwner) {
         applyModuleVisibility(new Set(["ALL"]));
         updateSmartAccountButton("Admin", "👑", "/admin", "Super Admin (Owner) Dashboard");
+        updateSidebarUserCard(fullName, user.email, "Level 1 • Super Admin (Owner)");
         return;
       }
 
@@ -109,6 +122,7 @@ try {
       if (profile.role === "super_admin" && profile.status === "approved") {
         applyModuleVisibility(new Set(["ALL"]));
         updateSmartAccountButton("Admin", "👑", "/admin", "Super Admin Dashboard");
+        updateSidebarUserCard(profile.name || fullName, user.email, "Level 1 • Super Admin");
         return;
       }
 
@@ -118,18 +132,21 @@ try {
         allowed.add("admin_panel");
         applyModuleVisibility(allowed);
         updateSmartAccountButton(`${firstName} (L2)`, "🛡️", "/admin", "Sub-Admin Dashboard");
+        updateSidebarUserCard(profile.name || fullName, user.email, "Level 2 • Sub-Admin");
         return;
       }
 
       if (profile.status !== "approved") {
         applyModuleVisibility(new Set([]));
         updateSmartAccountButton("Pending", "⏳", "/admin", "Approval Pending");
+        updateSidebarUserCard(profile.name || fullName, user.email, "Pending Approval");
         return;
       }
 
       const mods = Array.isArray(profile.scope?.modules) ? profile.scope.modules : [];
       applyModuleVisibility(new Set(mods.map((m) => String(m).trim().toLowerCase())));
       updateSmartAccountButton(firstName, "👤", "/admin", "My Account");
+      updateSidebarUserCard(profile.name || fullName, user.email, "Level 3 • Educator");
     } catch (e) {
       updateSmartAccountButton(firstName, "👤", "/admin", "My Account");
     }

@@ -103,6 +103,7 @@ function statusBadge(status) {
 
 async function writeAudit(action, targetUid, details) {
   try {
+    const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000); // Auto-expire after 30 days (Firestore TTL)
     await addDoc(collection(db, "audit_logs"), {
       actorUid: currentUser.uid,
       actorEmail: currentUser.email || "",
@@ -110,7 +111,8 @@ async function writeAudit(action, targetUid, details) {
       targetUid: targetUid || "",
       action,
       details,
-      timestamp: serverTimestamp()
+      timestamp: serverTimestamp(),
+      expiresAt
     });
   } catch (e) {}
 }
