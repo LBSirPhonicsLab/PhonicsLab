@@ -444,6 +444,17 @@ function renderUsersTable(filterText = "") {
         </div>`
       : "";
 
+    const cleanPhone = String(u.mobile || u.phone || "").replace(/[^0-9]/g, "");
+    const notifyMods = curMods.length ? curMods.join(", ") : "Assigned Modules";
+    const notifyMsg = `नमस्ते ${u.name || ""}, आपका SCERT UP / English Phonics Lab खाता (${u.role}) स्वीकृत (Approved) हो गया है! अनुमति मॉड्यूल: ${notifyMods}. लॉगिन करें: https://lbsirphonicslab.web.app/admin-login`;
+    const mailtoHref = `mailto:${encodeURIComponent(u.email || "")}?subject=${encodeURIComponent("SCERT UP Phonics Lab Account Approved")}&body=${encodeURIComponent(notifyMsg)}`;
+    const waHref = cleanPhone
+      ? `https://wa.me/${cleanPhone.length === 10 ? "91" + cleanPhone : cleanPhone}?text=${encodeURIComponent(notifyMsg)}`
+      : `https://wa.me/?text=${encodeURIComponent(notifyMsg)}`;
+    const notifyBtns = u.status === "approved"
+      ? `<a class="adm-btn sm" href="${mailtoHref}" target="_blank" title="Send Approval Email">📧 Email</a><a class="adm-btn sm success" href="${waHref}" target="_blank" title="Send Approval WhatsApp">💬 WhatsApp</a>`
+      : "";
+
     if (isL1 && u.id !== currentUser.uid) {
       const assignOptions = ['<option value="">Assign L2 Sub-Admin…</option>']
         .concat(subAdmins.map((s) => `<option value="${s.id}" ${s.id === u.managedBy ? "selected" : ""}>${escapeHtml(s.name)}</option>`))
@@ -456,6 +467,7 @@ function renderUsersTable(filterText = "") {
           ${u.role === "user" ? `<button class="adm-btn sm primary" data-act="promote" data-id="${u.id}">Make L2</button>` : ""}
           ${u.role === "sub_admin" ? `<button class="adm-btn sm danger" data-act="demote" data-id="${u.id}">Revoke L2</button>` : ""}
           <button class="adm-btn sm" data-act="preview" data-id="${u.id}" title="View website exactly as this user sees it">👁 Preview</button>
+          ${notifyBtns}
           ${u.role === "user" ? `<select class="adm-select" style="width:auto;min-height:32px;font-size:0.74rem;" data-act="assign" data-id="${u.id}">${assignOptions}</select>` : ""}
         </div>${checkboxesHtml}`;
     } else if (myProfile.role === "sub_admin" && u.role === "user" && u.managedBy === currentUser.uid) {
