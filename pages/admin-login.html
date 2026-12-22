@@ -36,7 +36,13 @@
         </div>
         <div class="adm-field">
           <label for="loginPassword">Password</label>
-          <input class="adm-input" id="loginPassword" type="password" required placeholder="••••••••" autocomplete="current-password">
+          <div style="display:flex; gap:6px;">
+            <input class="adm-input" id="loginPassword" type="password" required placeholder="••••••••" autocomplete="current-password">
+            <button type="button" class="adm-btn sm" id="toggleLoginPwd" style="min-height:42px; flex-shrink:0;" title="Show/Hide Password">👁</button>
+          </div>
+          <div style="text-align:right; margin-top:6px;">
+            <button type="button" id="forgotPwdBtn" style="background:none;border:none;color:#60a5fa;font-size:0.78rem;font-weight:700;cursor:pointer;padding:0;font-family:inherit;">Forgot Password?</button>
+          </div>
         </div>
         <button type="submit" class="adm-btn primary" style="width:100%; min-height:44px;">Sign In</button>
       </form>
@@ -81,6 +87,7 @@
       onAuthStateChanged,
       signInWithEmailAndPassword,
       createUserWithEmailAndPassword,
+      sendPasswordResetEmail,
       GoogleAuthProvider,
       signInWithPopup,
       updateProfile
@@ -197,6 +204,26 @@
         location.href = "/admin";
       } catch (err) {
         showAlert(err.message || "Google Sign-In failed.");
+      }
+    });
+
+    document.getElementById("toggleLoginPwd").addEventListener("click", () => {
+      const inp = document.getElementById("loginPassword");
+      inp.type = inp.type === "password" ? "text" : "password";
+    });
+
+    document.getElementById("forgotPwdBtn").addEventListener("click", async () => {
+      const email = document.getElementById("loginEmail").value.trim();
+      if (!email) {
+        showAlert("कृपया पहले ऊपर अपना Email Address डालें, फिर Forgot Password पर क्लिक करें।", "info");
+        document.getElementById("loginEmail").focus();
+        return;
+      }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        showAlert("पासवर्ड रीसेट लिंक आपके ईमेल (" + email + ") पर भेज दिया गया है! Inbox / Spam चेक करें।", "ok");
+      } catch (err) {
+        showAlert(err.message || "Password reset email failed.");
       }
     });
   </script>
