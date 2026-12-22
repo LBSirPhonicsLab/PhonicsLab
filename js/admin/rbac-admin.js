@@ -621,10 +621,23 @@ async function loadAdminData() {
     subAdmins = [myProfile];
   }
 
+  const pendingCount = allUsers.filter((u) => u.status === "pending").length;
   document.getElementById("statTotal").textContent = allUsers.length;
   document.getElementById("statL2").textContent = subAdmins.length;
-  document.getElementById("statPending").textContent = allUsers.filter((u) => u.status === "pending").length;
+  document.getElementById("statPending").textContent = pendingCount;
   document.getElementById("statApproved").textContent = allUsers.filter((u) => u.status === "approved").length;
+
+  // Smart Notification badge on Users & Approvals sidebar button
+  const usersSideBtn = document.querySelector('[data-side-tab="users"]');
+  if (usersSideBtn) {
+    usersSideBtn.innerHTML = pendingCount > 0
+      ? `👥 Users &amp; Approvals <span class="adm-badge pending" style="margin-left:auto;">${pendingCount}</span>`
+      : `👥 Users &amp; Approvals`;
+  }
+  if (pendingCount > 0 && !window._admPendingNotified) {
+    window._admPendingNotified = true;
+    showAlert(`🔔 ${pendingCount} नया रजिस्ट्रेशन अनुमोदन (Approval) हेतु लंबित है।`, "info");
+  }
 
   renderUsersTable(document.getElementById("userSearchInput").value || "");
   if (isL1) renderL2Table();

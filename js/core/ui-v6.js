@@ -79,16 +79,30 @@
     if (el) el.classList.remove('open');
   };
 
+  const SMART_SYNONYMS = {
+    dhwani: 'sound phoneme ipa phonetics',
+    awaaz: 'sound voice audio listening',
+    kitab: 'book handbook pdf reader',
+    shikshak: 'teacher profile udgam diet',
+    jila: 'district map udgam 75',
+    pariksha: 'test pre post assessment quiz',
+    form: 'registration diet google form',
+    pravesh: 'login admin register',
+    paudha: 'biodiversity tree park'
+  };
+
   function renderSearchResults(query) {
     const box = document.getElementById('v6SearchResults');
     if (!box) return;
     const items = getSearchItems();
-    const q = (query || '').trim().toLowerCase();
-    const hits = !q
+    const rawQ = (query || '').trim().toLowerCase();
+    const tokens = rawQ.split(/\s+/).filter(Boolean).map((tok) => SMART_SYNONYMS[tok] ? `${tok} ${SMART_SYNONYMS[tok]}` : tok);
+    const hits = !tokens.length
       ? items
-      : items.filter((it) =>
-          (it.title + ' ' + it.sub + ' ' + it.cat).toLowerCase().includes(q)
-        );
+      : items.filter((it) => {
+          const hay = (it.title + ' ' + it.sub + ' ' + it.cat).toLowerCase();
+          return tokens.every((tokGroup) => tokGroup.split(/\s+/).some((w) => hay.includes(w)));
+        });
 
     if (!hits.length) {
       box.innerHTML = '<div style="padding:20px; text-align:center; color:var(--v6-text-muted); font-size:0.88rem;">कोई परिणाम नहीं मिला।</div>';
@@ -161,5 +175,13 @@
     if (inp) {
       inp.addEventListener('input', (e) => renderSearchResults(e.target.value));
     }
+
+    // Zero-lag Online/Offline connectivity indicator
+    window.addEventListener('offline', () => {
+      window.showV6Toast('📡 आप अभी ऑफलाइन हैं — मुख्य पोर्टल कैश से चल रहा है।', 'info', 5000);
+    });
+    window.addEventListener('online', () => {
+      window.showV6Toast('✅ इंटरनेट पुनः जुड़ गया है!', 'success', 3000);
+    });
   });
 })();
