@@ -297,15 +297,76 @@ function renderTemplatesHub() {
   });
 }
 
+const customTplFile = document.getElementById("customTplFile");
+if (customTplFile) {
+  customTplFile.addEventListener("change", async () => {
+    const file = customTplFile.files && customTplFile.files[0];
+    if (!file) return;
+    const text = await file.text();
+    let rows = [];
+    try {
+      rows = file.name.toLowerCase().endsWith(".json") ? JSON.parse(text) : parseCsvSimple(text);
+      if (!Array.isArray(rows) || !rows.length) throw new Error("फ़ाइल में कोई वैध डेटा पंक्ति नहीं मिली।");
+    } catch (err) {
+      showAlert("फ़ाइल पढ़ने में त्रुटि: " + err.message, "err");
+      customTplFile.value = "";
+      return;
+    }
+
+    const detectedCols = Object.keys(rows[0] || {});
+    const targetProjects = Array.from(document.querySelectorAll('input[name="customProj"]:checked')).map((c) => c.value);
+    if (!targetProjects.length) {
+      showAlert("कृपया कम से कम 1 प्रोजेक्ट चेकबॉक्स चुनें।", "err");
+      customTplFile.value = "";
+      return;
+    }
+
+    const rawName = (document.getElementById("customTplName").value || file.name.replace(/\.[^.]+$/, "")).trim();
+    const slug = rawName.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || "custom_dataset";
+    const saveSchema = document.getElementById("saveSchemaAsTemplate").checked;
+
+    pendingUpload = {
+      template: { id: slug, title: rawName, targetCollection: "custom_" + slug, columns: detectedCols },
+      fileName: file.name,
+      rows,
+      targetProjects,
+      saveSchema
+    };
+
+    document.getElementById("uploadPreviewBox").style.display = "";
+    document.getElementById("uploadPreviewTitle").textContent = `Custom Upload: ${rows.length} row(s) • ${detectedCols.length} cols → [${targetProjects.join(", ")}]`;
+    const previewRows = rows.slice(0, 5);
+    document.getElementById("uploadPreviewTable").innerHTML = `
+      <table class="adm-table">
+        <thead><tr>${detectedCols.map((c) => `<th>${escapeHtml(c)}</th>`).join("")}</tr></thead>
+        <tbody>${previewRows.map((r) => `<tr>${detectedCols.map((c) => `<td>${escapeHtml(r[c])}</td>`).join("")}</tr>`).join("")}</tbody>
+      </table>`;
+    customTplFile.value = "";
+  });
+}
+
 const confirmUploadBtn = document.getElementById("confirmUploadBtn");
 if (confirmUploadBtn) {
   confirmUploadBtn.addEventListener("click", async () => {
     if (!pendingUpload) return;
     try {
-      const { template, fileName, rows } = pendingUpload;
+      const { template, fileName, rows, targetProjects, saveSchema } = pendingUpload;
+      const projects = targetProjects && targetProjects.length ? targetProjects : [template.id];
+      if (saveSchema) {
+        await setDoc(doc(db, "template_schemas", template.id), {
+          title: template.title || template.id,
+          columns: template.columns,
+          targetProjects: projects,
+          updatedBy: currentUser.uid,
+          updatedAt: serverTimestamp()
+        });
+        customSchemas[template.id] = template.columns;
+      }
       await addDoc(collection(db, "imported_datasets"), {
         templateId: template.id,
         targetCollection: template.targetCollection,
+        targetProjects: projects,
+        columns: template.columns,
         fileName,
         rowCount: rows.length,
         rows: rows.slice(0, 500),
@@ -313,8 +374,8 @@ if (confirmUploadBtn) {
         uploadedByEmail: currentUser.email || "",
         uploadedAt: serverTimestamp()
       });
-      await writeAudit("template_upload", template.id, `Uploaded ${rows.length} rows from ${fileName} → ${template.targetCollection}`);
-      showAlert(`✅ ${rows.length} पंक्तियाँ सफलतापूर्वक ${template.targetCollection} में सेव हो गईं!`, "ok");
+      await writeAudit("custom_template_upload", template.id, `Uploaded ${rows.length} rows (${fileName}) → Projects: ${projects.join(", ")}`);
+      showAlert(`✅ ${rows.length} पंक्तियाँ सफलतापूर्वक [${projects.join(", ")}] के लिए सेव हो गईं!`, "ok");
       document.getElementById("uploadPreviewBox").style.display = "none";
       pendingUpload = null;
       await loadLogs();

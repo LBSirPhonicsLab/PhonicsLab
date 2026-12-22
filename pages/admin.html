@@ -154,10 +154,34 @@
         <section id="templatesSection" class="adm-card" style="display:none;">
           <div class="adm-card-head">
             <div>
-              <h2>📦 Universal Templates &amp; Data Upload Router</h2>
-              <small style="color:var(--v6-text-muted);">सही टेम्पलेट डाउनलोड करें (CSV / JSON), भरकर अपलोड करें — डेटा जांच के बाद सही कलेक्शन में ऑटोमैटिक रूट हो जाएगा।</small>
+              <h2>📦 Universal Templates &amp; Smart Data Router</h2>
+              <small style="color:var(--v6-text-muted);">अपनी कोई भी कस्टम CSV / JSON फ़ाइल अपलोड करें — कॉलम अपने-आप पहचान लिए जाएंगे, प्रोजेक्ट पर टिक करें और सेव करें।</small>
             </div>
           </div>
+
+          <!-- Smart Custom Upload + Project Checkboxes -->
+          <div style="padding:16px; border-radius:14px; background:linear-gradient(145deg, rgba(59,130,246,0.12), rgba(16,185,129,0.08)); border:1px solid var(--v6-border-strong); margin-bottom:20px;">
+            <strong style="display:block; font-size:0.95rem; margin-bottom:10px;">⚡ Custom Upload &amp; Auto-Route to Projects</strong>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:12px;">
+              <input id="customTplName" class="adm-input" style="max-width:260px; min-height:38px;" type="text" placeholder="Template / Dataset Name (optional)">
+              <label class="adm-btn sm primary" style="cursor:pointer; min-height:38px;">
+                📁 Choose CSV / JSON File
+                <input type="file" id="customTplFile" accept=".csv,.json" style="display:none;">
+              </label>
+              <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.78rem; color:var(--v6-text-soft); cursor:pointer;">
+                <input type="checkbox" id="saveSchemaAsTemplate" checked> Save structure as reusable template
+              </label>
+            </div>
+            <div style="font-size:0.74rem; color:var(--v6-text-muted); margin-bottom:6px; font-weight:700;">Assign to Project(s) — टिक करें कि यह डेटा किस प्रोजेक्ट में जाएगा:</div>
+            <div id="customTplProjects" style="display:flex; gap:12px; flex-wrap:wrap;">
+              <label style="display:inline-flex;align-items:center;gap:5px;font-size:0.8rem;cursor:pointer;"><input type="checkbox" name="customProj" value="phonetics" checked> 🗣️ Phonics Lab</label>
+              <label style="display:inline-flex;align-items:center;gap:5px;font-size:0.8rem;cursor:pointer;"><input type="checkbox" name="customProj" value="biodiversity"> 🌿 Biodiversity</label>
+              <label style="display:inline-flex;align-items:center;gap:5px;font-size:0.8rem;cursor:pointer;"><input type="checkbox" name="customProj" value="udgam"> 🚀 UDGAM</label>
+              <label style="display:inline-flex;align-items:center;gap:5px;font-size:0.8rem;cursor:pointer;"><input type="checkbox" name="customProj" value="workshop"> 📋 Workshop</label>
+              <label style="display:inline-flex;align-items:center;gap:5px;font-size:0.8rem;cursor:pointer;"><input type="checkbox" name="customProj" value="library"> 📚 Library</label>
+            </div>
+          </div>
+
           <div id="templatesGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:14px; margin-bottom:20px;"></div>
           <div id="uploadPreviewBox" style="display:none; padding:14px; border-radius:12px; background:var(--v6-bg-soft); border:1px solid var(--v6-border-strong);">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
