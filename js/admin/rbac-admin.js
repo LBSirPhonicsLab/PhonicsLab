@@ -16,6 +16,7 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import { FIREBASE_CONFIG, BOOTSTRAP_SUPER_ADMIN_EMAIL } from "/js/config/firebase-config.js";
+import { UNIVERSAL_TEMPLATES } from "/js/config/templates-config.js";
 
 const app = initializeApp(FIREBASE_CONFIG);
 const auth = getAuth(app);
@@ -127,12 +128,200 @@ function switchTab(tab) {
   document.getElementById("usersSection").style.display = tab === "users" ? "" : "none";
   document.getElementById("l2Section").style.display = tab === "l2" ? "" : "none";
   document.getElementById("previewSection").style.display = tab === "preview" ? "" : "none";
+  document.getElementById("templatesSection").style.display = tab === "templates" ? "" : "none";
   document.getElementById("logsSection").style.display = tab === "logs" ? "" : "none";
   if (tab === "preview") {
     populatePreviewDropdown();
     const sel = document.getElementById("previewUserSelect");
     if (sel && sel.value) openUserPreview(sel.value);
   }
+  if (tab === "templates") {
+    loadCustomSchemas().then(() => renderTemplatesHub());
+  }
+}
+
+let pendingUpload = null;
+let customSchemas = {};
+
+async function loadCustomSchemas() {
+  try {
+    const snap = await getDocs(collection(db, "template_schemas"));
+    customSchemas = {};
+    snap.forEach((d) => {
+      if (Array.isArray(d.data().columns)) customSchemas[d.id] = d.data().columns;
+    });
+  } catch (e) {}
+}
+
+function getTemplateColumns(t) {
+  return customSchemas[t.id] && customSchemas[t.id].length ? customSchemas[t.id] : t.columns;
+}
+
+function downloadBlob(filename, content, mime) {
+  const blob = new Blob([content], { type: mime });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+
+function parseCsvSimple(text) {
+  const lines = text.trim().split(/\r?\n/).filter(Boolean);
+  if (lines.length < 2) return [];
+  const headers = lines[0].split(",").map((h) => h.trim().replace(/^"|"$/g, ""));
+  return lines.slice(1).map((line) => {
+    const vals = line.split(",").map((v) => v.trim().replace(/^"|"$/g, ""));
+    const obj = {};
+    headers.forEach((h, i) => { obj[h] = vals[i] ?? ""; });
+    return obj;
+  });
+}
+
+function renderTemplatesHub() {
+  const grid = document.getElementById("templatesGrid");
+  if (!grid) return;
+  grid.innerHTML = UNIVERSAL_TEMPLATES.map((t) => {
+    const cols = getTemplateColumns(t);
+    const editBtn = myProfile && myProfile.role === "super_admin"
+      ? `<button type="button" class="adm-btn sm warn" data-tpl-edit="${t.id}">✏️ Edit Columns</button>`
+      : "";
+    return `
+    <div style="padding:16px; border-radius:14px; background:var(--v6-bg-soft); border:1px solid var(--v6-border);">
+      <div style="font-size:1.3rem; margin-bottom:6px;">${t.icon}</div>
+      <strong style="display:block; font-size:0.94rem;">${escapeHtml(t.title)}</strong>
+      <small style="display:block; color:var(--v6-text-muted); margin:4px 0 10px;">${escapeHtml(t.desc)}</small>
+      <div style="font-size:0.72rem; color:var(--v6-text-soft); margin-bottom:10px;">
+        Columns: <code>${escapeHtml(cols.join(", "))}</code>
+      </div>
+      <div id="tplEditBox_${t.id}" style="display:none; margin-bottom:10px;">
+        <input class="adm-input" id="tplColsInp_${t.id}" style="min-height:34px; font-size:0.76rem; margin-bottom:6px;" value="${escapeHtml(cols.join(", "))}" placeholder="col1, col2, col3">
+        <button type="button" class="adm-btn sm success" data-tpl-save-cols="${t.id}">💾 Save Schema</button>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+        <button type="button" class="adm-btn sm" data-tpl-dl-csv="${t.id}">⬇ CSV Template</button>
+        <button type="button" class="adm-btn sm" data-tpl-dl-json="${t.id}">⬇ JSON Template</button>
+        ${editBtn}
+      </div>
+      <label class="adm-btn sm primary" style="cursor:pointer;">
+        ⬆ Upload Filled File
+        <input type="file" accept=".csv,.json" data-tpl-upload="${t.id}" style="display:none;">
+      </label>
+    </div>`;
+  }).join("");
+
+  grid.querySelectorAll("[data-tpl-edit]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const box = document.getElementById("tplEditBox_" + btn.dataset.tplEdit);
+      if (box) box.style.display = box.style.display === "none" ? "" : "none";
+    });
+  });
+
+  grid.querySelectorAll("[data-tpl-save-cols]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const id = btn.dataset.tplSaveCols;
+      const raw = document.getElementById("tplColsInp_" + id).value;
+      const cols = raw.split(",").map((x) => x.trim()).filter(Boolean);
+      if (!cols.length) {
+        showAlert("कम से कम 1 कॉलम आवश्यक है।", "err");
+        return;
+      }
+      await setDoc(doc(db, "template_schemas", id), {
+        columns: cols,
+        updatedBy: currentUser.uid,
+        updatedAt: serverTimestamp()
+      });
+      customSchemas[id] = cols;
+      await writeAudit("update_template_schema", id, `Columns updated: ${cols.join(", ")}`);
+      showAlert("Template schema updated! डाउनलोड और अपलोड दोनों अब नए कॉलम उपयोग करेंगे।", "ok");
+      renderTemplatesHub();
+    });
+  });
+
+  grid.querySelectorAll("[data-tpl-dl-csv]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const t = UNIVERSAL_TEMPLATES.find((x) => x.id === btn.dataset.tplDlCsv);
+      const cols = getTemplateColumns(t);
+      const header = cols.join(",");
+      const row = cols.map((c) => `"${String(t.sample[c] ?? "").replace(/"/g, '""')}"`).join(",");
+      downloadBlob(`${t.id}_template.csv`, header + "\n" + row + "\n", "text/csv;charset=utf-8;");
+    });
+  });
+
+  grid.querySelectorAll("[data-tpl-dl-json]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const t = UNIVERSAL_TEMPLATES.find((x) => x.id === btn.dataset.tplDlJson);
+      const cols = getTemplateColumns(t);
+      const sampleObj = {};
+      cols.forEach((c) => { sampleObj[c] = t.sample[c] ?? ""; });
+      downloadBlob(`${t.id}_template.json`, JSON.stringify([sampleObj], null, 2), "application/json");
+    });
+  });
+
+  grid.querySelectorAll("[data-tpl-upload]").forEach((inp) => {
+    inp.addEventListener("change", async () => {
+      const file = inp.files && inp.files[0];
+      if (!file) return;
+      const t = UNIVERSAL_TEMPLATES.find((x) => x.id === inp.dataset.tplUpload);
+      const text = await file.text();
+      let rows = [];
+      try {
+        rows = file.name.toLowerCase().endsWith(".json") ? JSON.parse(text) : parseCsvSimple(text);
+        if (!Array.isArray(rows) || !rows.length) throw new Error("फ़ाइल में कोई वैध डेटा पंक्ति नहीं मिली।");
+      } catch (err) {
+        showAlert("फ़ाइल पढ़ने में त्रुटि: " + err.message, "err");
+        inp.value = "";
+        return;
+      }
+
+      const cols = getTemplateColumns(t);
+      const firstKeys = Object.keys(rows[0] || {});
+      const missingCols = cols.filter((c) => !firstKeys.includes(c));
+      if (missingCols.length) {
+        showAlert(`ये ज़रूरी कॉलम गायब हैं: ${missingCols.join(", ")} — कृपया सही टेम्पलेट उपयोग करें।`, "err");
+        inp.value = "";
+        return;
+      }
+
+      pendingUpload = { template: t, fileName: file.name, rows };
+      document.getElementById("uploadPreviewBox").style.display = "";
+      document.getElementById("uploadPreviewTitle").textContent = `Ready to route ${rows.length} row(s) → ${t.targetCollection}`;
+      const previewRows = rows.slice(0, 5);
+      document.getElementById("uploadPreviewTable").innerHTML = `
+        <table class="adm-table">
+          <thead><tr>${cols.map((c) => `<th>${escapeHtml(c)}</th>`).join("")}</tr></thead>
+          <tbody>${previewRows.map((r) => `<tr>${cols.map((c) => `<td>${escapeHtml(r[c])}</td>`).join("")}</tr>`).join("")}</tbody>
+        </table>`;
+      inp.value = "";
+    });
+  });
+}
+
+const confirmUploadBtn = document.getElementById("confirmUploadBtn");
+if (confirmUploadBtn) {
+  confirmUploadBtn.addEventListener("click", async () => {
+    if (!pendingUpload) return;
+    try {
+      const { template, fileName, rows } = pendingUpload;
+      await addDoc(collection(db, "imported_datasets"), {
+        templateId: template.id,
+        targetCollection: template.targetCollection,
+        fileName,
+        rowCount: rows.length,
+        rows: rows.slice(0, 500),
+        uploadedBy: currentUser.uid,
+        uploadedByEmail: currentUser.email || "",
+        uploadedAt: serverTimestamp()
+      });
+      await writeAudit("template_upload", template.id, `Uploaded ${rows.length} rows from ${fileName} → ${template.targetCollection}`);
+      showAlert(`✅ ${rows.length} पंक्तियाँ सफलतापूर्वक ${template.targetCollection} में सेव हो गईं!`, "ok");
+      document.getElementById("uploadPreviewBox").style.display = "none";
+      pendingUpload = null;
+      await loadLogs();
+    } catch (err) {
+      showAlert("Upload failed: " + (err.message || err), "err");
+    }
+  });
 }
 
 function populatePreviewDropdown() {

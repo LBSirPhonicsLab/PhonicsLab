@@ -77,5 +77,16 @@ service cloud.firestore {
         || (isSubAdmin() && request.resource.data.actorUid == request.auth.uid);
       allow update, delete: if false; // Immutable audit log!
     }
+
+    match /imported_datasets/{docId} {
+      allow read: if isSuperAdmin() || isSubAdmin();
+      allow create: if isSuperAdmin() || isSubAdmin();
+      allow update, delete: if isSuperAdmin();
+    }
+
+    match /template_schemas/{templateId} {
+      allow read: if isSignedIn();
+      allow write: if isSuperAdmin();
+    }
   }
 }
