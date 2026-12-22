@@ -121,7 +121,43 @@ function switchTab(tab) {
   });
   document.getElementById("usersSection").style.display = tab === "users" ? "" : "none";
   document.getElementById("l2Section").style.display = tab === "l2" ? "" : "none";
+  document.getElementById("previewSection").style.display = tab === "preview" ? "" : "none";
   document.getElementById("logsSection").style.display = tab === "logs" ? "" : "none";
+  if (tab === "preview") {
+    populatePreviewDropdown();
+    const sel = document.getElementById("previewUserSelect");
+    if (sel && sel.value) openUserPreview(sel.value);
+  }
+}
+
+function populatePreviewDropdown() {
+  const sel = document.getElementById("previewUserSelect");
+  if (!sel) return;
+  const cur = sel.value;
+  sel.innerHTML = ['<option value="">Choose a user to preview…</option>']
+    .concat(allUsers.map((u) => {
+      const mods = (u.scope?.modules || []).join(", ") || "none";
+      return `<option value="${u.id}">${escapeHtml(u.name)} — [${escapeHtml(mods)}]</option>`;
+    })).join("");
+  if (cur) sel.value = cur;
+}
+
+function openUserPreview(uid) {
+  const u = allUsers.find((x) => x.id === uid);
+  const frame = document.getElementById("userPreviewFrame");
+  const sub = document.getElementById("previewSubtitle");
+  const heading = document.getElementById("previewHeading");
+  const sel = document.getElementById("previewUserSelect");
+  if (!frame) return;
+  if (sel) sel.value = uid || "";
+  if (!u) {
+    frame.src = "/?previewMods=";
+    return;
+  }
+  const mods = Array.isArray(u.scope?.modules) ? u.scope.modules : [];
+  if (heading) heading.textContent = `👁 Previewing as: ${u.name}`;
+  if (sub) sub.textContent = `Role: ${u.role} | Status: ${u.status} | Authorized Modules: ${mods.join(", ") || "NONE"}`;
+  frame.src = `/?previewName=${encodeURIComponent(u.name)}&previewMods=${encodeURIComponent(mods.join(","))}&t=${Date.now()}`;
 }
 
 function renderUsersTable(filterText = "") {
@@ -164,6 +200,7 @@ function renderUsersTable(filterText = "") {
           ${u.status === "approved" ? `<button class="adm-btn sm warn" data-act="status" data-id="${u.id}" data-val="suspended">Suspend</button>` : ""}
           ${u.role === "user" ? `<button class="adm-btn sm primary" data-act="promote" data-id="${u.id}">Make L2</button>` : ""}
           ${u.role === "sub_admin" ? `<button class="adm-btn sm danger" data-act="demote" data-id="${u.id}">Revoke L2</button>` : ""}
+          <button class="adm-btn sm" data-act="preview" data-id="${u.id}" title="View website exactly as this user sees it">👁 Preview</button>
           ${u.role === "user" ? `<select class="adm-select" style="width:auto;min-height:32px;font-size:0.74rem;" data-act="assign" data-id="${u.id}">${assignOptions}</select>` : ""}
         </div>${checkboxesHtml}`;
     } else if (myProfile.role === "sub_admin" && u.role === "user" && u.managedBy === currentUser.uid) {
@@ -198,6 +235,11 @@ function renderUsersTable(filterText = "") {
       el.addEventListener("click", () => updateUserRole(id, "sub_admin"));
     } else if (act === "demote") {
       el.addEventListener("click", () => updateUserRole(id, "user"));
+    } else if (act === "preview") {
+      el.addEventListener("click", () => {
+        switchTab("preview");
+        openUserPreview(id);
+      });
     } else if (act === "savemods") {
       el.addEventListener("click", async () => {
         const checked = Array.from(tbody.querySelectorAll(`input[data-mod-chk="${id}"]:checked`)).map((c) => c.value);
@@ -346,6 +388,11 @@ document.getElementById("userSearchInput").addEventListener("input", (e) => {
 document.querySelectorAll("#viewTabs button").forEach((b) => {
   b.addEventListener("click", () => switchTab(b.dataset.tab));
 });
+
+const prevSel = document.getElementById("previewUserSelect");
+if (prevSel) prevSel.addEventListener("change", (e) => openUserPreview(e.target.value));
+const prevRef = document.getElementById("previewRefreshBtn");
+if (prevRef) prevRef.addEventListener("click", () => openUserPreview(prevSel ? prevSel.value : ""));
 
 onAuthStateChanged(auth, async (user) => {
   if (!user) {

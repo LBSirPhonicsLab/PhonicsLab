@@ -46,6 +46,7 @@
     <div id="viewTabs" class="adm-view-tabs" style="display:none;">
       <button type="button" class="adm-btn primary" data-tab="users">Users &amp; Approvals</button>
       <button type="button" class="adm-btn" data-tab="l2" id="tabL2Btn" style="display:none;">Level 2 Sub-Admins</button>
+      <button type="button" class="adm-btn" data-tab="preview">👁 Preview as User</button>
       <button type="button" class="adm-btn" data-tab="logs">Audit Logs</button>
     </div>
 
@@ -99,6 +100,25 @@
           </thead>
           <tbody id="l2TableBody"></tbody>
         </table>
+      </div>
+    </section>
+
+    <!-- Live "View as User" Preview Mode -->
+    <section id="previewSection" class="adm-card" style="display:none;">
+      <div class="adm-card-head">
+        <div>
+          <h2 id="previewHeading">👁 Live "View as User" Preview</h2>
+          <small style="color:var(--v6-text-muted);" id="previewSubtitle">Select any user from the Users tab or tick modules below to see exactly what they see.</small>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <select id="previewUserSelect" class="adm-select" style="width:auto; min-height:36px; font-size:0.8rem;">
+            <option value="">Choose a user to preview…</option>
+          </select>
+          <button type="button" class="adm-btn sm primary" id="previewRefreshBtn">↻ Reload Preview</button>
+        </div>
+      </div>
+      <div style="border-radius:14px; overflow:hidden; border:1px solid var(--v6-border-strong); background:#081120;">
+        <iframe id="userPreviewFrame" src="about:blank" style="width:100%; height:680px; border:0; display:block;" title="Live User View Preview"></iframe>
       </div>
     </section>
 
