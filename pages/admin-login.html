@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login — English Phonics Lab (3-Level RBAC)</title>
+  <meta name="theme-color" content="#0f172a">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/admin-panel.css">
+</head>
+<body class="adm-body">
+  <main class="adm-auth-shell">
+    <section class="adm-auth-card">
+      <div class="adm-auth-head">
+        <img src="/assets/icons/icon-192.png" alt="SCERT UP Phonics Lab">
+        <h1>RBAC Admin Portal</h1>
+        <p>Level 1 Owner • Level 2 Sub-Admin • Level 3 Educator</p>
+      </div>
+
+      <div class="adm-tabs" role="tablist">
+        <button type="button" class="adm-tab active" id="tabLogin">Sign In</button>
+        <button type="button" class="adm-tab" id="tabSignup">Register</button>
+      </div>
+
+      <div id="authAlert" class="adm-alert" role="alert"></div>
+
+      <!-- Sign In Form -->
+      <form id="loginForm">
+        <div class="adm-field">
+          <label for="loginEmail">Email Address</label>
+          <input class="adm-input" id="loginEmail" type="email" required placeholder="name@example.com" autocomplete="email">
+        </div>
+        <div class="adm-field">
+          <label for="loginPassword">Password</label>
+          <input class="adm-input" id="loginPassword" type="password" required placeholder="••••••••" autocomplete="current-password">
+        </div>
+        <button type="submit" class="adm-btn primary" style="width:100%; min-height:44px;">Sign In</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="signupForm" style="display:none;">
+        <div class="adm-field">
+          <label for="regName">Full Name (पूरा नाम)</label>
+          <input class="adm-input" id="regName" type="text" required placeholder="e.g., Dr. Rajesh Verma">
+        </div>
+        <div class="adm-field">
+          <label for="regDistrict">District (जनपद)</label>
+          <input class="adm-input" id="regDistrict" type="text" required placeholder="e.g., Lucknow">
+        </div>
+        <div class="adm-field">
+          <label for="regEmail">Email Address</label>
+          <input class="adm-input" id="regEmail" type="email" required placeholder="name@example.com" autocomplete="email">
+        </div>
+        <div class="adm-field">
+          <label for="regPassword">Password (min 6 chars)</label>
+          <input class="adm-input" id="regPassword" type="password" required minlength="6" placeholder="••••••••" autocomplete="new-password">
+        </div>
+        <button type="submit" class="adm-btn success" style="width:100%; min-height:44px;">Create Account (Pending Approval)</button>
+      </form>
+
+      <div class="adm-divider">OR</div>
+
+      <button type="button" id="googleSignInBtn" class="adm-btn" style="width:100%; min-height:44px;">
+        <span>🔐</span><span>Continue with Google</span>
+      </button>
+
+      <div style="text-align:center; margin-top:18px;">
+        <a href="/" class="adm-btn sm">🏠 Back to Main Portal</a>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      GoogleAuthProvider,
+      signInWithPopup,
+      updateProfile
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { FIREBASE_CONFIG, BOOTSTRAP_SUPER_ADMIN_EMAIL } from "/js/config/firebase-config.js";
+
+    const app = initializeApp(FIREBASE_CONFIG);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const alertBox = document.getElementById("authAlert");
+    const showAlert = (msg, type = "err") => {
+      alertBox.textContent = msg;
+      alertBox.className = "adm-alert show " + type;
+    };
+
+    const tabLogin = document.getElementById("tabLogin");
+    const tabSignup = document.getElementById("tabSignup");
+    const loginForm = document.getElementById("loginForm");
+    const signupForm = document.getElementById("signupForm");
+
+    tabLogin.addEventListener("click", () => {
+      tabLogin.classList.add("active");
+      tabSignup.classList.remove("active");
+      loginForm.style.display = "";
+      signupForm.style.display = "none";
+      alertBox.className = "adm-alert";
+    });
+    tabSignup.addEventListener("click", () => {
+      tabSignup.classList.add("active");
+      tabLogin.classList.remove("active");
+      signupForm.style.display = "";
+      loginForm.style.display = "none";
+      alertBox.className = "adm-alert";
+    });
+
+    async function ensureUserProfile(user, extra = {}) {
+      const ref = doc(db, "users", user.uid);
+      const snap = await getDoc(ref);
+      if (snap.exists()) return;
+      const isOwner = (user.email || "").toLowerCase() === BOOTSTRAP_SUPER_ADMIN_EMAIL.toLowerCase();
+      await setDoc(ref, {
+        name: extra.name || user.displayName || (user.email || "").split("@")[0],
+        email: user.email || "",
+        role: isOwner ? "super_admin" : "user",
+        status: isOwner ? "approved" : "pending",
+        district: extra.district || "",
+        scope: {
+          districts: isOwner ? ["ALL"] : (extra.district ? [extra.district] : []),
+          modules: isOwner ? ["phonetics", "biodiversity", "udgam"] : []
+        },
+        managedBy: "",
+        approvedBy: isOwner ? "system_bootstrap" : "",
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      });
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        try {
+          await ensureUserProfile(user);
+          location.href = "/admin";
+        } catch (err) {
+          showAlert("Auth OK, लेकिन Firestore तैयार नहीं है: " + (err.message || err), "info");
+        }
+      }
+    });
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const cred = await signInWithEmailAndPassword(
+          auth,
+          document.getElementById("loginEmail").value.trim(),
+          document.getElementById("loginPassword").value
+        );
+        await ensureUserProfile(cred.user);
+        location.href = "/admin";
+      } catch (err) {
+        showAlert(err.message || "Sign in failed.");
+      }
+    });
+
+    signupForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const name = document.getElementById("regName").value.trim();
+        const district = document.getElementById("regDistrict").value.trim();
+        const email = document.getElementById("regEmail").value.trim();
+        const password = document.getElementById("regPassword").value;
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        await updateProfile(cred.user, { displayName: name });
+        await ensureUserProfile(cred.user, { name, district });
+        showAlert("Account created! Redirecting...", "ok");
+        location.href = "/admin";
+      } catch (err) {
+        showAlert(err.message || "Registration failed.");
+      }
+    });
+
+    document.getElementById("googleSignInBtn").addEventListener("click", async () => {
+      try {
+        const provider = new GoogleAuthProvider();
+        const cred = await signInWithPopup(auth, provider);
+        await ensureUserProfile(cred.user);
+        location.href = "/admin";
+      } catch (err) {
+        showAlert(err.message || "Google Sign-In failed.");
+      }
+    });
+  </script>
+</body>
+</html>

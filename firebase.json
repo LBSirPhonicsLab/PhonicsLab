@@ -1,4 +1,7 @@
 {
+  "firestore": {
+    "rules": "firestore.rules"
+  },
   "hosting": {
     "public": ".",
     "cleanUrls": true,
@@ -37,6 +40,8 @@
       { "source": "/udgam/", "destination": "/modules/udgam/index.html", "type": 301 }
     ],
     "rewrites": [
+      { "source": "/admin", "destination": "/pages/admin.html" },
+      { "source": "/admin-login", "destination": "/pages/admin-login.html" },
       { "source": "/district-register", "destination": "/pages/district-register.html" },
       { "source": "/district-register.html", "destination": "/pages/district-register.html" },
       { "source": "/sound-wall", "destination": "/pages/sound-wall.html" },

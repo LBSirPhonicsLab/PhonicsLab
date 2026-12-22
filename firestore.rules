@@ -1,0 +1,81 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function myDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function hasUserDoc() {
+      return isSignedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function isBootstrapOwner() {
+      return isSignedIn()
+        && request.auth.token.email == 'phonics.scert2026@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function isSuperAdmin() {
+      return isBootstrapOwner()
+        || (hasUserDoc() && myDoc().role == 'super_admin' && myDoc().status == 'approved');
+    }
+
+    function isSubAdmin() {
+      return hasUserDoc() && myDoc().role == 'sub_admin' && myDoc().status == 'approved';
+    }
+
+    match /users/{userId} {
+      // Read: Super Admin reads all; Sub-Admin reads self + their managed L3 users; User reads self
+      allow read: if isSuperAdmin()
+        || (isSignedIn() && request.auth.uid == userId)
+        || (isSubAdmin() && resource.data.role == 'user' && resource.data.managedBy == request.auth.uid);
+
+      // Create on signup: Bootstrap owner can create super_admin; others can only create pending 'user'
+      allow create: if isSuperAdmin()
+        || (
+          isSignedIn()
+          && request.auth.uid == userId
+          && request.resource.data.role == 'user'
+          && request.resource.data.status == 'pending'
+        );
+
+      // Update:
+      // 1) Super Admin can update/override/move/revoke anyone
+      // 2) Sub-Admin can ONLY approve/suspend L3 users they manage (cannot change role or managedBy)
+      // 3) User can update own profile details only (never role, status, scope, or managedBy)
+      allow update: if isSuperAdmin()
+        || (
+          isSubAdmin()
+          && resource.data.role == 'user'
+          && resource.data.managedBy == request.auth.uid
+          && request.resource.data.role == 'user'
+          && request.resource.data.managedBy == resource.data.managedBy
+          && request.resource.data.status in ['pending', 'approved', 'suspended']
+        )
+        || (
+          isSignedIn()
+          && request.auth.uid == userId
+          && request.resource.data.role == resource.data.role
+          && request.resource.data.status == resource.data.status
+          && request.resource.data.managedBy == resource.data.managedBy
+          && request.resource.data.scope == resource.data.scope
+        );
+
+      // Only Super Admin can delete accounts
+      allow delete: if isSuperAdmin();
+    }
+
+    match /audit_logs/{logId} {
+      allow read: if isSuperAdmin()
+        || (isSubAdmin() && resource.data.actorUid == request.auth.uid);
+      allow create: if isSuperAdmin()
+        || (isSubAdmin() && request.resource.data.actorUid == request.auth.uid);
+      allow update, delete: if false; // Immutable audit log!
+    }
+  }
+}

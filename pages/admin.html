@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3-Level RBAC Admin Panel — English Phonics Lab</title>
+  <meta name="theme-color" content="#0f172a">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/admin-panel.css">
+</head>
+<body class="adm-body">
+  <header class="adm-topbar">
+    <div class="adm-topbar-inner">
+      <a href="/" class="adm-brand">
+        <img src="/assets/icons/icon-192.png" alt="SCERT UP Phonics Lab">
+        <div>
+          <strong>RBAC Admin Center</strong>
+          <span id="whoamiSubtitle">Checking authentication...</span>
+        </div>
+      </a>
+      <div class="adm-actions">
+        <span id="roleBadgeHeader" class="adm-badge l3">Loading...</span>
+        <a href="/" class="adm-btn sm">🏠 Home</a>
+        <button type="button" id="logoutBtn" class="adm-btn sm danger">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="adm-wrap">
+    <div id="panelAlert" class="adm-alert" role="alert"></div>
+
+    <!-- Stats Row -->
+    <section id="statsRow" class="adm-stats" style="display:none;">
+      <div class="adm-stat"><small>Total Users</small><strong id="statTotal">0</strong></div>
+      <div class="adm-stat"><small>Level 2 Sub-Admins</small><strong id="statL2">0</strong></div>
+      <div class="adm-stat"><small>Pending Approvals</small><strong id="statPending">0</strong></div>
+      <div class="adm-stat"><small>Approved Users</small><strong id="statApproved">0</strong></div>
+    </section>
+
+    <!-- View Tabs (Visible to L1 / L2) -->
+    <div id="viewTabs" class="adm-view-tabs" style="display:none;">
+      <button type="button" class="adm-btn primary" data-tab="users">Users &amp; Approvals</button>
+      <button type="button" class="adm-btn" data-tab="l2" id="tabL2Btn" style="display:none;">Level 2 Sub-Admins</button>
+      <button type="button" class="adm-btn" data-tab="logs">Audit Logs</button>
+    </div>
+
+    <!-- Pending / L3 User View -->
+    <section id="l3View" class="adm-card" style="display:none;">
+      <div class="adm-card-head">
+        <h2 id="l3Title">Account Status</h2>
+      </div>
+      <p id="l3Message" style="color:var(--v6-text-muted); line-height:1.6;"></p>
+      <div id="l3Links" style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;"></div>
+    </section>
+
+    <!-- Users Table (L1 sees all, L2 sees only their managed L3 users) -->
+    <section id="usersSection" class="adm-card" style="display:none;">
+      <div class="adm-card-head">
+        <h2 id="usersHeading">Managed Users</h2>
+        <input id="userSearchInput" class="adm-input" style="max-width:260px; min-height:36px;" type="search" placeholder="Search name, email, district...">
+      </div>
+      <div class="adm-table-wrap">
+        <table class="adm-table">
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th>District / Scope</th>
+              <th>Managed By</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="usersTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- L2 Sub-Admins Management (L1 Super Admin Only) -->
+    <section id="l2Section" class="adm-card" style="display:none;">
+      <div class="adm-card-head">
+        <h2>Level 2 Sub-Admins Control (Owner Override Enabled)</h2>
+      </div>
+      <div class="adm-table-wrap">
+        <table class="adm-table">
+          <thead>
+            <tr>
+              <th>Sub-Admin</th>
+              <th>Status</th>
+              <th>Assigned Districts</th>
+              <th>Assigned Modules</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="l2TableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Audit Logs -->
+    <section id="logsSection" class="adm-card" style="display:none;">
+      <div class="adm-card-head">
+        <h2>Immutable Audit Logs</h2>
+      </div>
+      <div class="adm-table-wrap">
+        <table class="adm-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Actor</th>
+              <th>Action</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody id="logsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/admin/rbac-admin.js"></script>
+</body>
+</html>

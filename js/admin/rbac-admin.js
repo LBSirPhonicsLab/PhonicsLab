@@ -1,0 +1,335 @@
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {
+  getFirestore,
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  setDoc,
+  updateDoc,
+  addDoc,
+  query,
+  where,
+  orderBy,
+  limit,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { FIREBASE_CONFIG, BOOTSTRAP_SUPER_ADMIN_EMAIL } from "/js/config/firebase-config.js";
+
+const app = initializeApp(FIREBASE_CONFIG);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let currentUser = null;
+let myProfile = null;
+let allUsers = [];
+let subAdmins = [];
+
+const alertBox = document.getElementById("panelAlert");
+function showAlert(msg, type = "info") {
+  alertBox.textContent = msg;
+  alertBox.className = "adm-alert show " + type;
+  setTimeout(() => { alertBox.className = "adm-alert"; }, 4500);
+}
+
+function escapeHtml(s) {
+  return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function roleLabel(role) {
+  if (role === "super_admin") return '<span class="adm-badge l1">Level 1 • Owner</span>';
+  if (role === "sub_admin") return '<span class="adm-badge l2">Level 2 • Sub-Admin</span>';
+  return '<span class="adm-badge l3">Level 3 • User</span>';
+}
+
+function statusBadge(status) {
+  return `<span class="adm-badge ${escapeHtml(status || "pending")}">${escapeHtml((status || "pending").toUpperCase())}</span>`;
+}
+
+async function writeAudit(action, targetUid, details) {
+  try {
+    await addDoc(collection(db, "audit_logs"), {
+      actorUid: currentUser.uid,
+      actorEmail: currentUser.email || "",
+      actorRole: myProfile.role,
+      targetUid: targetUid || "",
+      action,
+      details,
+      timestamp: serverTimestamp()
+    });
+  } catch (e) {}
+}
+
+function switchTab(tab) {
+  document.querySelectorAll("#viewTabs button").forEach((b) => {
+    b.classList.toggle("primary", b.dataset.tab === tab);
+  });
+  document.getElementById("usersSection").style.display = tab === "users" ? "" : "none";
+  document.getElementById("l2Section").style.display = tab === "l2" ? "" : "none";
+  document.getElementById("logsSection").style.display = tab === "logs" ? "" : "none";
+}
+
+function renderUsersTable(filterText = "") {
+  const tbody = document.getElementById("usersTableBody");
+  const q = filterText.trim().toLowerCase();
+  const isL1 = myProfile.role === "super_admin";
+
+  const rows = allUsers.filter((u) => {
+    if (!q) return true;
+    return (u.name + " " + u.email + " " + (u.district || "") + " " + u.role).toLowerCase().includes(q);
+  });
+
+  if (!rows.length) {
+    tbody.innerHTML = '<tr><td colspan="6" style="color:var(--v6-text-muted);text-align:center;padding:24px;">No users found.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = rows.map((u) => {
+    const scopeDistricts = (u.scope && u.scope.districts ? u.scope.districts.join(", ") : "") || u.district || "—";
+    const managerObj = subAdmins.find((s) => s.id === u.managedBy);
+    const managerName = managerObj ? managerObj.name : (u.managedBy ? u.managedBy.slice(0, 6) + "…" : "Unassigned");
+
+    let actions = "";
+    if (isL1 && u.id !== currentUser.uid) {
+      const assignOptions = ['<option value="">Assign L2 Sub-Admin…</option>']
+        .concat(subAdmins.map((s) => `<option value="${s.id}" ${s.id === u.managedBy ? "selected" : ""}>${escapeHtml(s.name)}</option>`))
+        .join("");
+
+      actions = `
+        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+          ${u.status !== "approved" ? `<button class="adm-btn sm success" data-act="status" data-id="${u.id}" data-val="approved">Approve</button>` : ""}
+          ${u.status === "approved" ? `<button class="adm-btn sm warn" data-act="status" data-id="${u.id}" data-val="suspended">Suspend</button>` : ""}
+          ${u.role === "user" ? `<button class="adm-btn sm primary" data-act="promote" data-id="${u.id}">Make L2</button>` : ""}
+          ${u.role === "sub_admin" ? `<button class="adm-btn sm danger" data-act="demote" data-id="${u.id}">Revoke L2</button>` : ""}
+          ${u.role === "user" ? `<select class="adm-select" style="width:auto;min-height:32px;font-size:0.74rem;" data-act="assign" data-id="${u.id}">${assignOptions}</select>` : ""}
+        </div>`;
+    } else if (myProfile.role === "sub_admin" && u.role === "user" && u.managedBy === currentUser.uid) {
+      actions = `
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          ${u.status !== "approved" ? `<button class="adm-btn sm success" data-act="status" data-id="${u.id}" data-val="approved">Approve</button>` : ""}
+          ${u.status === "approved" ? `<button class="adm-btn sm warn" data-act="status" data-id="${u.id}" data-val="suspended">Suspend</button>` : ""}
+        </div>`;
+    } else {
+      actions = '<span style="color:var(--v6-text-muted);font-size:0.76rem;">Owner / Protected</span>';
+    }
+
+    return `
+      <tr>
+        <td><strong>${escapeHtml(u.name)}</strong><br><small style="color:var(--v6-text-muted)">${escapeHtml(u.email)}</small></td>
+        <td>${roleLabel(u.role)}</td>
+        <td>${statusBadge(u.status)}</td>
+        <td>${escapeHtml(scopeDistricts)}</td>
+        <td>${escapeHtml(managerName)}</td>
+        <td>${actions}</td>
+      </tr>`;
+  }).join("");
+
+  tbody.querySelectorAll("[data-act]").forEach((el) => {
+    const act = el.dataset.act;
+    const id = el.dataset.id;
+    if (act === "assign") {
+      el.addEventListener("change", () => updateManagedBy(id, el.value));
+    } else if (act === "status") {
+      el.addEventListener("click", () => updateUserStatus(id, el.dataset.val));
+    } else if (act === "promote") {
+      el.addEventListener("click", () => updateUserRole(id, "sub_admin"));
+    } else if (act === "demote") {
+      el.addEventListener("click", () => updateUserRole(id, "user"));
+    }
+  });
+}
+
+function renderL2Table() {
+  const tbody = document.getElementById("l2TableBody");
+  if (!subAdmins.length) {
+    tbody.innerHTML = '<tr><td colspan="5" style="color:var(--v6-text-muted);text-align:center;padding:24px;">No Level 2 Sub-Admins yet. Promote any user from "Users & Approvals" tab.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = subAdmins.map((s) => `
+    <tr>
+      <td><strong>${escapeHtml(s.name)}</strong><br><small style="color:var(--v6-text-muted)">${escapeHtml(s.email)}</small></td>
+      <td>${statusBadge(s.status)}</td>
+      <td><input class="adm-input" style="min-height:34px;font-size:0.78rem;" data-l2-dist="${s.id}" value="${escapeHtml((s.scope?.districts || []).join(", "))}" placeholder="Lucknow, Prayagraj"></td>
+      <td><input class="adm-input" style="min-height:34px;font-size:0.78rem;" data-l2-mod="${s.id}" value="${escapeHtml((s.scope?.modules || []).join(", "))}" placeholder="phonetics, biodiversity, udgam"></td>
+      <td>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="adm-btn sm primary" data-l2-save="${s.id}">Save Scope</button>
+          <button class="adm-btn sm danger" data-l2-revoke="${s.id}">Revoke L2</button>
+        </div>
+      </td>
+    </tr>`).join("");
+
+  tbody.querySelectorAll("[data-l2-save]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const id = btn.dataset.l2Save;
+      const distVal = tbody.querySelector(`[data-l2-dist="${id}"]`).value;
+      const modVal = tbody.querySelector(`[data-l2-mod="${id}"]`).value;
+      const districts = distVal.split(",").map((x) => x.trim()).filter(Boolean);
+      const modules = modVal.split(",").map((x) => x.trim()).filter(Boolean);
+      await updateDoc(doc(db, "users", id), {
+        scope: { districts, modules },
+        updatedAt: serverTimestamp()
+      });
+      await writeAudit("update_l2_scope", id, `Districts: ${districts.join(",")}; Modules: ${modules.join(",")}`);
+      showAlert("Sub-Admin scope updated!", "ok");
+      await loadAdminData();
+    });
+  });
+
+  tbody.querySelectorAll("[data-l2-revoke]").forEach((btn) => {
+    btn.addEventListener("click", () => updateUserRole(btn.dataset.l2Revoke, "user"));
+  });
+}
+
+async function updateUserStatus(uid, status) {
+  await updateDoc(doc(db, "users", uid), {
+    status,
+    approvedBy: currentUser.uid,
+    updatedAt: serverTimestamp()
+  });
+  await writeAudit(status === "approved" ? "approve_user" : "suspend_user", uid, `Status set to ${status}`);
+  showAlert(`User status updated to ${status.toUpperCase()}!`, "ok");
+  await loadAdminData();
+}
+
+async function updateUserRole(uid, role) {
+  await updateDoc(doc(db, "users", uid), {
+    role,
+    status: role === "sub_admin" ? "approved" : "approved",
+    approvedBy: currentUser.uid,
+    updatedAt: serverTimestamp()
+  });
+  await writeAudit(role === "sub_admin" ? "promote_l2" : "revoke_l2", uid, `Role changed to ${role}`);
+  showAlert(`Role updated to ${role}!`, "ok");
+  await loadAdminData();
+}
+
+async function updateManagedBy(uid, subAdminUid) {
+  await updateDoc(doc(db, "users", uid), {
+    managedBy: subAdminUid,
+    updatedAt: serverTimestamp()
+  });
+  await writeAudit("move_user", uid, `Reassigned to L2: ${subAdminUid || "Unassigned"}`);
+  showAlert("User assignment updated!", "ok");
+  await loadAdminData();
+}
+
+async function loadLogs() {
+  const tbody = document.getElementById("logsTableBody");
+  try {
+    const q = myProfile.role === "super_admin"
+      ? query(collection(db, "audit_logs"), orderBy("timestamp", "desc"), limit(50))
+      : query(collection(db, "audit_logs"), where("actorUid", "==", currentUser.uid), orderBy("timestamp", "desc"), limit(30));
+    const snap = await getDocs(q);
+    if (snap.empty) {
+      tbody.innerHTML = '<tr><td colspan="4" style="color:var(--v6-text-muted);text-align:center;padding:20px;">No audit logs yet.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = snap.docs.map((d) => {
+      const l = d.data();
+      const dt = l.timestamp && l.timestamp.toDate ? l.timestamp.toDate().toLocaleString() : "—";
+      return `<tr><td>${escapeHtml(dt)}</td><td>${escapeHtml(l.actorEmail)}<br><small style="color:var(--v6-text-muted)">${escapeHtml(l.actorRole)}</small></td><td><strong>${escapeHtml(l.action)}</strong></td><td>${escapeHtml(l.details)}</td></tr>`;
+    }).join("");
+  } catch (e) {
+    tbody.innerHTML = '<tr><td colspan="4" style="color:var(--v6-text-muted);text-align:center;padding:20px;">Logs will appear after Firestore index is active.</td></tr>';
+  }
+}
+
+async function loadAdminData() {
+  const isL1 = myProfile.role === "super_admin";
+  if (isL1) {
+    const snap = await getDocs(collection(db, "users"));
+    allUsers = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    subAdmins = allUsers.filter((u) => u.role === "sub_admin");
+  } else {
+    const q = query(collection(db, "users"), where("role", "==", "user"), where("managedBy", "==", currentUser.uid));
+    const snap = await getDocs(q);
+    allUsers = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    subAdmins = [myProfile];
+  }
+
+  document.getElementById("statTotal").textContent = allUsers.length;
+  document.getElementById("statL2").textContent = subAdmins.length;
+  document.getElementById("statPending").textContent = allUsers.filter((u) => u.status === "pending").length;
+  document.getElementById("statApproved").textContent = allUsers.filter((u) => u.status === "approved").length;
+
+  renderUsersTable(document.getElementById("userSearchInput").value || "");
+  if (isL1) renderL2Table();
+  await loadLogs();
+}
+
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+  await signOut(auth);
+  location.href = "/admin-login";
+});
+
+document.getElementById("userSearchInput").addEventListener("input", (e) => {
+  renderUsersTable(e.target.value);
+});
+
+document.querySelectorAll("#viewTabs button").forEach((b) => {
+  b.addEventListener("click", () => switchTab(b.dataset.tab));
+});
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    location.href = "/admin-login";
+    return;
+  }
+  currentUser = user;
+  document.getElementById("whoamiSubtitle").textContent = user.email || user.uid;
+
+  try {
+    const ref = doc(db, "users", user.uid);
+    let snap = await getDoc(ref);
+    if (!snap.exists()) {
+      const isOwner = (user.email || "").toLowerCase() === BOOTSTRAP_SUPER_ADMIN_EMAIL.toLowerCase();
+      await setDoc(ref, {
+        name: user.displayName || (user.email || "").split("@")[0],
+        email: user.email || "",
+        role: isOwner ? "super_admin" : "user",
+        status: isOwner ? "approved" : "pending",
+        district: "",
+        scope: { districts: isOwner ? ["ALL"] : [], modules: isOwner ? ["phonetics", "biodiversity", "udgam"] : [] },
+        managedBy: "",
+        approvedBy: isOwner ? "system_bootstrap" : "",
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      });
+      snap = await getDoc(ref);
+    }
+
+    myProfile = { id: snap.id, ...snap.data() };
+    document.getElementById("roleBadgeHeader").outerHTML = roleLabel(myProfile.role);
+
+    if (myProfile.role === "super_admin" || (myProfile.role === "sub_admin" && myProfile.status === "approved")) {
+      document.getElementById("statsRow").style.display = "";
+      document.getElementById("viewTabs").style.display = "flex";
+      document.getElementById("usersSection").style.display = "";
+      if (myProfile.role === "super_admin") {
+        document.getElementById("tabL2Btn").style.display = "";
+        document.getElementById("usersHeading").textContent = "All Users & Approvals (Owner Override Active)";
+      } else {
+        document.getElementById("usersHeading").textContent = "My Assigned Level 3 Users";
+      }
+      await loadAdminData();
+    } else {
+      const l3 = document.getElementById("l3View");
+      l3.style.display = "";
+      if (myProfile.status === "approved") {
+        document.getElementById("l3Title").textContent = "Welcome, " + myProfile.name;
+        document.getElementById("l3Message").textContent = "आपका खाता सक्रिय (Approved) है। नीचे दिए गए मॉड्यूल का उपयोग करें।";
+        document.getElementById("l3Links").innerHTML = `
+          <a href="/" class="adm-btn primary">🗣️ English Phonics Lab</a>
+          <a href="/biodiversity" class="adm-btn success">🌿 Biodiversity Hub</a>
+          <a href="/udgam" class="adm-btn warn">🚀 UDGAM Dashboard</a>`;
+      } else {
+        document.getElementById("l3Title").textContent = "Approval Pending (अनुमोदन लंबित)";
+        document.getElementById("l3Message").textContent = `आपका खाता (${myProfile.email}) अभी '${myProfile.status}' स्थिति में है। Level 2 Sub-Admin या Level 1 Super Admin के अप्रूवल के बाद आपको पूरा एक्सेस मिलेगा।`;
+      }
+    }
+  } catch (err) {
+    showAlert("Firestore अभी सक्रिय नहीं है या अनुमति नहीं है — कृपया Firebase Console में Authentication और Firestore Database को Enable करें। (" + (err.message || err) + ")", "err");
+  }
+});

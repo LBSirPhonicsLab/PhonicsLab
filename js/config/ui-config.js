@@ -57,6 +57,8 @@ window.PHONICS_UI_CONFIG = {
   ],
 
   admin: [
+    { icon: '🔐', title: '3-Level RBAC Admin Portal (Login)', sub: 'Owner • Sub-Admin • Educator approvals', url: '/admin-login' },
+    { icon: '👑', title: 'RBAC Admin Dashboard', sub: 'Manage L2 Sub-Admins, L3 Users & Audit Logs', url: '/admin' },
     { icon: '✏️', title: 'Test Question Editor', sub: 'Edit or add Pre/Post questions', actionKey: 'openAssessmentEditor:pre' },
     { icon: '🔑', title: 'Pre-Test Answer Key', sub: 'Set correct answers & points', url: '/pretest-answer-key.html' },
     { icon: '🎧', title: 'Trainer Audio Review Hub', sub: 'Evaluate teacher voice links', url: '/teacher-voice-test.html?mode=admin' },
