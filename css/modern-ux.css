@@ -264,6 +264,32 @@ html {
   }
 }
 
+/* ---------- Zero Layout-Shift Bilingual Typography Lock (E <-> H) ---------- */
+#v6HomeShell [data-i18n],
+#v6HomeShell .v6-nav-btn,
+#v6HomeShell .v6-btn,
+#v6HomeShell .v6-icon-btn {
+  line-height: 1.4 !important;
+  vertical-align: middle;
+}
+
+#v6HomeShell .v6-nav-btn {
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+}
+
+#v6HomeShell .v6-hero-cta .v6-btn {
+  min-height: 46px;
+}
+
+html[data-ui-lang="hi"] #v6HomeShell h2[data-i18n],
+html[data-ui-lang="en"] #v6HomeShell h2[data-i18n] {
+  min-height: 1.5em;
+  display: flex;
+  align-items: center;
+}
+
 /* ---------- Ultra-Clean Mobile & Tablet Header (ZERO Clipping!) ---------- */
 @media (max-width: 768px) {
   #v6HomeShell .v6-header {
