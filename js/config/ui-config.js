@@ -35,7 +35,9 @@ window.PHONICS_UI_CONFIG = {
     { icon: '🌿', title: 'Biodiversity India Hub', sub: 'Training module, Book Reader & Visual Dashboard', url: '/modules/biodiversity/index.html' },
     { icon: '📖', title: 'Biodiversity Book Reader (200 Pages)', sub: 'Interactive Hindi/English book reader', url: '/modules/biodiversity/book_reader.html' },
     { icon: '🚀', title: 'UDGAM Dashboard Portal', sub: 'Teacher search, UP map, analytics & reports', url: '/modules/udgam/index.html' },
-    { icon: '🗺️', title: 'UDGAM UP 75-District Map', sub: 'Interactive district visualization', url: '/modules/udgam/map.html' }
+    { icon: '🗺️', title: 'UDGAM UP 75-District Map', sub: 'Interactive district visualization', url: '/modules/udgam/map.html' },
+    { icon: '🎬', title: 'UDGAM Teacher Video Archive Model', sub: 'Video submission plan, official letter & PDFs', url: '/modules/udgam/video-archive/udgam_model.html' },
+    { icon: '📹', title: 'UDGAM Video Submission Form', sub: 'Teacher video portal form preview & guide', url: '/modules/udgam/video-archive/portal/Preview_Form.html' }
   ],
 
   workshop: [

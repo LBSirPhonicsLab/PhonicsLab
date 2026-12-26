@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<title>UDGAM — औपचारिक पत्र (वीडियो संग्रह निर्देश)</title>
+<style>
+  @page {
+    size: A4;
+    margin: 9mm 12mm 9mm 12mm;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Nirmala UI", "Mangal", "Noto Sans Devanagari", sans-serif;
+    font-size: 8.1pt;
+    line-height: 1.34;
+    color: #111827;
+    background: #ffffff;
+  }
+
+  .letter-head {
+    text-align: center;
+    border-bottom: 1.8px solid #0f3a5d;
+    padding-bottom: 5px;
+    margin-bottom: 7px;
+  }
+
+  .letter-head .org {
+    font-size: 11.8pt;
+    font-weight: 700;
+    color: #0f3a5d;
+    margin: 0;
+  }
+
+  .letter-head .sub {
+    font-size: 8.2pt;
+    color: #334155;
+    margin: 1px 0 0 0;
+    font-weight: 600;
+  }
+
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 8pt;
+    margin-bottom: 6px;
+    color: #1f2937;
+  }
+
+  .address-block {
+    margin-bottom: 5px;
+    font-size: 8pt;
+  }
+
+  .address-block .label {
+    font-weight: 700;
+    color: #0f3a5d;
+  }
+
+  .subject {
+    background: #f1f5f9;
+    border-left: 3px solid #0f3a5d;
+    padding: 4px 8px;
+    margin: 5px 0 6px 0;
+    font-size: 8.2pt;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  p {
+    margin: 0 0 4.5px 0;
+    text-align: justify;
+  }
+
+  h4 {
+    margin: 6px 0 3px 0;
+    font-size: 8.6pt;
+    color: #0f3a5d;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 1px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 3px 0 5px 0;
+    font-size: 7.5pt;
+    page-break-inside: avoid;
+  }
+
+  th {
+    background: #0f3a5d;
+    color: #ffffff;
+    font-weight: 700;
+    text-align: left;
+    padding: 3px 5px;
+    border: 1px solid #0f3a5d;
+  }
+
+  td {
+    padding: 2.8px 5px;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+  }
+
+  tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+
+  ul, ol {
+    margin: 2px 0 4px 18px;
+    padding: 0;
+    font-size: 7.8pt;
+  }
+
+  li {
+    margin-bottom: 1.5px;
+  }
+
+  .cat-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px 6px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 3px;
+    padding: 4px 7px;
+    font-size: 7.4pt;
+    margin: 3px 0 5px 0;
+  }
+
+  .sign-block {
+    margin-top: 8px;
+    display: flex;
+    justify-content: flex-end;
+    page-break-inside: avoid;
+  }
+
+  .sign-inner {
+    width: 220px;
+    text-align: center;
+    font-size: 8pt;
+    line-height: 1.35;
+  }
+
+  .sign-inner .name {
+    font-weight: 700;
+    margin-top: 18px;
+    color: #0f172a;
+  }
+
+  .copy-to {
+    margin-top: 7px;
+    border-top: 1px dashed #94a3b8;
+    padding-top: 4px;
+    font-size: 7.3pt;
+    color: #334155;
+    page-break-inside: avoid;
+  }
+</style>
+<style id="v6HomeFabOnly">.v6-back-home-fab{position:fixed;bottom:16px;left:16px;z-index:99999;width:44px;height:44px;border-radius:50%;background:rgba(15,23,42,.9);border:none;box-shadow:0 8px 22px rgba(2,6,23,.4);display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:0;color:transparent;backdrop-filter:blur(10px);transition:transform .16s ease,background .16s ease}.v6-back-home-fab::before{content:"";width:20px;height:20px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.5L12 3l9 7.5'/%3E%3Cpath d='M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5'/%3E%3C/svg%3E")}.v6-back-home-fab:hover{transform:translateY(-2px) scale(1.06);background:#2563eb}@media print{.v6-back-home-fab{display:none!important}}</style>
+</head>
+<body>
+
+  <div class="letter-head">
+    <p class="org">कार्यालय — उद्गम (UDGAM) डिजिटल नवाचार प्रकोष्ठ</p>
+    <p class="sub">उत्तर प्रदेश (प्रस्तावित परिपत्र / औपचारिक पत्र प्रारूप)</p>
+  </div>
+
+  <div class="meta-row">
+    <div><b>पत्रांक:</b> UDGAM / वीडियो-संग्रह / 2026–27 / _________</div>
+    <div><b>दिनांक:</b> 23 दिसंबर, 2026</div>
+  </div>
+
+  <div class="address-block">
+    <div><span class="label">प्रेषक:</span> निदेशक / समन्वयक, उद्गम (UDGAM) डिजिटल नवाचार प्रकोष्ठ, उत्तर प्रदेश।</div>
+    <div style="margin-top:4px;"><span class="label">सेवा में:</span> समस्त जिला बेसिक शिक्षा अधिकारी / प्राचार्य डायट / खंड शिक्षा अधिकारी / प्रधानाध्यापक एवं शिक्षकगण,<br/>उत्तर प्रदेश।</div>
+  </div>
+
+  <div class="subject">
+    विषय: “UDGAM – Digital Teacher Video Archive” हेतु प्रदेश के शिक्षकों से नवाचार एवं शिक्षण वीडियो क्लिप आमंत्रित किए जाने के संबंध में।
+  </div>
+
+  <p><b>महोदय / महोदया,</b></p>
+
+  <p>अवगत कराना है कि उत्तर प्रदेश के बेसिक एवं माध्यमिक विद्यालयों में कार्यरत शिक्षकों द्वारा किए जा रहे उत्कृष्ट शैक्षिक नवाचारों, शिक्षण गतिविधियों एवं TLM निर्माण आदि को एक केंद्रीकृत, सुरक्षित और खोजने योग्य डिजिटल संग्रह के रूप में सहेजने हेतु <b>“UDGAM – Digital Teacher Video Archive”</b> विकसित किया जा रहा है। इस संग्रह का उपयोग भविष्य में राज्य स्तरीय प्रशिक्षण सामग्री, शैक्षिक डॉक्यूमेंट्री एवं सर्वश्रेष्ठ अभ्यासों (Best Practices) के प्रसार में किया जाएगा।</p>
+
+  <p>इस हेतु प्रदेश के समस्त शिक्षकों को एक <b>साझा ऑनलाइन अपलोड लिंक</b> उपलब्ध कराया जा रहा है। शिक्षक अपने मोबाइल अथवा लैपटॉप से सीधे अपनी वीडियो क्लिप अपलोड कर सकेंगे (किसी व्यक्तिगत Google Drive लिंक या OTP की आवश्यकता नहीं होगी)।</p>
+
+  <h4>1. वीडियो जमा करने की प्रक्रिया (Step-by-Step)</h4>
+  <ol>
+    <li>जारी किए गए साझा UDGAM अपलोड लिंक को मोबाइल अथवा कंप्यूटर ब्राउज़र में खोलें।</li>
+    <li>उपलब्ध शिक्षक सूची से अपना <b>नाम</b> (विद्यालय, ब्लॉक एवं जनपद सहित) चुनें। सूची में नाम न होने की स्थिति में <i>“मेरा नाम सूची में नहीं है”</i> विकल्प के माध्यम से अनुरोध दर्ज करें।</li>
+    <li>अपनी वीडियो की <b>मुख्य श्रेणी</b> चुनें, स्पष्ट <b>शीर्षक</b>, संक्षिप्त <b>विवरण</b> और <b>3–5 खोज शब्द (Keywords)</b> लिखें।</li>
+    <li>मोबाइल या लैपटॉप से अपनी वीडियो फ़ाइल चुनकर सीधे अपलोड करें। एक शिक्षक एक से अधिक वीडियो भी अपलोड कर सकते हैं, परंतु प्रत्येक वीडियो का विवरण अलग-अलग दर्ज करना अनिवार्य होगा।</li>
+    <li>अपलोड से पूर्व वीडियो के शैक्षिक उपयोग एवं संग्रह की <b>सहमति (Consent)</b> पर टिक करें। अपलोड पूर्ण होने पर प्राप्त <b>Video ID</b> सुरक्षित रखें।</li>
+  </ol>
+
+  <h4>2. शिक्षकों से ली जाने वाली अनिवार्य जानकारी</h4>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:28%;">आवश्यक विवरण (Field)</th>
+        <th style="width:72%;">स्पष्टीकरण / नियम</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><b>शिक्षक का नाम व पहचान</b></td><td>सूची से चयन (विद्यालय, विकासखंड एवं जनपद सहित) — Teacher ID स्वतः संलग्न होगी।</td></tr>
+      <tr><td><b>मुख्य श्रेणी / विषय</b></td><td>नीचे दी गई 12 मानक श्रेणियों में से चयन (अथवा अन्य की स्थिति में स्वयं का शीर्षक)।</td></tr>
+      <tr><td><b>वीडियो का शीर्षक</b></td><td>नवाचार या गतिविधि का स्पष्ट व संक्षिप्त शीर्षक (प्रत्येक वीडियो हेतु अलग)।</td></tr>
+      <tr><td><b>संक्षिप्त विवरण</b></td><td>वीडियो में दर्शाई गई विधि, नवाचार और बच्चों को हुए लाभ का विवरण।</td></tr>
+      <tr><td><b>Keywords (3–5 शब्द)</b></td><td>भविष्य में सर्च हेतु प्रमुख शब्द (जैसे: गणित खेल, TLM, गतिविधि आधारित शिक्षण)।</td></tr>
+      <tr><td><b>वीडियो फ़ाइल</b></td><td>MP4 फ़ॉर्मेट में स्पष्ट आवाज़ व रोशनी वाली 1 से 3 मिनट की क्लिप।</td></tr>
+      <tr><td><b>उपयोग की सहमति</b></td><td>UDGAM संग्रह, प्रशिक्षण एवं चयनित शैक्षिक संकलन में उपयोग की अनुमति।</td></tr>
+    </tbody>
+  </table>
+
+  <h4>3. वीडियो हेतु निर्धारित 12 मानक मुख्य श्रेणियाँ</h4>
+  <div class="cat-list">
+    <div>1. गणित शिक्षण</div><div>2. विज्ञान शिक्षण</div><div>3. भाषा एवं साक्षरता</div>
+    <div>4. गतिविधि आधारित शिक्षण</div><div>5. TLM निर्माण</div><div>6. ICT एवं डिजिटल शिक्षा</div>
+    <div>7. मूल्यांकन एवं आकलन</div><div>8. समावेशी शिक्षा</div><div>9. पर्यावरण संरक्षण</div>
+    <div>10. खेल एवं स्वास्थ्य</div><div>11. व्यावसायिक शिक्षा</div><div>12. समुदाय सहभागिता</div>
+  </div>
+
+  <h4>4. आवश्यक गुणवत्ता एवं गोपनीयता निर्देश</h4>
+  <ul>
+    <li>वीडियो की अवधि सामान्यतः <b>1 से 3 मिनट</b> रखें, आवाज़ स्पष्ट हो तथा कैमरा स्थिर रखकर पर्याप्त रोशनी में रिकॉर्ड करें।</li>
+    <li>मूल अपलोड वीडियो सुरक्षित रखी जाएगी; पहचान हेतु अलग प्रति पर शिक्षक का नाम, विद्यालय, जनपद, <code>Video ID</code> एवं <code>QR कोड</code> स्वतः अंकित किया जाएगा।</li>
+    <li>यदि किसी वीडियो में बच्चों के चेहरे अथवा आवाज़ सम्मिलित हों, तो आवश्यक विद्यालय एवं अभिभावक अनुमति तथा गोपनीयता मानकों का पालन सुनिश्चित किया जाए।</li>
+    <li>समीक्षा उपरांत अनुपयुक्त वीडियो को अस्वीकृत (Rejected) कर कारण सहित रिकॉर्ड में सुरक्षित रखा जाएगा; आवश्यकता पड़ने पर शिक्षक पुनः वीडियो अपलोड कर सकेंगे।</li>
+  </ul>
+
+  <p>अतः आप सभी से अनुरोध है कि उक्त निर्देशों के अनुरूप अपने जनपद/विकासखंड के अधिकाधिक शिक्षकों को निर्धारित लिंक के माध्यम से गुणवत्तापूर्ण नवाचार वीडियो अपलोड करने हेतु प्रोत्साहित एवं निर्देशित करने का कष्ट करें।</p>
+
+  <div class="sign-block">
+    <div class="sign-inner">
+      <div>भवदीय,</div>
+      <div class="name">(हस्ताक्षर एवं पदनाम)</div>
+      <div>निदेशक / समन्वयक</div>
+      <div>उद्गम (UDGAM) डिजिटल नवाचार प्रकोष्ठ</div>
+      <div>उत्तर प्रदेश</div>
+    </div>
+  </div>
+
+  <div class="copy-to">
+    <b>संलग्नक:</b> UDGAM – Digital Teacher Video Archive प्रस्तावित मॉडल (3-पृष्ठ PDF)।<br/>
+    <b>प्रतिलिपि सूचनार्थ एवं आवश्यक कार्यवाही हेतु प्रेषित:</b>
+    <ol style="margin:3px 0 0 18px;">
+      <li>संबंधित उच्च अधिकारी / राज्य परियोजना कार्यालय, उत्तर प्रदेश।</li>
+      <li>तकनीकी प्रकोष्ठ, उद्गम (UDGAM) पोर्टल — साझा अपलोड लिंक व मास्टर डेटा समन्वय हेतु।</li>
+    </ol>
+  </div>
+
+</body>
+</html>

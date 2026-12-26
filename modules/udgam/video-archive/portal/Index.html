@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UDGAM – शिक्षक वीडियो एवं रील संग्रह पोर्टल</title>
+<style>
+  :root {
+    --navy: #0b2545;
+    --primary: #134074;
+    --teal: #0d9488;
+    --teal-soft: #ccfbf1;
+    --sky-soft: #e0f2fe;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --ok: #15803d;
+    --ok-bg: #f0fdf4;
+    --err: #b91c1c;
+    --err-bg: #fef2f2;
+    --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Nirmala UI", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+    background: #f5f7fb;
+    background-image:
+      radial-gradient(at 8% 4%, rgba(99, 102, 241, 0.11) 0px, transparent 42%),
+      radial-gradient(at 92% 8%, rgba(20, 184, 166, 0.11) 0px, transparent 42%),
+      radial-gradient(at 50% 96%, rgba(244, 114, 182, 0.08) 0px, transparent 45%),
+      radial-gradient(at 15% 65%, rgba(251, 191, 36, 0.08) 0px, transparent 40%);
+    color: #1e293b;
+    line-height: 1.5;
+  }
+
+  /* HERO HEADER */
+  .hero {
+    background: linear-gradient(125deg, #2b4570 0%, #3b6ea5 46%, #2f8f83 82%, #4a7c9b 100%);
+    color: #fff;
+    padding: 28px 16px 38px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 80% 20%, rgba(255,255,255,0.12), transparent 38%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 860px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.14);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 5px 14px; border-radius: 999px;
+    font-size: 0.79rem; font-weight: 600; margin-bottom: 10px;
+    letter-spacing: 0.2px;
+  }
+  .hero h1 {
+    margin: 0; font-size: 1.72rem; font-weight: 800; letter-spacing: -0.2px;
+  }
+  .hero p {
+    margin: 6px auto 0; max-width: 640px; font-size: 0.92rem; color: #dbeafe;
+  }
+  .hero-actions {
+    margin-top: 14px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
+  }
+  .deadline-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #fbbf24; color: #1e293b;
+    padding: 6px 14px; border-radius: 999px;
+    font-size: 0.82rem; font-weight: 700;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  }
+  .admin-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.14); color: #fff; text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.36);
+    padding: 6px 14px; border-radius: 999px;
+    font-size: 0.82rem; font-weight: 600; transition: all 0.15s;
+  }
+  .admin-pill:hover { background: rgba(255,255,255,0.25); }
+
+  /* CONTAINER & CARDS */
+  .container {
+    max-width: 900px;
+    margin: -22px auto 50px;
+    padding: 0 14px;
+    position: relative;
+    z-index: 2;
+  }
+  .info-banner {
+    background: #fff;
+    border: 1px solid #bae6fd;
+    border-left: 4px solid var(--teal);
+    border-radius: 12px;
+    padding: 12px 15px;
+    margin-bottom: 16px;
+    font-size: 0.86rem;
+    color: #0c4a6e;
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+    box-shadow: var(--shadow);
+  }
+  .info-icon {
+    flex-shrink: 0; width: 32px; height: 32px; border-radius: 8px;
+    background: #f0fdfa; color: var(--teal);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .card-head {
+    display: flex; align-items: center; gap: 11px;
+    margin-bottom: 16px; padding-bottom: 11px;
+    border-bottom: 1.5px solid #f1f5f9;
+  }
+  .sec-icon {
+    width: 40px; height: 40px; border-radius: 11px;
+    color: #fff; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 10px rgba(15,23,42,0.14);
+  }
+  .sec-1 { border-top: 4px solid #6366f1; }
+  .sec-1 .sec-icon { background: linear-gradient(135deg, #6366f1, #818cf8); }
+  .sec-2 { border-top: 4px solid #10b981; }
+  .sec-2 .sec-icon { background: linear-gradient(135deg, #10b981, #34d399); }
+  .sec-3 { border-top: 4px solid #0ea5e9; }
+  .sec-3 .sec-icon { background: linear-gradient(135deg, #0284c7, #2dd4bf); }
+  .sec-4 { border-top: 4px solid #f59e0b; }
+  .sec-4 .sec-icon { background: linear-gradient(135deg, #f59e0b, #fb7185); }
+  .cat-chip[data-idx="0"] .chip-ico { background: #e0e7ff; color: #4338ca; }
+  .cat-chip[data-idx="1"] .chip-ico { background: #cffafe; color: #0e7490; }
+  .cat-chip[data-idx="2"] .chip-ico { background: #fce7f3; color: #be185d; }
+  .cat-chip[data-idx="3"] .chip-ico { background: #fef3c7; color: #b45309; }
+  .cat-chip[data-idx="4"] .chip-ico { background: #ede9fe; color: #6d28d9; }
+  .cat-chip[data-idx="5"] .chip-ico { background: #dbeafe; color: #1d4ed8; }
+  .cat-chip[data-idx="6"] .chip-ico { background: #d1fae5; color: #047857; }
+  .cat-chip[data-idx="7"] .chip-ico { background: #ffedd5; color: #c2410c; }
+  .cat-chip[data-idx="8"] .chip-ico { background: #dcfce7; color: #15803d; }
+  .cat-chip[data-idx="9"] .chip-ico { background: #ffe4e6; color: #be123c; }
+  .cat-chip[data-idx="10"] .chip-ico { background: #f3e8ff; color: #7e22ce; }
+  .cat-chip[data-idx="11"] .chip-ico { background: #e0f2fe; color: #0369a1; }
+  .cat-chip[data-idx="12"] .chip-ico { background: #f1f5f9; color: #475569; }
+  .cat-chip.active .chip-ico { background: rgba(255,255,255,0.25) !important; color: #fff !important; }
+  .cat-chip.active {
+    background: linear-gradient(135deg, #3b6ea5, #2f8f83);
+    color: #fff; border-color: transparent;
+    box-shadow: 0 3px 10px rgba(47,143,131,0.24);
+  }
+  .card-head h2 { margin: 0; font-size: 1.08rem; color: var(--navy); font-weight: 800; }
+  .card-head p { margin: 1px 0 0; font-size: 0.79rem; color: var(--muted); }
+
+  /* FORM CONTROLS */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  @media (max-width: 680px) { .grid, .grid-3 { grid-template-columns: 1fr; } }
+  label {
+    display: block; font-size: 0.82rem; font-weight: 700;
+    margin-bottom: 4px; color: #334155;
+  }
+  .req { color: var(--err); }
+  input, select, textarea {
+    width: 100%; padding: 10px 12px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 9px; font-size: 0.9rem; font-family: inherit;
+    background: #fcfdff; color: var(--text);
+    transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none; background: #fff;
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+  }
+  textarea { resize: vertical; min-height: 68px; }
+  .hint { font-size: 0.76rem; color: var(--muted); margin-top: 3px; }
+
+  /* STICKY COUNTER BAR */
+  .counter-bar {
+    position: sticky; top: 8px; z-index: 20;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border-strong);
+    border-radius: 11px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 8px;
+    box-shadow: 0 6px 18px rgba(15,23,42,0.08);
+  }
+  .counter-left { display: flex; align-items: center; gap: 9px; font-weight: 800; color: var(--navy); font-size: 0.9rem; }
+  .counter-badge {
+    padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .st-warn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+  .st-good { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+
+  /* BULK DROPZONE */
+  .bulk-dropzone {
+    background: linear-gradient(135deg, #eef2ff 0%, #e0f2fe 50%, #ecfdf5 100%);
+    border: 2px dashed #5fa8a0;
+    border-radius: 12px;
+    padding: 22px 16px;
+    text-align: center;
+    margin-bottom: 16px;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .bulk-dropzone:hover, .bulk-dropzone.dragover {
+    background: #e0f2fe; border-color: var(--primary); transform: translateY(-1px);
+  }
+  .upload-circle {
+    width: 54px; height: 54px; margin: 0 auto 8px; border-radius: 15px;
+    background: linear-gradient(135deg, var(--primary), var(--teal));
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 14px rgba(13, 148, 136, 0.28);
+  }
+  .bulk-dropzone h3 { margin: 0 0 3px; color: var(--navy); font-size: 1.02rem; font-weight: 800; }
+  .bulk-dropzone p { margin: 0; font-size: 0.82rem; color: #0f766e; font-weight: 600; }
+  .bulk-dropzone input[type="file"] { display: none; }
+
+  /* VIDEO ITEM CARD */
+  .video-item {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-top: 3.5px solid var(--primary);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .video-item-head {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 11px; padding-bottom: 7px; border-bottom: 1px solid #e2e8f0;
+  }
+  .clip-seq-wrap {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-weight: 800; color: var(--navy); font-size: 0.94rem;
+  }
+  .clip-dot {
+    width: 24px; height: 24px; border-radius: 7px;
+    background: #e0f2fe; color: var(--primary);
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+
+  /* 12 CATEGORY CHIPS */
+  .cat-chips {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 6px 0 12px;
+  }
+  @media (max-width: 680px) { .cat-chips { grid-template-columns: repeat(2, 1fr); } }
+  .cat-chip {
+    background: #fff; border: 1.5px solid #e2e8f0; border-radius: 9px;
+    padding: 7px 9px; font-size: 0.78rem; font-weight: 700; color: #1e293b;
+    cursor: pointer; text-align: left; font-family: inherit;
+    display: flex; align-items: center; gap: 7px;
+    transition: all 0.14s;
+  }
+  .cat-chip .chip-ico {
+    width: 26px; height: 26px; border-radius: 7px; flex-shrink: 0;
+    background: #f1f5f9; color: var(--primary);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cat-chip:hover { border-color: var(--teal); background: #f0fdfa; transform: translateY(-1px); }
+  .cat-chip.active {
+    background: linear-gradient(135deg, var(--primary), var(--teal));
+    color: #fff; border-color: transparent;
+    box-shadow: 0 3px 10px rgba(19,64,116,0.22);
+  }
+  .cat-chip.active .chip-ico { background: rgba(255,255,255,0.2); color: #fff; }
+
+  .title-custom-box {
+    margin-top: 8px; background: #fffbeb;
+    border: 1.5px dashed #f59e0b; border-radius: 9px; padding: 9px 11px;
+  }
+  .selected-file-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin-top: 5px; background: #dcfce7; color: #166534;
+    border: 1px solid #86efac; border-radius: 7px;
+    padding: 4px 9px; font-size: 0.78rem; font-weight: 700;
+  }
+
+  /* BUTTONS */
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 600px) { .btn-row { grid-template-columns: 1fr; } }
+  .btn {
+    border: none; border-radius: 10px; padding: 11px 16px;
+    font-size: 0.92rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    transition: all 0.15s;
+  }
+  .btn-primary {
+    background: linear-gradient(125deg, #3b6ea5 0%, #2f8f83 60%, #4f86c6 100%);
+    color: #fff; width: 100%; padding: 14px; font-size: 1.02rem;
+    box-shadow: 0 6px 18px rgba(47,143,131,0.25);
+  }
+  .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .btn-primary:disabled { background: #94a3b8; box-shadow: none; cursor: not-allowed; transform: none; }
+  .btn-outline { background: #fff; border: 1.5px dashed var(--primary); color: var(--primary); width: 100%; }
+  .btn-outline:hover { background: #f0f9ff; }
+  .btn-soft { background: #f0fdfa; border: 1.5px solid #99f6e4; color: #0f766e; width: 100%; }
+  .btn-soft:hover { background: #ccfbf1; }
+  .btn-danger-sm {
+    background: var(--err-bg); color: var(--err); border: 1px solid #fecaca;
+    padding: 4px 10px; font-size: 0.77rem; border-radius: 7px;
+  }
+
+  /* CONSENT & ALERTS */
+  .consent-box {
+    display: flex; gap: 11px; align-items: flex-start;
+    background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px;
+    padding: 12px 13px; font-size: 0.85rem; margin-bottom: 10px; cursor: pointer;
+  }
+  .consent-box:has(input:checked) { background: #f0fdfa; border-color: var(--teal); }
+  .consent-box input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--teal); flex-shrink: 0; }
+
+  .alert { padding: 14px 16px; border-radius: 11px; margin-bottom: 16px; font-size: 0.9rem; display: none; }
+  .alert-ok { background: var(--ok-bg); color: var(--ok); border: 1.5px solid #86efac; }
+  .alert-err { background: var(--err-bg); color: var(--err); border: 1.5px solid #fca5a5; }
+  .progress-wrap { margin-top: 14px; display: none; }
+  .progress-bar-bg { width: 100%; height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .progress-bar-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--primary), var(--teal));
+    transition: width 0.25s;
+  }
+  .progress-text { font-size: 0.84rem; color: var(--navy); font-weight: 700; margin-top: 6px; text-align: center; }
+  .receipt-card {
+    background: #fff; border: 1px solid #86efac; border-left: 4px solid var(--ok);
+    border-radius: 8px; padding: 9px 12px; margin-top: 7px; font-size: 0.84rem; color: #14532d;
+  }
+  .footer { text-align: center; font-size: 0.79rem; color: var(--muted); margin-top: 18px; }
+</style>
+<style id="v6HomeFabOnly">.v6-back-home-fab{position:fixed;bottom:16px;left:16px;z-index:99999;width:44px;height:44px;border-radius:50%;background:rgba(15,23,42,.9);border:none;box-shadow:0 8px 22px rgba(2,6,23,.4);display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:0;color:transparent;backdrop-filter:blur(10px);transition:transform .16s ease,background .16s ease}.v6-back-home-fab::before{content:"";width:20px;height:20px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.5L12 3l9 7.5'/%3E%3Cpath d='M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5'/%3E%3C/svg%3E")}.v6-back-home-fab:hover{transform:translateY(-2px) scale(1.06);background:#2563eb}@media print{.v6-back-home-fab{display:none!important}}</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-pill">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      उत्तर प्रदेश शिक्षक नवाचार अभियान
+    </div>
+    <h1>UDGAM – Digital Teacher Video Archive</h1>
+    <p>प्रत्येक शिक्षक द्वारा <b>कम से कम 10 से 12 वीडियो क्लिप या रील (9:16 / 16:9)</b> जमा करने का आधुनिक डिजिटल पोर्टल</p>
+    <div class="hero-actions">
+      <div class="deadline-pill" id="deadlineBadge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        अंतिम तिथि: 02 जनवरी 2027, रात 11:59 बजे तक
+      </div>
+      <a class="admin-pill" id="adminLink" href="/admin">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Admin Dashboard
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="info-banner">
+    <div class="info-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+    </div>
+    <div>
+      <b>आसान प्रक्रिया:</b> एक ही बार में सभी <b>10 से 12 वीडियो क्लिप या रील</b> चुनें और अपलोड करें। मोबाइल से बनी खड़ी <b>Reel (9:16)</b> और सामान्य <b>Video (16:9)</b> दोनों मान्य हैं — सिस्टम अपने आप फ़ॉर्मेट पहचान लेता है। कोई OTP या Google लॉगिन आवश्यक नहीं।
+    </div>
+  </div>
+
+  <div id="alertBox" class="alert"></div>
+
+  <form id="uploadForm">
+    <!-- SECTION 1 -->
+    <section class="card sec-1">
+      <div class="card-head">
+        <div class="sec-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div>
+          <h2>1. शिक्षक का परिचय</h2>
+          <p>संपर्क और प्रमाण-पत्र हेतु आवश्यक बुनियादी विवरण</p>
+        </div>
+      </div>
+      <div class="grid">
+        <div>
+          <label>शिक्षक का पूरा नाम <span class="req">*</span></label>
+          <input type="text" id="teacherName" required placeholder="जैसे: श्री राम कुमार">
+        </div>
+        <div>
+          <label>पदनाम (Designation) <span class="req">*</span></label>
+          <select id="designation" required>
+            <option value="">-- पदनाम चुनें --</option>
+            <option>सहायक अध्यापक</option>
+            <option>प्रधानाध्यापक</option>
+            <option>शिक्षामित्र</option>
+            <option>अनुदेशक</option>
+            <option>अन्य</option>
+          </select>
+        </div>
+        <div>
+          <label>मोबाइल नंबर (WhatsApp सहित) <span class="req">*</span></label>
+          <input type="tel" id="mobile" required maxlength="10" pattern="[0-9]{10}" placeholder="10 अंकों का मोबाइल नंबर">
+        </div>
+        <div>
+          <label>लिंग (Gender)</label>
+          <select id="gender">
+            <option value="">-- चुनें (वैकल्पिक) --</option>
+            <option>पुरुष</option><option>महिला</option><option>अन्य</option>
+          </select>
+        </div>
+        <div>
+          <label>वैकल्पिक संपर्क नंबर</label>
+          <input type="text" id="altContact" placeholder="वैकल्पिक">
+        </div>
+        <div>
+          <label>ईमेल आईडी (रसीद / प्रमाण-पत्र हेतु — वैकल्पिक)</label>
+          <input type="email" id="email" placeholder="example@gmail.com">
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="card sec-2">
+      <div class="card-head">
+        <div class="sec-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+        </div>
+        <div>
+          <h2>2. विद्यालय एवं स्थान का विवरण</h2>
+          <p>विद्यालय, विकासखंड और जनपद (सभी 75 जनपद)</p>
+        </div>
+      </div>
+      <div class="grid">
+        <div>
+          <label>विद्यालय का पूरा नाम <span class="req">*</span></label>
+          <input type="text" id="schoolName" required placeholder="जैसे: प्रा. वि. मिर्जापुर">
+        </div>
+        <div>
+          <label>विद्यालय का प्रकार / स्तर <span class="req">*</span></label>
+          <select id="schoolType" required>
+            <option value="">-- विद्यालय स्तर चुनें --</option>
+            <option>प्राथमिक विद्यालय (1–5)</option>
+            <option>उच्च प्राथमिक विद्यालय (6–8)</option>
+            <option>कंपोजिट विद्यालय (1–8)</option>
+            <option>कस्तूरबा गांधी बालिका विद्यालय</option>
+            <option>माध्यमिक / अन्य</option>
+          </select>
+        </div>
+        <div>
+          <label>विकासखंड (Block) <span class="req">*</span></label>
+          <input type="text" id="block" required placeholder="जैसे: मिर्जापुर">
+        </div>
+        <div>
+          <label>जनपद (District) <span class="req">*</span></label>
+          <select id="district" required>
+            <option value="">-- जनपद चुनें --</option>
+          </select>
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <label>ग्राम / न्याय पंचायत / संकुल (वैकल्पिक)</label>
+          <input type="text" id="village" placeholder="वैकल्पिक">
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section class="card sec-3">
+      <div class="card-head">
+        <div class="sec-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+        </div>
+        <div>
+          <h2>3. वीडियो क्लिप एवं रील अपलोड (10 से 12 क्लिप)</h2>
+          <p>एक साथ कई वीडियो चुनें • 12 मानक मुख्य शीर्षक • अपना नया शीर्षक जोड़ने की सुविधा</p>
+        </div>
+      </div>
+
+      <div class="counter-bar">
+        <div class="counter-left">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#134074" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M10 8l6 4-6 4V8z"/></svg>
+          <span id="clipCountLabel">जोड़ी गई क्लिप: 1 / 10 न्यूनतम</span>
+        </div>
+        <span class="counter-badge st-warn" id="clipCountStatus">अभी 9 क्लिप और जोड़ें</span>
+      </div>
+
+      <div class="bulk-dropzone" id="bulkDropzone" onclick="document.getElementById('bulkFileInput').click()">
+        <div class="upload-circle">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <h3>एक साथ कई वीडियो / रील चुनें (10, 12, 20+ एक ही बार में)</h3>
+        <p>क्लिक करें या वीडियो खींचकर छोड़ें — हर फ़ाइल का कार्ड और फ़ॉर्मेट अपने आप बन जाएगा</p>
+        <input type="file" id="bulkFileInput" accept="video/*,.mp4,.mov,.webm" multiple>
+      </div>
+
+      <div id="videoList"></div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-outline" id="addVideoBtn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          एक और वीडियो / रील जोड़ें
+        </button>
+        <button type="button" class="btn btn-soft" id="fillTenBtn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          एक साथ 10 क्लिप बॉक्स तैयार करें
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section class="card sec-4">
+      <div class="card-head">
+        <div class="sec-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <div>
+          <h2>4. घोषणा, सहमति एवं जमा करें</h2>
+          <p>सबमिट करने पर हर वीडियो की अलग Video ID प्राप्त होगी</p>
+        </div>
+      </div>
+
+      <label class="consent-box">
+        <input type="checkbox" id="consentUse" required>
+        <span>मैं सहमति देता/देती हूँ कि मेरे द्वारा भेजी गई सभी वीडियो क्लिप/रील, विवरण और सहायक सामग्री <b>UDGAM – Digital Teacher Video Archive</b> के संग्रह, समीक्षा, प्रशिक्षण सामग्री एवं चयनित शैक्षिक डॉक्यूमेंट्री में उपयोग की जा सकती है।</span>
+      </label>
+      <label class="consent-box">
+        <input type="checkbox" id="consentOriginal" required>
+        <span>मैं प्रमाणित करता/करती हूँ कि उपरोक्त जानकारी सत्य है, यह कार्य मेरा मौलिक शैक्षिक नवाचार है तथा वीडियो/रील में बच्चों के चेहरे/आवाज़ सम्मिलित होने की स्थिति में आवश्यक विद्यालय/अभिभावक अनुमति का ध्यान रखा गया है।</span>
+      </label>
+
+      <div style="margin-top:14px;">
+        <button type="submit" class="btn btn-primary" id="submitBtn">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          सभी वीडियो / रील (कम से कम 10) सुरक्षित जमा करें
+        </button>
+      </div>
+
+      <div class="progress-wrap" id="progressWrap">
+        <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
+        <div class="progress-text" id="progressText">तैयार हो रहा है...</div>
+      </div>
+    </section>
+  </form>
+
+  <div class="footer">UDGAM – Digital Teacher Video Archive • उत्तर प्रदेश</div>
+</div>
+
+<script>
+const IS_GAS = (typeof google !== 'undefined' && google.script && google.script.run);
+const MIN_CLIPS = 10;
+const RECOMMENDED_MAX = 12;
+const MAX_MB = 30;
+const MAX_SUPPORT_MB = 10;
+let videoCounter = 0;
+const CARD_FILES = {};
+
+if (IS_GAS) document.getElementById('adminLink').style.display = 'none';
+
+const CAT_ICONS = {
+  "01. गणित शिक्षण": '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="10" y2="12"/><line x1="14" y1="12" x2="16" y2="12"/><line x1="8" y1="17" x2="10" y2="17"/><line x1="14" y1="17" x2="16" y2="17"/></svg>',
+  "02. विज्ञान शिक्षण": '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 3h6"/><path d="M10 3v6.5L4.8 18.4A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.6L14 9.5V3"/></svg>',
+  "03. भाषा एवं साक्षरता": '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+  "04. गतिविधि आधारित शिक्षण": '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>',
+  "05. TLM निर्माण": '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+  "06. ICT एवं डिजिटल शिक्षा": '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
+  "07. मूल्यांकन एवं आकलन": '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+  "08. समावेशी शिक्षा": '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  "09. पर्यावरण संरक्षण": '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>',
+  "10. खेल एवं स्वास्थ्य": '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+  "11. व्यावसायिक शिक्षा": '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+  "12. समुदाय सहभागिता": '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+  "अन्य (अपना विषय / श्रेणी लिखें)": '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>'
+};
+
+const CATEGORY_TITLES = {
+  "01. गणित शिक्षण": ["खेल-खेल में पहाड़ा और गिनती","स्थानीय सामग्री से जोड़-घटाव TLM","भिन्न और दशमलव की रोचक समझ","ज्यामिति आकृतियों का व्यावहारिक मॉडल","गणित मेला / पहेली गतिविधि"],
+  "02. विज्ञान शिक्षण": ["कम लागत में विज्ञान प्रयोग","दैनिक जीवन से जुड़े विज्ञान मॉडल","सौर ऊर्जा / जल चक्र प्रदर्शन","पौधों व पर्यावरण का प्रत्यक्ष अवलोकन"],
+  "03. भाषा एवं साक्षरता": ["कहानी व रोल-प्ले से पठन कौशल","अक्षर पहचान और मात्रा अभ्यास खेल","बच्चों का पुस्तकालय / रीडिंग कॉर्नर","कविता एवं श्रुतलेख नवाचार"],
+  "04. गतिविधि आधारित शिक्षण": ["समूह कार्य और खेल आधारित कक्षा","अनुभवात्मक सीखने की गतिविधि","रोचक प्रातःकालीन प्रार्थना सभा","बाल संसद / कक्षा प्रबंधन गतिविधि"],
+  "05. TLM निर्माण": ["शून्य लागत (Zero-Cost) TLM निर्माण","बेकार वस्तुओं से उपयोगी शिक्षण सामग्री","फ्लैश कार्ड / वर्किंग मॉडल निर्माण","विषय-वार प्रिंट रिच वातावरण"],
+  "06. ICT एवं डिजिटल शिक्षा": ["स्मार्ट क्लास से रोचक शिक्षण","DIKSHA / शैक्षिक ऐप का उपयोग","AI और डिजिटल टूल्स से पढ़ाना","शिक्षण हेतु स्वयं निर्मित वीडियो/PPT"],
+  "07. मूल्यांकन एवं आकलन": ["रोचक मौखिक एवं गतिविधि आकलन","साप्ताहिक क्विज़ व प्रगति ट्रैकिंग","सहपाठी (Peer) आकलन विधि","कमज़ोर बच्चों हेतु उपचारात्मक शिक्षण"],
+  "08. समावेशी शिक्षा": ["दिव्यांग बच्चों हेतु विशेष शिक्षण तकनीक","धीमी गति से सीखने वाले बच्चों का सहयोग","सभी बच्चों की समान भागीदारी गतिविधि"],
+  "09. पर्यावरण संरक्षण": ["विद्यालय वाटिका और पौधारोपण","जल संरक्षण एवं स्वच्छता अभियान","कचरा प्रबंधन व प्लास्टिक मुक्त स्कूल"],
+  "10. खेल एवं स्वास्थ्य": ["योग, प्राणायाम और फिटनेस गतिविधि","स्वच्छता, हाथ धुलाई और पोषण जागरूकता","पारंपरिक खेलों के माध्यम से विकास"],
+  "11. व्यावसायिक शिक्षा": ["स्थानीय हस्तकला एवं मिट्टी कला","किचन गार्डन और बागवानी कौशल","सिलाई, कढ़ाई एवं उपयोगी कौशल प्रशिक्षण"],
+  "12. समुदाय सहभागिता": ["अभिभावक बैठक (PTM) नवाचार","SMC एवं ग्राम समुदाय का सहयोग","उपस्थिति एवं नामांकन बढ़ाने के उपाय"],
+  "अन्य (अपना विषय / श्रेणी लिखें)": []
+};
+
+const UP_DISTRICTS = [
+  "Agra","Aligarh","Ambedkar Nagar","Amethi","Amroha","Auraiya","Ayodhya","Azamgarh",
+  "Baghpat","Bahraich","Ballia","Balrampur","Banda","Barabanki","Bareilly","Basti",
+  "Bhadohi","Bijnor","Budaun","Bulandshahr","Chandauli","Chitrakoot","Deoria","Etah",
+  "Etawah","Farrukhabad","Fatehpur","Firozabad","Gautam Buddha Nagar","Ghaziabad",
+  "Ghazipur","Gonda","Gorakhpur","Hamirpur","Hapur","Hardoi","Hathras","Jalaun",
+  "Jaunpur","Jhansi","Kannauj","Kanpur Dehat","Kanpur Nagar","Kasganj","Kaushambi",
+  "Kushinagar","Lakhimpur Kheri","Lalitpur","Lucknow","Maharajganj","Mahoba","Mainpuri",
+  "Mathura","Mau","Meerut","Mirzapur","Moradabad","Muzaffarnagar","Pilibhit","Pratapgarh",
+  "Prayagraj","Raebareli","Rampur","Saharanpur","Sambhal","Sant Kabir Nagar","Shahjahanpur",
+  "Shamli","Shravasti","Siddharthnagar","Sitapur","Sonbhadra","Sultanpur","Unnao","Varanasi"
+];
+
+(function init() {
+  const distSel = document.getElementById('district');
+  UP_DISTRICTS.forEach(d => {
+    const o = document.createElement('option'); o.value = d; o.textContent = d; distSel.appendChild(o);
+  });
+  addVideoBlock();
+  updateClipCounter();
+})();
+
+document.getElementById('addVideoBtn').addEventListener('click', () => { addVideoBlock(); updateClipCounter(); });
+document.getElementById('fillTenBtn').addEventListener('click', () => {
+  const current = document.querySelectorAll('.video-item').length;
+  for (let i = 0; i < Math.max(0, MIN_CLIPS - current); i++) addVideoBlock();
+  updateClipCounter();
+});
+
+const bulkInput = document.getElementById('bulkFileInput');
+const bulkZone = document.getElementById('bulkDropzone');
+bulkInput.addEventListener('change', function() {
+  if (this.files && this.files.length > 0) { handleBulkFiles(Array.from(this.files)); this.value = ''; }
+});
+bulkZone.addEventListener('dragover', e => { e.preventDefault(); bulkZone.classList.add('dragover'); });
+bulkZone.addEventListener('dragleave', () => bulkZone.classList.remove('dragover'));
+bulkZone.addEventListener('drop', e => {
+  e.preventDefault(); bulkZone.classList.remove('dragover');
+  if (e.dataTransfer && e.dataTransfer.files) {
+    const vids = Array.from(e.dataTransfer.files).filter(f => (f.type || '').startsWith('video/') || /\.(mp4|mov|webm|mkv|3gp)$/i.test(f.name));
+    if (vids.length) handleBulkFiles(vids);
+  }
+});
+
+function handleBulkFiles(files) {
+  files.forEach(file => {
+    const emptyCard = Array.from(document.querySelectorAll('.video-item')).find(el => {
+      const inp = el.querySelector('.v-file');
+      return !CARD_FILES[el.dataset.id] && (!inp.files || !inp.files[0]);
+    });
+    const card = emptyCard || addVideoBlock();
+    CARD_FILES[card.dataset.id] = file;
+    showAttachedFile(card, file);
+    autoDetectFormat(card, file);
+  });
+  updateClipCounter();
+}
+
+function showAttachedFile(card, file) {
+  const info = card.querySelector('.v-file-info');
+  const mb = (file.size / (1024 * 1024)).toFixed(2);
+  info.innerHTML = Number(mb) > MAX_MB
+    ? `<span style="color:#b91c1c;font-weight:700;">चेतावनी: ${file.name} (${mb} MB — सीमा ${MAX_MB} MB)। कृपया छोटी फ़ाइल चुनें या लिंक दें।</span>`
+    : `<span class="selected-file-pill"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg> ${file.name} (${mb} MB)</span>`;
+}
+
+function autoDetectFormat(card, file) {
+  const url = URL.createObjectURL(file);
+  const v = document.createElement('video');
+  v.preload = 'metadata';
+  v.onloadedmetadata = () => {
+    URL.revokeObjectURL(url);
+    const fmt = card.querySelector('.v-format');
+    if (fmt && v.videoHeight && v.videoWidth) {
+      fmt.value = v.videoHeight > v.videoWidth ? 'Reel (9:16 Vertical)' : 'Video (16:9 Horizontal)';
+    }
+  };
+  v.onerror = () => URL.revokeObjectURL(url);
+  v.src = url;
+}
+
+function updateClipCounter() {
+  const total = document.querySelectorAll('.video-item').length;
+  document.getElementById('clipCountLabel').textContent = `जोड़ी गई क्लिप: ${total} (लक्ष्य: ${MIN_CLIPS}–${RECOMMENDED_MAX})`;
+  const st = document.getElementById('clipCountStatus');
+  if (total < MIN_CLIPS) {
+    st.className = 'counter-badge st-warn';
+    st.textContent = `अभी ${MIN_CLIPS - total} क्लिप और जोड़ें`;
+  } else {
+    st.className = 'counter-badge st-good';
+    st.textContent = `✓ न्यूनतम लक्ष्य पूर्ण (${total} क्लिप)`;
+  }
+  document.querySelectorAll('.video-item').forEach((el, idx) => {
+    const s = el.querySelector('.clip-seq');
+    if (s) s.textContent = `वीडियो / रील क्लिप #${idx + 1}`;
+  });
+}
+
+function addVideoBlock() {
+  videoCounter++;
+  const id = videoCounter;
+  const div = document.createElement('div');
+  div.className = 'video-item';
+  div.dataset.id = id;
+  const catOptions = Object.keys(CATEGORY_TITLES).map(c => `<option value="${c}">${c}</option>`).join('');
+  const catChipsHtml = Object.keys(CATEGORY_TITLES).map((c, idx) =>
+    `<button type="button" class="cat-chip" data-idx="${idx}" data-cat="${c}" onclick="pickCategoryChip(this)"><span class="chip-ico">${CAT_ICONS[c] || ''}</span><span>${c}</span></button>`
+  ).join('');
+
+  div.innerHTML = `
+    <div class="video-item-head">
+      <span class="clip-seq-wrap">
+        <span class="clip-dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="5 3 19 12 5 21 5 3"/></svg></span>
+        <span class="clip-seq">वीडियो / रील क्लिप #${id}</span>
+      </span>
+      ${id > 1 ? `<button type="button" class="btn btn-danger-sm" onclick="delete CARD_FILES[${id}]; this.closest('.video-item').remove(); updateClipCounter();">हटाएँ</button>` : ''}
+    </div>
+
+    <div style="margin-bottom:4px;">
+      <label>12 मानक मुख्य शीर्षक / श्रेणियाँ (सीधे क्लिक करके चुनें) <span class="req">*</span></label>
+      <div class="cat-chips">${catChipsHtml}</div>
+    </div>
+
+    <div class="grid">
+      <div>
+        <label>मुख्य श्रेणी (ड्रॉपडाउन) <span class="req">*</span></label>
+        <select class="v-category" required onchange="onCategoryChange(this)">
+          <option value="">-- श्रेणी चुनें --</option>${catOptions}
+        </select>
+      </div>
+      <div>
+        <label>वीडियो / रील का शीर्षक <span class="req">*</span></label>
+        <select class="v-title-select" required onchange="onTitleSelectChange(this)">
+          <option value="">-- पहले ऊपर श्रेणी चुनें --</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="v-custom-cat-wrap title-custom-box" style="display:none;">
+      <label>अपनी नई श्रेणी / उप-विषय लिखें <span class="req">*</span></label>
+      <input type="text" class="v-custom" placeholder="जैसे: कला एवं संस्कृति / कहानी वाचन">
+    </div>
+    <div class="v-custom-title-wrap title-custom-box" style="display:none;">
+      <label>अपना नया शीर्षक स्वयं लिखें <span class="req">*</span></label>
+      <input type="text" class="v-custom-title" placeholder="जैसे: मिट्टी के खिलौनों से बच्चों को गिनती सिखाना">
+    </div>
+
+    <div class="grid-3" style="margin-top:10px;">
+      <div>
+        <label>प्रारूप (Format) <span class="req">*</span></label>
+        <select class="v-format" required>
+          <option value="Reel (9:16 Vertical)">रील / शॉर्ट (9:16 खड़ी वीडियो)</option>
+          <option value="Video (16:9 Horizontal)">सामान्य वीडियो (16:9 आड़ी वीडियो)</option>
+        </select>
+      </div>
+      <div>
+        <label>लक्षित कक्षा / स्तर <span class="req">*</span></label>
+        <select class="v-class" required>
+          <option value="">-- चुनें --</option>
+          <option>कक्षा 1–2</option><option>कक्षा 3–5</option>
+          <option>कक्षा 6–8</option><option>सभी कक्षाएँ</option>
+        </select>
+      </div>
+      <div>
+        <label>विषय (Subject) <span class="req">*</span></label>
+        <select class="v-subject" required>
+          <option value="">-- चुनें --</option>
+          <option>गणित</option><option>विज्ञान</option><option>हिंदी / भाषा</option>
+          <option>अंग्रेजी</option><option>पर्यावरण / सामाजिक</option>
+          <option>बहु-विषय / सामान्य</option><option>अन्य</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:10px;">
+      <div>
+        <label>Keywords (3–5 खोज शब्द) <span class="req">*</span></label>
+        <input type="text" class="v-keywords" required placeholder="जैसे: गणित खेल, रील, TLM">
+      </div>
+      <div>
+        <label>वीडियो की भाषा <span class="req">*</span></label>
+        <select class="v-lang" required>
+          <option value="हिंदी">हिंदी</option>
+          <option value="द्विभाषी (हिंदी + अंग्रेजी)">द्विभाषी (हिंदी + अंग्रेजी)</option>
+          <option value="अंग्रेजी">अंग्रेजी</option>
+          <option value="क्षेत्रीय भाषा">क्षेत्रीय भाषा</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="margin-top:10px;">
+      <label>संक्षिप्त विवरण (समस्या, नवाचार विधि एवं बच्चों पर प्रभाव) <span class="req">*</span></label>
+      <textarea class="v-desc" required placeholder="इस वीडियो/रील में आपने क्या नवाचार किया और बच्चों को क्या लाभ हुआ?"></textarea>
+    </div>
+
+    <div class="grid" style="margin-top:10px;">
+      <div>
+        <label>वीडियो या रील फ़ाइल (MP4/MOV, ≤ ${MAX_MB} MB)</label>
+        <input type="file" class="v-file" accept="video/*,.mp4,.mov,.webm">
+        <div class="hint v-file-info">रील (30–90 सेकंड) या वीडियो (1–3 मिनट)।</div>
+      </div>
+      <div>
+        <label>बड़ी वीडियो / रील का Drive / YouTube लिंक</label>
+        <input type="url" class="v-ext-link" placeholder="https://drive.google.com/...">
+        <div class="hint">फ़ाइल बड़ी हो या पहले से अपलोड हो तो लिंक दें।</div>
+      </div>
+    </div>
+
+    <div style="margin-top:10px;">
+      <label>सहायक फ़ोटो / नोट / PPT / PDF (वैकल्पिक, ≤ ${MAX_SUPPORT_MB} MB)</label>
+      <input type="file" class="v-support" accept="image/*,.pdf,.ppt,.pptx,.doc,.docx">
+    </div>
+  `;
+
+  div.querySelector('.v-file').addEventListener('change', function() {
+    if (this.files && this.files[0]) {
+      CARD_FILES[id] = this.files[0];
+      showAttachedFile(div, this.files[0]);
+      autoDetectFormat(div, this.files[0]);
+    }
+  });
+
+  document.getElementById('videoList').appendChild(div);
+  return div;
+}
+
+function pickCategoryChip(btn) {
+  const card = btn.closest('.video-item');
+  const sel = card.querySelector('.v-category');
+  sel.value = btn.dataset.cat;
+  card.querySelectorAll('.cat-chip').forEach(c => c.classList.toggle('active', c === btn));
+  onCategoryChange(sel);
+}
+
+function onCategoryChange(sel) {
+  const card = sel.closest('.video-item');
+  const cat = sel.value;
+  card.querySelectorAll('.cat-chip').forEach(c => c.classList.toggle('active', c.dataset.cat === cat));
+  const titleSel = card.querySelector('.v-title-select');
+  const customCatWrap = card.querySelector('.v-custom-cat-wrap');
+  const customCatInput = card.querySelector('.v-custom');
+  const isOther = cat.indexOf('अन्य') === 0;
+  customCatWrap.style.display = isOther ? 'block' : 'none';
+  customCatInput.required = isOther;
+
+  const list = CATEGORY_TITLES[cat] || [];
+  let html = '<option value="">-- सुझाया गया शीर्षक चुनें --</option>';
+  list.forEach(t => { html += `<option value="${t}">${t}</option>`; });
+  html += '<option value="__CUSTOM__">+ अपना नया शीर्षक स्वयं जोड़ें</option>';
+  titleSel.innerHTML = html;
+  if (isOther) titleSel.value = '__CUSTOM__';
+  onTitleSelectChange(titleSel);
+}
+
+function onTitleSelectChange(sel) {
+  const card = sel.closest('.video-item');
+  const isCustom = sel.value === '__CUSTOM__';
+  card.querySelector('.v-custom-title-wrap').style.display = isCustom ? 'block' : 'none';
+  card.querySelector('.v-custom-title').required = isCustom;
+}
+
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result).split(',')[1]);
+    r.onerror = reject;
+    r.readAsDataURL(file);
+  });
+}
+
+async function uploadOneVideo(payload) {
+  if (IS_GAS) {
+    return new Promise(resolve => {
+      google.script.run
+        .withSuccessHandler(resolve)
+        .withFailureHandler(err => resolve({ ok: false, error: err.message || 'नेटवर्क त्रुटि' }))
+        .submitVideo(payload);
+    });
+  }
+  const res = await fetch('/api/submit', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  return res.json();
+}
+
+function showAlert(type, html) {
+  const b = document.getElementById('alertBox');
+  b.className = 'alert ' + (type === 'ok' ? 'alert-ok' : 'alert-err');
+  b.innerHTML = html;
+  b.style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.getElementById('uploadForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  document.getElementById('alertBox').style.display = 'none';
+  const items = Array.from(document.querySelectorAll('.video-item'));
+
+  if (items.length < MIN_CLIPS) {
+    showAlert('err', `कृपया कम से कम <b>${MIN_CLIPS} वीडियो क्लिप / रील</b> जोड़ें। अभी केवल <b>${items.length}</b> क्लिप जोड़ी गई हैं।`);
+    return;
+  }
+
+  for (let i = 0; i < items.length; i++) {
+    const f = CARD_FILES[items[i].dataset.id] || items[i].querySelector('.v-file').files[0];
+    const link = items[i].querySelector('.v-ext-link').value.trim();
+    if (!f && !link) {
+      showAlert('err', `क्लिप #${i + 1}: कृपया वीडियो/रील फ़ाइल चुनें या Drive/YouTube लिंक दें।`);
+      return;
+    }
+    if (f && f.size / (1024 * 1024) > MAX_MB) {
+      showAlert('err', `क्लिप #${i + 1}: फ़ाइल ${MAX_MB} MB से बड़ी है। कृपया छोटी फ़ाइल चुनें या लिंक दें।`);
+      return;
+    }
+  }
+
+  const btn = document.getElementById('submitBtn');
+  const pWrap = document.getElementById('progressWrap');
+  const pFill = document.getElementById('progressFill');
+  const pText = document.getElementById('progressText');
+  btn.disabled = true; pWrap.style.display = 'block';
+
+  const base = {
+    teacherName: document.getElementById('teacherName').value.trim(),
+    designation: document.getElementById('designation').value,
+    gender: document.getElementById('gender').value,
+    mobile: document.getElementById('mobile').value.trim(),
+    altContact: document.getElementById('altContact').value.trim(),
+    email: document.getElementById('email').value.trim(),
+    schoolName: document.getElementById('schoolName').value.trim(),
+    schoolType: document.getElementById('schoolType').value,
+    village: document.getElementById('village').value.trim(),
+    block: document.getElementById('block').value.trim(),
+    district: document.getElementById('district').value,
+    consentUse: document.getElementById('consentUse').checked,
+    consentOriginal: document.getElementById('consentOriginal').checked
+  };
+
+  const results = [];
+  for (let i = 0; i < items.length; i++) {
+    const el = items[i];
+    const f = CARD_FILES[el.dataset.id] || el.querySelector('.v-file').files[0];
+    const sf = el.querySelector('.v-support').files[0];
+    const tSel = el.querySelector('.v-title-select').value;
+    const finalTitle = (tSel === '__CUSTOM__') ? el.querySelector('.v-custom-title').value.trim() : tSel;
+
+    pText.textContent = `क्लिप ${i + 1} / ${items.length} अपलोड हो रही है...`;
+    pFill.style.width = Math.round(((i + 0.3) / items.length) * 100) + '%';
+
+    const payload = Object.assign({}, base, {
+      category: el.querySelector('.v-category').value,
+      customTopic: el.querySelector('.v-custom').value.trim(),
+      title: finalTitle,
+      videoFormat: el.querySelector('.v-format').value,
+      keywords: el.querySelector('.v-keywords').value.trim(),
+      targetClass: el.querySelector('.v-class').value,
+      subject: el.querySelector('.v-subject').value,
+      language: el.querySelector('.v-lang').value,
+      description: el.querySelector('.v-desc').value.trim(),
+      externalLink: el.querySelector('.v-ext-link').value.trim(),
+      fileName: f ? f.name : '',
+      mimeType: f ? (f.type || 'video/mp4') : '',
+      fileDataBase64: f ? await fileToBase64(f) : '',
+      supportFileName: sf ? sf.name : '',
+      supportMimeType: sf ? sf.type : '',
+      supportBase64: (sf && sf.size / (1024 * 1024) <= MAX_SUPPORT_MB) ? await fileToBase64(sf) : ''
+    });
+
+    const res = await uploadOneVideo(payload);
+    results.push({ title: payload.title, res });
+    pFill.style.width = Math.round(((i + 1) / items.length) * 100) + '%';
+  }
+
+  btn.disabled = false;
+  pText.textContent = 'पूर्ण।';
+  const okItems = results.filter(x => x.res.ok);
+  const failItems = results.filter(x => !x.res.ok);
+  if (okItems.length > 0 && !failItems.length) {
+    const cards = okItems.map(x => `<div class="receipt-card"><b>Video ID:</b> ${x.res.videoId} | <b>Teacher ID:</b> ${x.res.teacherId} | <b>शीर्षक:</b> ${x.title}</div>`).join('');
+    showAlert('ok', `<b>धन्यवाद! आपकी सभी ${okItems.length} वीडियो/रील सफलतापूर्वक जमा हो गई हैं।</b> कृपया अपनी Video IDs सुरक्षित रखें:${cards}`);
+    document.getElementById('uploadForm').reset();
+    document.getElementById('videoList').innerHTML = '';
+    Object.keys(CARD_FILES).forEach(k => delete CARD_FILES[k]);
+    videoCounter = 0; addVideoBlock(); updateClipCounter();
+  } else {
+    showAlert('err', failItems.map(x => `• ${x.title}: ${x.res.error}`).join('<br/>'));
+  }
+});
+</script>
+</body>
+</html>

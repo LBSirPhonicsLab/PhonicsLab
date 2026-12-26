@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<title>UDGAM — Digital Teacher Video Archive Model</title>
+<style>
+  @page {
+    size: A4;
+    margin: 10mm 12mm 12mm 12mm;
+    @bottom-left {
+      content: "UDGAM | Digital Teacher Video Archive — प्रस्तावित कार्य-मॉडल";
+      font-family: "Nirmala UI", "Mangal", sans-serif;
+      font-size: 7.5pt;
+      color: #64748b;
+    }
+    @bottom-right {
+      content: "पृष्ठ " counter(page) " / " counter(pages);
+      font-family: "Nirmala UI", "Mangal", sans-serif;
+      font-size: 7.5pt;
+      color: #64748b;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Nirmala UI", "Mangal", "Noto Sans Devanagari", sans-serif;
+    font-size: 8.3pt;
+    line-height: 1.38;
+    color: #1e293b;
+    background: #ffffff;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #0f3a5d 0%, #1c6582 100%);
+    color: #ffffff;
+    padding: 13px 18px;
+    border-radius: 7px;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .hero .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.35);
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 7.8pt;
+    letter-spacing: 0.4px;
+    margin-bottom: 6px;
+  }
+
+  .hero h1 {
+    margin: 0;
+    font-size: 18pt;
+    line-height: 1.2;
+    font-weight: 700;
+  }
+
+  .hero h2 {
+    margin: 2px 0 4px 0;
+    font-size: 11pt;
+    font-weight: 600;
+    color: #e0f2fe;
+  }
+
+  .hero p {
+    margin: 0;
+    font-size: 8.4pt;
+    color: #dbeafe;
+  }
+
+  .callout {
+    background: #f0f7fb;
+    border-left: 4px solid #1d5877;
+    border-top: 1px solid #cbd5e1;
+    border-right: 1px solid #cbd5e1;
+    border-bottom: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 7px 10px;
+    margin-bottom: 9px;
+    font-size: 8.3pt;
+  }
+
+  .callout strong {
+    color: #0f3a5d;
+  }
+
+  .callout-warn {
+    background: #fffbeb;
+    border-left: 4px solid #d97706;
+    border-top: 1px solid #fde68a;
+    border-right: 1px solid #fde68a;
+    border-bottom: 1px solid #fde68a;
+    border-radius: 4px;
+    padding: 6px 9px;
+    margin: 6px 0 8px 0;
+    font-size: 8pt;
+  }
+
+  h3.section-title {
+    color: #0f3a5d;
+    font-size: 11pt;
+    font-weight: 700;
+    margin: 9px 0 4px 0;
+    padding-bottom: 2px;
+    border-bottom: 1.8px solid #1d5877;
+    page-break-after: avoid;
+  }
+
+  p {
+    margin: 0 0 4px 0;
+  }
+
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    margin: 6px 0 8px 0;
+    padding: 6px 8px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+  }
+
+  .flow-step {
+    background: #ffffff;
+    border: 1px solid #1d5877;
+    color: #0f3a5d;
+    border-radius: 4px;
+    padding: 3px 6px;
+    font-size: 7.5pt;
+    font-weight: 600;
+  }
+
+  .flow-arrow {
+    color: #1d5877;
+    font-weight: 700;
+    font-size: 8.5pt;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 4px 0 7px 0;
+    font-size: 7.9pt;
+    page-break-inside: avoid;
+  }
+
+  th {
+    background: #1d5877;
+    color: #ffffff;
+    font-weight: 700;
+    text-align: left;
+    padding: 4px 6px;
+    border: 1px solid #1d5877;
+  }
+
+  td {
+    padding: 3.6px 6px;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+  }
+
+  tr:nth-child(even) td {
+    background: #f6f9fc;
+  }
+
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    margin: 4px 0 5px 0;
+    page-break-inside: avoid;
+  }
+
+  .cat-card {
+    background: #f6f9fb;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 4.5px 7px;
+    font-size: 7.8pt;
+  }
+
+  .cat-card b {
+    color: #0f3a5d;
+    display: block;
+    margin-bottom: 1px;
+  }
+
+  .cat-card span {
+    color: #475569;
+    font-size: 7.4pt;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin: 4px 0 7px 0;
+    page-break-inside: avoid;
+  }
+
+  .box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 6px 8px;
+    font-size: 7.9pt;
+  }
+
+  .box h4 {
+    margin: 0 0 2px 0;
+    font-size: 8.5pt;
+    color: #0f3a5d;
+  }
+
+  .watermark-mock {
+    background: #0f172a;
+    color: #ffffff;
+    border-radius: 5px;
+    padding: 9px 12px;
+    margin: 4px 0 7px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #334155;
+    page-break-inside: avoid;
+  }
+
+  .wm-text {
+    font-size: 7.9pt;
+    line-height: 1.4;
+  }
+
+  .wm-text .wm-title {
+    color: #38bdf8;
+    font-weight: 700;
+    font-size: 8.5pt;
+    margin-bottom: 1px;
+  }
+
+  .wm-qr {
+    width: 58px;
+    height: 58px;
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 6.8pt;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.2;
+    padding: 4px;
+    border: 2px solid #38bdf8;
+  }
+
+  .status-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin: 6px 0 8px 0;
+  }
+
+  .status-pill {
+    border-radius: 5px;
+    padding: 6px 7px;
+    font-size: 7.9pt;
+    border: 1px solid #cbd5e1;
+  }
+
+  .status-pill b { display: block; margin-bottom: 2px; }
+  .st-pending { background: #fef9c3; border-color: #facc15; color: #713f12; }
+  .st-approved { background: #dcfce7; border-color: #4ade80; color: #14532d; }
+  .st-rejected { background: #fee2e2; border-color: #f87171; color: #7f1d1d; }
+  .st-deleted { background: #f1f5f9; border-color: #94a3b8; color: #334155; }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  .checklist {
+    margin: 4px 0 8px 18px;
+    padding: 0;
+    font-size: 8.7pt;
+  }
+
+  .checklist li {
+    margin-bottom: 3px;
+  }
+
+  .footer-note {
+    margin-top: 10px;
+    padding: 8px 10px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    font-size: 7.9pt;
+    color: #475569;
+  }
+
+  .footer-bar {
+    margin-top: 8px;
+    border-top: 1px solid #cbd5e1;
+    padding-top: 4px;
+    font-size: 7.5pt;
+    color: #64748b;
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+<style id="v6HomeFabOnly">.v6-back-home-fab{position:fixed;bottom:16px;left:16px;z-index:99999;width:44px;height:44px;border-radius:50%;background:rgba(15,23,42,.9);border:none;box-shadow:0 8px 22px rgba(2,6,23,.4);display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:0;color:transparent;backdrop-filter:blur(10px);transition:transform .16s ease,background .16s ease}.v6-back-home-fab::before{content:"";width:20px;height:20px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.5L12 3l9 7.5'/%3E%3Cpath d='M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5'/%3E%3C/svg%3E")}.v6-back-home-fab:hover{transform:translateY(-2px) scale(1.06);background:#2563eb}@media print{.v6-back-home-fab{display:none!important}}</style>
+</head>
+<body>
+
+  <!-- PAGE 1 -->
+  <div class="hero">
+    <div class="badge">प्रस्तावित कार्य-मॉडल • उत्तर प्रदेश</div>
+    <h1>UDGAM</h1>
+    <h2>Digital Teacher Video Archive</h2>
+    <p>उत्तर प्रदेश के शिक्षकों के नवाचार एवं शिक्षण वीडियो का केंद्रीकृत, खोजने योग्य और स्थायी डिजिटल संग्रह मॉडल</p>
+  </div>
+
+  <div class="callout">
+    <strong>मुख्य प्रस्ताव:</strong> पूरे उत्तर प्रदेश के शिक्षकों के लिए <strong>एक ही साझा UDGAM लिंक</strong> होगा। शिक्षक अपने मोबाइल या लैपटॉप से वीडियो चुनकर सीधे आपके केंद्रीय स्टोरेज में अपलोड करेंगे। अपलोड करने वाले शिक्षक की पहचान <strong>Teacher ID</strong> से स्वतः जुड़ेगी और हर वीडियो को एक अलग स्थायी <strong>Video ID</strong> मिलेगी, ताकि भविष्य में नाम, जनपद, विषय या कीवर्ड से उसे तुरंत खोजकर डॉक्यूमेंट्री/प्रशिक्षण वीडियो तैयार किए जा सकें।
+  </div>
+
+  <h3 class="section-title">1. उद्देश्य और संपूर्ण कार्यप्रणाली</h3>
+  <p>यह व्यवस्था मौजूदा <strong>UDGAM पोर्टल</strong> में जोड़ा जाने वाला एक नया मॉड्यूल होगा — इसके लिए अलग नया पोर्टल बनाने की आवश्यकता नहीं है। इसका मुख्य लक्ष्य छोटे-छोटे शिक्षण वीडियो को सुरक्षित रखकर 5–10 वर्ष बाद भी खोजने और पुनः उपयोग करने योग्य बनाना है।</p>
+
+  <div class="flow">
+    <div class="flow-step">1. साझा UDGAM लिंक</div><span class="flow-arrow">→</span>
+    <div class="flow-step">2. सूची से नाम चयन</div><span class="flow-arrow">→</span>
+    <div class="flow-step">3. विवरण व श्रेणी</div><span class="flow-arrow">→</span>
+    <div class="flow-step">4. मोबाइल/लैपटॉप से सीधा अपलोड</div><span class="flow-arrow">→</span>
+    <div class="flow-step">5. Video ID + QR</div><span class="flow-arrow">→</span>
+    <div class="flow-step">6. Admin समीक्षा व खोज</div>
+  </div>
+
+  <h3 class="section-title">2. शिक्षक की पहचान — बिना OTP के</h3>
+  <p>पहले चरण में <strong>OTP लागू नहीं होगा।</strong> शिक्षक उपलब्ध सूची से अपना नाम चुनेंगे। एक जैसे नाम होने पर सही शिक्षक की पहचान के लिए नाम के साथ <strong>विद्यालय, ब्लॉक और जनपद</strong> भी दिखाई देंगे। चयन करते ही सूची से संबंधित <strong>Teacher ID</strong> स्वतः जुड़ जाएगी।</p>
+  <div class="callout-warn">
+    <strong>महत्वपूर्ण सुरक्षा सुझाव:</strong> केवल नाम के आधार पर रिकॉर्ड न जोड़ें। यदि किसी शिक्षक का नाम सूची में नहीं है, तो <em>“मेरा नाम सूची में नहीं है”</em> विकल्प से अनुरोध लिया जाए और Admin सत्यापन के बाद ही उसे मुख्य सूची में जोड़े। बिना OTP के गलत व्यक्ति द्वारा किसी अन्य शिक्षक का नाम चुनने का जोखिम रहता है, इसलिए हर अपलोड रिकॉर्ड में <strong>“नाम से चयनित — OTP सत्यापन नहीं”</strong> स्थिति स्पष्ट रूप से दर्ज रखें।
+  </div>
+
+  <h3 class="section-title">3. शिक्षक Upload Page पर आवश्यक फ़ील्ड</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:22%;">फ़ील्ड</th>
+        <th style="width:48%;">विवरण</th>
+        <th style="width:30%;">नियम / उपयोग</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>शिक्षक चयन</b></td>
+        <td>सूची से नाम चुनें; साथ में विद्यालय, ब्लॉक और जनपद</td>
+        <td>Teacher ID स्वतः जुड़े</td>
+      </tr>
+      <tr>
+        <td><b>मुख्य श्रेणी</b></td>
+        <td>निर्धारित 12 मानक श्रेणियों में से चयन (या अन्य)</td>
+        <td>अनिवार्य</td>
+      </tr>
+      <tr>
+        <td><b>वीडियो का शीर्षक</b></td>
+        <td>शिक्षक अपने नवाचार/वीडियो का स्पष्ट शीर्षक लिखें</td>
+        <td>प्रत्येक वीडियो के लिए अलग</td>
+      </tr>
+      <tr>
+        <td><b>विवरण</b></td>
+        <td>वीडियो में क्या नया किया गया और उसका शैक्षिक उद्देश्य</td>
+        <td>प्रत्येक वीडियो के लिए अलग</td>
+      </tr>
+      <tr>
+        <td><b>Keywords</b></td>
+        <td>3–5 खोज शब्द, जैसे: गणित खेल, TLM, स्मार्ट क्लास</td>
+        <td>Smart Search में उपयोग</td>
+      </tr>
+      <tr>
+        <td><b>वीडियो फ़ाइल</b></td>
+        <td>मोबाइल/लैपटॉप से सीधे चुनकर केंद्रीय स्टोरेज में अपलोड</td>
+        <td>एक या कई वीडियो; हर एक का अलग रिकॉर्ड</td>
+      </tr>
+      <tr>
+        <td><b>सहमति (Consent)</b></td>
+        <td>संग्रह, समीक्षा और अनुमत शैक्षिक उपयोग हेतु सहमति</td>
+        <td>अपलोड से पहले अनिवार्य</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="section-title">4. प्रस्तावित 12 मानक मुख्य श्रेणियाँ</h3>
+  <div class="cat-grid">
+    <div class="cat-card"><b>01. गणित शिक्षण</b><span>गणितीय खेल, गतिविधियाँ, गणित TLM</span></div>
+    <div class="cat-card"><b>02. विज्ञान शिक्षण</b><span>प्रयोग, मॉडल, वैज्ञानिक गतिविधियाँ</span></div>
+    <div class="cat-card"><b>03. भाषा एवं साक्षरता</b><span>पठन, लेखन, भाषा गतिविधियाँ</span></div>
+    <div class="cat-card"><b>04. गतिविधि आधारित शिक्षण</b><span>खेल आधारित व अनुभवात्मक शिक्षा</span></div>
+    <div class="cat-card"><b>05. TLM निर्माण</b><span>कम लागत सामग्री, स्थानीय संसाधन</span></div>
+    <div class="cat-card"><b>06. ICT एवं डिजिटल शिक्षा</b><span>स्मार्ट क्लास, AI, डिजिटल टूल</span></div>
+    <div class="cat-card"><b>07. मूल्यांकन एवं आकलन</b><span>नवीन मूल्यांकन, प्रश्न निर्माण</span></div>
+    <div class="cat-card"><b>08. समावेशी शिक्षा</b><span>विशेष आवश्यकता वाले बच्चों का सहयोग</span></div>
+    <div class="cat-card"><b>09. पर्यावरण संरक्षण</b><span>पौधारोपण, जल संरक्षण, स्वच्छता</span></div>
+    <div class="cat-card"><b>10. खेल एवं स्वास्थ्य</b><span>योग, खेल, स्वास्थ्य जागरूकता</span></div>
+    <div class="cat-card"><b>11. व्यावसायिक शिक्षा</b><span>कौशल, स्थानीय व्यवसाय, हस्तकला</span></div>
+    <div class="cat-card"><b>12. समुदाय सहभागिता</b><span>अभिभावक, SMC, जनभागीदारी</span></div>
+  </div>
+  <p style="font-size:8.4pt; color:#475569;"><i>विशेष सुविधा:</i> यदि किसी शिक्षक का नवाचार इन 12 श्रेणियों से अलग है, तो वह <b>अपना शीर्षक/उप-विषय</b> लिख सकेगा। Admin बाद में उसे किसी मानक श्रेणी से मैप कर सकेगा।</p>
+
+  <!-- PAGE 2 -->
+  <div class="page-break"></div>
+
+  <h3 class="section-title" style="margin-top:0;">5. हर वीडियो की स्थायी पहचान (Unique ID & Metadata)</h3>
+  <p>एक शिक्षक एक बार में कई वीडियो (जैसे 1 से 10 या अधिक) अपलोड कर सकता है। अपलोड सफल होने पर सिस्टम प्रत्येक वीडियो को एक <strong>अद्वितीय Video ID</strong> देगा (उदाहरण: <code>UDGAM-AZM-2026-000125</code>)। फ़ाइल का नाम बदलने या फ़ोल्डर शिफ़्ट होने पर भी डेटाबेस के माध्यम से शिक्षक की पहचान स्थायी रहेगी।</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:32%;">डेटाबेस रिकॉर्ड फ़ील्ड</th>
+        <th style="width:68%;">उदाहरण / उपयोग</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><b>Teacher ID</b></td><td>शिक्षक की मास्टर सूची में मौजूद स्थायी पहचान</td></tr>
+      <tr><td><b>Video ID</b></td><td>प्रत्येक वीडियो का अलग और यूनिक नंबर (जैसे <code>UDGAM-AZM-2026-000125</code>)</td></tr>
+      <tr><td><b>Teacher / School / Block / District</b></td><td>मास्टर सूची से स्वतः जुड़े विवरण (अपलोड करने वाले शिक्षक का नाम)</td></tr>
+      <tr><td><b>Category / Title / Description / Keywords</b></td><td>विषय और कीवर्ड के आधार पर तेज़ खोज और वर्गीकरण</td></tr>
+      <tr><td><b>Storage Path / File URL</b></td><td>केंद्रीय स्टोरेज में मूल वीडियो का सुरक्षित पता</td></tr>
+      <tr><td><b>Verification Type</b></td><td><code>नाम से चयनित — OTP सत्यापन नहीं</code></td></tr>
+      <tr><td><b>Upload Date / Status</b></td><td>अपलोड तिथि और <code>Pending / Approved / Rejected / Deleted</code> स्थिति</td></tr>
+      <tr><td><b>Consent / Review Note</b></td><td>उपयोग की सहमति और Admin की समीक्षा टिप्पणी</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="section-title">6. मूल वीडियो, ऑटोमैटिक Watermark और QR कोड</h3>
+  <p>अपलोड करने वाले शिक्षक की पहचान वीडियो के भीतर भी दिखाई दे, इसके लिए सिस्टम दो कॉपी संभालेगा: <strong>(क) मूल वीडियो</strong> बिना किसी बदलाव के सुरक्षित रहेगी (भविष्य में हाई-क्वालिटी डॉक्यूमेंट्री के लिए), और <strong>(ख) पहचान वाली अलग कॉपी</strong> (FFmpeg द्वारा स्वतः निर्मित) जिस पर शिक्षक का नाम, विद्यालय, जनपद, Teacher ID, Video ID और QR कोड दिखेगा।</p>
+
+  <div class="watermark-mock">
+    <div class="wm-text">
+      <div class="wm-title">शिक्षक नवाचार — UDGAM (प्रस्तावित ओवरले नमूना)</div>
+      <div><b>शिक्षक:</b> श्री राम कुमार &nbsp;|&nbsp; <b>Teacher ID:</b> UP001</div>
+      <div><b>विद्यालय:</b> प्राथमिक विद्यालय मिर्जापुर &nbsp;|&nbsp; <b>जनपद:</b> आजमगढ़, उत्तर प्रदेश</div>
+      <div><b>Video ID:</b> UDGAM-AZM-2026-000125</div>
+    </div>
+    <div class="wm-qr">
+      QR CODE<br/>स्कैन करें<br/>रिकॉर्ड खुलेगा
+    </div>
+  </div>
+
+  <h3 class="section-title">7. Admin Dashboard और Smart Search</h3>
+  <p>Admin को एक ही स्क्रीन पर पूरे प्रदेश के सभी वीडियो देखने, खोजने और प्रबंधित करने की सुविधा मिलेगी।</p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:24%;">सुविधा</th>
+        <th style="width:76%;">Admin क्या कर सकेगा</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><b>Smart Search</b></td><td>शिक्षक का नाम, Teacher ID, Video ID, शीर्षक और Keywords (जैसे “गणित खेल”, “TLM”, “स्मार्ट क्लास”) से खोज</td></tr>
+      <tr><td><b>Multi-Filter</b></td><td>जनपद, ब्लॉक, स्कूल, श्रेणी, अपलोड तिथि और Status के आधार पर फ़िल्टर</td></tr>
+      <tr><td><b>समीक्षा (Review)</b></td><td>वीडियो Preview देखना, डाउनलोड करना, Approve/Reject करना और कारण दर्ज करना</td></tr>
+      <tr><td><b>वीडियो संकलन</b></td><td>चुने गए <code>Approved</code> वीडियो की सूची बनाकर FFmpeg आधारित Compilation से नई MP4 फ़िल्म बनाना</td></tr>
+      <tr><td><b>रिपोर्ट Export</b></td><td>जनपद, श्रेणी और शिक्षक-वार वीडियो संख्या की Excel/CSV रिपोर्ट डाउनलोड करना</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="section-title">8. स्टोरेज और तकनीकी ढाँचा</h3>
+  <div class="two-col">
+    <div class="box">
+      <h4>Upload Page (UDGAM मॉड्यूल)</h4>
+      मौजूदा UDGAM वेबसाइट में मोबाइल-फ्रेंडली अपलोड पेज। शिक्षक बिना Google लॉगिन के मोबाइल/लैपटॉप से फ़ाइल चुनकर प्रगति बार के साथ अपलोड करेंगे।
+    </div>
+    <div class="box">
+      <h4>Central Object Storage</h4>
+      व्यक्तिगत 15 GB Gmail Drive के बजाय प्रशासन-नियंत्रित Cloud Storage (जैसे Cloudflare R2 आदि)। बड़े वीडियो के लिए <b>Resumable / Chunked Upload</b> अपनाएँ।
+    </div>
+    <div class="box">
+      <h4>अलग Database</h4>
+      वीडियो फ़ाइल और उसका रिकॉर्ड अलग-अलग रखें। Database (जैसे Supabase / MySQL / Firestore) में Teacher ID, Video ID, Keywords, File URL और Status रहेंगे।
+    </div>
+    <div class="box">
+      <h4>Google Drive की भूमिका</h4>
+      Google Drive को केवल शुरुआती परीक्षण या अस्थायी बैकअप के रूप में रखा जा सकता है। पूरे प्रदेश के स्थायी संग्रह हेतु क्षमता, लागत और एक्सेस नीति तय करके Cloud Storage चुनें।
+    </div>
+  </div>
+
+  <h3 class="section-title">9. वीडियो समीक्षा, हटाने की नीति एवं गोपनीयता</h3>
+  <div class="status-row">
+    <div class="status-pill st-pending"><b>Pending</b>जाँच के लिए नई प्राप्त वीडियो</div>
+    <div class="status-pill st-approved"><b>Approved</b>सही व संग्रह/संकलन हेतु मान्य</div>
+    <div class="status-pill st-rejected"><b>Rejected</b>अस्वीकृत; कारण सहित रिकॉर्ड सुरक्षित (Quarantined)</div>
+    <div class="status-pill st-deleted"><b>Deleted</b>केवल सीमित Admin अनुमति; लॉग सुरक्षित</div>
+  </div>
+  <p style="font-size:8.4pt;"><strong>सहमति एवं गोपनीयता:</strong> अपलोड से पहले शिक्षक की स्पष्ट सहमति अनिवार्य हो कि उनकी क्लिप UDGAM संग्रह, प्रशिक्षण और चयनित संकलन में उपयोग की जा सकती है। बच्चों या अन्य व्यक्तियों के चेहरे/आवाज़ वाले वीडियो हेतु आवश्यक विद्यालय/अभिभावक अनुमति और गोपनीयता नियमों का पालन करें। सार्वजनिक साझा करने से पहले अलग समीक्षा करें।</p>
+
+  <!-- PAGE 3 -->
+  <div class="page-break"></div>
+
+  <h3 class="section-title" style="margin-top:0;">10. चरणबद्ध क्रियान्वयन योजना (Roadmap)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:24%;">चरण</th>
+        <th style="width:50%;">मुख्य कार्य</th>
+        <th style="width:26%;">अपेक्षित परिणाम</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>चरण 1: पोर्टल की जाँच</b></td>
+        <td>मौजूदा UDGAM की तकनीक, वर्तमान Drive-link प्रक्रिया और शिक्षक सूची की संरचना समझना</td>
+        <td>तकनीकी आवश्यकता स्पष्ट</td>
+      </tr>
+      <tr>
+        <td><b>चरण 2: मास्टर डेटा व Database</b></td>
+        <td>Teacher ID, नाम, विद्यालय, ब्लॉक, जनपद का साफ़ Master Data और Database तैयार करना</td>
+        <td>नाम से सही रिकॉर्ड चयन</td>
+      </tr>
+      <tr>
+        <td><b>चरण 3: Upload Page</b></td>
+        <td>एक साझा लिंक, 12 श्रेणियाँ, विवरण/Keywords, सीधा फ़ाइल अपलोड और प्रगति बार</td>
+        <td>सीधा अपलोड शुरू</td>
+      </tr>
+      <tr>
+        <td><b>चरण 4: Admin Dashboard</b></td>
+        <td>Smart Search, फ़िल्टर, Preview, डाउनलोड और Review Status (Approve/Reject)</td>
+        <td>व्यवस्थित वीडियो प्रबंधन</td>
+      </tr>
+      <tr>
+        <td><b>चरण 5: Pilot परीक्षण</b></td>
+        <td>पहले <b>50–100 शिक्षकों</b> और सीमित जनपदों के साथ वास्तविक परीक्षण</td>
+        <td>त्रुटियाँ सुधारकर विस्तार</td>
+      </tr>
+      <tr>
+        <td><b>चरण 6: राज्यव्यापी विस्तार</b></td>
+        <td>सभी 75 जनपदों के शिक्षकों हेतु साझा लिंक, सहायता निर्देश और FFmpeg संकलन पाइपलाइन</td>
+        <td>UP स्तर पर स्थायी संग्रह</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="section-title">11. मुख्य बिंदु, Excel/Sheet लिंक एवं बजट विकल्प</h3>
+  <ul class="checklist">
+    <li><b>एक साझा लिंक:</b> पूरे उत्तर प्रदेश के सभी शिक्षकों के लिए मोबाइल-फ्रेंडली UDGAM अपलोड पेज।</li>
+    <li><b>बिना OTP पहचान:</b> शिक्षक सूची से अपना नाम (स्कूल/ब्लॉक/जनपद सहित) चुनेंगे; नया नाम अनुरोध Admin स्वीकृति के बाद जुड़ेगा।</li>
+    <li><b>एक से अनेक वीडियो:</b> एक शिक्षक एक साथ कई वीडियो भेज सकेगा; हर वीडियो के लिए अलग शीर्षक, विवरण और Keywords होंगे।</li>
+    <li><b>स्थायी पहचान:</b> प्रत्येक वीडियो की अलग <code>Video ID</code> होगी और <code>Teacher ID</code> हमेशा डेटाबेस में जुड़ी रहेगी।</li>
+    <li><b>Excel / Google Sheet इन्वेंटरी:</b> हर वीडियो के साथ उसके सीधे लिंक और कीवर्ड की शीट रखी जा सकती है; वीडियो फ़ाइल हटाने के बाद भी उसका रिकॉर्ड और सर्च कीवर्ड सुरक्षित रहते हैं।</li>
+    <li><b>फ्री बनाम स्थायी स्टोरेज:</b> शुरुआत के लिए Google Sheets + Google Drive (15 GB) या Unlisted YouTube/Telegram जैसे निःशुल्क विकल्प उपयोग किए जा सकते हैं। पूरे प्रदेश के बड़े (TB स्तर) संग्रह हेतु Cloud Storage (जैसे Cloudflare R2 आदि) अधिक सुरक्षित और स्थायी रहेगा।</li>
+    <li><b>मूल + Watermark कॉपी:</b> मूल वीडियो अनएडिटेड सुरक्षित रहेगी; अलग कॉपी पर नाम, स्कूल, जनपद, ID और QR कोड दिखेगा।</li>
+    <li><b>सुरक्षित समीक्षा:</b> खराब वीडियो को तुरंत मिटाने के बजाय <code>Rejected/Quarantined</code> स्थिति और कारण के साथ सुरक्षित रिकॉर्ड रखें।</li>
+  </ul>
+
+  <h3 class="section-title">12. प्रस्तावित आधुनिक सुधार (Value-Added Features)</h3>
+  <ul class="checklist">
+    <li><b>ऑटोमैटिक हिंदी ट्रांसक्रिप्शन व टैगिंग:</b> अपलोड वीडियो की आवाज़ से हिंदी टेक्स्ट व मुख्य Keywords स्वतः निकलने की सुविधा — जिससे सर्च और शिक्षक का <i>write-up</i> दोनों आसान हों।</li>
+    <li><b>अपलोड से पहले स्मार्ट क्वालिटी चेक:</b> धीमे नेटवर्क के लिए फ़ाइल साइज़, लंबाई और आवाज़ की स्वतः जाँच व हल्का कंप्रेशन।</li>
+    <li><b>एक-क्लिक डॉक्यूमेंट्री बिल्डर:</b> चयनित Approved क्लिप को UDGAM परिचय, शिक्षक नाम-पट्टी और क्रेडिट सहित सीधे MP4 में जोड़ना।</li>
+    <li><b>डिजिटल रसीद / प्रमाण-पत्र कार्ड:</b> वीडियो Approve होते ही शिक्षक को उनकी Video ID व QR कोड सहित डिजिटल पुष्टि कार्ड।</li>
+  </ul>
+
+  <h3 class="section-title">13. विकास शुरू करने से पहले आवश्यक तकनीकी जानकारी</h3>
+  <p>इस मॉडल को आपके मौजूदा UDGAM पोर्टल में वास्तविक रूप से जोड़ने के लिए विकास टीम को निम्न 4 जानकारियाँ चाहिए:</p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:32%;">जानकारी का विषय</th>
+        <th style="width:68%;">विकल्प / विवरण</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>UDGAM की वर्तमान तकनीक</b></td>
+        <td>HTML/CSS/JavaScript, PHP & MySQL, WordPress, Firebase या अन्य</td>
+      </tr>
+      <tr>
+        <td><b>सोर्स कोड की उपलब्धता</b></td>
+        <td>पूरा कोड उपलब्ध है / केवल Admin Login है / डेवलपर के पास है</td>
+      </tr>
+      <tr>
+        <td><b>शिक्षक मास्टर सूची फ़ॉर्मेट</b></td>
+        <td>Excel (.xlsx), Google Sheet, CSV या मौजूदा Database</td>
+      </tr>
+      <tr>
+        <td><b>वीडियो आकार व कुल स्टोरेज अनुमान</b></td>
+        <td>अधिकतम वीडियो अवधि/आकार (जैसे 1–3 मिनट, MP4) और अनुमानित कुल वीडियो संख्या</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout" style="margin-top:10px;">
+    <strong>अगला कदम:</strong> ऊपर की 4 तकनीकी जानकारियाँ मिलने के बाद आपके मौजूदा UDGAM पोर्टल के अनुरूप वास्तविक <b>Database Schema</b>, <b>Upload Page (HTML/JS)</b>, <b>Cloud Storage सेटअप</b> और <b>Admin Dashboard</b> तैयार किया जा सकता है।
+  </div>
+
+  <div class="footer-note">
+    <b>नोट:</b> यह एक प्रस्तावित कार्य-मॉडल दस्तावेज़ है, तैयार/लाइव अपलोड सिस्टम नहीं। वास्तविक अपलोड लिंक, स्टोरेज और Dashboard पोर्टल में विकास तथा पायलट परीक्षण के बाद ही सक्रिय होंगे।
+  </div>
+
+</body>
+</html>

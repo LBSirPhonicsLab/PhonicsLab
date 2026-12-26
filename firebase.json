@@ -37,7 +37,10 @@
       { "source": "/biodiversity", "destination": "/modules/biodiversity/index.html", "type": 301 },
       { "source": "/biodiversity/", "destination": "/modules/biodiversity/index.html", "type": 301 },
       { "source": "/udgam", "destination": "/modules/udgam/index.html", "type": 301 },
-      { "source": "/udgam/", "destination": "/modules/udgam/index.html", "type": 301 }
+      { "source": "/udgam/", "destination": "/modules/udgam/index.html", "type": 301 },
+      { "source": "/udgam-video-archive", "destination": "/modules/udgam/video-archive/udgam_model.html", "type": 301 },
+      { "source": "/udgam-video-archive/", "destination": "/modules/udgam/video-archive/udgam_model.html", "type": 301 },
+      { "source": "/udgam-video-portal", "destination": "/modules/udgam/video-archive/portal/Preview_Form.html", "type": 301 }
     ],
     "rewrites": [
       { "source": "/admin", "destination": "/pages/admin.html" },
