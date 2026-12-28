@@ -129,6 +129,7 @@ function submitVideo(payload) {
 
     sheet.appendRow([
       videoId, nowStr, teacherId,
+      String(payload.participantRole || 'शिक्षक / शिक्षिका').trim(),
       String(payload.teacherName).trim(),
       String(payload.designation).trim(),
       String(payload.gender || '').trim(),
@@ -139,6 +140,7 @@ function submitVideo(payload) {
       String(payload.schoolType).trim(),
       String(payload.village || '').trim(),
       String(payload.block).trim(),
+      String(payload.state || 'Uttar Pradesh').trim(),
       String(payload.district).trim(),
       String(payload.category).trim(),
       String(payload.customTopic || '').trim(),
@@ -174,22 +176,22 @@ function adminGetRecords(password) {
   const lastRow = sheet.getLastRow();
   const records = [];
   if (lastRow > 1) {
-    const data = sheet.getRange(2, 1, lastRow - 1, 31).getValues();
+    const data = sheet.getRange(2, 1, lastRow - 1, 33).getValues();
     for (let i = data.length - 1; i >= 0; i--) {
       const r = data[i];
       if (!r[0]) continue;
       records.push({
         rowNumber: i + 2,
         videoId: String(r[0]), timestamp: String(r[1]), teacherId: String(r[2]),
-        teacherName: String(r[3]), designation: String(r[4]), mobile: String(r[6]),
-        email: String(r[8]), schoolName: String(r[9]), schoolType: String(r[10]),
-        block: String(r[12]), district: String(r[13]), category: String(r[14]),
-        customTopic: String(r[15]), title: String(r[16]), videoFormat: String(r[17]),
-        targetClass: String(r[18]), subject: String(r[19]), language: String(r[20]),
-        description: String(r[21]), keywords: String(r[22]),
-        videoUrl: String(r[23] || r[26] || ''), fileSizeMb: r[25],
-        supportUrl: String(r[27] || ''), status: String(r[28] || 'Pending'),
-        reviewNote: String(r[30] || '')
+        participantRole: String(r[3]), teacherName: String(r[4]), designation: String(r[5]), mobile: String(r[7]),
+        email: String(r[9]), schoolName: String(r[10]), schoolType: String(r[11]),
+        block: String(r[13]), state: String(r[14]), district: String(r[15]), category: String(r[16]),
+        customTopic: String(r[17]), title: String(r[18]), videoFormat: String(r[19]),
+        targetClass: String(r[20]), subject: String(r[21]), language: String(r[22]),
+        description: String(r[23]), keywords: String(r[24]),
+        videoUrl: String(r[25] || r[28] || ''), fileSizeMb: r[27],
+        supportUrl: String(r[29] || ''), status: String(r[30] || 'Pending'),
+        reviewNote: String(r[32] || '')
       });
     }
   }
@@ -207,8 +209,8 @@ function adminUpdateStatus(password, rowNumber, newStatus, reviewNote) {
   const sheet = getOrCreateRecordsSheet_(ss);
   const r = Number(rowNumber);
   if (r < 2 || r > sheet.getLastRow()) return { ok: false, error: 'रिकॉर्ड नहीं मिला।' };
-  sheet.getRange(r, 29).setValue(newStatus);
-  sheet.getRange(r, 31).setValue(String(reviewNote || '').trim());
+  sheet.getRange(r, 31).setValue(newStatus);
+  sheet.getRange(r, 33).setValue(String(reviewNote || '').trim());
   return { ok: true, rowNumber: r, status: newStatus, reviewNote: String(reviewNote || '').trim() };
 }
 
@@ -217,9 +219,9 @@ function getOrCreateRecordsSheet_(ss) {
   if (!sheet) {
     sheet = ss.insertSheet(CONFIG.RECORDS_SHEET_NAME);
     const headers = [
-      'Video_ID', 'Timestamp', 'Teacher_ID', 'Teacher_Name', 'Designation', 'Gender',
+      'Video_ID', 'Timestamp', 'Teacher_ID', 'Participant_Role', 'Teacher_Name', 'Designation', 'Gender',
       'Mobile_WhatsApp', 'Alt_Contact', 'Email', 'School_Name', 'School_Type',
-      'Village_Cluster', 'Block', 'District', 'Category', 'Custom_Topic', 'Title',
+      'Village_Cluster', 'Block', 'State', 'District', 'Category', 'Custom_Topic', 'Title',
       'Video_Format', 'Target_Class', 'Subject', 'Language', 'Description', 'Keywords',
       'Video_URL', 'File_ID', 'File_Size_MB', 'External_Link', 'Support_File_URL',
       'Status', 'Consent', 'Review_Note'

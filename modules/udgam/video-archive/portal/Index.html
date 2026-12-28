@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UDGAM – शिक्षक वीडियो एवं रील संग्रह पोर्टल</title>
+<title>Digital Educational Video Archive – शैक्षिक वीडियो संग्रह पोर्टल</title>
 <style>
   :root {
     --navy: #0b2545;
@@ -288,12 +288,66 @@
     margin-top: 8px; background: #fffbeb;
     border: 1.5px dashed #f59e0b; border-radius: 9px; padding: 9px 11px;
   }
+  .drive-note {
+    margin-top: 6px;
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-left: 3.5px solid #d97706;
+    border-radius: 6px;
+    padding: 6px 9px;
+    font-size: 0.75rem;
+    color: #78350f;
+    line-height: 1.4;
+    transition: all 0.15s;
+  }
+  .drive-note.active {
+    background: #fef3c7;
+    border-color: #d97706;
+    box-shadow: 0 0 0 2px rgba(217,119,6,0.16);
+  }
   .selected-file-pill {
     display: inline-flex; align-items: center; gap: 5px;
     margin-top: 5px; background: #dcfce7; color: #166534;
     border: 1px solid #86efac; border-radius: 7px;
     padding: 4px 9px; font-size: 0.78rem; font-weight: 700;
   }
+  .photo-picker-box {
+    background: #fff;
+    border: 1.5px dashed #818cf8;
+    border-radius: 10px;
+    padding: 11px 12px;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .photo-picker-left {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .photo-ico {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: #eef2ff; color: #4f46e5;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .photo-picker-actions {
+    display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+  }
+  .btn-photo {
+    background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe;
+    padding: 7px 13px; border-radius: 8px; font-size: 0.81rem; font-weight: 700;
+    cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-photo:hover { background: #e0e7ff; }
+  .photo-preview-wrap {
+    margin-top: 8px; display: none; align-items: center; gap: 10px;
+    background: #f0fdf4; border: 1px solid #86efac; border-radius: 8px; padding: 7px 10px;
+  }
+  .photo-preview-wrap img {
+    width: 56px; height: 56px; object-fit: cover; border-radius: 6px; border: 1px solid #bbf7d0;
+  }
+  .photo-picker-box input[type="file"] { display: none; }
 
   /* BUTTONS */
   .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -354,15 +408,11 @@
   <div class="hero-inner">
     <div class="hero-pill">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-      उत्तर प्रदेश शिक्षक नवाचार अभियान
+      उत्तर प्रदेश शैक्षिक नवाचार अभियान (शिक्षक, छात्र/छात्रा, डायट प्रवक्ता व एआरपी)
     </div>
-    <h1>UDGAM – Digital Teacher Video Archive</h1>
-    <p>प्रत्येक शिक्षक द्वारा <b>कम से कम 10 से 12 वीडियो क्लिप या रील (9:16 / 16:9)</b> जमा करने का आधुनिक डिजिटल पोर्टल</p>
+    <h1>Digital Educational Video Archive</h1>
+    <p>शिक्षक/शिक्षिका, <b>छात्र-छात्राएँ, डायट प्रवक्ता एवं एआरपी</b> द्वारा अपने शैक्षिक वीडियो अपलोड करने का डिजिटल पोर्टल</p>
     <div class="hero-actions">
-      <div class="deadline-pill" id="deadlineBadge">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-        अंतिम तिथि: 02 जनवरी 2027, रात 11:59 बजे तक
-      </div>
       <a class="admin-pill" id="adminLink" href="/admin">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         Admin Dashboard
@@ -377,7 +427,7 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
     </div>
     <div>
-      <b>आसान प्रक्रिया:</b> एक ही बार में सभी <b>10 से 12 वीडियो क्लिप या रील</b> चुनें और अपलोड करें। मोबाइल से बनी खड़ी <b>Reel (9:16)</b> और सामान्य <b>Video (16:9)</b> दोनों मान्य हैं — सिस्टम अपने आप फ़ॉर्मेट पहचान लेता है। कोई OTP या Google लॉगिन आवश्यक नहीं।
+      <b>सबके लिए खुला:</b> शिक्षक/शिक्षिका, <b>छात्र/छात्रा</b>, डायट प्रवक्ता और एआरपी — सभी अपने शैक्षिक वीडियो एक ही लिंक से भेज सकते हैं। छात्र/छात्राएँ कृपया अपने <b>अभिभावक या विद्यालय शिक्षक की सहमति</b> से ही वीडियो अपलोड करें। कोई OTP या Google लॉगिन आवश्यक नहीं।
     </div>
   </div>
 
@@ -391,23 +441,38 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         </div>
         <div>
-          <h2>1. शिक्षक का परिचय</h2>
-          <p>संपर्क और प्रमाण-पत्र हेतु आवश्यक बुनियादी विवरण</p>
+          <h2>1. प्रतिभागी का परिचय</h2>
+          <p>शिक्षक, छात्र/छात्रा, डायट प्रवक्ता अथवा एआरपी का विवरण</p>
         </div>
       </div>
       <div class="grid">
         <div>
-          <label>शिक्षक का पूरा नाम <span class="req">*</span></label>
+          <label>प्रकार / भूमिका (Role) <span class="req">*</span></label>
+          <select id="participantRole" required onchange="onRoleChange()">
+            <option value="शिक्षक / शिक्षिका">शिक्षक / शिक्षिका</option>
+            <option value="छात्र / छात्रा">छात्र / छात्रा</option>
+            <option value="डायट प्रवक्ता (DIET Lecturer)">डायट प्रवक्ता (DIET Lecturer)</option>
+            <option value="एआरपी (ARP)">एआरपी (ARP)</option>
+            <option value="अन्य">अन्य</option>
+          </select>
+        </div>
+        <div>
+          <label id="teacherNameLabel">शिक्षक का पूरा नाम <span class="req">*</span></label>
           <input type="text" id="teacherName" required placeholder="जैसे: श्री राम कुमार">
         </div>
         <div>
-          <label>पदनाम (Designation) <span class="req">*</span></label>
+          <label id="designationLabel">पदनाम / कक्षा (Designation / Class) <span class="req">*</span></label>
           <select id="designation" required>
-            <option value="">-- पदनाम चुनें --</option>
+            <option value="">-- चुनें --</option>
             <option>सहायक अध्यापक</option>
             <option>प्रधानाध्यापक</option>
             <option>शिक्षामित्र</option>
             <option>अनुदेशक</option>
+            <option>छात्र / छात्रा (कक्षा 1–5)</option>
+            <option>छात्र / छात्रा (कक्षा 6–8)</option>
+            <option>छात्र / छात्रा (कक्षा 9–12)</option>
+            <option>डायट प्रवक्ता (DIET Lecturer)</option>
+            <option>एआरपी (ARP)</option>
             <option>अन्य</option>
           </select>
         </div>
@@ -461,16 +526,23 @@
           </select>
         </div>
         <div>
+          <label>राज्य / केंद्र शासित प्रदेश (State / UT) <span class="req">*</span></label>
+          <select id="state" required onchange="onStateChange()">
+            <option value="">-- राज्य / UT चुनें --</option>
+          </select>
+        </div>
+        <div>
+          <label>जनपद (District) <span class="req">*</span></label>
+          <select id="districtSelect" required>
+            <option value="">-- जनपद चुनें (UP के सभी 75 जनपद) --</option>
+          </select>
+          <input type="text" id="districtInput" placeholder="अपना जनपद (District) लिखें" style="display:none;">
+        </div>
+        <div>
           <label>विकासखंड (Block) <span class="req">*</span></label>
           <input type="text" id="block" required placeholder="जैसे: मिर्जापुर">
         </div>
         <div>
-          <label>जनपद (District) <span class="req">*</span></label>
-          <select id="district" required>
-            <option value="">-- जनपद चुनें --</option>
-          </select>
-        </div>
-        <div style="grid-column: 1 / -1;">
           <label>ग्राम / न्याय पंचायत / संकुल (वैकल्पिक)</label>
           <input type="text" id="village" placeholder="वैकल्पिक">
         </div>
@@ -484,7 +556,7 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
         </div>
         <div>
-          <h2>3. वीडियो क्लिप एवं रील अपलोड (10 से 12 क्लिप)</h2>
+          <h2>3. शैक्षिक वीडियो क्लिप अपलोड (10 से 12 क्लिप)</h2>
           <p>एक साथ कई वीडियो चुनें • 12 मानक मुख्य शीर्षक • अपना नया शीर्षक जोड़ने की सुविधा</p>
         </div>
       </div>
@@ -501,8 +573,8 @@
         <div class="upload-circle">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
         </div>
-        <h3>एक साथ कई वीडियो / रील चुनें (10, 12, 20+ एक ही बार में)</h3>
-        <p>क्लिक करें या वीडियो खींचकर छोड़ें — हर फ़ाइल का कार्ड और फ़ॉर्मेट अपने आप बन जाएगा</p>
+        <h3>एक साथ कई वीडियो चुनें (10, 12, 20+ एक ही बार में)</h3>
+        <p>क्लिक करें या वीडियो खींचकर छोड़ें — हर फ़ाइल का कार्ड अपने आप बन जाएगा</p>
         <input type="file" id="bulkFileInput" accept="video/*,.mp4,.mov,.webm" multiple>
       </div>
 
@@ -511,7 +583,7 @@
       <div class="btn-row">
         <button type="button" class="btn btn-outline" id="addVideoBtn">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          एक और वीडियो / रील जोड़ें
+          एक और वीडियो जोड़ें
         </button>
         <button type="button" class="btn btn-soft" id="fillTenBtn">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
@@ -534,17 +606,17 @@
 
       <label class="consent-box">
         <input type="checkbox" id="consentUse" required>
-        <span>मैं सहमति देता/देती हूँ कि मेरे द्वारा भेजी गई सभी वीडियो क्लिप/रील, विवरण और सहायक सामग्री <b>UDGAM – Digital Teacher Video Archive</b> के संग्रह, समीक्षा, प्रशिक्षण सामग्री एवं चयनित शैक्षिक डॉक्यूमेंट्री में उपयोग की जा सकती है।</span>
+        <span>मैं सहमति देता/देती हूँ कि मेरे द्वारा भेजी गई सभी वीडियो क्लिप, विवरण और सहायक सामग्री <b>Digital Educational Video Archive</b> के संग्रह, समीक्षा, प्रशिक्षण सामग्री एवं चयनित शैक्षिक डॉक्यूमेंट्री में उपयोग की जा सकती है।</span>
       </label>
       <label class="consent-box">
         <input type="checkbox" id="consentOriginal" required>
-        <span>मैं प्रमाणित करता/करती हूँ कि उपरोक्त जानकारी सत्य है, यह कार्य मेरा मौलिक शैक्षिक नवाचार है तथा वीडियो/रील में बच्चों के चेहरे/आवाज़ सम्मिलित होने की स्थिति में आवश्यक विद्यालय/अभिभावक अनुमति का ध्यान रखा गया है।</span>
+        <span>मैं प्रमाणित करता/करती हूँ कि उपरोक्त जानकारी सत्य है, यह मौलिक शैक्षिक कार्य है तथा यदि प्रतिभागी छात्र/छात्रा हैं तो यह वीडियो <b>अभिभावक / विद्यालय शिक्षक की अनुमति</b> से अपलोड किया जा रहा है।</span>
       </label>
 
       <div style="margin-top:14px;">
         <button type="submit" class="btn btn-primary" id="submitBtn">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-          सभी वीडियो / रील (कम से कम 10) सुरक्षित जमा करें
+          सभी वीडियो (कम से कम 10) सुरक्षित जमा करें
         </button>
       </div>
 
@@ -555,7 +627,7 @@
     </section>
   </form>
 
-  <div class="footer">UDGAM – Digital Teacher Video Archive • उत्तर प्रदेश</div>
+  <div class="footer">Digital Educational Video Archive • उत्तर प्रदेश</div>
 </div>
 
 <script>
@@ -601,6 +673,16 @@ const CATEGORY_TITLES = {
   "अन्य (अपना विषय / श्रेणी लिखें)": []
 };
 
+const INDIA_STATES_UTS = [
+  "Uttar Pradesh",
+  "Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat",
+  "Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh",
+  "Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan",
+  "Sikkim","Tamil Nadu","Telangana","Tripura","Uttarakhand","West Bengal",
+  "Andaman and Nicobar Islands","Chandigarh","Dadra and Nagar Haveli and Daman and Diu",
+  "Delhi","Jammu and Kashmir","Ladakh","Lakshadweep","Puducherry"
+];
+
 const UP_DISTRICTS = [
   "Agra","Aligarh","Ambedkar Nagar","Amethi","Amroha","Auraiya","Ayodhya","Azamgarh",
   "Baghpat","Bahraich","Ballia","Balrampur","Banda","Barabanki","Bareilly","Basti",
@@ -614,11 +696,56 @@ const UP_DISTRICTS = [
   "Shamli","Shravasti","Siddharthnagar","Sitapur","Sonbhadra","Sultanpur","Unnao","Varanasi"
 ];
 
+function onRoleChange() {
+  const role = document.getElementById('participantRole').value;
+  const lbl = document.getElementById('teacherNameLabel');
+  const inp = document.getElementById('teacherName');
+  const map = {
+    'शिक्षक / शिक्षिका': ['शिक्षक का पूरा नाम', 'जैसे: श्री राम कुमार'],
+    'छात्र / छात्रा': ['छात्र / छात्रा का पूरा नाम', 'जैसे: रोहन वर्मा / अनन्या सिंह'],
+    'डायट प्रवक्ता (DIET Lecturer)': ['डायट प्रवक्ता का पूरा नाम', 'जैसे: डॉ. राजेश मिश्र'],
+    'एआरपी (ARP)': ['एआरपी (ARP) का पूरा नाम', 'जैसे: श्री अनिल यादव'],
+    'अन्य': ['नाम (पूरा नाम लिखें)', 'अपना पूरा नाम लिखें']
+  };
+  const info = map[role] || ['पूरा नाम', 'अपना पूरा नाम लिखें'];
+  lbl.innerHTML = info[0] + ' <span class="req">*</span>';
+  inp.placeholder = info[1];
+}
+
+function highlightDriveNote(inputEl, on) {
+  const note = inputEl.parentElement.querySelector('.drive-note');
+  if (note) note.classList.toggle('active', Boolean(on));
+}
+
+function onStateChange() {
+  const st = document.getElementById('state').value;
+  const dSel = document.getElementById('districtSelect');
+  const dInp = document.getElementById('districtInput');
+  if (st === 'Uttar Pradesh' || st === '') {
+    dSel.style.display = 'block';
+    dSel.required = true;
+    dInp.style.display = 'none';
+    dInp.required = false;
+  } else {
+    dSel.style.display = 'none';
+    dSel.required = false;
+    dInp.style.display = 'block';
+    dInp.required = true;
+  }
+}
+
 (function init() {
-  const distSel = document.getElementById('district');
+  const stateSel = document.getElementById('state');
+  INDIA_STATES_UTS.forEach(s => {
+    const o = document.createElement('option'); o.value = s; o.textContent = s; stateSel.appendChild(o);
+  });
+  stateSel.value = 'Uttar Pradesh';
+
+  const distSel = document.getElementById('districtSelect');
   UP_DISTRICTS.forEach(d => {
     const o = document.createElement('option'); o.value = d; o.textContent = d; distSel.appendChild(o);
   });
+  onStateChange();
   addVideoBlock();
   updateClipCounter();
 })();
@@ -675,7 +802,7 @@ function autoDetectFormat(card, file) {
     URL.revokeObjectURL(url);
     const fmt = card.querySelector('.v-format');
     if (fmt && v.videoHeight && v.videoWidth) {
-      fmt.value = v.videoHeight > v.videoWidth ? 'Reel (9:16 Vertical)' : 'Video (16:9 Horizontal)';
+      fmt.value = 'Standard Video';
     }
   };
   v.onerror = () => URL.revokeObjectURL(url);
@@ -695,7 +822,7 @@ function updateClipCounter() {
   }
   document.querySelectorAll('.video-item').forEach((el, idx) => {
     const s = el.querySelector('.clip-seq');
-    if (s) s.textContent = `वीडियो / रील क्लिप #${idx + 1}`;
+    if (s) s.textContent = `वीडियो क्लिप #${idx + 1}`;
   });
 }
 
@@ -714,7 +841,7 @@ function addVideoBlock() {
     <div class="video-item-head">
       <span class="clip-seq-wrap">
         <span class="clip-dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="5 3 19 12 5 21 5 3"/></svg></span>
-        <span class="clip-seq">वीडियो / रील क्लिप #${id}</span>
+        <span class="clip-seq">वीडियो क्लिप #${id}</span>
       </span>
       ${id > 1 ? `<button type="button" class="btn btn-danger-sm" onclick="delete CARD_FILES[${id}]; this.closest('.video-item').remove(); updateClipCounter();">हटाएँ</button>` : ''}
     </div>
@@ -732,7 +859,7 @@ function addVideoBlock() {
         </select>
       </div>
       <div>
-        <label>वीडियो / रील का शीर्षक <span class="req">*</span></label>
+        <label>वीडियो का शीर्षक <span class="req">*</span></label>
         <select class="v-title-select" required onchange="onTitleSelectChange(this)">
           <option value="">-- पहले ऊपर श्रेणी चुनें --</option>
         </select>
@@ -748,20 +875,13 @@ function addVideoBlock() {
       <input type="text" class="v-custom-title" placeholder="जैसे: मिट्टी के खिलौनों से बच्चों को गिनती सिखाना">
     </div>
 
-    <div class="grid-3" style="margin-top:10px;">
-      <div>
-        <label>प्रारूप (Format) <span class="req">*</span></label>
-        <select class="v-format" required>
-          <option value="Reel (9:16 Vertical)">रील / शॉर्ट (9:16 खड़ी वीडियो)</option>
-          <option value="Video (16:9 Horizontal)">सामान्य वीडियो (16:9 आड़ी वीडियो)</option>
-        </select>
-      </div>
+    <div class="grid" style="margin-top:10px;">
       <div>
         <label>लक्षित कक्षा / स्तर <span class="req">*</span></label>
         <select class="v-class" required>
           <option value="">-- चुनें --</option>
           <option>कक्षा 1–2</option><option>कक्षा 3–5</option>
-          <option>कक्षा 6–8</option><option>सभी कक्षाएँ</option>
+          <option>कक्षा 6–8</option><option>कक्षा 9–12</option><option>सभी कक्षाएँ</option>
         </select>
       </div>
       <div>
@@ -774,11 +894,12 @@ function addVideoBlock() {
         </select>
       </div>
     </div>
+    <input type="hidden" class="v-format" value="Standard Video">
 
     <div class="grid" style="margin-top:10px;">
       <div>
         <label>Keywords (3–5 खोज शब्द) <span class="req">*</span></label>
-        <input type="text" class="v-keywords" required placeholder="जैसे: गणित खेल, रील, TLM">
+        <input type="text" class="v-keywords" required placeholder="जैसे: गणित खेल, TLM, गतिविधि">
       </div>
       <div>
         <label>वीडियो की भाषा <span class="req">*</span></label>
@@ -793,25 +914,50 @@ function addVideoBlock() {
 
     <div style="margin-top:10px;">
       <label>संक्षिप्त विवरण (समस्या, नवाचार विधि एवं बच्चों पर प्रभाव) <span class="req">*</span></label>
-      <textarea class="v-desc" required placeholder="इस वीडियो/रील में आपने क्या नवाचार किया और बच्चों को क्या लाभ हुआ?"></textarea>
+      <textarea class="v-desc" required placeholder="इस वीडियो में आपने क्या नवाचार किया और बच्चों को क्या लाभ हुआ?"></textarea>
     </div>
 
     <div class="grid" style="margin-top:10px;">
       <div>
-        <label>वीडियो या रील फ़ाइल (MP4/MOV, ≤ ${MAX_MB} MB)</label>
+        <label>वीडियो फ़ाइल चुनें (MP4/MOV, ≤ ${MAX_MB} MB)</label>
         <input type="file" class="v-file" accept="video/*,.mp4,.mov,.webm">
-        <div class="hint v-file-info">रील (30–90 सेकंड) या वीडियो (1–3 मिनट)।</div>
+        <div class="hint v-file-info">स्पष्ट आवाज़ वाली 1–3 मिनट की शैक्षिक वीडियो चुनें।</div>
       </div>
       <div>
-        <label>बड़ी वीडियो / रील का Drive / YouTube लिंक</label>
-        <input type="url" class="v-ext-link" placeholder="https://drive.google.com/...">
-        <div class="hint">फ़ाइल बड़ी हो या पहले से अपलोड हो तो लिंक दें।</div>
+        <label>बड़ी वीडियो का Drive / YouTube लिंक</label>
+        <input type="url" class="v-ext-link" placeholder="https://drive.google.com/..." onfocus="highlightDriveNote(this, true)" onblur="highlightDriveNote(this, false)" onclick="highlightDriveNote(this, true)">
+        <div class="drive-note">
+          <b>निर्देश:</b> आप जिस Google Drive पर वीडियो अपलोड करके लिंक अटैच कर रहे हैं, उसकी Sharing सेटिंग <b>“Anyone with the link” (डाउनलोड अनुमति सहित)</b> ज़रूर रखें — ताकि इसे किसी भी नंबर या ईमेल आईडी से देखा व डाउनलोड किया जा सके।
+        </div>
       </div>
     </div>
 
-    <div style="margin-top:10px;">
-      <label>सहायक फ़ोटो / नोट / PPT / PDF (वैकल्पिक, ≤ ${MAX_SUPPORT_MB} MB)</label>
+    <div class="photo-picker-box">
+      <div class="photo-picker-left">
+        <div class="photo-ico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+        <div>
+          <label style="margin:0;">सहायक फ़ोटो / नोट / PPT / PDF (वैकल्पिक, ≤ ${MAX_SUPPORT_MB} MB)</label>
+          <div class="hint" style="margin:0;">गतिविधि या TLM की फ़ोटो, लिखा हुआ नोट या PPT चुनें</div>
+        </div>
+      </div>
+      <div class="photo-picker-actions">
+        <button type="button" class="btn-photo" onclick="this.closest('.video-item').querySelector('.v-support').setAttribute('accept','image/*'); this.closest('.video-item').querySelector('.v-support').click();">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          फ़ोटो चुनें
+        </button>
+        <button type="button" class="btn-photo" style="background:#f0f9ff;color:#0369a1;border-color:#bae6fd;" onclick="this.closest('.video-item').querySelector('.v-support').setAttribute('accept','.pdf,.ppt,.pptx,.doc,.docx,image/*'); this.closest('.video-item').querySelector('.v-support').click();">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          नोट / PDF / PPT
+        </button>
+      </div>
       <input type="file" class="v-support" accept="image/*,.pdf,.ppt,.pptx,.doc,.docx">
+    </div>
+    <div class="photo-preview-wrap">
+      <img class="photo-thumb" src="" alt="Preview" style="display:none;">
+      <div style="flex:1;font-size:0.8rem;color:#14532d;" class="photo-meta"></div>
+      <button type="button" class="btn btn-danger-sm" onclick="clearSupportFile(this)">हटाएँ</button>
     </div>
   `;
 
@@ -823,8 +969,43 @@ function addVideoBlock() {
     }
   });
 
+  div.querySelector('.v-support').addEventListener('change', function() {
+    const wrap = div.querySelector('.photo-preview-wrap');
+    const thumb = div.querySelector('.photo-thumb');
+    const meta = div.querySelector('.photo-meta');
+    if (this.files && this.files[0]) {
+      const f = this.files[0];
+      const mb = (f.size / (1024 * 1024)).toFixed(2);
+      if (Number(mb) > MAX_SUPPORT_MB) {
+        thumb.style.display = 'none';
+        meta.innerHTML = `<span style="color:#b91c1c;font-weight:700;">चेतावनी: ${f.name} (${mb} MB — सीमा ${MAX_SUPPORT_MB} MB)</span>`;
+      } else {
+        meta.innerHTML = `<b>✓ चयनित फ़ाइल:</b> ${f.name} (${mb} MB)`;
+        if ((f.type || '').startsWith('image/')) {
+          const url = URL.createObjectURL(f);
+          thumb.src = url;
+          thumb.style.display = 'block';
+        } else {
+          thumb.style.display = 'none';
+        }
+      }
+      wrap.style.display = 'flex';
+    } else {
+      wrap.style.display = 'none';
+    }
+  });
+
   document.getElementById('videoList').appendChild(div);
   return div;
+}
+
+function clearSupportFile(btn) {
+  const card = btn.closest('.video-item');
+  const inp = card.querySelector('.v-support');
+  inp.value = '';
+  card.querySelector('.photo-thumb').src = '';
+  card.querySelector('.photo-thumb').style.display = 'none';
+  card.querySelector('.photo-preview-wrap').style.display = 'none';
 }
 
 function pickCategoryChip(btn) {
@@ -901,7 +1082,7 @@ document.getElementById('uploadForm').addEventListener('submit', async function(
   const items = Array.from(document.querySelectorAll('.video-item'));
 
   if (items.length < MIN_CLIPS) {
-    showAlert('err', `कृपया कम से कम <b>${MIN_CLIPS} वीडियो क्लिप / रील</b> जोड़ें। अभी केवल <b>${items.length}</b> क्लिप जोड़ी गई हैं।`);
+    showAlert('err', `कृपया कम से कम <b>${MIN_CLIPS} वीडियो क्लिप</b> जोड़ें। अभी केवल <b>${items.length}</b> क्लिप जोड़ी गई हैं।`);
     return;
   }
 
@@ -909,7 +1090,7 @@ document.getElementById('uploadForm').addEventListener('submit', async function(
     const f = CARD_FILES[items[i].dataset.id] || items[i].querySelector('.v-file').files[0];
     const link = items[i].querySelector('.v-ext-link').value.trim();
     if (!f && !link) {
-      showAlert('err', `क्लिप #${i + 1}: कृपया वीडियो/रील फ़ाइल चुनें या Drive/YouTube लिंक दें।`);
+      showAlert('err', `क्लिप #${i + 1}: कृपया वीडियो फ़ाइल चुनें या Drive/YouTube लिंक दें।`);
       return;
     }
     if (f && f.size / (1024 * 1024) > MAX_MB) {
@@ -925,6 +1106,7 @@ document.getElementById('uploadForm').addEventListener('submit', async function(
   btn.disabled = true; pWrap.style.display = 'block';
 
   const base = {
+    participantRole: document.getElementById('participantRole').value,
     teacherName: document.getElementById('teacherName').value.trim(),
     designation: document.getElementById('designation').value,
     gender: document.getElementById('gender').value,
@@ -935,7 +1117,10 @@ document.getElementById('uploadForm').addEventListener('submit', async function(
     schoolType: document.getElementById('schoolType').value,
     village: document.getElementById('village').value.trim(),
     block: document.getElementById('block').value.trim(),
-    district: document.getElementById('district').value,
+    state: document.getElementById('state').value,
+    district: (document.getElementById('state').value === 'Uttar Pradesh' || document.getElementById('state').value === '')
+      ? document.getElementById('districtSelect').value
+      : document.getElementById('districtInput').value.trim(),
     consentUse: document.getElementById('consentUse').checked,
     consentOriginal: document.getElementById('consentOriginal').checked
   };
@@ -981,7 +1166,7 @@ document.getElementById('uploadForm').addEventListener('submit', async function(
   const failItems = results.filter(x => !x.res.ok);
   if (okItems.length > 0 && !failItems.length) {
     const cards = okItems.map(x => `<div class="receipt-card"><b>Video ID:</b> ${x.res.videoId} | <b>Teacher ID:</b> ${x.res.teacherId} | <b>शीर्षक:</b> ${x.title}</div>`).join('');
-    showAlert('ok', `<b>धन्यवाद! आपकी सभी ${okItems.length} वीडियो/रील सफलतापूर्वक जमा हो गई हैं।</b> कृपया अपनी Video IDs सुरक्षित रखें:${cards}`);
+    showAlert('ok', `<b>धन्यवाद! आपकी सभी ${okItems.length} वीडियो सफलतापूर्वक जमा हो गई हैं।</b> कृपया अपनी Video IDs सुरक्षित रखें:${cards}`);
     document.getElementById('uploadForm').reset();
     document.getElementById('videoList').innerHTML = '';
     Object.keys(CARD_FILES).forEach(k => delete CARD_FILES[k]);
@@ -991,5 +1176,6 @@ document.getElementById('uploadForm').addEventListener('submit', async function(
   }
 });
 </script>
+<a class="v6-back-home-fab" href="/" title="Home" aria-label="Home"></a>
 </body>
 </html>

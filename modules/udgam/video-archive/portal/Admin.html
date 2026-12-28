@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UDGAM Admin Dashboard — Video Archive</title>
+<title>Admin Dashboard — Educational Video Archive</title>
 <style>
   :root {
     --primary: #0f3a5d;
@@ -121,7 +121,7 @@
 <body>
 
 <div class="header">
-  <h1>UDGAM Admin Dashboard — Video Archive</h1>
+  <h1>Admin Dashboard — Educational Video Archive</h1>
   <a id="sheetLink" href="#" target="_blank" style="color:#bae6fd;font-size:0.85rem;display:none;">Google Sheet खोलें</a>
 </div>
 
@@ -265,7 +265,7 @@ function render() {
   tbody.innerHTML = list.map(r => `
     <tr>
       <td><b>${r.videoId}</b><br/><span style="color:#64748b;font-size:0.76rem;">${r.timestamp}</span></td>
-      <td><b>${r.teacherName}</b> (${r.teacherId})<br/>${r.designation || ''}${r.email ? ' • ' + r.email : ''}<br/>${r.schoolName}${r.schoolType ? ' (' + r.schoolType + ')' : ''}<br/>${r.block}, <b>${r.district}</b>${r.mobile ? ' • ' + r.mobile : ''}</td>
+      <td><b>${r.teacherName}</b> (${r.teacherId})${r.participantRole ? ` <span style="background:#ede9fe;color:#5b21b6;padding:1px 6px;border-radius:10px;font-size:0.7rem;font-weight:700;">${r.participantRole}</span>` : ''}<br/>${r.designation || ''}${r.email ? ' • ' + r.email : ''}<br/>${r.schoolName}${r.schoolType ? ' (' + r.schoolType + ')' : ''}<br/>${r.block}, <b>${r.district}</b>${r.state ? ' (' + r.state + ')' : ''}${r.mobile ? ' • ' + r.mobile : ''}</td>
       <td><b>${r.category}</b>${r.videoFormat ? ` <span style="background:#e0f2fe;color:#0369a1;padding:1px 6px;border-radius:10px;font-size:0.7rem;font-weight:700;">${r.videoFormat}</span>` : ''}<br/>${r.title}<br/><span style="color:#475569;font-size:0.75rem;">कक्षा: ${r.targetClass || '—'} | विषय: ${r.subject || '—'} | भाषा: ${r.language || '—'}</span><br/><span style="color:#475569;font-size:0.75rem;">Keywords: ${r.keywords || '—'}</span></td>
       <td>${r.videoUrl ? `<a class="link-btn" href="${r.videoUrl}" target="_blank">वीडियो देखें</a>` : '—'}${r.fileSizeMb ? `<br/><span style="color:#64748b;font-size:0.74rem;">${r.fileSizeMb} MB</span>` : ''}${r.supportUrl ? `<br/><a class="link-btn" style="font-size:0.74rem;" href="${r.supportUrl}" target="_blank">सहायक फ़ाइल</a>` : ''}</td>
       <td>
@@ -312,5 +312,6 @@ async function changeStatus(rowNumber, newStatus) {
   }
 }
 </script>
+<a class="v6-back-home-fab" href="/" title="Home" aria-label="Home"></a>
 </body>
 </html>
