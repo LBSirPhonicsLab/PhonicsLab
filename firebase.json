@@ -17,33 +17,25 @@
     ],
     "headers": [
       {
-        "source": "**/*.@(html|css|js|json)",
+        "source": "**",
         "headers": [
-          { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" },
-          { "key": "Pragma", "value": "no-cache" },
-          { "key": "Expires", "value": "0" }
-        ]
-      },
-      {
-        "source": "/",
-        "headers": [
-          { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" },
+          { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate, max-age=0" },
           { "key": "Pragma", "value": "no-cache" },
           { "key": "Expires", "value": "0" }
         ]
       }
     ],
     "redirects": [
-      { "source": "/biodiversity", "destination": "/modules/biodiversity/index.html", "type": 301 },
-      { "source": "/biodiversity/", "destination": "/modules/biodiversity/index.html", "type": 301 },
-      { "source": "/udgam", "destination": "/modules/udgam/index.html", "type": 301 },
-      { "source": "/udgam/", "destination": "/modules/udgam/index.html", "type": 301 },
-      { "source": "/udgam-video-archive", "destination": "/modules/udgam/video-archive/udgam_model.html", "type": 301 },
-      { "source": "/udgam-video-archive/", "destination": "/modules/udgam/video-archive/udgam_model.html", "type": 301 },
-      { "source": "/udgam-video-portal", "destination": "/modules/udgam/video-archive/portal/Preview_Form.html", "type": 301 },
-      { "source": "/innovation-review", "destination": "/modules/udgam/innovation-review/index.html", "type": 301 },
-      { "source": "/innovation-review/", "destination": "/modules/udgam/innovation-review/index.html", "type": 301 },
-      { "source": "/udgam-innovation-review", "destination": "/modules/udgam/innovation-review/index.html", "type": 301 }
+      { "source": "/biodiversity", "destination": "/modules/biodiversity/index.html", "type": 302 },
+      { "source": "/biodiversity/", "destination": "/modules/biodiversity/index.html", "type": 302 },
+      { "source": "/udgam", "destination": "/modules/udgam/index.html", "type": 302 },
+      { "source": "/udgam/", "destination": "/modules/udgam/index.html", "type": 302 },
+      { "source": "/udgam-video-archive", "destination": "/modules/udgam/video-archive/udgam_model", "type": 302 },
+      { "source": "/udgam-video-archive/", "destination": "/modules/udgam/video-archive/udgam_model", "type": 302 },
+      { "source": "/udgam-video-portal", "destination": "/modules/udgam/video-archive/portal/Preview_Form", "type": 302 },
+      { "source": "/innovation-review", "destination": "/modules/udgam/innovation-review/", "type": 302 },
+      { "source": "/innovation-review/", "destination": "/modules/udgam/innovation-review/", "type": 302 },
+      { "source": "/udgam-innovation-review", "destination": "/modules/udgam/innovation-review/", "type": 302 }
     ],
     "rewrites": [
       { "source": "/admin", "destination": "/pages/admin.html" },

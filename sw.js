@@ -1,7 +1,7 @@
 // English Phonics Lab v6 — Network-First Service Worker (Zero Stale Cache!)
 // Always fetches the latest HTML, CSS, JS, and JSON from Firebase Hosting.
 // Falls back to cache ONLY when the user is offline.
-const CACHE_NAME = 'phonics-lab-v6-network-first-v1';
+const CACHE_NAME = 'phonics-lab-v6-nocache-20261228';
 
 self.addEventListener('install', () => {
   self.skipWaiting();
