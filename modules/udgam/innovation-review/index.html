@@ -1,0 +1,2604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UDGAM Portal — Innovation &amp; Best Practices Review Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      line-height: 1.5;
+    }
+    .official-letterhead {
+      border-top: 4px solid var(--primary);
+    }
+    .kpi-accent-top {
+      border-top-width: 3px;
+    }
+    .sidebar-nav-btn.is-active {
+      background: color-mix(in srgb, var(--primary) 14%, transparent);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 30%, transparent);
+      font-weight: 600;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #111827 !important; }
+      .print-card { border: 1px solid #cbd5e1 !important; box-shadow: none !important; break-inside: avoid; }
+      .print-only { display: block !important; }
+      .app-shell { display: block !important; }
+    }
+  </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style id="udgamStandaloneTheme">
+    :root {
+      --background: #f3f6fb;
+      --foreground: #0f172a;
+      --sidebar: #ffffff;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-foreground: #ffffff;
+      --accent: #0f766e;
+      --muted-foreground: #64748b;
+      --link: #1d4ed8;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+      --code-foreground: #334155;
+      --chart-1: #2563eb;
+      --chart-2: #0d9488;
+      --chart-3: #ea580c;
+    }
+    html[data-theme="dark"] {
+      --background: #0b1220;
+      --foreground: #f1f5f9;
+      --sidebar: #111a2e;
+      --card: #152036;
+      --card-border: #24324c;
+      --border: #24324c;
+      --primary: #60a5fa;
+      --primary-foreground: #0b1220;
+      --accent: #2dd4bf;
+      --muted-foreground: #94a3b8;
+      --link: #93c5fd;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --code-foreground: #cbd5e1;
+      --chart-1: #60a5fa;
+      --chart-2: #2dd4bf;
+      --chart-3: #fb923c;
+    }
+    html, body {
+      font-family: "Inter", "Noto Sans Devanagari", "Nirmala UI", system-ui, -apple-system, sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .app-shell aside {
+      box-shadow: 2px 0 18px rgba(15, 23, 42, 0.04);
+    }
+    html[data-theme="dark"] .app-shell aside {
+      box-shadow: 2px 0 22px rgba(2, 6, 23, 0.45);
+    }
+    .print-card,
+    main section > div[class*="bg-[var(--card)]"] {
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      transition: box-shadow 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+    html[data-theme="dark"] .print-card {
+      box-shadow: 0 4px 18px rgba(2, 6, 23, 0.35);
+    }
+    table {
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-accent-top {
+      font-variant-numeric: tabular-nums;
+    }
+    /* Form controls crisp look across themes */
+    input, select, textarea {
+      color: var(--foreground);
+    }
+    select option {
+      background: var(--card);
+      color: var(--foreground);
+    }
+    /* Sleek thin scrollbars */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: color-mix(in srgb, var(--muted-foreground) 32%, transparent);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: color-mix(in srgb, var(--muted-foreground) 55%, transparent);
+    }
+    /* Top accent bar across page */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #1d4ed8 0%, #0d9488 50%, #ea580c 100%);
+      z-index: 99990;
+      pointer-events: none;
+    }
+    /* Floating executive theme toggle + unified Home FAB */
+    .udgam-floating-actions {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      z-index: 99999;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .udgam-fab-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(15, 23, 42, 0.92);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(2, 6, 23, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: transform 0.16s ease, background 0.16s ease;
+      font-size: 16px;
+      line-height: 1;
+    }
+    .udgam-fab-btn:hover {
+      transform: translateY(-2px) scale(1.06);
+      background: #1d4ed8;
+    }
+    .udgam-fab-home::before {
+      content: "";
+      width: 19px;
+      height: 19px;
+      background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.5L12 3l9 7.5'/%3E%3Cpath d='M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5'/%3E%3C/svg%3E");
+    }
+    @media print {
+      .udgam-floating-actions, body::before { display: none !important; }
+    }
+  </style>
+  <script>
+    (function() {
+      try {
+        const saved = localStorage.getItem('udgam_ir_theme');
+        if (saved === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="app-shell flex flex-col lg:flex-row min-h-screen">
+    <!-- Left Executive Sidebar (Desktop) / Compact Top Nav (Mobile) -->
+    <aside class="no-print lg:w-64 lg:shrink-0 bg-[var(--sidebar)] border-b lg:border-b-0 lg:border-r border-[var(--border)] flex flex-col lg:sticky lg:top-0 lg:h-screen">
+      <!-- UDGAM Brand Lockup -->
+      <div class="px-4 py-4 border-b border-[var(--border)] flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[var(--primary)]/15 border border-[var(--primary)]/35 flex items-center justify-center shrink-0">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 7v5l3 2"></path>
+            <path d="M8.5 16.5L12 13l3.5 3.5"></path>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="text-sm font-extrabold tracking-wide text-[var(--foreground)]">UDGAM</span>
+            <span class="px-1.5 py-0.5 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">2026</span>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)] truncate">Innovation Review Portal</div>
+        </div>
+      </div>
+
+      <!-- Grouped Sidebar Navigation -->
+      <nav class="p-2.5 lg:p-3 flex lg:flex-col gap-1.5 lg:gap-4 overflow-x-auto lg:overflow-y-auto flex-1">
+        <div class="flex lg:flex-col gap-1 shrink-0">
+          <div class="hidden lg:block px-2.5 pb-1 text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Nodal Workspace</div>
+          <button data-tab="nodalReport" class="tab-btn sidebar-nav-btn whitespace-nowrap text-left px-3 py-2 rounded-lg text-xs sm:text-sm border border-transparent text-[var(--foreground)] hover:bg-[var(--card)] transition cursor-pointer">
+            Nodal Report &amp; Search
+          </button>
+          <button data-tab="nodalPortal" class="tab-btn sidebar-nav-btn whitespace-nowrap text-left px-3 py-2 rounded-lg text-xs sm:text-sm border border-transparent text-[var(--foreground)] hover:bg-[var(--card)] transition cursor-pointer">
+            Nodal Login / My Portal
+          </button>
+        </div>
+
+        <div class="flex lg:flex-col gap-1 shrink-0">
+          <div class="hidden lg:block px-2.5 pb-1 text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Monitoring</div>
+          <button data-tab="overview" class="tab-btn sidebar-nav-btn whitespace-nowrap text-left px-3 py-2 rounded-lg text-xs sm:text-sm border border-transparent text-[var(--foreground)] hover:bg-[var(--card)] transition cursor-pointer">
+            Overview &amp; Charts
+          </button>
+          <button data-tab="analysis" class="tab-btn sidebar-nav-btn whitespace-nowrap text-left px-3 py-2 rounded-lg text-xs sm:text-sm border border-transparent text-[var(--foreground)] hover:bg-[var(--card)] transition cursor-pointer">
+            Spreadsheet Analysis
+          </button>
+          <button data-tab="entries" class="tab-btn sidebar-nav-btn whitespace-nowrap text-left px-3 py-2 rounded-lg text-xs sm:text-sm border border-transparent text-[var(--foreground)] hover:bg-[var(--card)] transition cursor-pointer">
+            All Entries (<span id="tabEntryCount">67</span>)
+          </button>
+          <button data-tab="actions" class="tab-btn sidebar-nav-btn whitespace-nowrap text-left px-3 py-2 rounded-lg text-xs sm:text-sm border border-transparent text-[var(--foreground)] hover:bg-[var(--card)] transition cursor-pointer">
+            Action &amp; Alerts
+          </button>
+        </div>
+
+        <div class="flex lg:flex-col gap-1 shrink-0">
+          <div class="hidden lg:block px-2.5 pb-1 text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Management</div>
+          <button data-tab="reviewForm" class="tab-btn sidebar-nav-btn whitespace-nowrap text-left px-3 py-2 rounded-lg text-xs sm:text-sm border border-transparent text-[var(--foreground)] hover:bg-[var(--card)] transition cursor-pointer">
+            + Add / Update Review
+          </button>
+          <button data-tab="googleSheet" class="tab-btn sidebar-nav-btn whitespace-nowrap text-left px-3 py-2 rounded-lg text-xs sm:text-sm border border-transparent text-[var(--foreground)] hover:bg-[var(--card)] transition cursor-pointer">
+            Google Sheet Backup
+          </button>
+        </div>
+      </nav>
+
+      <!-- Sidebar Footer Status -->
+      <div class="hidden lg:block p-3.5 border-t border-[var(--border)] space-y-2">
+        <div class="px-2.5 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs space-y-0.5">
+          <div class="font-semibold text-[var(--foreground)]">Admin Open Access</div>
+          <div class="text-[var(--muted-foreground)]">No ID / Password needed · 9 Nodals</div>
+        </div>
+        <div class="text-xs text-[var(--muted-foreground)] px-1">Updated 28 Dec 2026</div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <main class="flex-1 min-w-0 px-4 sm:px-6 lg:px-8 py-5 space-y-5 max-w-[1400px] w-full mx-auto">
+      <!-- Top Context Bar -->
+      <header class="no-print flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-[var(--border)]">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider bg-[var(--primary)]/15 text-[var(--primary)]">Official Module</span>
+            <span id="authStatusBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">
+              Admin Panel · No Login Required
+            </span>
+          </div>
+          <h1 id="pageTitle" class="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)] mt-1">Nodal Officer Report &amp; Search</h1>
+          <p id="pageSubtitle" class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+            UDGAM State Monitoring · Select or type a Nodal Officer name to view districts, teachers, work status &amp; final report
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button id="authNavBtn" class="px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--card)] border border-[var(--primary)]/50 text-[var(--primary)] hover:bg-[var(--primary)]/10 transition cursor-pointer">
+            Nodal Login / Register
+          </button>
+          <button id="exportCsvBtn" class="px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition cursor-pointer">
+            Export CSV
+          </button>
+          <button id="resetFiltersBtn" class="px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer shadow-sm">
+            Reset View
+          </button>
+        </div>
+      </header>
+
+      <!-- KPI Grid -->
+      <section id="kpiGrid" class="no-print grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></section>
+
+    <!-- Tab: Nodal-wise Search & Final Report (DEFAULT) -->
+    <section id="tab-nodalReport" class="tab-panel space-y-4">
+      <!-- Typeahead Search Box -->
+      <div class="no-print bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">Nodal खोजें (Type Nodal Name or District)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">जैसे: <code class="font-mono text-[var(--code-foreground)]">Archana</code>, <code class="font-mono text-[var(--code-foreground)]">Pushpa</code>, <code class="font-mono text-[var(--code-foreground)]">Agra</code>, <code class="font-mono text-[var(--code-foreground)]">Varanasi</code>...</p>
+          </div>
+          <span class="text-xs text-[var(--muted-foreground)]">9 Nodals उपलब्ध</span>
+        </div>
+
+        <div class="relative">
+          <input
+            id="nodalSearchInput"
+            type="text"
+            autocomplete="off"
+            placeholder="Nodal या District का नाम टाइप करें..."
+            class="w-full px-4 py-2.5 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+          />
+          <div id="nodalSuggestions" class="hidden absolute left-0 right-0 mt-1 z-30 bg-[var(--card)] border border-[var(--border)] rounded-xl shadow-lg max-h-72 overflow-y-auto divide-y divide-[var(--card-border)]"></div>
+        </div>
+
+        <!-- Quick Nodal Selector Chips -->
+        <div id="nodalChips" class="flex flex-wrap gap-2 pt-1"></div>
+      </div>
+
+      <!-- Final Report Output Area -->
+      <div id="nodalReportOutput" class="space-y-4"></div>
+    </section>
+
+    <!-- Tab: Google Sheet & Drive Backup Sync -->
+    <section id="tab-googleSheet" class="tab-panel hidden space-y-4">
+      <div class="official-letterhead bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--success)]">Permanent Cloud Backup · Google Drive</div>
+            <h2 class="text-lg sm:text-xl font-bold text-[var(--foreground)] mt-0.5">Google Sheet Link &amp; Auto-Backup</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1">
+              अपने Google Drive में बनी <strong>Google Sheet</strong> को यहाँ लिंक करें। इसके बाद डैशबोर्ड डिलीट होने पर भी सारा डेटा (सभी Teachers, Reviews व Nodal Accounts) Google Sheet में सुरक्षित रहेगा।
+            </p>
+          </div>
+          <span id="gsStatusBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] shrink-0">
+            Not Connected
+          </span>
+        </div>
+
+        <div id="gsMsg" class="hidden px-4 py-2.5 rounded-lg text-xs font-semibold"></div>
+
+        <!-- Connection Box -->
+        <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-3">
+          <label for="gsWebAppUrl" class="block text-xs font-semibold uppercase tracking-wide text-[var(--foreground)]">
+            Google Apps Script Web App URL
+          </label>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input id="gsWebAppUrl" type="url" placeholder="https://script.google.com/macros/s/....../exec" class="flex-1 px-3 py-2.5 rounded-lg text-xs sm:text-sm bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+            <button id="gsSaveUrlBtn" type="button" class="px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer shrink-0">
+              Save Link
+            </button>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button id="gsPushBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--success)] text-[var(--background)] hover:opacity-90 transition cursor-pointer">
+              ↑ Push All Data to Google Sheet
+            </button>
+            <button id="gsPullBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition cursor-pointer">
+              ↓ Load / Pull Data from Google Sheet
+            </button>
+            <button id="gsClearUrlBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-medium text-[var(--muted-foreground)] border border-[var(--border)] hover:text-[var(--error)] transition cursor-pointer">
+              Disconnect
+            </button>
+          </div>
+        </div>
+
+        <!-- 4-Step Setup Instructions -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-2 text-xs">
+            <h3 class="text-sm font-bold text-[var(--foreground)]">Google Sheet कैसे लिंक करें (2 मिनट में)</h3>
+            <ol class="list-decimal list-inside space-y-1.5 text-[var(--muted-foreground)] leading-relaxed">
+              <li>अपने <strong>Google Drive</strong> में एक नई <strong>Google Sheet</strong> बनाएँ (नाम: <code class="font-mono text-[var(--code-foreground)]">UDGAM Innovation Tracker</code>)।</li>
+              <li>Sheet में ऊपर <strong>Extensions → Apps Script</strong> पर क्लिक करें।</li>
+              <li>दाईं तरफ दिया गया कोड कॉपी करके वहाँ पेस्ट करें और <strong>Save</strong> करें।</li>
+              <li><strong>Deploy → New Deployment → Web app</strong> चुनें:
+                <div class="ml-4 mt-1 text-[var(--foreground)]">• Execute as: <strong>Me</strong><br/>• Who has access: <strong>Anyone</strong></div>
+              </li>
+              <li>मिलने वाला <strong>Web app URL</strong> ऊपर वाले बॉक्स में पेस्ट करके <strong>Save Link</strong> दबाएँ और फिर <strong>Push All Data</strong> करें!</li>
+            </ol>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-[var(--foreground)]">Google Apps Script Code (Code.gs)</h3>
+              <button id="copyGasBtn" type="button" class="px-3 py-1 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+                Copy Code
+              </button>
+            </div>
+            <pre id="gasCodeBlock" class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-mono text-[var(--foreground)] overflow-x-auto max-h-56 leading-relaxed">const SHEET_DATA = 'Innovations';
+const SHEET_ACC = 'NodalAccounts';
+
+function getOrCreate(ss, name, headers) {
+  let sh = ss.getSheetByName(name);
+  if (!sh) {
+    sh = ss.insertSheet(name);
+    sh.appendRow(headers);
+  }
+  return sh;
+}
+
+function doGet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ds = getOrCreate(ss, SHEET_DATA, [
+    'sheet','date','name','topic','decision','stage',
+    'nodalStatus','uploadStatus','videoStatus','comment','captionFix'
+  ]);
+  const ac = getOrCreate(ss, SHEET_ACC, ['nodalId','userId','passHash']);
+  const dRows = ds.getDataRange().getValues().slice(1).map(r => ({
+    sheet: String(r[0]||''), date: String(r[1]||''), name: String(r[2]||''),
+    topic: String(r[3]||''), decision: String(r[4]||'U'), stage: String(r[5]||'unreviewed'),
+    nodalStatus: String(r[6]||''), uploadStatus: String(r[7]||''),
+    videoStatus: String(r[8]||''), comment: String(r[9]||''), captionFix: r[10] === true || r[10] === 'TRUE'
+  }));
+  const aRows = ac.getDataRange().getValues().slice(1).map(r => ({
+    nodalId: String(r[0]||''), userId: String(r[1]||''), passHash: String(r[2]||'')
+  }));
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, data: dRows, accounts: aRows }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  const payload = JSON.parse(e.postData.contents);
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (Array.isArray(payload.data)) {
+    const ds = getOrCreate(ss, SHEET_DATA, [
+      'sheet','date','name','topic','decision','stage',
+      'nodalStatus','uploadStatus','videoStatus','comment','captionFix'
+    ]);
+    ds.clearContents();
+    ds.appendRow(['sheet','date','name','topic','decision','stage','nodalStatus','uploadStatus','videoStatus','comment','captionFix']);
+    payload.data.forEach(d => ds.appendRow([
+      d.sheet, d.date, d.name, d.topic, d.decision, d.stage,
+      d.nodalStatus, d.uploadStatus, d.videoStatus, d.comment, Boolean(d.captionFix)
+    ]));
+  }
+  if (Array.isArray(payload.accounts)) {
+    const ac = getOrCreate(ss, SHEET_ACC, ['nodalId','userId','passHash']);
+    ac.clearContents();
+    ac.appendRow(['nodalId','userId','passHash']);
+    payload.accounts.forEach(a => ac.appendRow([a.nodalId, a.userId, a.passHash]));
+  }
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, savedAt: new Date().toISOString() }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab: Nodal Self-Service Login / Register / My Portal -->
+    <section id="tab-nodalPortal" class="tab-panel hidden space-y-4">
+      <!-- Logged Out View: Login & Create ID/Password -->
+      <div id="nodalAuthView" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Login Card -->
+        <div class="official-letterhead bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 shadow-sm space-y-4">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Nodal Officer Login</div>
+            <h2 class="text-lg font-bold text-[var(--foreground)] mt-0.5">अपने ID &amp; Password से लॉग-इन करें</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1">लॉग-इन के बाद आप अपने शिक्षक (teacher) की नई एंट्री कर सकते हैं, अपना पिछला काम देख सकते हैं और अपनी Present Report डाउनलोड/प्रिंट कर सकते हैं।</p>
+          </div>
+          <div id="loginMsg" class="hidden px-3 py-2 rounded-lg text-xs font-semibold"></div>
+          <form id="nodalLoginForm" class="space-y-3">
+            <div class="space-y-1">
+              <label for="loginNodalId" class="block text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">User ID</label>
+              <input id="loginNodalId" type="text" required placeholder="अपनी बनाई हुई ID लिखें..." class="w-full px-3 py-2.5 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+            </div>
+            <div class="space-y-1">
+              <label for="loginPassword" class="block text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Password</label>
+              <input id="loginPassword" type="password" required placeholder="Password लिखें..." class="w-full px-3 py-2.5 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-lg text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer shadow-sm">
+              Login to My Nodal Portal
+            </button>
+          </form>
+          <div class="pt-2 border-t border-[var(--card-border)]">
+            <div class="text-xs font-semibold text-[var(--muted-foreground)] mb-1.5">Registered Nodal Accounts (इस ब्राउज़र में):</div>
+            <div id="registeredAccountsList" class="flex flex-wrap gap-1.5 text-xs"></div>
+          </div>
+        </div>
+
+        <!-- Register / Create ID & Password Card -->
+        <div class="official-letterhead bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 shadow-sm space-y-4">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--success)]">New Account Setup</div>
+            <h2 class="text-lg font-bold text-[var(--foreground)] mt-0.5">नया Nodal ID &amp; Password बनाएँ</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1">अपना नाम चुनें और अपनी पसंद की User ID तथा Password सेट करें। एक बार बनने के बाद उसी ID से कभी भी लॉग-इन करें।</p>
+          </div>
+          <div id="registerMsg" class="hidden px-3 py-2 rounded-lg text-xs font-semibold"></div>
+          <form id="nodalRegisterForm" class="space-y-3">
+            <div class="space-y-1">
+              <label for="regNodalSelect" class="block text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">अपना Nodal नाम चुनें</label>
+              <select id="regNodalSelect" required class="w-full px-3 py-2.5 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"></select>
+            </div>
+            <div class="space-y-1">
+              <label for="regUserId" class="block text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Create User ID</label>
+              <input id="regUserId" type="text" required placeholder="जैसे: archana_gbn या pushpa01" class="w-full px-3 py-2.5 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="space-y-1">
+                <label for="regPassword" class="block text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Password</label>
+                <input id="regPassword" type="password" required minlength="4" placeholder="कम से कम 4 अक्षर" class="w-full px-3 py-2.5 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+              </div>
+              <div class="space-y-1">
+                <label for="regPasswordConfirm" class="block text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Confirm Password</label>
+                <input id="regPasswordConfirm" type="password" required minlength="4" placeholder="दोबारा लिखें" class="w-full px-3 py-2.5 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+              </div>
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-lg text-sm font-semibold bg-[var(--success)] text-[var(--background)] hover:opacity-90 transition cursor-pointer shadow-sm">
+              Create / Update My Nodal Account
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Logged In View: Nodal Personal Workspace -->
+      <div id="nodalWorkspaceView" class="hidden space-y-4">
+        <div class="official-letterhead bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--success)]/15 text-[var(--success)]">Logged In</span>
+              <span id="wsUserIdBadge" class="text-xs font-mono text-[var(--muted-foreground)]"></span>
+            </div>
+            <h2 id="wsNodalTitle" class="text-xl font-bold text-[var(--foreground)] mt-1"></h2>
+            <p id="wsNodalRegion" class="text-xs sm:text-sm text-[var(--muted-foreground)]"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button id="wsViewReportBtn" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+              View My Present Report
+            </button>
+            <button id="wsLogoutBtn" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--error)] hover:text-[var(--error)] transition cursor-pointer">
+              Logout
+            </button>
+          </div>
+        </div>
+
+        <div id="wsToast" class="hidden px-4 py-2.5 rounded-lg text-xs font-semibold bg-[var(--success)]/15 border border-[var(--success)]/30 text-[var(--success)]"></div>
+
+        <!-- Nodal Quick Add Teacher Entry Form -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 shadow-sm space-y-4">
+          <div class="border-b border-[var(--card-border)] pb-3">
+            <h3 class="text-sm sm:text-base font-bold text-[var(--foreground)]">नए Teacher का नाम / नवाचार जोड़ें (Submit Teacher Entry)</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">यह एंट्री सीधे आपके Nodal खाते के अंतर्गत जुड़ जाएगी और समीक्षा (Review) के लिए Pending के रूप में दिखेगी।</p>
+          </div>
+          <form id="wsAddTeacherForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="space-y-1">
+              <label for="wsTeacherName" class="block text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Teacher Name <span class="text-[var(--error)]">*</span></label>
+              <input id="wsTeacherName" type="text" required placeholder="शिक्षक का नाम..." class="w-full px-3 py-2 rounded-lg text-xs sm:text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+            </div>
+            <div class="space-y-1 sm:col-span-2 lg:col-span-1">
+              <label for="wsTopic" class="block text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Innovation / Topic</label>
+              <input id="wsTopic" type="text" placeholder="नवाचार का शीर्षक..." class="w-full px-3 py-2 rounded-lg text-xs sm:text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+            </div>
+            <div class="space-y-1">
+              <label for="wsNodalNote" class="block text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Nodal Note / Status</label>
+              <input id="wsNodalNote" type="text" placeholder="जैसे: PDF mailed / Shared" class="w-full px-3 py-2 rounded-lg text-xs sm:text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+            </div>
+            <div class="space-y-1 flex flex-col justify-end">
+              <button type="submit" class="w-full py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer shadow-sm">
+                + Add Teacher Entry
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Nodal Previous Work & Present Status -->
+        <div id="wsStatsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-center"></div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden shadow-sm">
+          <div class="px-5 py-3.5 border-b border-[var(--border)] bg-[var(--background)]/50 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-[var(--foreground)] uppercase tracking-wide">मेरा पिछला काम / All My Submissions</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">आपके सभी teachers की वर्तमान स्थिति, निर्णय और टिप्पणी</p>
+            </div>
+            <span id="wsWorkCount" class="text-xs font-semibold text-[var(--muted-foreground)]"></span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] uppercase tracking-wider">
+                  <th class="px-3.5 py-2.5 font-semibold">S.No</th>
+                  <th class="px-3.5 py-2.5 font-semibold whitespace-nowrap">Date</th>
+                  <th class="px-3.5 py-2.5 font-semibold whitespace-nowrap">Teacher Name</th>
+                  <th class="px-3.5 py-2.5 font-semibold">Topic</th>
+                  <th class="px-3.5 py-2.5 font-semibold whitespace-nowrap">Decision</th>
+                  <th class="px-3.5 py-2.5 font-semibold whitespace-nowrap">Current Status</th>
+                  <th class="px-3.5 py-2.5 font-semibold">Remarks / Video</th>
+                </tr>
+              </thead>
+              <tbody id="wsWorkTableBody" class="divide-y divide-[var(--card-border)]"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-xs text-[var(--muted-foreground)] px-1">
+        Note: Nodal ID/Password और नई Entries इस ब्राउज़र में (<code class="font-mono text-[var(--code-foreground)]">localStorage</code>) सुरक्षित सेव रहती हैं। यदि आप इसे अलग-अलग मोबाइल/कंप्यूटर पर सभी Nodals के लिए लाइव ऑनलाइन चलाना चाहते हैं, तो इसे Google Sheets या ऑनलाइन डेटाबेस से जोड़ा जा सकता है।
+      </div>
+    </section>
+
+    <!-- Tab: Add / Update Review Form -->
+    <section id="tab-reviewForm" class="tab-panel hidden space-y-4">
+      <div class="official-letterhead bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Official Review Entry Form</div>
+            <h2 id="formHeading" class="text-lg sm:text-xl font-bold text-[var(--foreground)] mt-0.5">नवाचार रिव्यू जोड़ें / अपडेट करें (Add / Update Review)</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1">Nodal चुनें — नया teacher जोड़ें या पहले से मौजूद teacher का रिव्यू अपडेट करें। सेव करते ही पूरा डैशबोर्ड और रिपोर्ट तुरंत अपडेट हो जाएंगे।</p>
+          </div>
+          <span id="savedStatusBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] shrink-0">
+            Browser Auto-Save ON
+          </span>
+        </div>
+
+        <div id="formToast" class="hidden px-4 py-2.5 rounded-lg text-xs font-semibold bg-[var(--success)]/15 border border-[var(--success)]/30 text-[var(--success)]"></div>
+
+        <form id="reviewEntryForm" class="space-y-4">
+          <input type="hidden" id="editIndexInput" value="-1" />
+
+          <!-- Nodal & Existing Teacher Selection -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+            <div class="space-y-1.5">
+              <label for="formNodalSelect" class="block text-xs font-semibold uppercase tracking-wide text-[var(--foreground)]">
+                Nodal Officer का नाम <span class="text-[var(--error)]">*</span>
+              </label>
+              <select id="formNodalSelect" required class="w-full px-3 py-2.5 rounded-lg text-xs sm:text-sm bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"></select>
+            </div>
+            <div class="space-y-1.5">
+              <label for="formExistingSelect" class="block text-xs font-semibold uppercase tracking-wide text-[var(--foreground)]">
+                Update Existing Teacher (वैकल्पिक)
+              </label>
+              <select id="formExistingSelect" class="w-full px-3 py-2.5 rounded-lg text-xs sm:text-sm bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+                <option value="-1">+ नया नवाचार / New Teacher Entry</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Core Details -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="space-y-1.5">
+              <label for="formDate" class="block text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Review Date</label>
+              <input id="formDate" type="text" placeholder="DD.MM.YYYY (e.g., 28.12.2026)" class="w-full px-3 py-2 rounded-lg text-xs sm:text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+            </div>
+            <div class="space-y-1.5">
+              <label for="formTeacherName" class="block text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
+                Teacher Name <span class="text-[var(--error)]">*</span>
+              </label>
+              <input id="formTeacherName" type="text" required placeholder="शिक्षक का नाम लिखें..." class="w-full px-3 py-2 rounded-lg text-xs sm:text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+            </div>
+            <div class="space-y-1.5 sm:col-span-2 lg:col-span-1">
+              <label for="formTopic" class="block text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Innovation / Topic</label>
+              <input id="formTopic" type="text" placeholder="नवाचार का शीर्षक..." class="w-full px-3 py-2 rounded-lg text-xs sm:text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+            </div>
+          </div>
+
+          <!-- Review Decision & Stage -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label for="formDecision" class="block text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
+                Review Decision <span class="text-[var(--error)]">*</span>
+              </label>
+              <select id="formDecision" required class="w-full px-3 py-2 rounded-lg text-xs sm:text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+                <option value="A">Approved (A)</option>
+                <option value="R">Rejected (R)</option>
+                <option value="U">Pending / Unreviewed (U)</option>
+              </select>
+            </div>
+            <div class="space-y-1.5">
+              <label for="formStage" class="block text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
+                Work / Pipeline Stage <span class="text-[var(--error)]">*</span>
+              </label>
+              <select id="formStage" required class="w-full px-3 py-2 rounded-lg text-xs sm:text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+                <option value="pending_fix">Pending / Correction Needed</option>
+                <option value="mailed">Mailed for Upload (Upload Pending)</option>
+                <option value="uploaded">Uploaded</option>
+                <option value="rejected">Rejected</option>
+                <option value="unreviewed">Unreviewed / Blank</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Status Fields -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="space-y-1.5">
+              <label for="formNodalStatus" class="block text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Status by Nodal</label>
+              <input id="formNodalStatus" type="text" placeholder="e.g., Final content mailed / Pending" class="w-full px-3 py-2 rounded-lg text-xs sm:text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+            </div>
+            <div class="space-y-1.5">
+              <label for="formUploadStatus" class="block text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Upload Status</label>
+              <input id="formUploadStatus" type="text" placeholder="e.g., Yes / Yes (Captions disturbed)" class="w-full px-3 py-2 rounded-lg text-xs sm:text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+            </div>
+            <div class="space-y-1.5">
+              <label for="formVideoStatus" class="block text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Video Status</label>
+              <input id="formVideoStatus" type="text" placeholder="e.g., Final video mailed / Needs correction" class="w-full px-3 py-2 rounded-lg text-xs sm:text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+            </div>
+          </div>
+
+          <!-- Comments -->
+          <div class="space-y-1.5">
+            <label for="formComment" class="block text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Review Comments / Correction Details</label>
+            <textarea id="formComment" rows="3" placeholder="नवाचार पर समीक्षा टिप्पणी, सुधार बिंदु या रिमार्क्स यहाँ लिखें..." class="w-full px-3 py-2 rounded-lg text-xs sm:text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"></textarea>
+          </div>
+
+          <!-- Checkbox -->
+          <label class="inline-flex items-center gap-2 text-xs sm:text-sm text-[var(--foreground)] cursor-pointer select-none">
+            <input id="formCaptionFix" type="checkbox" class="w-4 h-4 accent-[var(--primary)] rounded" />
+            <span>Caption Fix Pending (to be done by LB Maurya)</span>
+          </label>
+
+          <!-- Submit Buttons -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--card-border)]">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="submit" id="saveReviewBtn" class="px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer shadow-sm">
+                Save Review Entry
+              </button>
+              <button type="button" id="clearFormBtn" class="px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition cursor-pointer">
+                Clear Form
+              </button>
+              <button type="button" id="deleteEntryBtn" class="hidden px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--error)]/15 border border-[var(--error)]/30 text-[var(--error)] hover:bg-[var(--error)]/25 transition cursor-pointer">
+                Delete Entry
+              </button>
+            </div>
+            <button type="button" id="restoreOriginalBtn" class="px-3.5 py-2 rounded-lg text-xs font-medium text-[var(--muted-foreground)] border border-[var(--border)] hover:text-[var(--error)] hover:border-[var(--error)]/50 transition cursor-pointer">
+              Reset to Original Excel Data
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Tab: Overview -->
+    <section id="tab-overview" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- Nodal Stacked Bar Chart -->
+        <div class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3 min-w-0">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h2 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">Entries by Nodal &amp; Status</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Click any bar row to open that Nodal's Final Report</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-xs text-[var(--muted-foreground)]">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[var(--success)]"></span>Uploaded</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[var(--chart-1)]"></span>Mailed</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[var(--warning)]"></span>Pending / Fix</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[var(--error)]"></span>Rejected</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[var(--muted-foreground)] opacity-50"></span>Unreviewed</span>
+            </div>
+          </div>
+          <div id="nodalBarChart" class="w-full overflow-x-auto"></div>
+        </div>
+
+        <!-- Status Donut Chart -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3 flex flex-col justify-between min-w-0">
+          <div>
+            <h2 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">Overall Pipeline Breakdown</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Distribution of all 67 entries</p>
+          </div>
+          <div id="statusDonut" class="flex flex-col items-center gap-4 my-2"></div>
+          <div id="donutLegend" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Quick Priority Strip -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-semibold text-[var(--foreground)]">Caption Fixes (LB Maurya)</h3>
+            <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--warning)]/15 text-[var(--warning)]">3</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">Uploaded on Pushpa Devi's sheet, captions marked disturbed.</p>
+          <ul id="quickCaptions" class="space-y-1.5 text-xs pt-1"></ul>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-semibold text-[var(--foreground)]">Video Follow-ups</h3>
+            <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--chart-2)]/15 text-[var(--chart-2)]" id="quickVideoCount">6</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">Entries with active video status or video correction notes.</p>
+          <ul id="quickVideos" class="space-y-1.5 text-xs pt-1"></ul>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-semibold text-[var(--foreground)]">Mailed, Upload Pending</h3>
+            <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--chart-1)]/15 text-[var(--chart-1)]">17</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">Final content mailed by Nodal, awaiting Upload Status update.</p>
+          <div id="quickMailedBreakdown" class="space-y-1.5 text-xs pt-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab: Spreadsheet Analysis (Live Official Analytical Brief) -->
+    <section id="tab-analysis" class="tab-panel hidden space-y-4">
+      <div class="print-card official-letterhead bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider bg-[var(--primary)] text-[var(--primary-foreground)]">UDGAM</span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Comprehensive Review Report</span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-bold text-[var(--foreground)] mt-1">Innovation Review Spreadsheets Analysis</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Live sheet-by-sheet summary, action items, rejection trends, video status &amp; data quality audit across Sheets 1–9</p>
+          </div>
+          <div class="no-print flex flex-wrap gap-2 shrink-0">
+            <button id="copyAnalysisBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+              Copy Analysis Summary
+            </button>
+            <button id="printAnalysisBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition cursor-pointer">
+              Print / Save PDF
+            </button>
+          </div>
+        </div>
+        <div id="analysisCopyFeedback" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--success)]/15 text-[var(--success)] inline-block">✓ Analysis copied!</div>
+        <div id="analysisHeadlineGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center"></div>
+      </div>
+
+      <!-- Sheet-wise Analysis Table -->
+      <div class="print-card bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden shadow-sm">
+        <div class="px-5 py-3.5 border-b border-[var(--border)] bg-[var(--background)]/50">
+          <h3 class="text-sm font-bold text-[var(--foreground)] uppercase tracking-wide">Sheet-wise Analytical Matrix (Sheets 1–9)</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">Click any row to open that Nodal's complete report</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b-2 border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] uppercase tracking-wider">
+                <th class="px-3 py-2.5 font-semibold whitespace-nowrap">Sheet</th>
+                <th class="px-3 py-2.5 font-semibold whitespace-nowrap">Nodal Officer</th>
+                <th class="px-3 py-2.5 font-semibold whitespace-nowrap">District / Region</th>
+                <th class="px-3 py-2.5 font-semibold text-right">Total</th>
+                <th class="px-3 py-2.5 font-semibold text-right">Teachers</th>
+                <th class="px-3 py-2.5 font-semibold text-right">Approved</th>
+                <th class="px-3 py-2.5 font-semibold text-right">Rejected</th>
+                <th class="px-3 py-2.5 font-semibold text-right">Blank</th>
+                <th class="px-3 py-2.5 font-semibold text-right">Uploaded</th>
+                <th class="px-3 py-2.5 font-semibold text-right">Mailed</th>
+                <th class="px-3 py-2.5 font-semibold text-right">Pending</th>
+                <th class="px-3 py-2.5 font-semibold text-right">Approval %</th>
+              </tr>
+            </thead>
+            <tbody id="analysisMatrixBody" class="divide-y divide-[var(--card-border)]"></tbody>
+            <tfoot id="analysisMatrixFoot" class="border-t-2 border-[var(--border)] bg-[var(--background)] font-bold"></tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- Structured Insights Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="print-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 shadow-sm space-y-3">
+          <h3 class="text-sm font-bold text-[var(--foreground)] uppercase tracking-wide border-b border-[var(--card-border)] pb-2">Key Action Highlights</h3>
+          <div id="analysisActionHighlights" class="space-y-3 text-xs"></div>
+        </div>
+        <div class="print-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 shadow-sm space-y-3">
+          <h3 class="text-sm font-bold text-[var(--foreground)] uppercase tracking-wide border-b border-[var(--card-border)] pb-2">Common Review &amp; Quality Patterns</h3>
+          <div id="analysisPatterns" class="space-y-2.5 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Data Quality Audit -->
+      <div class="print-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 shadow-sm space-y-3">
+        <h3 class="text-sm font-bold text-[var(--foreground)] uppercase tracking-wide border-b border-[var(--card-border)] pb-2">Spreadsheet Data Quality Audit (5 Findings)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+            <div class="font-semibold text-[var(--foreground)]">1. Date Typo — Sheet1 (Row 4)</div>
+            <div class="text-[var(--muted-foreground)] mt-1">Archana Pandey entry date written as <code class="font-mono text-[var(--code-foreground)]">22.09.206</code> instead of <code class="font-mono text-[var(--code-foreground)]">22.09.2026</code>.</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+            <div class="font-semibold text-[var(--foreground)]">2. Missing Topics — Sheet2 (Rows 8–9)</div>
+            <div class="text-[var(--muted-foreground)] mt-1">Bhanu Pratap &amp; Mudita Singh are Approved &amp; Uploaded, but their Topic cells are empty.</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+            <div class="font-semibold text-[var(--foreground)]">3. Merged Cell — Sheet2 (F5:F7)</div>
+            <div class="text-[var(--muted-foreground)] mt-1">Three entries share one merged comment cell ("Need Only formatting on tempelate. Ready to upload.").</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+            <div class="font-semibold text-[var(--foreground)]">4. Stray Formulas — Sheet3 (I1:K1)</div>
+            <div class="text-[var(--muted-foreground)] mt-1">Header row has stray formulas (<code class="font-mono text-[var(--code-foreground)]">=+K1</code>, <code class="font-mono text-[var(--code-foreground)]">=+L1</code>, <code class="font-mono text-[var(--code-foreground)]">=SUM(I1:J1)</code>) evaluating to <code class="font-mono text-[var(--code-foreground)]">0*</code>.</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] sm:col-span-2 lg:col-span-2">
+            <div class="font-semibold text-[var(--foreground)]">5. Duplicate / Blank Row — Sheet8 (Row 12)</div>
+            <div class="text-[var(--muted-foreground)] mt-1">Sabendra Kr. Yadav appears in Row 3 (Approved, pending) and again in Row 12 (blank). Note: Sapna Rai legitimately has 2 separate Approved innovations (Rows 8 &amp; 9).</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab: All Entries -->
+    <section id="tab-entries" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+          <input id="searchInput" type="text" placeholder="Search name, topic, comment..." class="lg:col-span-2 w-full px-3 py-2 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          <select id="nodalFilter" class="w-full px-3 py-2 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+            <option value="all">All Nodals (9)</option>
+          </select>
+          <select id="decisionFilter" class="w-full px-3 py-2 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+            <option value="all">All Decisions</option>
+            <option value="A">Approved (A)</option>
+            <option value="R">Rejected (R)</option>
+            <option value="U">Unreviewed / Blank</option>
+          </select>
+          <select id="stageFilter" class="w-full px-3 py-2 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+            <option value="all">All Pipeline Stages</option>
+            <option value="uploaded">Uploaded (7)</option>
+            <option value="mailed">Mailed for Upload (17)</option>
+            <option value="pending_fix">Approved - Pending / Fix (24)</option>
+            <option value="rejected">Rejected (14)</option>
+            <option value="unreviewed">Unreviewed / Issue (5)</option>
+            <option value="caption_fix">Caption Fix Needed (3)</option>
+            <option value="has_video">Has Video Note (6)</option>
+          </select>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+          <span id="filterSummary">Showing 67 of 67 entries</span>
+          <span>Click any row to view full comments &amp; details</span>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[var(--border)] bg-[var(--background)]/60 text-[var(--muted-foreground)]">
+                <th class="px-3 py-2.5 font-semibold whitespace-nowrap">Date</th>
+                <th class="px-3 py-2.5 font-semibold whitespace-nowrap">Nodal</th>
+                <th class="px-3 py-2.5 font-semibold whitespace-nowrap">Teacher / Name</th>
+                <th class="px-3 py-2.5 font-semibold">Topic</th>
+                <th class="px-3 py-2.5 font-semibold whitespace-nowrap">Decision</th>
+                <th class="px-3 py-2.5 font-semibold whitespace-nowrap">Stage</th>
+                <th class="px-3 py-2.5 font-semibold">Comments / Notes</th>
+              </tr>
+            </thead>
+            <tbody id="entriesTableBody" class="divide-y divide-[var(--card-border)]"></tbody>
+          </table>
+        </div>
+        <div id="emptyState" class="hidden py-10 text-center text-xs text-[var(--muted-foreground)]">
+          No entries match the current filters.
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab: Action & Alerts -->
+    <section id="tab-actions" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-semibold text-[var(--foreground)]">PPT → PDF Writeup Needed</h3>
+            <span id="pptCount" class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--warning)]/15 text-[var(--warning)]">0</span>
+          </div>
+          <ul id="pptList" class="space-y-2 text-xs"></ul>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-semibold text-[var(--foreground)]">Unreviewed / Access Issue / Blank Rows</h3>
+            <span id="unreviewedCount" class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--error)]/15 text-[var(--error)]">0</span>
+          </div>
+          <ul id="unreviewedList" class="space-y-2 text-xs"></ul>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-semibold text-[var(--foreground)]">Wording / Terminology Standardization</h3>
+            <span id="wordingCount" class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--chart-3)]/15 text-[var(--chart-3)]">0</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">Replace "Navachaar" → "best practices / utkrisht karya", "chatr" → "vidyarthi", or "maine" → "shikshika".</p>
+          <ul id="wordingList" class="space-y-2 text-xs"></ul>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-semibold text-[var(--foreground)]">Workbook Data Quality Notes</h3>
+            <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--accent)]/20 text-[var(--foreground)]">5</span>
+          </div>
+          <ul class="space-y-2 text-xs">
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+              <div class="font-semibold text-[var(--foreground)]">Date typo in Sheet1 (Row 4)</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">Archana Pandey entry date is written as <code class="font-mono text-[var(--code-foreground)]">22.09.206</code> instead of <code class="font-mono text-[var(--code-foreground)]">22.09.2026</code>.</div>
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+              <div class="font-semibold text-[var(--foreground)]">Missing Topics in Sheet2 (Rows 8 &amp; 9)</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">Bhanu Pratap and Mudita Singh are marked Approved &amp; Uploaded, but Topic cells are blank.</div>
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+              <div class="font-semibold text-[var(--foreground)]">Merged Comment in Sheet2 (F5:F7)</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">Shailendra Kumar Rathore, Taruna Gupta, and Reena Kumari share one merged comment cell.</div>
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+              <div class="font-semibold text-[var(--foreground)]">Stray Formulas in Sheet3 (I1:K1)</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">Header row contains <code class="font-mono text-[var(--code-foreground)]">=+K1</code>, <code class="font-mono text-[var(--code-foreground)]">=+L1</code>, <code class="font-mono text-[var(--code-foreground)]">=SUM(I1:J1)</code> showing <code class="font-mono text-[var(--code-foreground)]">0*</code>.</div>
+            </li>
+            <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+              <div class="font-semibold text-[var(--foreground)]">Duplicate / Blank Name in Sheet8 (Row 12)</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">Sabendra Kr. Yadav appears in Row 3 (Approved, pending) and again in Row 12 (blank). Sapna Rai has 2 separate Approved innovations (Rows 8 &amp; 9).</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    </main>
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="detailModal" class="no-print hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl max-w-lg w-full p-5 space-y-4 shadow-xl">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div id="modalMeta" class="text-xs text-[var(--muted-foreground)]"></div>
+          <h3 id="modalTitle" class="text-base font-bold text-[var(--foreground)] mt-0.5"></h3>
+          <div id="modalTopic" class="text-xs sm:text-sm text-[var(--link)] mt-0.5"></div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="modalEditBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">Edit Review</button>
+          <button id="closeModalBtn" class="px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Close</button>
+        </div>
+      </div>
+      <div id="modalBadges" class="flex flex-wrap gap-2"></div>
+      <div class="space-y-3 text-xs">
+        <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+          <div class="font-semibold text-[var(--muted-foreground)] mb-1">Review Comments</div>
+          <div id="modalComment" class="text-[var(--foreground)] leading-relaxed whitespace-pre-wrap"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+            <div class="font-semibold text-[var(--muted-foreground)] mb-1">Status by Nodal</div>
+            <div id="modalNodalStatus" class="text-[var(--foreground)]"></div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+            <div class="font-semibold text-[var(--muted-foreground)] mb-1">Upload Status</div>
+            <div id="modalUploadStatus" class="text-[var(--foreground)]"></div>
+          </div>
+        </div>
+        <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+          <div class="font-semibold text-[var(--muted-foreground)] mb-1">Video Status</div>
+          <div id="modalVideoStatus" class="text-[var(--foreground)]"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const nodals = [
+      { id: "S1", nodal: "Archana Pandey", district: "GB Nagar", region: "Meerut & Saharanpur" },
+      { id: "S2", nodal: "Pushpa Devi", district: "Rampur", region: "Rampur & …" },
+      { id: "S3", nodal: "Manoj Varshenaiye", district: "Agra", region: "Agra & Aligarh" },
+      { id: "S4", nodal: "Fehmina", district: "Bareilly", region: "Bareilly & Muradabaad" },
+      { id: "S5", nodal: "Jiggaysa", district: "Sonbhadra", region: "Mirzapur & Prayagraj" },
+      { id: "S6", nodal: "Pawan", district: "Lucknow", region: "Lucknow & …" },
+      { id: "S7", nodal: "Shailesh Kumar Maurya", district: "Sultanpur", region: "Ayodhya & Devipatan" },
+      { id: "S8", nodal: "Varun", district: "Jaunpur", region: "Azamgarh & Varanasi" },
+      { id: "S9", nodal: "Akhand", district: "Banda", region: "Chitrakoot & Jhansi" }
+    ];
+
+    const data = [
+      // Sheet 1 - Archana Pandey
+      { sheet: "S1", date: "21.09.2026", name: "Bharat Jha", topic: "Hausolon ki Udaan", decision: "R", stage: "rejected", comment: "It is just an essay not innovation. Students number (36) is also very very low.", nodalStatus: "", uploadStatus: "", videoStatus: "" },
+      { sheet: "S1", date: "22.09.2026*", name: "Archana Pandey", topic: "Divya Saksham Pehal", decision: "A", stage: "mailed", comment: "Point no. 6,7,8,9 ko alag se likhne ki need nahi hai. Baar baar wahi baat repeated hai. Kriynanwayan aur prabhav detail me hona chahiye. Kaise apke prayog kiya jata hai. Divyang bachche aur unke parents ko kaise in apps ke bare me bataya gaya. Kaise wo use karte hain. kaise unko laabh hua. ek sparsh ka jo likha hai wo kaise hota hai. online app ke dwra kaise hota hai. watsapp group ki photos hai par teacher kya aur kaise karte hai. kuch clear nahi ho raha hai.", nodalStatus: "Final Content mailed for upload.", uploadStatus: "", videoStatus: "" },
+      { sheet: "S1", date: "22.09.2026", name: "Sumitra", topic: "Ganit ka jadu- shayri ke madhyam se ganit shikshan", decision: "R", stage: "rejected", comment: "No idea, no innovation or best practice", nodalStatus: "", uploadStatus: "", videoStatus: "" },
+      { sheet: "S1", date: "23.10.2026", name: "Rusi Gupta", topic: "chote prayas bade parivartan", decision: "A", stage: "mailed", comment: "Adjustment of photos.", nodalStatus: "Final Content mailed for upload.", uploadStatus: "", videoStatus: "" },
+      { sheet: "S1", date: "23.10.2026", name: "Anshu Jain", topic: "angrezi vyakaran mela", decision: "A", stage: "mailed", comment: "", nodalStatus: "Final Content mailed for upload.", uploadStatus: "", videoStatus: "Video also mailed. But needs correction." },
+      { sheet: "S1", date: "23.10.2026", name: "Samiksha Singh", topic: "Bhautik computing Navachaar", decision: "A", stage: "mailed", comment: "Photos ko sahi jagah par place karna hai, ek sath ek jagah par nahi.", nodalStatus: "Final Content mailed for upload.", uploadStatus: "", videoStatus: "" },
+      { sheet: "S1", date: "27.12.2026", name: "Suman", topic: "Shiksha se swawlamban ki or", decision: "A", stage: "pending_fix", comment: "few Font errors are there in the writeup. Correct them and replace chatr with vidyarthi.", nodalStatus: "", uploadStatus: "", videoStatus: "" },
+
+      // Sheet 2 - Pushpa Devi
+      { sheet: "S2", date: "25.09.2026", name: "Sudhanshu Tiwari", topic: "News Paper Stand", decision: "A", stage: "uploaded", captionFix: true, comment: "Need 2 relevant photos. Label the photos, table and graphs.", nodalStatus: "Corrections done", uploadStatus: "Yes (Captions disturbed, to be done by LB maurya)", videoStatus: "" },
+      { sheet: "S2", date: "10.10.2026", name: "Richa Sahrma", topic: "yog se jagriti", decision: "A", stage: "uploaded", captionFix: true, comment: "prabhav wali table me students ke naam ke sath unki classes bhi mention kar de.", nodalStatus: "Corrections done", uploadStatus: "Yes (Captions disturbed, to be done by LB maurya)", videoStatus: "" },
+      { sheet: "S2", date: "10.10.2026", name: "Shailendra Kumar Rathore", topic: "khel ke maidan se shikhar tak", decision: "A", stage: "uploaded", captionFix: true, comment: "Need Only formatting on tempelate. Ready to upload. [Merged F5:F7]", nodalStatus: "Corrections done", uploadStatus: "Yes (Captions disturbed, to be done by LB maurya)", videoStatus: "" },
+      { sheet: "S2", date: "10.10.2026", name: "Taruna Gupta", topic: "Anubhav se adhigam ki or: Bahuvishyak shikshan ki sashkat pehal", decision: "A", stage: "uploaded", comment: "Need Only formatting on tempelate. Ready to upload. [Merged F5:F7]", nodalStatus: "Corrections done", uploadStatus: "Yes", videoStatus: "" },
+      { sheet: "S2", date: "10.10.2026", name: "Reena Kumari", topic: "sakhi suraksha box evam matka bhasmak", decision: "A", stage: "uploaded", comment: "Need Only formatting on tempelate. Ready to upload. [Merged F5:F7]", nodalStatus: "Corrections done", uploadStatus: "Yes", videoStatus: "" },
+      { sheet: "S2", date: "26.11.2026", name: "Bhanu Pratap", topic: "", decision: "A", stage: "uploaded", comment: "No correction needed", nodalStatus: "", uploadStatus: "Yes", videoStatus: "" },
+      { sheet: "S2", date: "26.11.2026", name: "Mudita Singh", topic: "", decision: "A", stage: "uploaded", comment: "No correction needed", nodalStatus: "", uploadStatus: "Yes", videoStatus: "" },
+
+      // Sheet 3 - Manoj Varshenaiye
+      { sheet: "S3", date: "28.09.2026", name: "Rashmi Sharma", topic: "ananddayak vidyalay ki or kadam", decision: "R", stage: "rejected", comment: "Very general/ commonly by all teachers.", nodalStatus: "", uploadStatus: "", videoStatus: "" },
+      { sheet: "S3", date: "14.10.2026", name: "Beena Sharma", topic: "ek choti aadat ek bada badlaw", decision: "A", stage: "pending_fix", comment: "good to upload after formatting on tempelate", nodalStatus: "Pending", uploadStatus: "", videoStatus: "" },
+      { sheet: "S3", date: "14.10.2026", name: "Jyoti Jain", topic: "swasthya evam swachta", decision: "A", stage: "pending_fix", comment: "need to correct the writeup. Language is not clear and there are only photos in Prabhav. All photos are pasted together. Need formatting also.", nodalStatus: "Pending", uploadStatus: "", videoStatus: "" },
+      { sheet: "S3", date: "21.10.2026", name: "Alim Raza Siddiqui", topic: "Nanhi si pothi", decision: "R", stage: "rejected", comment: "Very old and very common idea.", nodalStatus: "", uploadStatus: "", videoStatus: "" },
+      { sheet: "S3", date: "21.10.2026", name: "Brajesh Gauri", topic: "Ek sapna mera bhi", decision: "A", stage: "pending_fix", comment: "very lengthy writeup. Need to remove irrelevant items from writeup- poem, questions. Need to shorten the writeup and replace the word navachaar with utkrisht karya in the writeup.", nodalStatus: "Pending", uploadStatus: "", videoStatus: "" },
+      { sheet: "S3", date: "21.10.2026", name: "Rakesh Kumar Kushwaha", topic: "Pathyakram Dashboard", decision: "A", stage: "pending_fix", comment: "This has been shared in PPT form. We need writeup PDF.", nodalStatus: "Pending", uploadStatus: "", videoStatus: "" },
+      { sheet: "S3", date: "21.10.2026", name: "Melina Chauhan", topic: "QR code padho aur jaano", decision: "A", stage: "pending_fix", comment: "This has been shared in PPT form. We need writeup PDF.", nodalStatus: "Pending", uploadStatus: "", videoStatus: "" },
+      { sheet: "S3", date: "21.10.2026", name: "Anju Jadaun", topic: "", decision: "U", stage: "unreviewed", comment: "Not opening. Need access to open.", nodalStatus: "", uploadStatus: "", videoStatus: "" },
+      { sheet: "S3", date: "18.12.2026", name: "Mukesh Kumar", topic: "Seekhenge karke, samjhenge anubhav se……..", decision: "R", stage: "rejected", comment: "very common and general.", nodalStatus: "", uploadStatus: "", videoStatus: "" },
+      { sheet: "S3", date: "18.12.2026", name: "Ashish Kumar", topic: "Robotics ki Pathshala", decision: "R", stage: "rejected", comment: "Only format no writeup. Idea not clear. Needs detailing", nodalStatus: "", uploadStatus: "", videoStatus: "" },
+      { sheet: "S3", date: "18.12.2026", name: "Rubi", topic: "Har gatividhi ek awsar", decision: "R", stage: "rejected", comment: "Only format no writeup. Idea not clear. Needs detailing", nodalStatus: "", uploadStatus: "", videoStatus: "" },
+      { sheet: "S3", date: "18.12.2026", name: "Renu Singh", topic: "Mele ka khel", decision: "A", stage: "pending_fix", comment: "students ke enrollment aur upasthiti ka data add karwa deejiye.", nodalStatus: "Mail after correction", uploadStatus: "", videoStatus: "" },
+      { sheet: "S3", date: "18.12.2026", name: "Varsha Chahr", topic: "shreshtha yojna se shreshtha bana vidyalaya", decision: "A", stage: "pending_fix", comment: "writeup is too lengthy. Writeup ko short aur formatting karke deejiye.", nodalStatus: "Pending", uploadStatus: "", videoStatus: "" },
+      { sheet: "S3", date: "27.12.2026", name: "Priya Singhal", topic: "Srajin shelf: purane katto se nai udaan", decision: "A", stage: "pending_fix", comment: "Change the topic to….srajin shelf: purane katton se nai library. Check and Remove the AI content. Then share the PDF, word and images.", nodalStatus: "", uploadStatus: "", videoStatus: "" },
+
+      // Sheet 4 - Fehmina
+      { sheet: "S4", date: "09.10.2026", name: "Rakhi Gangwar", topic: "Humari kishori, humari shakti", decision: "A", stage: "mailed", comment: "gave suggestions in 5 points for correction.", nodalStatus: "Final Mail done for upload.", uploadStatus: "", videoStatus: "" },
+      { sheet: "S4", date: "09.10.2026", name: "Parchi Saxena", topic: "", decision: "R", stage: "rejected", comment: "Not innovation. A general teaching parctice.", nodalStatus: "", uploadStatus: "", videoStatus: "" },
+      { sheet: "S4", date: "09.10.2026", name: "Anand Kumar Jaiswal", topic: "Basic ki basica", decision: "A", stage: "mailed", comment: "gave suggestions in 5 points for correction.", nodalStatus: "Final Mail done for upload.", uploadStatus: "", videoStatus: "" },
+      { sheet: "S4", date: "09.10.2026", name: "Rupendra Singh", topic: "Varn mala stamp", decision: "A", stage: "mailed", comment: "gave suggestions in 4 points for correction.", nodalStatus: "Final Mail done for upload.", uploadStatus: "", videoStatus: "Final Video also mailed." },
+      { sheet: "S4", date: "26.12.2026", name: "Sarika Saxena", topic: "ganit sathi lab", decision: "A", stage: "pending_fix", comment: "need to change the last image in which a girl is writing on the blackboard.", nodalStatus: "Pending", uploadStatus: "", videoStatus: "" },
+      { sheet: "S4", date: "26.12.2026", name: "kiran rana", topic: "padho kahani roz", decision: "A", stage: "pending_fix", comment: "need to change images and replace navachaar word with best practices in writeup.", nodalStatus: "Pending", uploadStatus: "", videoStatus: "" },
+      { sheet: "S4", date: "26.12.2026", name: "Arun Kumar Gupta", topic: "saap seedhee se swasthya evam swachtha", decision: "A", stage: "pending_fix", comment: "final to upload after formatting. Send PDF, word and images", nodalStatus: "Pending", uploadStatus: "", videoStatus: "" },
+      { sheet: "S4", date: "26.12.2026", name: "Ruhi Naaz", topic: "learning buddy: sath seekhe sath bade", decision: "A", stage: "pending_fix", comment: "need to change images and replace navachaar word with best practices in writeup.", nodalStatus: "Pending", uploadStatus: "", videoStatus: "" },
+      { sheet: "S4", date: "26.12.2026", name: "Mamta Gangwar", topic: "meri kaksha meri prarthana", decision: "A", stage: "pending_fix", comment: "need to change images and replace navachaar word with best practices in writeup.", nodalStatus: "Pending", uploadStatus: "", videoStatus: "" },
+
+      // Sheet 5 - Jiggaysa
+      { sheet: "S5", date: "10.10.2026", name: "Kumari Prateeksha", topic: "Navachar hi pragati ki kunji hai", decision: "A", stage: "mailed", comment: "Need to change Topic to………khush Rahenge to school ayenge bachche", nodalStatus: "Final content mailed for upload", uploadStatus: "", videoStatus: "" },
+      { sheet: "S5", date: "21.10.2026", name: "Anamika Aanchal", topic: "aaj ke master sahab", decision: "A", stage: "mailed", comment: "Idea is good. Correct the writeup and share it. I have given 2 corrections……sarkari schoolon ke bachchon me jhijhak hoti hai….remove this. And replace chatr with vidyarthi.", nodalStatus: "Final content mailed for upload", uploadStatus: "", videoStatus: "Video aaj date 27.12.2026 ko bhejengi" },
+      { sheet: "S5", date: "21.10.2026", name: "Uma Agrawal", topic: "Band aankhon ka jadu", decision: "A", stage: "mailed", comment: "short writeup. Format theek karne ki zaroorat hai.", nodalStatus: "Final content mailed for upload", uploadStatus: "", videoStatus: "Video aaj date 27.12.2026 ko bhejengi" },
+      { sheet: "S5", date: "22.10.2026", name: "Suman Singh", topic: "Adhigam ka pitara", decision: "A", stage: "mailed", comment: "3 corrections bataye the.", nodalStatus: "Final content mailed for upload", uploadStatus: "", videoStatus: "Video aaj date 27.12.2026 ko bhejengi" },
+      { sheet: "S5", date: "22.10.2026", name: "Veena Rani Srivastava", topic: "Mera vidyalaya meri zimmedari", decision: "A", stage: "mailed", comment: "2 corrections were told. Maine ko replace karna hai shikshika se aur end ka nishkarsh hatana hai.", nodalStatus: "Final content mailed for upload", uploadStatus: "", videoStatus: "" },
+      { sheet: "S5", date: "", name: "Amrita Singh", topic: "", decision: "U", stage: "unreviewed", comment: "", nodalStatus: "", uploadStatus: "", videoStatus: "" },
+
+      // Sheet 6 - Pawan
+      { sheet: "S6", date: "01.11.2026", name: "Shailendra Dixit", topic: "Ganit chikitsalaya", decision: "A", stage: "pending_fix", comment: "writeup me Photos kam karne hain ya collarge form me de deejiye. Write teacher's district and formatting is to be done. PPT, photos are also done. Video me shuru ki slide aur last slide add karani hai bus.", nodalStatus: "", uploadStatus: "", videoStatus: "Start & last slide to be added (from comments)" },
+      { sheet: "S6", date: "01.11.2026", name: "Deepak Kumar Vaishya", topic: "digital kranti- school se samooh tak", decision: "A", stage: "pending_fix", comment: "writeup me corrections ki need hai. Website par masik parinaam share karne me parents kaise kya karte hain, phir aage kya kiya jata hai, sab clearly hona chahiye writeup me.", nodalStatus: "", uploadStatus: "", videoStatus: "" },
+      { sheet: "S6", date: "26.11.2026", name: "Jitendra Prasad Verma", topic: "Janm pramaan patr se namaankan Vridhdhi", decision: "R", stage: "rejected", comment: "old work of 2023-24. still being practiced - not confirmed", nodalStatus: "", uploadStatus: "", videoStatus: "" },
+      { sheet: "S6", date: "06.12.2026", name: "Masrror Fatima", topic: "Dhwani se manch tak", decision: "A", stage: "pending_fix", comment: "Share PDF, word and images for upload.", nodalStatus: "", uploadStatus: "", videoStatus: "" },
+      { sheet: "S6", date: "06.12.2026", name: "Soni Tandon", topic: "nipunta ki or", decision: "A", stage: "pending_fix", comment: "writeup me ye add karwana hai ki inka school nipun school hai aur kuch bachchon ke naam aur unki achievements aa jayein.", nodalStatus: "", uploadStatus: "", videoStatus: "" },
+
+      // Sheet 7 - Shailesh Kumar Maurya
+      { sheet: "S7", date: "06.12.2026", name: "Sarita Chauhan", topic: "", decision: "R", stage: "rejected", comment: "seems to be AI genertaed. Enrollment is not good. Not satisfactory.", nodalStatus: "", uploadStatus: "", videoStatus: "" },
+      { sheet: "S7", date: "06.12.2026", name: "Mini Pandey", topic: "From Skills to self reliance", decision: "A", stage: "pending_fix", comment: "writeup is very short. Jin students ne kuch achieve kiya ho unke naam aur achievements diye ja sakte hain. Add karke send karna hai writeup.", nodalStatus: "Pending", uploadStatus: "", videoStatus: "" },
+      { sheet: "S7", date: "06.12.2026", name: "Diwakar Vishvkarma", topic: "Logographic Reading and name recognition", decision: "A", stage: "pending_fix", comment: "photos are very big in size. Need formatting and arrangement of photos. Kriyanvayan me timimg dikh raha hai. Remove the timing.", nodalStatus: "Pending", uploadStatus: "", videoStatus: "" },
+      { sheet: "S7", date: "06.12.2026", name: "Pratima Tiwari", topic: "", decision: "R", stage: "rejected", comment: "very general. Just a lesson plan.", nodalStatus: "", uploadStatus: "", videoStatus: "" },
+      { sheet: "S7", date: "06.12.2026", name: "Salma Khan", topic: "", decision: "R", stage: "rejected", comment: "Very short writeup. Writeup needs improvement.", nodalStatus: "", uploadStatus: "", videoStatus: "" },
+      { sheet: "S7", date: "06.12.2026", name: "Ashok Kumar", topic: "", decision: "R", stage: "rejected", comment: "Writeup not proper.", nodalStatus: "", uploadStatus: "", videoStatus: "" },
+
+      // Sheet 8 - Varun
+      { sheet: "S8", date: "17.11.2026", name: "Sabendra Kr. Yadav", topic: "shikshak- chatr aatmeeya sambandh", decision: "A", stage: "pending_fix", comment: "kaam theek hai. Writeup theek karke dena hai.", nodalStatus: "pending", uploadStatus: "", videoStatus: "" },
+      { sheet: "S8", date: "19.12.2026", name: "Krishna Kumar", topic: "Stationary corner", decision: "A", stage: "mailed", comment: "PDF, word aur images bhejni hai", nodalStatus: "final mail kar diya hai. 26.12.2026", uploadStatus: "", videoStatus: "" },
+      { sheet: "S8", date: "19.12.2026", name: "Vibha Pandey", topic: "Abhibhavak Sammaan", decision: "A", stage: "mailed", comment: "PDF, word aur images bhejni hai", nodalStatus: "corrections ke baad mail kar diya hai. 26.12.2026", uploadStatus: "", videoStatus: "" },
+      { sheet: "S8", date: "22.12.2026", name: "Richa Singh", topic: "Club adharit vidyarthi sahbhagita", decision: "A", stage: "pending_fix", comment: "topic chota aur specific karna hai. Navachaar aur prashthbhoomi ko ek sath karna hai. Photos kam karni hai. Last me navachaar ke mantr hata deejiye.", nodalStatus: "pending", uploadStatus: "", videoStatus: "" },
+      { sheet: "S8", date: "25.12.2026", name: "Soni yadav", topic: "shabd badlu machine", decision: "A", stage: "mailed", comment: "PDF, word aur images bhejni hai", nodalStatus: "corrections ke baad mail kar diya hai. 26.12.2026", uploadStatus: "", videoStatus: "" },
+      { sheet: "S8", date: "25.12.2026", name: "Sapna Rai", topic: "Digital Science Comic Book", decision: "A", stage: "mailed", comment: "inka topic chota karna hai.", nodalStatus: "corrections ke baad mail kar diya hai. 26.12.2026", uploadStatus: "", videoStatus: "" },
+      { sheet: "S8", date: "25.12.2026", name: "Sapna Rai", topic: "Gativdhion se vigyan shikshan ki avdhraanao tak.", decision: "A", stage: "mailed", comment: "Navachaar ko best practice word se replace karna hai", nodalStatus: "corrections ke baad mail kar diya hai. 26.12.2026", uploadStatus: "", videoStatus: "" },
+      { sheet: "S8", date: "", name: "Suman Kumari", topic: "", decision: "U", stage: "unreviewed", comment: "", nodalStatus: "", uploadStatus: "", videoStatus: "" },
+      { sheet: "S8", date: "", name: "Priti Trivedi", topic: "", decision: "U", stage: "unreviewed", comment: "", nodalStatus: "", uploadStatus: "", videoStatus: "" },
+      { sheet: "S8", date: "", name: "Sabendra Kr. Yadav", topic: "", decision: "U", stage: "unreviewed", comment: "Duplicate name / blank row (Row 12)", nodalStatus: "", uploadStatus: "", videoStatus: "" },
+
+      // Sheet 9 - Akhand
+      { sheet: "S9", date: "27.12.2026", name: "Jyoti Vishvakarma", topic: "Gyan Sarthi", decision: "A", stage: "pending_fix", comment: "It is in PPT form. Send in PDF writeup format", nodalStatus: "", uploadStatus: "", videoStatus: "" },
+      { sheet: "S9", date: "27.12.2026", name: "Ramesh Singh Rajput", topic: "Ekagrata: baal nirmaan ki adhaarshila hai", decision: "A", stage: "pending_fix", comment: "It is in PPT form. Send in PDF writeup format", nodalStatus: "", uploadStatus: "", videoStatus: "" },
+      { sheet: "S9", date: "27.12.2026", name: "Ravikant", topic: "Rachnatmak Gatividhi", decision: "R", stage: "rejected", comment: "Very common and usual method of teaching.", nodalStatus: "", uploadStatus: "", videoStatus: "" }
+    ];
+
+    const STORAGE_KEY = "innovation_review_portal_data_v1";
+    const originalData = JSON.parse(JSON.stringify(data));
+
+    function loadSavedData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            data.length = 0;
+            parsed.forEach(item => data.push(item));
+            return true;
+          }
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    const GS_URL_KEY = "udgam_google_sheet_webapp_url_v1";
+
+    function getGsUrl() {
+      try { return (localStorage.getItem(GS_URL_KEY) || "").trim(); } catch (e) { return ""; }
+    }
+
+    function updateGsBadge(text, ok = false) {
+      const b = document.getElementById("gsStatusBadge");
+      if (!b) return;
+      b.textContent = text;
+      b.className = `inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold shrink-0 ${
+        ok
+          ? "bg-[var(--success)]/15 border border-[var(--success)]/30 text-[var(--success)]"
+          : "bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]"
+      }`;
+    }
+
+    function showGsMsg(msg, isError = false) {
+      const el = document.getElementById("gsMsg");
+      if (!el) return;
+      el.textContent = msg;
+      el.className = `px-4 py-2.5 rounded-lg text-xs font-semibold ${
+        isError
+          ? "bg-[var(--error)]/15 border border-[var(--error)]/30 text-[var(--error)]"
+          : "bg-[var(--success)]/15 border border-[var(--success)]/30 text-[var(--success)]"
+      }`;
+      el.classList.remove("hidden");
+    }
+
+    async function pushToGoogleSheet(silent = false) {
+      const url = getGsUrl();
+      if (!url) {
+        if (!silent) showGsMsg("पहले Google Apps Script Web App URL पेस्ट करके Save Link दबाएँ।", true);
+        return;
+      }
+      try {
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ data, accounts: loadAccounts() })
+        });
+        updateGsBadge("Synced to Google Sheet", true);
+        if (!silent) showGsMsg(`✓ सभी ${data.length} entries और Nodal accounts Google Sheet में भेज दिए गए हैं!`);
+      } catch (err) {
+        updateGsBadge("Sync Error", false);
+        if (!silent) showGsMsg("Google Sheet से जुड़ने में समस्या आई। कृपया URL और 'Anyone' access जांचें।", true);
+      }
+    }
+
+    async function pullFromGoogleSheet() {
+      const url = getGsUrl();
+      if (!url) {
+        showGsMsg("पहले Google Apps Script Web App URL पेस्ट करके Save Link दबाएँ।", true);
+        return;
+      }
+      try {
+        const res = await fetch(url);
+        const json = await res.json();
+        if (json && json.ok && Array.isArray(json.data) && json.data.length > 0) {
+          data.length = 0;
+          json.data.forEach(item => data.push(item));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+          if (Array.isArray(json.accounts)) {
+            saveAccounts(json.accounts, false);
+          }
+          refreshAllViews();
+          updateGsBadge("Loaded from Google Sheet", true);
+          showGsMsg(`✓ Google Sheet से ${data.length} entries सफलतापूर्वक लोड हो गईं!`);
+        } else {
+          showGsMsg("Google Sheet अभी खाली है। पहले 'Push All Data' दबाकर डेटा भेजें।", true);
+        }
+      } catch (err) {
+        showGsMsg("Google Sheet से डेटा नहीं पढ़ सके। कृपया Deploy settings में 'Anyone' access जांचें।", true);
+      }
+    }
+
+    function persistData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {}
+      if (getGsUrl()) pushToGoogleSheet(true);
+    }
+
+    const hadSaved = loadSavedData();
+
+    const nodalMap = Object.fromEntries(nodals.map(n => [n.id, n]));
+
+    const stageLabels = {
+      uploaded: { text: "Uploaded", cls: "bg-[var(--success)]/15 text-[var(--success)] border border-[var(--success)]/30" },
+      mailed: { text: "Mailed (Upload Pending)", cls: "bg-[var(--chart-1)]/15 text-[var(--chart-1)] border border-[var(--chart-1)]/30" },
+      pending_fix: { text: "Pending / Fix Needed", cls: "bg-[var(--warning)]/15 text-[var(--warning)] border border-[var(--warning)]/30" },
+      rejected: { text: "Rejected", cls: "bg-[var(--error)]/15 text-[var(--error)] border border-[var(--error)]/30" },
+      unreviewed: { text: "Unreviewed / Blank", cls: "bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--border)]" }
+    };
+
+    const decisionLabels = {
+      A: { text: "Approved", cls: "bg-[var(--success)]/15 text-[var(--success)]" },
+      R: { text: "Rejected", cls: "bg-[var(--error)]/15 text-[var(--error)]" },
+      U: { text: "Pending", cls: "bg-[var(--border)]/60 text-[var(--muted-foreground)]" }
+    };
+
+    let selectedNodalId = "S1";
+    let activeModalIdx = -1;
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, s => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[s]));
+    }
+
+    function getNodalStats(nid) {
+      const items = data.filter(d => d.sheet === nid);
+      const uniqueTeachers = new Set(items.map(d => d.name.trim().toLowerCase())).size;
+      const approved = items.filter(d => d.decision === "A").length;
+      const rejected = items.filter(d => d.decision === "R").length;
+      const unreviewed = items.filter(d => d.decision === "U").length;
+      const uploaded = items.filter(d => d.stage === "uploaded").length;
+      const mailed = items.filter(d => d.stage === "mailed").length;
+      const pendingFix = items.filter(d => d.stage === "pending_fix").length;
+      const captions = items.filter(d => d.captionFix).length;
+      const videos = items.filter(d => d.videoStatus).length;
+      const pctDone = approved > 0 ? Math.round(((uploaded + mailed) / approved) * 100) : 0;
+      return { items, total: items.length, uniqueTeachers, approved, rejected, unreviewed, uploaded, mailed, pendingFix, captions, videos, pctDone };
+    }
+
+    function buildFinalReportText(n, st) {
+      const lines = [
+        `📋 *UDGAM Portal — Nodal-wise Final Innovation Report*`,
+        `━━━━━━━━━━━━━━━━━━━━━━`,
+        `👤 *Nodal:* ${n.nodal} (${n.id})`,
+        `📍 *District / Region:* ${n.district} — ${n.region}`,
+        `👨‍🏫 *Total Entries:* ${st.total} (Unique Teachers: ${st.uniqueTeachers})`,
+        ``,
+        `📊 *Work Summary:*`,
+        `• Approved (A): ${st.approved}`,
+        `• Rejected (R): ${st.rejected}`,
+        `• Unreviewed / Blank: ${st.unreviewed}`,
+        `• Uploaded: ${st.uploaded}${st.captions ? ` (${st.captions} caption fix pending by LB Maurya)` : ""}`,
+        `• Mailed for Upload (Pending Upload Mark): ${st.mailed}`,
+        `• Approved – Pending / Correction Needed: ${st.pendingFix}`,
+        `• Video Status Entries: ${st.videos}`,
+        `• Completion (Uploaded + Mailed / Approved): ${st.pctDone}%`,
+        ``,
+        `📝 *Teacher-wise Details:*`
+      ];
+
+      st.items.forEach((d, i) => {
+        const statusParts = [decisionLabels[d.decision].text, stageLabels[d.stage].text];
+        if (d.captionFix) statusParts.push("Caption Fix Pending");
+        lines.push(`${i + 1}. *${d.name}* — ${d.topic || "(Topic blank)"} [${statusParts.join(" | ")}]`);
+        if (d.nodalStatus) lines.push(`   ↳ Nodal Status: ${d.nodalStatus}`);
+        if (d.uploadStatus) lines.push(`   ↳ Upload: ${d.uploadStatus}`);
+        if (d.videoStatus) lines.push(`   ↳ Video: ${d.videoStatus}`);
+        if (d.comment) lines.push(`   ↳ Comment: ${d.comment}`);
+      });
+
+      return lines.join("\n");
+    }
+
+    function renderNodalChips() {
+      document.getElementById("nodalChips").innerHTML = nodals.map(n => {
+        const active = n.id === selectedNodalId;
+        const st = getNodalStats(n.id);
+        return `
+          <button data-select-nodal="${n.id}" class="px-3 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer ${
+            active
+              ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]"
+              : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]"
+          }">
+            ${escapeHtml(n.nodal)} <span class="opacity-75">(${st.total})</span>
+          </button>
+        `;
+      }).join("");
+
+      document.querySelectorAll("[data-select-nodal]").forEach(btn => {
+        btn.addEventListener("click", () => selectNodal(btn.dataset.selectNodal, true));
+      });
+    }
+
+    function selectNodal(nid, clearSuggestions = true) {
+      selectedNodalId = nid;
+      const n = nodalMap[nid];
+      document.getElementById("nodalSearchInput").value = `${n.nodal} (${n.district})`;
+      if (clearSuggestions) document.getElementById("nodalSuggestions").classList.add("hidden");
+      renderNodalChips();
+      renderNodalReport();
+    }
+
+    function showNodalSuggestions(query) {
+      const box = document.getElementById("nodalSuggestions");
+      const q = query.trim().toLowerCase();
+      const matches = nodals.filter(n =>
+        !q || `${n.id} ${n.nodal} ${n.district} ${n.region}`.toLowerCase().includes(q)
+      );
+
+      if (!matches.length) {
+        box.innerHTML = `<div class="px-4 py-3 text-xs text-[var(--muted-foreground)]">कोई Nodal नहीं मिला।</div>`;
+        box.classList.remove("hidden");
+        return;
+      }
+
+      box.innerHTML = matches.map(n => {
+        const st = getNodalStats(n.id);
+        return `
+          <button type="button" data-pick-nodal="${n.id}" class="w-full text-left px-4 py-2.5 hover:bg-[var(--background)] transition cursor-pointer flex items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-semibold text-[var(--foreground)]">${escapeHtml(n.nodal)} <span class="text-xs font-mono text-[var(--muted-foreground)]">(${n.id})</span></div>
+              <div class="text-xs text-[var(--muted-foreground)]">District / Region: ${escapeHtml(n.district)} — ${escapeHtml(n.region)}</div>
+            </div>
+            <div class="text-right shrink-0 text-xs">
+              <div class="font-bold text-[var(--foreground)]">${st.total} entries</div>
+              <div class="text-[var(--success)]">${st.approved} A · <span class="text-[var(--error)]">${st.rejected} R</span></div>
+            </div>
+          </button>
+        `;
+      }).join("");
+      box.classList.remove("hidden");
+
+      box.querySelectorAll("[data-pick-nodal]").forEach(btn => {
+        btn.addEventListener("click", () => selectNodal(btn.dataset.pickNodal, true));
+      });
+    }
+
+    function renderNodalReport() {
+      const n = nodalMap[selectedNodalId];
+      const st = getNodalStats(n.id);
+      const reportText = buildFinalReportText(n, st);
+      const duplicateNote = st.total !== st.uniqueTeachers
+        ? `(${st.uniqueTeachers} unique teachers — ${st.total - st.uniqueTeachers} duplicate/extra entry)`
+        : `(सभी unique teachers)`;
+
+      document.getElementById("nodalReportOutput").innerHTML = `
+        <!-- Official Nodal Report Letterhead -->
+        <div class="print-card official-letterhead bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 shadow-sm space-y-5">
+          <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 border-b border-[var(--border)] pb-4">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wider bg-[var(--primary)] text-[var(--primary-foreground)]">UDGAM</span>
+                <span class="px-2.5 py-0.5 rounded text-xs font-mono font-bold uppercase tracking-wider bg-[var(--primary)]/15 text-[var(--primary)] border border-[var(--primary)]/25">Sheet ${escapeHtml(n.id)}</span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Official Nodal Officer Status Report</span>
+                <span class="text-xs text-[var(--muted-foreground)]">· Report Date: 28 Dec 2026</span>
+              </div>
+              <h2 class="text-2xl font-bold tracking-tight text-[var(--foreground)]">${escapeHtml(n.nodal)}</h2>
+              <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm pt-0.5">
+                <span class="font-semibold text-[var(--muted-foreground)] uppercase tracking-wide text-xs">Assigned Jurisdiction:</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-[var(--primary)]/10 border border-[var(--primary)]/25 text-[var(--foreground)] font-semibold">${escapeHtml(n.district)}</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-medium">${escapeHtml(n.region)}</span>
+              </div>
+            </div>
+            <div class="no-print flex flex-wrap items-center gap-2 shrink-0">
+              <button id="copyReportBtn" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer shadow-sm">
+                Copy Official Summary
+              </button>
+              <button id="printReportBtn" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition cursor-pointer">
+                Print / Save PDF
+              </button>
+            </div>
+          </div>
+
+          <!-- Executive Metrics Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 text-center">
+            <div class="kpi-accent-top p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]" style="border-top-color:var(--primary)">
+              <div class="text-2xl font-bold tabular-nums text-[var(--foreground)]">${st.total}</div>
+              <div class="text-xs font-medium uppercase tracking-wide text-[var(--muted-foreground)] mt-1">Submissions</div>
+            </div>
+            <div class="kpi-accent-top p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]" style="border-top-color:var(--foreground)">
+              <div class="text-2xl font-bold tabular-nums text-[var(--foreground)]">${st.uniqueTeachers}</div>
+              <div class="text-xs font-medium uppercase tracking-wide text-[var(--muted-foreground)] mt-1">Teachers</div>
+            </div>
+            <div class="kpi-accent-top p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]" style="border-top-color:var(--success)">
+              <div class="text-2xl font-bold tabular-nums text-[var(--success)]">${st.approved}</div>
+              <div class="text-xs font-medium uppercase tracking-wide text-[var(--muted-foreground)] mt-1">Approved</div>
+            </div>
+            <div class="kpi-accent-top p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]" style="border-top-color:var(--error)">
+              <div class="text-2xl font-bold tabular-nums text-[var(--error)]">${st.rejected}</div>
+              <div class="text-xs font-medium uppercase tracking-wide text-[var(--muted-foreground)] mt-1">Rejected</div>
+            </div>
+            <div class="kpi-accent-top p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]" style="border-top-color:var(--success)">
+              <div class="text-2xl font-bold tabular-nums text-[var(--success)]">${st.uploaded}</div>
+              <div class="text-xs font-medium uppercase tracking-wide text-[var(--muted-foreground)] mt-1">Uploaded</div>
+            </div>
+            <div class="kpi-accent-top p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]" style="border-top-color:var(--chart-1)">
+              <div class="text-2xl font-bold tabular-nums text-[var(--chart-1)]">${st.mailed}</div>
+              <div class="text-xs font-medium uppercase tracking-wide text-[var(--muted-foreground)] mt-1">Mailed</div>
+            </div>
+            <div class="kpi-accent-top p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]" style="border-top-color:var(--warning)">
+              <div class="text-2xl font-bold tabular-nums text-[var(--warning)]">${st.pendingFix}</div>
+              <div class="text-xs font-medium uppercase tracking-wide text-[var(--muted-foreground)] mt-1">Pending / Fix</div>
+            </div>
+          </div>
+
+          <!-- Progress Bar & Official Status Line -->
+          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-2 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[var(--foreground)] font-medium">
+                Unique Teachers: <strong>${st.uniqueTeachers}</strong> <span class="text-[var(--muted-foreground)]">${escapeHtml(duplicateNote)}</span>
+                ${st.unreviewed ? ` · <span class="font-semibold text-[var(--error)]">${st.unreviewed} Unreviewed/Blank</span>` : ""}
+                ${st.captions ? ` · <span class="font-semibold text-[var(--warning)]">${st.captions} Caption Fix (LB Maurya)</span>` : ""}
+                ${st.videos ? ` · <span class="font-semibold text-[var(--chart-2)]">${st.videos} Video Notes</span>` : ""}
+              </span>
+              <span class="font-mono font-bold text-[var(--foreground)]">${st.pctDone}% Ready / Uploaded</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-[var(--card)] overflow-hidden border border-[var(--border)]">
+              <div class="h-full rounded-full bg-[var(--success)] transition-all" style="width:${st.pctDone}%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Teacher-wise Official Register Table -->
+        <div class="print-card bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden shadow-sm">
+          <div class="px-5 py-3.5 border-b border-[var(--border)] bg-[var(--background)]/50 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-[var(--foreground)] uppercase tracking-wide">Teacher-wise Review Register — ${escapeHtml(n.nodal)}</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Complete submission history, approval status, upload remarks, and video tracking</p>
+            </div>
+            <span class="no-print text-xs font-medium text-[var(--muted-foreground)]">Click any row for complete record</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b-2 border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] uppercase tracking-wider">
+                  <th class="px-3.5 py-3 font-semibold whitespace-nowrap">S.No</th>
+                  <th class="px-3.5 py-3 font-semibold whitespace-nowrap">Date</th>
+                  <th class="px-3.5 py-3 font-semibold whitespace-nowrap">Teacher Name</th>
+                  <th class="px-3.5 py-3 font-semibold">Innovation / Topic</th>
+                  <th class="px-3.5 py-3 font-semibold whitespace-nowrap">Decision</th>
+                  <th class="px-3.5 py-3 font-semibold whitespace-nowrap">Work Status</th>
+                  <th class="px-3.5 py-3 font-semibold">Official Remarks / Upload / Video</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--card-border)]">
+                ${st.items.map((d, i) => {
+                  const dec = decisionLabels[d.decision];
+                  const stg = stageLabels[d.stage];
+                  const idx = data.indexOf(d);
+                  const zebra = i % 2 === 1 ? "bg-[var(--background)]/35" : "";
+                  return `
+                    <tr data-modal-idx="${idx}" class="${zebra} hover:bg-[var(--primary)]/5 transition cursor-pointer">
+                      <td class="px-3.5 py-3 font-mono font-semibold text-[var(--muted-foreground)]">${i + 1}</td>
+                      <td class="px-3.5 py-3 whitespace-nowrap font-mono text-[var(--muted-foreground)]">${escapeHtml(d.date || "—")}</td>
+                      <td class="px-3.5 py-3 whitespace-nowrap font-semibold text-[var(--foreground)]">${escapeHtml(d.name)}</td>
+                      <td class="px-3.5 py-3 font-medium text-[var(--foreground)]">${escapeHtml(d.topic || "—")}</td>
+                      <td class="px-3.5 py-3 whitespace-nowrap">
+                        <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold ${dec.cls}">${dec.text}</span>
+                      </td>
+                      <td class="px-3.5 py-3 whitespace-nowrap">
+                        <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium ${stg.cls}">${stg.text}</span>
+                        ${d.captionFix ? `<div class="mt-1 inline-flex px-2 py-0.5 rounded text-xs font-semibold bg-[var(--warning)]/20 text-[var(--warning)]">Caption Fix (LB Maurya)</div>` : ""}
+                      </td>
+                      <td class="px-3.5 py-3 text-[var(--muted-foreground)] space-y-1 min-w-[230px] leading-relaxed">
+                        ${d.nodalStatus ? `<div class="text-[var(--foreground)] font-medium"><span class="text-[var(--muted-foreground)] font-normal">Nodal:</span> ${escapeHtml(d.nodalStatus)}</div>` : ""}
+                        ${d.uploadStatus ? `<div class="text-[var(--success)] font-semibold">Upload: ${escapeHtml(d.uploadStatus)}</div>` : ""}
+                        ${d.videoStatus ? `<div class="text-[var(--chart-2)] font-semibold">Video: ${escapeHtml(d.videoStatus)}</div>` : ""}
+                        ${d.comment ? `<div>${escapeHtml(d.comment)}</div>` : (!d.nodalStatus && !d.uploadStatus && !d.videoStatus ? "—" : "")}
+                      </td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+          <div class="hidden print-only px-5 py-4 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)] flex justify-between">
+            <span>UDGAM Portal — Innovation &amp; Best Practices Review Module (Sheets 1–9)</span>
+            <span>Prepared Date: 28 Dec 2026</span>
+          </div>
+        </div>
+
+        <!-- Copyable Final Text Report -->
+        <div class="print-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-2.5 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-[var(--foreground)] uppercase tracking-wide">Formatted Official Text Report</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Ready to copy and forward via WhatsApp or Email</p>
+            </div>
+            <span id="copyFeedback" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--success)]/15 text-[var(--success)] hidden">✓ Copied</span>
+          </div>
+          <pre id="finalReportPre" class="p-4 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--foreground)] whitespace-pre-wrap font-mono leading-relaxed overflow-x-auto">${escapeHtml(reportText)}</pre>
+        </div>
+      `;
+
+      document.querySelectorAll("[data-modal-idx]").forEach(tr => {
+        tr.addEventListener("click", () => openModal(data[Number(tr.dataset.modalIdx)]));
+      });
+
+      document.getElementById("copyReportBtn").addEventListener("click", () => {
+        navigator.clipboard.writeText(reportText).then(() => {
+          const fb = document.getElementById("copyFeedback");
+          fb.classList.remove("hidden");
+          setTimeout(() => fb.classList.add("hidden"), 2000);
+        });
+      });
+
+      document.getElementById("printReportBtn").addEventListener("click", () => window.print());
+    }
+
+    function renderKPIs() {
+      const total = data.length;
+      const approved = data.filter(d => d.decision === "A").length;
+      const rejected = data.filter(d => d.decision === "R").length;
+      const unreviewed = data.filter(d => d.decision === "U").length;
+      const mailed = data.filter(d => d.stage === "mailed").length;
+      const uploaded = data.filter(d => d.stage === "uploaded").length;
+      const captionFixes = data.filter(d => d.captionFix).length;
+
+      const cards = [
+        { label: "Total Entries", val: total, sub: "Across 9 sheets", accent: "var(--foreground)", stage: "all" },
+        { label: "Approved (A)", val: approved, sub: `${((approved / total) * 100).toFixed(1)}% of total`, accent: "var(--success)", stage: "A" },
+        { label: "Rejected (R)", val: rejected, sub: `${((rejected / total) * 100).toFixed(1)}% of total`, accent: "var(--error)", stage: "R" },
+        { label: "Unreviewed / Blank", val: unreviewed, sub: "Access issue / blank", accent: "var(--muted-foreground)", stage: "unreviewed" },
+        { label: "Mailed for Upload", val: mailed, sub: "Awaiting upload mark", accent: "var(--chart-1)", stage: "mailed" },
+        { label: "Uploaded", val: uploaded, sub: `${captionFixes} need caption fix`, accent: "var(--success)", stage: "uploaded" }
+      ];
+
+      document.getElementById("kpiGrid").innerHTML = cards.map(c => `
+        <button data-kpi-filter="${c.stage}" class="kpi-accent-top text-left bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm hover:border-[var(--primary)] transition cursor-pointer" style="border-top-color:${c.accent}">
+          <div class="text-xs text-[var(--muted-foreground)] font-semibold uppercase tracking-wide">${c.label}</div>
+          <div class="text-2xl sm:text-3xl font-bold tabular-nums mt-1.5" style="color:${c.accent}">${c.val}</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-1">${c.sub}</div>
+        </button>
+      `).join("");
+
+      document.querySelectorAll("[data-kpi-filter]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const f = btn.dataset.kpiFilter;
+          resetFilters(false);
+          if (f === "A" || f === "R") {
+            document.getElementById("decisionFilter").value = f;
+          } else if (f !== "all") {
+            document.getElementById("stageFilter").value = f;
+          }
+          switchTab("entries");
+          renderEntriesTable();
+        });
+      });
+    }
+
+    function renderNodalBarChart() {
+      const container = document.getElementById("nodalBarChart");
+      const maxTotal = Math.max(...nodals.map(n => data.filter(d => d.sheet === n.id).length));
+      const rowH = 38;
+      const topPad = 8;
+      const svgW = 680;
+      const labelW = 195;
+      const barAreaW = svgW - labelW - 55;
+      const svgH = nodals.length * rowH + topPad * 2;
+
+      const rows = nodals.map((n, i) => {
+        const items = data.filter(d => d.sheet === n.id);
+        const total = items.length;
+        const segments = [
+          { key: "uploaded", count: items.filter(d => d.stage === "uploaded").length, color: "var(--success)" },
+          { key: "mailed", count: items.filter(d => d.stage === "mailed").length, color: "var(--chart-1)" },
+          { key: "pending_fix", count: items.filter(d => d.stage === "pending_fix").length, color: "var(--warning)" },
+          { key: "rejected", count: items.filter(d => d.stage === "rejected").length, color: "var(--error)" },
+          { key: "unreviewed", count: items.filter(d => d.stage === "unreviewed").length, color: "var(--muted-foreground)", opacity: "0.45" }
+        ];
+        const y = topPad + i * rowH;
+        let x = labelW;
+        const rects = segments.filter(s => s.count > 0).map(s => {
+          const w = Math.max(8, (s.count / maxTotal) * barAreaW);
+          const rect = `<rect x="${x}" y="${y + 7}" width="${w - 1.5}" height="20" rx="3" fill="${s.color}" ${s.opacity ? `opacity="${s.opacity}"` : ""}>
+            <title>${escapeHtml(n.nodal)} — ${s.key}: ${s.count}</title>
+          </rect>` + (w >= 18 ? `<text x="${x + (w - 1.5) / 2}" y="${y + 21}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--background)">${s.count}</text>` : "");
+          x += w;
+          return rect;
+        }).join("");
+
+        return `
+          <g class="nodal-bar-row cursor-pointer" data-nodal="${n.id}">
+            <rect x="0" y="${y}" width="${svgW}" height="${rowH - 2}" rx="6" fill="transparent" />
+            <text x="6" y="${y + 21}" font-size="12" font-weight="500" fill="var(--foreground)">${escapeHtml(n.id)} · ${escapeHtml(n.nodal)}</text>
+            ${rects}
+            <text x="${x + 8}" y="${y + 21}" font-size="12" font-weight="600" fill="var(--muted-foreground)">${total}</text>
+          </g>
+        `;
+      }).join("");
+
+      container.innerHTML = `<svg viewBox="0 0 ${svgW} ${svgH}" class="w-full min-w-[520px] h-auto" role="img" aria-label="Entries by Nodal stacked bar chart">${rows}</svg>`;
+
+      container.querySelectorAll(".nodal-bar-row").forEach(el => {
+        el.addEventListener("click", () => {
+          selectNodal(el.dataset.nodal, true);
+          switchTab("nodalReport");
+        });
+      });
+    }
+
+    function renderDonutChart() {
+      const total = data.length;
+      const slices = [
+        { label: "Pending / Fix Needed", count: data.filter(d => d.stage === "pending_fix").length, color: "var(--warning)" },
+        { label: "Mailed for Upload", count: data.filter(d => d.stage === "mailed").length, color: "var(--chart-1)" },
+        { label: "Rejected", count: data.filter(d => d.stage === "rejected").length, color: "var(--error)" },
+        { label: "Uploaded", count: data.filter(d => d.stage === "uploaded").length, color: "var(--success)" },
+        { label: "Unreviewed / Blank", count: data.filter(d => d.stage === "unreviewed").length, color: "var(--muted-foreground)" }
+      ];
+
+      const size = 160;
+      const stroke = 24;
+      const r = (size - stroke) / 2;
+      const circ = 2 * Math.PI * r;
+      let offset = 0;
+
+      const arcs = slices.map(s => {
+        const dash = (s.count / total) * circ;
+        const arc = `<circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${s.color}" stroke-width="${stroke}" stroke-dasharray="${dash} ${circ - dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${size/2} ${size/2})">
+          <title>${s.label}: ${s.count} (${((s.count/total)*100).toFixed(1)}%)</title>
+        </circle>`;
+        offset += dash;
+        return arc;
+      }).join("");
+
+      document.getElementById("statusDonut").innerHTML = `
+        <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="Pipeline status donut chart">
+          ${arcs}
+          <text x="${size/2}" y="${size/2 - 4}" text-anchor="middle" font-size="24" font-weight="700" fill="var(--foreground)">${total}</text>
+          <text x="${size/2}" y="${size/2 + 16}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Total</text>
+        </svg>
+      `;
+
+      document.getElementById("donutLegend").innerHTML = slices.map(s => `
+        <div class="flex items-center justify-between gap-2">
+          <span class="flex items-center gap-2 text-[var(--foreground)]">
+            <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background:${s.color}"></span>
+            ${s.label}
+          </span>
+          <span class="font-mono tabular-nums text-[var(--muted-foreground)]">${s.count} (${((s.count/total)*100).toFixed(0)}%)</span>
+        </div>
+      `).join("");
+    }
+
+    function renderQuickLists() {
+      const captions = data.filter(d => d.captionFix);
+      document.getElementById("quickCaptions").innerHTML = captions.map(d => `
+        <li class="p-2 rounded-lg bg-[var(--background)] border border-[var(--card-border)] flex items-center justify-between gap-2 cursor-pointer hover:border-[var(--primary)]" data-open-idx="${data.indexOf(d)}">
+          <span class="font-medium text-[var(--foreground)] truncate">${escapeHtml(d.name)}</span>
+          <span class="text-[var(--muted-foreground)] shrink-0">${escapeHtml(d.sheet)}</span>
+        </li>
+      `).join("");
+
+      const videos = data.filter(d => d.videoStatus);
+      document.getElementById("quickVideoCount").textContent = videos.length;
+      document.getElementById("quickVideos").innerHTML = videos.map(d => `
+        <li class="p-2 rounded-lg bg-[var(--background)] border border-[var(--card-border)] cursor-pointer hover:border-[var(--primary)]" data-open-idx="${data.indexOf(d)}">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-medium text-[var(--foreground)]">${escapeHtml(d.name)}</span>
+            <span class="text-[var(--muted-foreground)] shrink-0">${escapeHtml(d.sheet)}</span>
+          </div>
+          <div class="text-[var(--muted-foreground)] truncate mt-0.5">${escapeHtml(d.videoStatus)}</div>
+        </li>
+      `).join("");
+
+      const mailedByNodal = nodals.map(n => ({
+        n,
+        count: data.filter(d => d.sheet === n.id && d.stage === "mailed").length
+      })).filter(x => x.count > 0);
+
+      document.getElementById("quickMailedBreakdown").innerHTML = mailedByNodal.map(x => `
+        <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--card-border)] flex items-center justify-between gap-2 cursor-pointer hover:border-[var(--primary)]" data-mailed-nodal="${x.n.id}">
+          <span class="font-medium text-[var(--foreground)]">${escapeHtml(x.n.nodal)}</span>
+          <span class="font-mono font-semibold text-[var(--chart-1)]">${x.count}</span>
+        </div>
+      `).join("");
+
+      document.querySelectorAll("[data-open-idx]").forEach(el => {
+        el.addEventListener("click", () => openModal(data[Number(el.dataset.openIdx)]));
+      });
+      document.querySelectorAll("[data-mailed-nodal]").forEach(el => {
+        el.addEventListener("click", () => {
+          selectNodal(el.dataset.mailedNodal, true);
+          switchTab("nodalReport");
+        });
+      });
+    }
+
+    function getFilteredData() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const nf = document.getElementById("nodalFilter").value;
+      const df = document.getElementById("decisionFilter").value;
+      const sf = document.getElementById("stageFilter").value;
+
+      return data.filter(d => {
+        if (nf !== "all" && d.sheet !== nf) return false;
+        if (df !== "all" && d.decision !== df) return false;
+        if (sf === "caption_fix" && !d.captionFix) return false;
+        else if (sf === "has_video" && !d.videoStatus) return false;
+        else if (sf !== "all" && sf !== "caption_fix" && sf !== "has_video" && d.stage !== sf) return false;
+        if (q) {
+          const hay = `${d.date} ${nodalMap[d.sheet].nodal} ${nodalMap[d.sheet].district} ${nodalMap[d.sheet].region} ${d.name} ${d.topic} ${d.comment} ${d.nodalStatus} ${d.uploadStatus} ${d.videoStatus}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderEntriesTable() {
+      const rows = getFilteredData();
+      document.getElementById("filterSummary").textContent = `Showing ${rows.length} of ${data.length} entries`;
+      document.getElementById("tabEntryCount").textContent = data.length;
+
+      const tbody = document.getElementById("entriesTableBody");
+      const empty = document.getElementById("emptyState");
+
+      if (!rows.length) {
+        tbody.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      tbody.innerHTML = rows.map(d => {
+        const dec = decisionLabels[d.decision];
+        const stg = stageLabels[d.stage];
+        const idx = data.indexOf(d);
+        return `
+          <tr data-row-idx="${idx}" class="hover:bg-[var(--background)]/70 transition cursor-pointer">
+            <td class="px-3 py-2.5 whitespace-nowrap font-mono text-[var(--muted-foreground)]">${escapeHtml(d.date || "—")}</td>
+            <td class="px-3 py-2.5 whitespace-nowrap">
+              <div class="font-medium text-[var(--foreground)]">${escapeHtml(nodalMap[d.sheet].nodal)}</div>
+              <div class="text-[var(--muted-foreground)]">${escapeHtml(nodalMap[d.sheet].district)}</div>
+            </td>
+            <td class="px-3 py-2.5 whitespace-nowrap font-medium text-[var(--foreground)]">${escapeHtml(d.name)}</td>
+            <td class="px-3 py-2.5 max-w-[220px] truncate text-[var(--foreground)]">${escapeHtml(d.topic || "—")}</td>
+            <td class="px-3 py-2.5 whitespace-nowrap">
+              <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-semibold ${dec.cls}">${dec.text}</span>
+            </td>
+            <td class="px-3 py-2.5 whitespace-nowrap">
+              <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium ${stg.cls}">${stg.text}</span>
+              ${d.captionFix ? `<span class="ml-1 inline-flex px-1.5 py-0.5 rounded text-xs font-semibold bg-[var(--warning)]/20 text-[var(--warning)]">Caption</span>` : ""}
+              ${d.videoStatus ? `<span class="ml-1 inline-flex px-1.5 py-0.5 rounded text-xs font-semibold bg-[var(--chart-2)]/20 text-[var(--chart-2)]">Video</span>` : ""}
+            </td>
+            <td class="px-3 py-2.5 max-w-[280px] truncate text-[var(--muted-foreground)]">${escapeHtml(d.comment || d.nodalStatus || "—")}</td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("[data-row-idx]").forEach(tr => {
+        tr.addEventListener("click", () => openModal(data[Number(tr.dataset.rowIdx)]));
+      });
+    }
+
+    function renderActionLists() {
+      const pptItems = data.filter(d => /ppt/i.test(d.comment) && /pdf/i.test(d.comment));
+      document.getElementById("pptCount").textContent = pptItems.length;
+      document.getElementById("pptList").innerHTML = pptItems.map(d => `
+        <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] cursor-pointer hover:border-[var(--primary)]" data-act-idx="${data.indexOf(d)}">
+          <div class="flex justify-between gap-2 font-semibold text-[var(--foreground)]">
+            <span>${escapeHtml(d.name)}</span>
+            <span class="text-[var(--muted-foreground)]">${escapeHtml(nodalMap[d.sheet].nodal)}</span>
+          </div>
+          <div class="text-[var(--link)] mt-0.5">${escapeHtml(d.topic)}</div>
+        </li>
+      `).join("");
+
+      const unrev = data.filter(d => d.decision === "U");
+      document.getElementById("unreviewedCount").textContent = unrev.length;
+      document.getElementById("unreviewedList").innerHTML = unrev.map(d => `
+        <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] cursor-pointer hover:border-[var(--primary)]" data-act-idx="${data.indexOf(d)}">
+          <div class="flex justify-between gap-2 font-semibold text-[var(--foreground)]">
+            <span>${escapeHtml(d.name)}</span>
+            <span class="text-[var(--muted-foreground)]">${escapeHtml(d.sheet)} · ${escapeHtml(nodalMap[d.sheet].nodal)}</span>
+          </div>
+          <div class="text-[var(--muted-foreground)] mt-0.5">${escapeHtml(d.comment || "No details filled in sheet yet.")}</div>
+        </li>
+      `).join("");
+
+      const wording = data.filter(d => /replace|navachaar|chatr|maine/i.test(d.comment));
+      document.getElementById("wordingCount").textContent = wording.length;
+      document.getElementById("wordingList").innerHTML = wording.map(d => `
+        <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] cursor-pointer hover:border-[var(--primary)]" data-act-idx="${data.indexOf(d)}">
+          <div class="flex justify-between gap-2 font-semibold text-[var(--foreground)]">
+            <span>${escapeHtml(d.name)}</span>
+            <span class="text-[var(--muted-foreground)]">${escapeHtml(nodalMap[d.sheet].nodal)}</span>
+          </div>
+          <div class="text-[var(--muted-foreground)] mt-0.5">${escapeHtml(d.comment)}</div>
+        </li>
+      `).join("");
+
+      document.querySelectorAll("[data-act-idx]").forEach(el => {
+        el.addEventListener("click", () => openModal(data[Number(el.dataset.actIdx)]));
+      });
+    }
+
+    function openModal(d) {
+      activeModalIdx = data.indexOf(d);
+      const n = nodalMap[d.sheet];
+      document.getElementById("modalMeta").textContent = `${d.sheet} · Nodal: ${n.nodal} (${n.district} — ${n.region}) · Date: ${d.date || "—"}`;
+      document.getElementById("modalTitle").textContent = d.name;
+      document.getElementById("modalTopic").textContent = d.topic || "No topic provided";
+      const dec = decisionLabels[d.decision];
+      const stg = stageLabels[d.stage];
+      document.getElementById("modalBadges").innerHTML = `
+        <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold ${dec.cls}">${dec.text}</span>
+        <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium ${stg.cls}">${stg.text}</span>
+        ${d.captionFix ? `<span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--warning)]/20 text-[var(--warning)]">Caption Fix: LB Maurya</span>` : ""}
+      `;
+      document.getElementById("modalComment").textContent = d.comment || "No comments.";
+      document.getElementById("modalNodalStatus").textContent = d.nodalStatus || "—";
+      document.getElementById("modalUploadStatus").textContent = d.uploadStatus || "Not updated";
+      document.getElementById("modalVideoStatus").textContent = d.videoStatus || "—";
+      document.getElementById("detailModal").classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("detailModal").classList.add("hidden");
+    }
+
+    const tabMeta = {
+      nodalReport: { title: "Nodal Officer Report & Search", sub: "Type a Nodal name or district to view assigned jurisdiction, teachers, work status & printable final report" },
+      nodalPortal: { title: "Nodal Login & My Portal", sub: "Self-service Nodal accounts to add teacher entries, review past work & view present status report" },
+      reviewForm: { title: "Add / Update Innovation Review", sub: "Admin review form with Nodal dropdown, existing teacher selector & browser/Google Sheet auto-save" },
+      googleSheet: { title: "Google Sheet & Drive Backup", sub: "Connect your Google Drive spreadsheet for permanent cloud backup and live data sync" },
+      overview: { title: "Executive Overview & Charts", sub: "Visual pipeline breakdown across all 9 Nodal Officers and priority action queues" },
+      analysis: { title: "Innovation Review Spreadsheets Analysis", sub: "Live sheet-by-sheet analytical matrix, review patterns, video tracking & data quality audit" },
+      entries: { title: "All Innovation Submissions", sub: "Searchable and filterable master register of all teacher innovations across Sheets 1–9" },
+      actions: { title: "Action Items & Data Alerts", sub: "PPT→PDF conversions, unreviewed/blank rows, wording standardization & workbook audit notes" }
+    };
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const isActive = btn.dataset.tab === tab;
+        btn.classList.toggle("is-active", isActive);
+      });
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("hidden", panel.id !== `tab-${tab}`);
+      });
+      const meta = tabMeta[tab];
+      if (meta) {
+        document.getElementById("pageTitle").textContent = meta.title;
+        document.getElementById("pageSubtitle").textContent = meta.sub;
+      }
+    }
+
+    function resetFilters(rerender = true) {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("nodalFilter").value = "all";
+      document.getElementById("decisionFilter").value = "all";
+      document.getElementById("stageFilter").value = "all";
+      if (rerender) renderEntriesTable();
+    }
+
+    function exportFilteredCsv() {
+      const rows = getFilteredData();
+      const headers = ["Sheet", "Nodal", "District", "Region", "Date", "Name", "Topic", "Decision", "Stage", "Comments", "Status by Nodal", "Upload Status", "Video Status"];
+      const csvCell = v => `"${String(v || "").replace(/"/g, '""')}"`;
+      const lines = [headers.map(csvCell).join(",")];
+      rows.forEach(d => {
+        const n = nodalMap[d.sheet];
+        lines.push([d.sheet, n.nodal, n.district, n.region, d.date, d.name, d.topic, decisionLabels[d.decision].text, stageLabels[d.stage].text, d.comment, d.nodalStatus, d.uploadStatus, d.videoStatus].map(csvCell).join(","));
+      });
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "innovation_review_filtered.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // Populate Nodal filter dropdown
+    const nodalSelect = document.getElementById("nodalFilter");
+    nodals.forEach(n => {
+      const opt = document.createElement("option");
+      opt.value = n.id;
+      opt.textContent = `${n.id} · ${n.nodal} (${n.district})`;
+      nodalSelect.appendChild(opt);
+    });
+
+    // Nodal typeahead events
+    const nsInput = document.getElementById("nodalSearchInput");
+    nsInput.addEventListener("focus", () => showNodalSuggestions(""));
+    nsInput.addEventListener("input", e => showNodalSuggestions(e.target.value));
+    nsInput.addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        const q = e.target.value.trim().toLowerCase();
+        const match = nodals.find(n => `${n.id} ${n.nodal} ${n.district} ${n.region}`.toLowerCase().includes(q));
+        if (match) selectNodal(match.id, true);
+      } else if (e.key === "Escape") {
+        document.getElementById("nodalSuggestions").classList.add("hidden");
+      }
+    });
+    document.addEventListener("click", e => {
+      if (!e.target.closest("#nodalSearchInput") && !e.target.closest("#nodalSuggestions")) {
+        document.getElementById("nodalSuggestions").classList.add("hidden");
+      }
+    });
+
+    // --- Nodal Accounts & Auth (Local Browser Storage) ---
+    const ACCOUNTS_KEY = "innovation_review_nodal_accounts_v1";
+    const SESSION_KEY = "innovation_review_nodal_session_v1";
+
+    function simpleHash(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return "h_" + (h >>> 0).toString(16);
+    }
+
+    function loadAccounts() {
+      try {
+        const raw = localStorage.getItem(ACCOUNTS_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) { return []; }
+    }
+
+    function saveAccounts(accs, sync = true) {
+      try { localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accs)); } catch (e) {}
+      if (sync && getGsUrl()) pushToGoogleSheet(true);
+    }
+
+    function loadSession() {
+      try {
+        const raw = localStorage.getItem(SESSION_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    }
+
+    function saveSession(sess) {
+      try {
+        if (sess) localStorage.setItem(SESSION_KEY, JSON.stringify(sess));
+        else localStorage.removeItem(SESSION_KEY);
+      } catch (e) {}
+    }
+
+    let currentSession = loadSession();
+
+    function populateRegisterDropdown() {
+      const sel = document.getElementById("regNodalSelect");
+      sel.innerHTML = nodals.map(n =>
+        `<option value="${n.id}">${escapeHtml(n.nodal)} — ${escapeHtml(n.district)} (${n.id})</option>`
+      ).join("");
+    }
+
+    function showAuthMsg(id, msg, isError = false) {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.className = `px-3 py-2 rounded-lg text-xs font-semibold ${
+        isError
+          ? "bg-[var(--error)]/15 border border-[var(--error)]/30 text-[var(--error)]"
+          : "bg-[var(--success)]/15 border border-[var(--success)]/30 text-[var(--success)]"
+      }`;
+      el.classList.remove("hidden");
+    }
+
+    function renderRegisteredAccountsList() {
+      const accs = loadAccounts();
+      const el = document.getElementById("registeredAccountsList");
+      if (!accs.length) {
+        el.innerHTML = `<span class="text-[var(--muted-foreground)]">अभी कोई ID नहीं बनी है — दाईं तरफ नया ID &amp; Password बनाएँ।</span>`;
+        return;
+      }
+      el.innerHTML = accs.map(a => {
+        const n = nodalMap[a.nodalId];
+        return `<span class="px-2 py-0.5 rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono">${escapeHtml(a.userId)} <span class="text-[var(--muted-foreground)]">(${escapeHtml(n ? n.nodal : a.nodalId)})</span></span>`;
+      }).join("");
+    }
+
+    function renderNodalWorkspace() {
+      const authView = document.getElementById("nodalAuthView");
+      const wsView = document.getElementById("nodalWorkspaceView");
+      const badge = document.getElementById("authStatusBadge");
+      const navBtn = document.getElementById("authNavBtn");
+
+      if (!currentSession || !nodalMap[currentSession.nodalId]) {
+        authView.classList.remove("hidden");
+        wsView.classList.add("hidden");
+        badge.textContent = "Admin Panel · No Login Required";
+        badge.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]";
+        navBtn.textContent = "Nodal Login / Register";
+        renderRegisteredAccountsList();
+        return;
+      }
+
+      const n = nodalMap[currentSession.nodalId];
+      const st = getNodalStats(n.id);
+      authView.classList.add("hidden");
+      wsView.classList.remove("hidden");
+      badge.textContent = `Nodal: ${n.nodal}`;
+      badge.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--success)]/15 border border-[var(--success)]/30 text-[var(--success)]";
+      navBtn.textContent = "My Portal";
+
+      document.getElementById("wsUserIdBadge").textContent = `ID: ${currentSession.userId} · ${n.id}`;
+      document.getElementById("wsNodalTitle").textContent = n.nodal;
+      document.getElementById("wsNodalRegion").textContent = `Assigned District / Region: ${n.district} — ${n.region}`;
+
+      const wsCards = [
+        { label: "Total Entries", val: st.total, color: "var(--foreground)" },
+        { label: "Unique Teachers", val: st.uniqueTeachers, color: "var(--primary)" },
+        { label: "Approved", val: st.approved, color: "var(--success)" },
+        { label: "Rejected", val: st.rejected, color: "var(--error)" },
+        { label: "Mailed / Ready", val: st.mailed, color: "var(--chart-1)" },
+        { label: "Uploaded", val: st.uploaded, color: "var(--success)" }
+      ];
+      document.getElementById("wsStatsGrid").innerHTML = wsCards.map(c => `
+        <div class="kpi-accent-top p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] shadow-sm" style="border-top-color:${c.color}">
+          <div class="text-xl font-bold tabular-nums" style="color:${c.color}">${c.val}</div>
+          <div class="text-xs text-[var(--muted-foreground)] font-medium mt-0.5">${c.label}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("wsWorkCount").textContent = `${st.total} entries (${st.uniqueTeachers} unique teachers)`;
+      document.getElementById("wsWorkTableBody").innerHTML = st.items.map((d, i) => {
+        const dec = decisionLabels[d.decision];
+        const stg = stageLabels[d.stage];
+        const idx = data.indexOf(d);
+        return `
+          <tr data-ws-idx="${idx}" class="hover:bg-[var(--primary)]/5 transition cursor-pointer ${i % 2 === 1 ? "bg-[var(--background)]/35" : ""}">
+            <td class="px-3.5 py-2.5 font-mono text-[var(--muted-foreground)]">${i + 1}</td>
+            <td class="px-3.5 py-2.5 whitespace-nowrap font-mono text-[var(--muted-foreground)]">${escapeHtml(d.date || "—")}</td>
+            <td class="px-3.5 py-2.5 whitespace-nowrap font-semibold text-[var(--foreground)]">${escapeHtml(d.name)}</td>
+            <td class="px-3.5 py-2.5 text-[var(--foreground)]">${escapeHtml(d.topic || "—")}</td>
+            <td class="px-3.5 py-2.5 whitespace-nowrap"><span class="inline-flex px-2 py-0.5 rounded-full text-xs font-semibold ${dec.cls}">${dec.text}</span></td>
+            <td class="px-3.5 py-2.5 whitespace-nowrap"><span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium ${stg.cls}">${stg.text}</span></td>
+            <td class="px-3.5 py-2.5 text-[var(--muted-foreground)] max-w-[260px] truncate">${escapeHtml(d.videoStatus ? `Video: ${d.videoStatus}` : (d.comment || d.nodalStatus || "—"))}</td>
+          </tr>
+        `;
+      }).join("");
+
+      document.querySelectorAll("[data-ws-idx]").forEach(tr => {
+        tr.addEventListener("click", () => openModal(data[Number(tr.dataset.wsIdx)]));
+      });
+    }
+
+    function showWsToast(msg) {
+      const t = document.getElementById("wsToast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 3500);
+    }
+
+    populateRegisterDropdown();
+    renderNodalWorkspace();
+
+    // Google Sheet Backup events
+    const initialGsUrl = getGsUrl();
+    if (initialGsUrl) {
+      document.getElementById("gsWebAppUrl").value = initialGsUrl;
+      updateGsBadge("Link Saved", true);
+    }
+    document.getElementById("gsSaveUrlBtn").addEventListener("click", () => {
+      const val = document.getElementById("gsWebAppUrl").value.trim();
+      if (!val || !val.startsWith("https://")) {
+        showGsMsg("कृपया सही https:// script.google.com Web App URL डालें।", true);
+        return;
+      }
+      localStorage.setItem(GS_URL_KEY, val);
+      updateGsBadge("Link Saved", true);
+      showGsMsg("✓ Google Sheet URL सेव हो गया! अब हर नए बदलाव पर ऑटो-बैकअप होगा।");
+    });
+    document.getElementById("gsPushBtn").addEventListener("click", () => pushToGoogleSheet(false));
+    document.getElementById("gsPullBtn").addEventListener("click", pullFromGoogleSheet);
+    document.getElementById("gsClearUrlBtn").addEventListener("click", () => {
+      localStorage.removeItem(GS_URL_KEY);
+      document.getElementById("gsWebAppUrl").value = "";
+      updateGsBadge("Not Connected", false);
+      showGsMsg("Google Sheet लिंक हटा दिया गया है।");
+    });
+    document.getElementById("copyGasBtn").addEventListener("click", () => {
+      const code = document.getElementById("gasCodeBlock").textContent;
+      navigator.clipboard.writeText(code).then(() => {
+        showGsMsg("✓ Google Apps Script कोड कॉपी हो गया! इसे Sheet → Extensions → Apps Script में पेस्ट करें।");
+      });
+    });
+
+    document.getElementById("authNavBtn").addEventListener("click", () => switchTab("nodalPortal"));
+
+    document.getElementById("nodalRegisterForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const nodalId = document.getElementById("regNodalSelect").value;
+      const userId = document.getElementById("regUserId").value.trim().toLowerCase();
+      const pw = document.getElementById("regPassword").value;
+      const pwc = document.getElementById("regPasswordConfirm").value;
+
+      if (!userId || userId.length < 3) {
+        showAuthMsg("registerMsg", "User ID कम से कम 3 अक्षर की होनी चाहिए।", true);
+        return;
+      }
+      if (pw !== pwc) {
+        showAuthMsg("registerMsg", "दोनों Password मेल नहीं खा रहे हैं।", true);
+        return;
+      }
+
+      const accs = loadAccounts();
+      const conflict = accs.find(a => a.userId === userId && a.nodalId !== nodalId);
+      if (conflict) {
+        showAuthMsg("registerMsg", `User ID "${userId}" पहले से उपयोग में है। कोई अन्य ID चुनें।`, true);
+        return;
+      }
+
+      const existingIdx = accs.findIndex(a => a.nodalId === nodalId);
+      const record = { nodalId, userId, passHash: simpleHash(pw) };
+      if (existingIdx >= 0) accs[existingIdx] = record;
+      else accs.push(record);
+
+      saveAccounts(accs);
+      renderRegisteredAccountsList();
+      showAuthMsg("registerMsg", `✓ Account तैयार है! User ID: "${userId}" (${nodalMap[nodalId].nodal})। अब बाईं तरफ लॉग-इन करें।`, false);
+      document.getElementById("loginNodalId").value = userId;
+      document.getElementById("regPassword").value = "";
+      document.getElementById("regPasswordConfirm").value = "";
+    });
+
+    document.getElementById("nodalLoginForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const userId = document.getElementById("loginNodalId").value.trim().toLowerCase();
+      const pw = document.getElementById("loginPassword").value;
+      const accs = loadAccounts();
+      const match = accs.find(a => a.userId === userId && a.passHash === simpleHash(pw));
+
+      if (!match) {
+        showAuthMsg("loginMsg", "गलत User ID या Password। कृपया सही विवरण डालें या पहले नया Account बनाएँ।", true);
+        return;
+      }
+
+      currentSession = { nodalId: match.nodalId, userId: match.userId };
+      saveSession(currentSession);
+      document.getElementById("loginPassword").value = "";
+      document.getElementById("loginMsg").classList.add("hidden");
+      selectNodal(match.nodalId, true);
+      renderNodalWorkspace();
+    });
+
+    document.getElementById("wsLogoutBtn").addEventListener("click", () => {
+      currentSession = null;
+      saveSession(null);
+      renderNodalWorkspace();
+    });
+
+    document.getElementById("wsViewReportBtn").addEventListener("click", () => {
+      if (currentSession) {
+        selectNodal(currentSession.nodalId, true);
+        switchTab("nodalReport");
+      }
+    });
+
+    document.getElementById("wsAddTeacherForm").addEventListener("submit", e => {
+      e.preventDefault();
+      if (!currentSession) return;
+      const name = document.getElementById("wsTeacherName").value.trim();
+      const topic = document.getElementById("wsTopic").value.trim();
+      const note = document.getElementById("wsNodalNote").value.trim();
+      if (!name) return;
+
+      const today = new Date();
+      const dd = String(today.getDate()).padStart(2, "0");
+      const mm = String(today.getMonth() + 1).padStart(2, "0");
+      const yyyy = today.getFullYear();
+
+      data.push({
+        sheet: currentSession.nodalId,
+        date: `${dd}.${mm}.${yyyy}`,
+        name,
+        topic,
+        decision: "U",
+        stage: "unreviewed",
+        nodalStatus: note || "Submitted by Nodal",
+        uploadStatus: "",
+        videoStatus: "",
+        comment: `Added via Nodal Portal by ${nodalMap[currentSession.nodalId].nodal}`,
+        captionFix: false
+      });
+
+      persistData();
+      document.getElementById("savedStatusBadge").textContent = "Saved locally";
+      document.getElementById("wsTeacherName").value = "";
+      document.getElementById("wsTopic").value = "";
+      document.getElementById("wsNodalNote").value = "";
+      refreshAllViews();
+      renderNodalWorkspace();
+      showWsToast(`✓ Teacher "${name}" की एंट्री सफलतापूर्वक जुड़ गई है!`);
+    });
+
+    function renderSpreadsheetAnalysis() {
+      const total = data.length;
+      const uniqueAll = new Set(data.map(d => `${d.sheet}::${d.name.trim().toLowerCase()}`)).size;
+      const approved = data.filter(d => d.decision === "A").length;
+      const rejected = data.filter(d => d.decision === "R").length;
+      const unrev = data.filter(d => d.decision === "U").length;
+      const uploaded = data.filter(d => d.stage === "uploaded").length;
+      const mailed = data.filter(d => d.stage === "mailed").length;
+      const pending = data.filter(d => d.stage === "pending_fix").length;
+      const approvalPct = total > 0 ? ((approved / total) * 100).toFixed(1) : "0.0";
+      const readyPct = approved > 0 ? (((uploaded + mailed) / approved) * 100).toFixed(1) : "0.0";
+
+      document.getElementById("analysisHeadlineGrid").innerHTML = [
+        { label: "Total Entries", val: `${total}`, sub: `${uniqueAll} unique teacher entries`, color: "var(--primary)" },
+        { label: "Approval Rate", val: `${approvalPct}%`, sub: `${approved} Approved · ${rejected} Rejected`, color: "var(--success)" },
+        { label: "Ready / Uploaded", val: `${uploaded + mailed}`, sub: `${readyPct}% of Approved entries`, color: "var(--chart-1)" },
+        { label: "Pending Actions", val: `${pending + unrev}`, sub: `${pending} fixes · ${unrev} blank/issue`, color: "var(--warning)" }
+      ].map(c => `
+        <div class="kpi-accent-top p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)]" style="border-top-color:${c.color}">
+          <div class="text-xs uppercase font-semibold tracking-wide text-[var(--muted-foreground)]">${c.label}</div>
+          <div class="text-2xl font-bold tabular-nums mt-1" style="color:${c.color}">${c.val}</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${c.sub}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("analysisMatrixBody").innerHTML = nodals.map((n, i) => {
+        const st = getNodalStats(n.id);
+        const pct = st.total > 0 ? Math.round((st.approved / st.total) * 100) : 0;
+        return `
+          <tr data-an-nodal="${n.id}" class="${i % 2 === 1 ? "bg-[var(--background)]/35" : ""} hover:bg-[var(--primary)]/5 transition cursor-pointer">
+            <td class="px-3 py-2.5 font-mono font-semibold text-[var(--primary)]">${n.id}</td>
+            <td class="px-3 py-2.5 font-semibold text-[var(--foreground)] whitespace-nowrap">${escapeHtml(n.nodal)}</td>
+            <td class="px-3 py-2.5 text-[var(--muted-foreground)] whitespace-nowrap">${escapeHtml(n.district)} · ${escapeHtml(n.region)}</td>
+            <td class="px-3 py-2.5 text-right font-mono font-bold text-[var(--foreground)]">${st.total}</td>
+            <td class="px-3 py-2.5 text-right font-mono text-[var(--foreground)]">${st.uniqueTeachers}</td>
+            <td class="px-3 py-2.5 text-right font-mono font-semibold text-[var(--success)]">${st.approved}</td>
+            <td class="px-3 py-2.5 text-right font-mono font-semibold text-[var(--error)]">${st.rejected}</td>
+            <td class="px-3 py-2.5 text-right font-mono text-[var(--muted-foreground)]">${st.unreviewed}</td>
+            <td class="px-3 py-2.5 text-right font-mono font-semibold text-[var(--success)]">${st.uploaded}</td>
+            <td class="px-3 py-2.5 text-right font-mono font-semibold text-[var(--chart-1)]">${st.mailed}</td>
+            <td class="px-3 py-2.5 text-right font-mono font-semibold text-[var(--warning)]">${st.pendingFix}</td>
+            <td class="px-3 py-2.5 text-right font-mono font-semibold text-[var(--foreground)]">${pct}%</td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("analysisMatrixFoot").innerHTML = `
+        <tr>
+          <td colspan="3" class="px-3 py-2.5 uppercase tracking-wide text-[var(--foreground)]">Total (All 9 Sheets)</td>
+          <td class="px-3 py-2.5 text-right font-mono">${total}</td>
+          <td class="px-3 py-2.5 text-right font-mono">${uniqueAll}</td>
+          <td class="px-3 py-2.5 text-right font-mono text-[var(--success)]">${approved}</td>
+          <td class="px-3 py-2.5 text-right font-mono text-[var(--error)]">${rejected}</td>
+          <td class="px-3 py-2.5 text-right font-mono text-[var(--muted-foreground)]">${unrev}</td>
+          <td class="px-3 py-2.5 text-right font-mono text-[var(--success)]">${uploaded}</td>
+          <td class="px-3 py-2.5 text-right font-mono text-[var(--chart-1)]">${mailed}</td>
+          <td class="px-3 py-2.5 text-right font-mono text-[var(--warning)]">${pending}</td>
+          <td class="px-3 py-2.5 text-right font-mono">${approvalPct}%</td>
+        </tr>
+      `;
+
+      document.querySelectorAll("[data-an-nodal]").forEach(tr => {
+        tr.addEventListener("click", () => {
+          selectNodal(tr.dataset.anNodal, true);
+          switchTab("nodalReport");
+        });
+      });
+
+      const captions = data.filter(d => d.captionFix);
+      const videos = data.filter(d => d.videoStatus);
+      const mailedMap = nodals.map(n => ({ n, c: data.filter(d => d.sheet === n.id && d.stage === "mailed").length })).filter(x => x.c > 0);
+      document.getElementById("analysisActionHighlights").innerHTML = `
+        <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+          <div class="font-semibold text-[var(--warning)]">Caption Fix Pending (LB Maurya) — ${captions.length} Entries</div>
+          <div class="text-[var(--muted-foreground)] mt-1">${captions.map(d => escapeHtml(d.name)).join(", ") || "None"}</div>
+        </div>
+        <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+          <div class="font-semibold text-[var(--chart-1)]">Mailed for Upload (Upload Status Blank) — ${mailed} Entries</div>
+          <div class="text-[var(--muted-foreground)] mt-1">${mailedMap.map(x => `${escapeHtml(x.n.nodal)} (${x.c})`).join(" · ") || "None"}</div>
+        </div>
+        <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+          <div class="font-semibold text-[var(--chart-2)]">Video Status Tracking — ${videos.length} Entries</div>
+          <ul class="list-disc list-inside text-[var(--muted-foreground)] mt-1 space-y-0.5">
+            ${videos.map(v => `<li><strong class="text-[var(--foreground)]">${escapeHtml(v.name)}</strong> (${v.sheet}): ${escapeHtml(v.videoStatus)}</li>`).join("")}
+          </ul>
+        </div>
+      `;
+
+      const pptCount = data.filter(d => /ppt/i.test(d.comment) && /pdf/i.test(d.comment)).length;
+      const wordingCount = data.filter(d => /replace|navachaar|chatr|maine/i.test(d.comment)).length;
+      const aiCount = data.filter(d => /\bai\b/i.test(d.comment)).length;
+      const photoCount = data.filter(d => /photo|image|collage|collarge/i.test(d.comment)).length;
+      const lenCount = data.filter(d => /short|lengthy|too long/i.test(d.comment)).length;
+
+      document.getElementById("analysisPatterns").innerHTML = [
+        { title: "Photo / Image Adjustments", count: photoCount, desc: "Arrange photos properly (not stacked together), replace low-relevance/blackboard images, or convert to collage." },
+        { title: "Wording Standardization", count: wordingCount, desc: 'Replace "Navachaar" → "best practices / utkrisht karya", "chatr" → "vidyarthi", "maine" → "shikshika".' },
+        { title: "PPT → PDF Writeup Required", count: pptCount, desc: "Shared only in PPT format; need formal writeup PDF for portal upload." },
+        { title: "Writeup Length / Formatting", count: lenCount, desc: "Overly lengthy or very short writeups needing trimming/expansion and template formatting." },
+        { title: "AI Content Flagged", count: aiCount, desc: "Entries flagged to check/remove AI-generated text or rejected for appearing AI-generated." }
+      ].map(p => `
+        <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] flex items-start justify-between gap-3">
+          <div>
+            <div class="font-semibold text-[var(--foreground)]">${p.title}</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">${p.desc}</div>
+          </div>
+          <span class="px-2 py-0.5 rounded-full text-xs font-mono font-bold bg-[var(--primary)]/15 text-[var(--primary)] shrink-0">${p.count}</span>
+        </div>
+      `).join("");
+    }
+
+    function refreshAllViews() {
+      renderKPIs();
+      renderNodalBarChart();
+      renderDonutChart();
+      renderQuickLists();
+      renderSpreadsheetAnalysis();
+      renderEntriesTable();
+      renderActionLists();
+      renderNodalChips();
+      renderNodalReport();
+      renderNodalWorkspace();
+      populateExistingTeachersDropdown(document.getElementById("formNodalSelect").value);
+      document.getElementById("tabEntryCount").textContent = data.length;
+    }
+
+    function populateFormNodalDropdown() {
+      const sel = document.getElementById("formNodalSelect");
+      sel.innerHTML = nodals.map(n =>
+        `<option value="${n.id}">${escapeHtml(n.id)} · ${escapeHtml(n.nodal)} (${escapeHtml(n.district)})</option>`
+      ).join("");
+    }
+
+    function populateExistingTeachersDropdown(nid) {
+      const sel = document.getElementById("formExistingSelect");
+      const currentVal = document.getElementById("editIndexInput").value;
+      const items = data
+        .map((d, idx) => ({ d, idx }))
+        .filter(x => x.d.sheet === nid);
+
+      sel.innerHTML = `<option value="-1">+ नया नवाचार / New Teacher Entry</option>` +
+        items.map(x => `<option value="${x.idx}">${escapeHtml(x.d.name)} — ${escapeHtml(x.d.topic || "(Topic blank)")} [${x.d.decision}]</option>`).join("");
+
+      if (currentVal !== "-1" && items.some(x => String(x.idx) === currentVal)) {
+        sel.value = currentVal;
+      } else {
+        sel.value = "-1";
+      }
+    }
+
+    function clearReviewForm(keepNodal = true) {
+      const currentNodal = document.getElementById("formNodalSelect").value || selectedNodalId;
+      document.getElementById("editIndexInput").value = "-1";
+      if (!keepNodal) document.getElementById("formNodalSelect").value = selectedNodalId;
+      else document.getElementById("formNodalSelect").value = currentNodal;
+      populateExistingTeachersDropdown(document.getElementById("formNodalSelect").value);
+      document.getElementById("formExistingSelect").value = "-1";
+      document.getElementById("formDate").value = "28.12.2026";
+      document.getElementById("formTeacherName").value = "";
+      document.getElementById("formTopic").value = "";
+      document.getElementById("formDecision").value = "A";
+      document.getElementById("formStage").value = "pending_fix";
+      document.getElementById("formNodalStatus").value = "";
+      document.getElementById("formUploadStatus").value = "";
+      document.getElementById("formVideoStatus").value = "";
+      document.getElementById("formComment").value = "";
+      document.getElementById("formCaptionFix").checked = false;
+      document.getElementById("formHeading").textContent = "नवाचार रिव्यू जोड़ें / अपडेट करें (Add / Update Review)";
+      document.getElementById("saveReviewBtn").textContent = "Save Review Entry";
+      document.getElementById("deleteEntryBtn").classList.add("hidden");
+    }
+
+    function loadEntryIntoForm(idx) {
+      const d = data[idx];
+      if (!d) return;
+      document.getElementById("editIndexInput").value = String(idx);
+      document.getElementById("formNodalSelect").value = d.sheet;
+      populateExistingTeachersDropdown(d.sheet);
+      document.getElementById("formExistingSelect").value = String(idx);
+      document.getElementById("formDate").value = d.date || "28.12.2026";
+      document.getElementById("formTeacherName").value = d.name || "";
+      document.getElementById("formTopic").value = d.topic || "";
+      document.getElementById("formDecision").value = d.decision || "A";
+      document.getElementById("formStage").value = d.stage || "pending_fix";
+      document.getElementById("formNodalStatus").value = d.nodalStatus || "";
+      document.getElementById("formUploadStatus").value = d.uploadStatus || "";
+      document.getElementById("formVideoStatus").value = d.videoStatus || "";
+      document.getElementById("formComment").value = d.comment || "";
+      document.getElementById("formCaptionFix").checked = Boolean(d.captionFix);
+      document.getElementById("formHeading").textContent = `Update Review: ${d.name} (${nodalMap[d.sheet].nodal})`;
+      document.getElementById("saveReviewBtn").textContent = "Update Review";
+      document.getElementById("deleteEntryBtn").classList.remove("hidden");
+    }
+
+    function showFormToast(msg) {
+      const t = document.getElementById("formToast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 3500);
+    }
+
+    // Form events
+    populateFormNodalDropdown();
+    clearReviewForm(false);
+    if (hadSaved) {
+      document.getElementById("savedStatusBadge").textContent = "Custom Changes Loaded";
+    }
+
+    document.getElementById("formNodalSelect").addEventListener("change", e => {
+      document.getElementById("editIndexInput").value = "-1";
+      populateExistingTeachersDropdown(e.target.value);
+      document.getElementById("formHeading").textContent = "नवाचार रिव्यू जोड़ें / अपडेट करें (Add / Update Review)";
+      document.getElementById("saveReviewBtn").textContent = "Save Review Entry";
+      document.getElementById("deleteEntryBtn").classList.add("hidden");
+    });
+
+    document.getElementById("formExistingSelect").addEventListener("change", e => {
+      const idx = Number(e.target.value);
+      if (idx >= 0) loadEntryIntoForm(idx);
+      else clearReviewForm(true);
+    });
+
+    document.getElementById("formDecision").addEventListener("change", e => {
+      const stg = document.getElementById("formStage");
+      if (e.target.value === "R") stg.value = "rejected";
+      else if (e.target.value === "U") stg.value = "unreviewed";
+      else if (stg.value === "rejected" || stg.value === "unreviewed") stg.value = "pending_fix";
+    });
+
+    document.getElementById("reviewEntryForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const idx = Number(document.getElementById("editIndexInput").value);
+      const entry = {
+        sheet: document.getElementById("formNodalSelect").value,
+        date: document.getElementById("formDate").value.trim(),
+        name: document.getElementById("formTeacherName").value.trim(),
+        topic: document.getElementById("formTopic").value.trim(),
+        decision: document.getElementById("formDecision").value,
+        stage: document.getElementById("formStage").value,
+        nodalStatus: document.getElementById("formNodalStatus").value.trim(),
+        uploadStatus: document.getElementById("formUploadStatus").value.trim(),
+        videoStatus: document.getElementById("formVideoStatus").value.trim(),
+        comment: document.getElementById("formComment").value.trim(),
+        captionFix: document.getElementById("formCaptionFix").checked
+      };
+
+      if (!entry.name) return;
+
+      if (idx >= 0) {
+        data[idx] = entry;
+        showFormToast(`✓ Updated review for "${entry.name}" (${nodalMap[entry.sheet].nodal}). All charts & reports refreshed!`);
+      } else {
+        data.push(entry);
+        showFormToast(`✓ Added new innovation entry for "${entry.name}" under ${nodalMap[entry.sheet].nodal}.`);
+      }
+
+      persistData();
+      document.getElementById("savedStatusBadge").textContent = "Saved locally";
+      selectedNodalId = entry.sheet;
+      document.getElementById("nodalSearchInput").value = `${nodalMap[entry.sheet].nodal} (${nodalMap[entry.sheet].district})`;
+      refreshAllViews();
+      clearReviewForm(true);
+    });
+
+    document.getElementById("clearFormBtn").addEventListener("click", () => clearReviewForm(true));
+
+    document.getElementById("deleteEntryBtn").addEventListener("click", () => {
+      const idx = Number(document.getElementById("editIndexInput").value);
+      if (idx >= 0 && confirm(`Delete entry "${data[idx].name}"?`)) {
+        const removed = data.splice(idx, 1)[0];
+        persistData();
+        refreshAllViews();
+        clearReviewForm(true);
+        showFormToast(`Deleted "${removed.name}".`);
+      }
+    });
+
+    document.getElementById("restoreOriginalBtn").addEventListener("click", () => {
+      if (confirm("Reset all added/updated entries back to the original 67 Excel entries?")) {
+        localStorage.removeItem(STORAGE_KEY);
+        data.length = 0;
+        originalData.forEach(item => data.push(JSON.parse(JSON.stringify(item))));
+        refreshAllViews();
+        clearReviewForm(false);
+        document.getElementById("savedStatusBadge").textContent = "Original Excel Data Restored";
+        showFormToast("Restored original 67 Excel entries.");
+      }
+    });
+
+    document.getElementById("modalEditBtn").addEventListener("click", () => {
+      if (activeModalIdx >= 0) {
+        closeModal();
+        loadEntryIntoForm(activeModalIdx);
+        switchTab("reviewForm");
+      }
+    });
+
+    // General events
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+    ["searchInput", "nodalFilter", "decisionFilter", "stageFilter"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderEntriesTable);
+      document.getElementById(id).addEventListener("change", renderEntriesTable);
+    });
+    document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+      resetFilters(true);
+      selectNodal("S1", true);
+    });
+    document.getElementById("exportCsvBtn").addEventListener("click", exportFilteredCsv);
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    document.getElementById("detailModal").addEventListener("click", e => {
+      if (e.target.id === "detailModal") closeModal();
+    });
+
+    // Initial render
+    renderKPIs();
+    renderNodalBarChart();
+    renderDonutChart();
+    renderQuickLists();
+    renderSpreadsheetAnalysis();
+    renderEntriesTable();
+    renderActionLists();
+    selectNodal("S1", true);
+    switchTab("nodalReport");
+
+    document.getElementById("printAnalysisBtn").addEventListener("click", () => window.print());
+    document.getElementById("copyAnalysisBtn").addEventListener("click", () => {
+      const total = data.length;
+      const approved = data.filter(d => d.decision === "A").length;
+      const rejected = data.filter(d => d.decision === "R").length;
+      const unrev = data.filter(d => d.decision === "U").length;
+      const uploaded = data.filter(d => d.stage === "uploaded").length;
+      const mailed = data.filter(d => d.stage === "mailed").length;
+      const pending = data.filter(d => d.stage === "pending_fix").length;
+      const lines = [
+        "📊 *UDGAM Portal — Innovation Review Spreadsheets Analysis*",
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
+        `Total Entries: ${total} | Approved: ${approved} | Rejected: ${rejected} | Unreviewed: ${unrev}`,
+        `Uploaded: ${uploaded} | Mailed (Upload Pending): ${mailed} | Pending/Fix: ${pending}`,
+        "",
+        "*Sheet-wise Summary:*"
+      ];
+      nodals.forEach(n => {
+        const st = getNodalStats(n.id);
+        lines.push(`• ${n.id} ${n.nodal} (${n.district}): Total ${st.total} | A:${st.approved} | R:${st.rejected} | U:${st.unreviewed} | Up:${st.uploaded} | Mailed:${st.mailed}`);
+      });
+      navigator.clipboard.writeText(lines.join("\n")).then(() => {
+        const fb = document.getElementById("analysisCopyFeedback");
+        fb.classList.remove("hidden");
+        setTimeout(() => fb.classList.add("hidden"), 2500);
+      });
+    });
+  </script>
+
+  <div class="udgam-floating-actions no-print" aria-label="Portal Controls">
+    <a class="udgam-fab-btn udgam-fab-home" href="/" title="Back to Main Portal Home" aria-label="Home"></a>
+    <button type="button" id="udgamThemeToggle" class="udgam-fab-btn" title="Switch Light / Dark Theme" aria-label="Toggle theme">🌙</button>
+    <a class="udgam-fab-btn" href="./Innovation_Review_Source.xlsx" download title="Download Source Excel Sheet" aria-label="Download Excel">📥</a>
+  </div>
+  <script>
+    (function() {
+      const btn = document.getElementById('udgamThemeToggle');
+      if (!btn) return;
+      function syncIcon() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.textContent = isDark ? '☀️' : '🌙';
+      }
+      syncIcon();
+      btn.addEventListener('click', function() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          document.documentElement.removeAttribute('data-theme');
+          try { localStorage.setItem('udgam_ir_theme', 'light'); } catch (e) {}
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          try { localStorage.setItem('udgam_ir_theme', 'dark'); } catch (e) {}
+        }
+        syncIcon();
+      });
+    })();
+  </script>
+</body>
+</html>

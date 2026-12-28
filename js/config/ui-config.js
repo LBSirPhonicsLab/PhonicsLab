@@ -37,7 +37,8 @@ window.PHONICS_UI_CONFIG = {
     { icon: '🚀', title: 'UDGAM Dashboard Portal', sub: 'Teacher search, UP map, analytics & reports', url: '/modules/udgam/index.html' },
     { icon: '🗺️', title: 'UDGAM UP 75-District Map', sub: 'Interactive district visualization', url: '/modules/udgam/map.html' },
     { icon: '🎬', title: 'UDGAM Teacher Video Archive Model', sub: 'Video submission plan, official letter & PDFs', url: '/modules/udgam/video-archive/udgam_model.html' },
-    { icon: '📹', title: 'UDGAM Video Submission Form', sub: 'Teacher video portal form preview & guide', url: '/modules/udgam/video-archive/portal/Preview_Form.html' }
+    { icon: '📹', title: 'UDGAM Video Submission Form', sub: 'Teacher video portal form preview & guide', url: '/modules/udgam/video-archive/portal/Preview_Form.html' },
+    { icon: '📊', title: 'Innovation Review Spreadsheets Analysis', sub: 'Nodal reports, teacher counts, charts & action alerts', url: '/modules/udgam/innovation-review/index.html' }
   ],
 
   workshop: [
