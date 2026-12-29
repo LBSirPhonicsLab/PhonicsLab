@@ -272,7 +272,159 @@
 
   window.SiteControl = SiteControl;
 
-  /* 5. Boot: Restore persisted preferences + Auto-Tag + Watch future DOM additions */
+  /* 5. Visual One-Click Control Button & Drawer (no Console needed!) */
+  function mountControlPanel() {
+    if (document.getElementById('scertUniversalFab')) return;
+
+    const style = document.createElement('style');
+    style.id = 'scertUniversalPanelStyles';
+    style.textContent = `
+      .scert-uc-fab{position:fixed;right:16px;bottom:16px;z-index:var(--z-tooltip,900);width:44px;height:44px;border-radius:9999px;border:1px solid var(--border-strong,rgba(148,163,184,.34));background:var(--bg-elevated,#17233b);color:var(--text-primary,#f1f5f9);box-shadow:var(--shadow-mid,0 8px 24px rgba(2,6,23,.34));display:inline-flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;backdrop-filter:blur(10px);transition:transform .16s ease,background-color .16s ease}
+      .scert-uc-fab:hover{transform:translateY(-2px) scale(1.06);background:var(--color-primary,#3b82f6);color:#fff}
+      .scert-uc-panel{position:fixed;right:16px;bottom:70px;z-index:var(--z-tooltip,900);width:min(320px,calc(100vw - 32px));max-height:72vh;overflow-y:auto;border-radius:var(--radius-lg,16px);border:1px solid var(--border-strong,rgba(148,163,184,.34));background:var(--bg-surface,#111a2e);color:var(--text-primary,#f1f5f9);box-shadow:var(--shadow-high,0 18px 46px rgba(2,6,23,.48));padding:14px;font-family:var(--font-body,system-ui,sans-serif);font-size:13px;display:none}
+      .scert-uc-panel[data-state="open"]{display:block}
+      .scert-uc-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--border-subtle,rgba(148,163,184,.18));margin-bottom:10px}
+      .scert-uc-title{font-weight:700;font-size:14px}
+      .scert-uc-close{background:transparent;border:none;color:var(--text-muted,#94a3b8);font-size:18px;cursor:pointer;padding:2px 6px}
+      .scert-uc-sec{margin-bottom:12px}
+      .scert-uc-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted,#94a3b8);margin-bottom:6px;display:block}
+      .scert-uc-row{display:flex;gap:6px;flex-wrap:wrap}
+      .scert-uc-btn{flex:1;min-width:72px;padding:7px 8px;border-radius:8px;border:1px solid var(--border-subtle,rgba(148,163,184,.25));background:var(--bg-elevated,#17233b);color:var(--text-primary,#f1f5f9);font-size:12px;font-weight:600;cursor:pointer;transition:background-color .15s ease,border-color .15s ease}
+      .scert-uc-btn:hover,.scert-uc-btn.is-on{background:var(--color-primary,#3b82f6);border-color:var(--color-primary,#3b82f6);color:#fff}
+      .scert-uc-toggle{display:flex;align-items:center;justify-content:space-between;padding:5px 0;font-size:12px;border-bottom:1px dashed var(--border-subtle,rgba(148,163,184,.14))}
+      .scert-uc-inv{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px;font-size:11px;color:var(--text-secondary,#cbd5e1)}
+      .scert-uc-inv div{background:var(--bg-elevated,#17233b);padding:4px 8px;border-radius:6px;display:flex;justify-content:space-between}
+      .scert-uc-note{font-size:10px;color:var(--text-muted,#94a3b8);margin-top:6px;line-height:1.4}
+      @media print{.scert-uc-fab,.scert-uc-panel{display:none!important}}
+    `;
+    document.head.appendChild(style);
+
+    const fab = document.createElement('button');
+    fab.id = 'scertUniversalFab';
+    fab.type = 'button';
+    fab.className = 'scert-uc-fab';
+    fab.title = 'Site Control Panel (Theme, Colors, Modules)';
+    fab.setAttribute('aria-label', 'Open Site Control Panel');
+    fab.textContent = '🎛️';
+
+    const panel = document.createElement('div');
+    panel.id = 'scertUniversalPanel';
+    panel.className = 'scert-uc-panel';
+    panel.setAttribute('data-state', 'closed');
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-label', 'Site Control Panel');
+
+    const modLabels = {
+      phonetics: 'Phonetics Lab',
+      biodiversity: 'Biodiversity Hub',
+      udgam: 'UDGAM Suite',
+      'innovation-review': 'Innovation Review',
+      'video-archive': 'Video Archive',
+      workshop: 'Workshop Forms',
+      library: 'Handbook & Library',
+      admin: 'Admin Tools'
+    };
+
+    const togglesHtml = Object.entries(modLabels).map(([key, label]) => `
+      <label class="scert-uc-toggle">
+        <span>${label}</span>
+        <input type="checkbox" data-uc-mod="${key}" ${SITE_CONFIG.features[key] !== false ? 'checked' : ''}>
+      </label>
+    `).join('');
+
+    panel.innerHTML = `
+      <div class="scert-uc-head">
+        <span class="scert-uc-title">🎛️ Site Control</span>
+        <button type="button" class="scert-uc-close" id="scertUcClose" aria-label="Close">×</button>
+      </div>
+      <div class="scert-uc-sec">
+        <span class="scert-uc-label">Theme Mode</span>
+        <div class="scert-uc-row">
+          <button type="button" class="scert-uc-btn" data-uc-theme="light">☀️ Light</button>
+          <button type="button" class="scert-uc-btn" data-uc-theme="dark">🌙 Dark</button>
+          <button type="button" class="scert-uc-btn" data-uc-theme="custom">✨ Custom</button>
+        </div>
+      </div>
+      <div class="scert-uc-sec">
+        <span class="scert-uc-label">Primary Color &amp; Motion</span>
+        <div class="scert-uc-row" style="align-items:center">
+          <input type="color" id="scertUcColor" value="#3b82f6" title="Pick Primary Color" style="width:42px;height:32px;border:none;background:transparent;cursor:pointer">
+          <button type="button" class="scert-uc-btn" id="scertUcAnim">✨ Motion: ON</button>
+        </div>
+      </div>
+      <div class="scert-uc-sec">
+        <span class="scert-uc-label">Show / Hide Modules (Local View)</span>
+        <div>${togglesHtml}</div>
+      </div>
+      <div class="scert-uc-sec">
+        <div class="scert-uc-row">
+          <button type="button" class="scert-uc-btn" id="scertUcInvBtn">📊 Inspect Elements</button>
+          <button type="button" class="scert-uc-btn" id="scertUcReset">↺ Reset</button>
+        </div>
+        <div id="scertUcInvOut" class="scert-uc-inv"></div>
+      </div>
+      <div class="scert-uc-note">Settings apply to your browser view only. Backend &amp; Admin security remain protected.</div>
+    `;
+
+    document.body.appendChild(fab);
+    document.body.appendChild(panel);
+
+    function refreshThemeButtons() {
+      const active = document.documentElement.getAttribute('data-theme') || 'dark';
+      panel.querySelectorAll('[data-uc-theme]').forEach((b) => {
+        b.classList.toggle('is-on', b.getAttribute('data-uc-theme') === active);
+      });
+    }
+
+    fab.addEventListener('click', () => {
+      const open = panel.getAttribute('data-state') === 'open';
+      panel.setAttribute('data-state', open ? 'closed' : 'open');
+      if (!open) refreshThemeButtons();
+    });
+    panel.querySelector('#scertUcClose').addEventListener('click', () => panel.setAttribute('data-state', 'closed'));
+    panel.querySelectorAll('[data-uc-theme]').forEach((b) => {
+      b.addEventListener('click', () => {
+        SiteControl.setTheme(b.getAttribute('data-uc-theme'));
+        refreshThemeButtons();
+      });
+    });
+    panel.querySelector('#scertUcColor').addEventListener('input', (e) => {
+      SiteControl.setToken('--color-primary', e.target.value);
+      SiteControl.setToken('--custom-brand-primary', e.target.value);
+    });
+    panel.querySelector('#scertUcAnim').addEventListener('click', (e) => {
+      SITE_CONFIG.animations = !SITE_CONFIG.animations;
+      document.documentElement.setAttribute('data-animations', SITE_CONFIG.animations ? 'on' : 'off');
+      e.target.textContent = SITE_CONFIG.animations ? '✨ Motion: ON' : '⏸ Motion: OFF';
+    });
+    panel.querySelectorAll('[data-uc-mod]').forEach((chk) => {
+      chk.addEventListener('change', (e) => {
+        SiteControl.toggleFeature(e.target.getAttribute('data-uc-mod'), e.target.checked);
+      });
+    });
+    panel.querySelector('#scertUcInvBtn').addEventListener('click', () => {
+      const inv = SiteControl.getInventory();
+      const out = panel.querySelector('#scertUcInvOut');
+      const entries = Object.entries(inv.types).sort((a, b) => b[1] - a[1]).slice(0, 10);
+      out.innerHTML = entries.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('') +
+        `<div style="grid-column:1/-1;justify-content:center;font-weight:700">Total Tagged: ${inv.totalTagged}</div>`;
+    });
+    panel.querySelector('#scertUcReset').addEventListener('click', () => {
+      try {
+        localStorage.removeItem(THEME_STORAGE_KEY);
+        localStorage.removeItem(CONFIG_STORAGE_KEY);
+      } catch (e) {}
+      document.documentElement.removeAttribute('data-brand');
+      document.documentElement.removeAttribute('data-theme');
+      document.documentElement.style.removeProperty('--color-primary');
+      document.documentElement.style.removeProperty('--custom-brand-primary');
+      Object.keys(SITE_CONFIG.features).forEach((k) => SiteControl.toggleFeature(k, true));
+      panel.querySelectorAll('[data-uc-mod]').forEach((c) => { c.checked = true; });
+      refreshThemeButtons();
+    });
+  }
+
+  /* 6. Boot: Restore persisted preferences + Auto-Tag + Mount Panel + Watch future DOM */
   try {
     const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
     if (savedTheme) SiteControl.setTheme(savedTheme);
@@ -285,6 +437,7 @@
   function initUniversal() {
     document.documentElement.setAttribute('data-animations', SITE_CONFIG.animations ? 'on' : 'off');
     autoTag(document);
+    mountControlPanel();
 
     // Watch dynamically added nodes so future injected modules auto-adjust instantly
     if (typeof MutationObserver !== 'undefined' && document.body) {
