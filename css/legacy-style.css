@@ -3328,7 +3328,7 @@ body.lab-app-body {
   right: 10px;
   width: 760px;
   height: 520px;
-  background-image: url('assets/vocal_tract_diagram.png');
+  background-image: url('assets/vocal_tract_3d.png');
   background-size: contain;
   background-repeat: no-repeat;
   background-position: right top;
@@ -3347,7 +3347,7 @@ body.lab-app-body {
   right: 0;
   width: 680px;
   height: 480px;
-  background-image: url('assets/vocal_tract_diagram.png');
+  background-image: url('assets/vocal_tract_3d.png');
   background-size: contain;
   background-repeat: no-repeat;
   background-position: right top;

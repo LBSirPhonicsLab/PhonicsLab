@@ -2244,7 +2244,7 @@ function showToastNotification(msg) {
 // ----------------------------------------------------
 // DYNAMIC STUDIO VOCAL ACOUSTICS & WAVEFORM VIDEO SIMULATION ENGINE
 // Base64 encoded studio anatomy image
-const VOCAL_BG_BASE64 = "assets/vocal_bg_extracted.png";
+const VOCAL_BG_BASE64 = "assets/phonetics_studio_anatomy.png";
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = VOCAL_BG_BASE64;
 }

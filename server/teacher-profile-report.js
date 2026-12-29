@@ -43,7 +43,7 @@ function getTeacherPhotoDataUri(dir, mobile) {
       try { return `data:${mime};base64,${fs.readFileSync(p).toString('base64')}`; } catch (e) {}
     }
   }
-  return fileToDataUri(path.join(dir, 'assets', 'photos', 'default_scene.jpg'), 'image/jpeg');
+  return fileToDataUri(path.join(dir, 'assets', 'photos', 'teacher_scene.jpg'), 'image/jpeg');
 }
 
 function load(dir, f, def) {
