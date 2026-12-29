@@ -128,6 +128,9 @@
       @page { size: A4 portrait; margin: 12mm 14mm 14mm 14mm; }
     }
   </style>
+<!-- Universal Architecture Layer (Identify by Type, Not by Name) -->
+<link rel="stylesheet" href="/css/00-universal-tokens.css?v=u1">
+<link rel="stylesheet" href="/css/01-universal-components.css?v=u1">
 </head>
 <body>
 
@@ -503,7 +506,8 @@
       const wordHtml = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>" +
         "<head><meta charset='utf-8'><title>" + docName + "</title>" +
         "<style>@page Section1 { size: 595.3pt 841.9pt; margin: 36pt; } div.Section1 { page: Section1; } body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.5pt; color: #0f172a; line-height: 1.4; } table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid #64748b; padding: 5pt; }</style>" +
-        "</head><body><div class='Section1'>" + content + "</div></body></html>";
+        "</head><body><div class='Section1'>" + content + "</div><script src="/js/core/02-universal-controller.js?v=u1" defer></script>
+</body></html>";
 
       const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword' });
       const url = URL.createObjectURL(blob);

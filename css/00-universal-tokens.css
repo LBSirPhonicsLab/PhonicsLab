@@ -1,0 +1,154 @@
+/* =====================================================================
+   00-universal-tokens.css — MASTER DESIGN TOKENS (Single Source of Truth)
+   Architecture: "Identify by Type, Not by Name"
+   Controls 100% of Color, Typography, Spacing, Shape, Elevation, Motion,
+   and Z-Index across ALL current and future modules.
+   ===================================================================== */
+
+@layer reset, tokens, universal-ui, module-overrides;
+
+@layer tokens {
+  :root,
+  [data-theme="dark"] {
+    /* 1. Color System — Brand */
+    --color-primary: #3b82f6;
+    --color-primary-hover: #2563eb;
+    --color-primary-soft: rgba(59, 130, 246, 0.14);
+    --color-secondary: #8b5cf6;
+    --color-accent: #14b8a6;
+    --color-accent-warm: #f97316;
+
+    /* 1b. Color System — Surfaces */
+    --bg-canvas: #0b1220;
+    --bg-surface: #111a2e;
+    --bg-elevated: #17233b;
+    --bg-glass: rgba(17, 26, 46, 0.82);
+
+    /* 1c. Color System — Text */
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --text-inverse: #0f172a;
+
+    /* 1d. Color System — Borders */
+    --border-subtle: rgba(148, 163, 184, 0.18);
+    --border-strong: rgba(148, 163, 184, 0.34);
+
+    /* 1e. Color System — Semantic States */
+    --color-success: #10b981;
+    --color-success-soft: rgba(16, 185, 129, 0.14);
+    --color-warning: #f59e0b;
+    --color-warning-soft: rgba(245, 158, 11, 0.14);
+    --color-danger: #ef4444;
+    --color-danger-soft: rgba(239, 68, 68, 0.14);
+    --color-info: #06b6d4;
+    --color-info-soft: rgba(6, 182, 212, 0.14);
+
+    /* 2. Typography Scale */
+    --font-display: "Plus Jakarta Sans", "Space Grotesk", "Noto Sans Devanagari", system-ui, sans-serif;
+    --font-body: "Inter", "Noto Sans Devanagari", "Nirmala UI", system-ui, -apple-system, sans-serif;
+    --font-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Menlo, monospace;
+
+    --text-xs: clamp(0.72rem, 0.7rem + 0.12vw, 0.78rem);
+    --text-sm: clamp(0.82rem, 0.79rem + 0.15vw, 0.9rem);
+    --text-base: clamp(0.92rem, 0.89rem + 0.18vw, 1rem);
+    --text-lg: clamp(1.05rem, 1rem + 0.25vw, 1.2rem);
+    --text-xl: clamp(1.22rem, 1.12rem + 0.45vw, 1.5rem);
+    --text-2xl: clamp(1.5rem, 1.32rem + 0.75vw, 2rem);
+    --text-3xl: clamp(1.85rem, 1.55rem + 1.2vw, 2.6rem);
+
+    --leading-tight: 1.22;
+    --leading-normal: 1.55;
+    --leading-relaxed: 1.7;
+
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+    --weight-bold: 700;
+    --weight-extrabold: 800;
+
+    --tracking-tight: -0.02em;
+    --tracking-normal: 0em;
+    --tracking-wide: 0.04em;
+
+    /* 3. Spacing & Layout Grid */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+
+    --container-max: 1400px;
+    --section-py: clamp(1.25rem, 2.2vw, 2.25rem);
+    --gap-sm: var(--space-2);
+    --gap-md: var(--space-4);
+    --gap-lg: var(--space-6);
+
+    /* 4. Shape & Elevation */
+    --radius-none: 0px;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-pill: 9999px;
+
+    --shadow-flat: none;
+    --shadow-low: 0 2px 8px rgba(2, 6, 23, 0.22);
+    --shadow-mid: 0 8px 24px rgba(2, 6, 23, 0.34);
+    --shadow-high: 0 18px 46px rgba(2, 6, 23, 0.48);
+    --shadow-glow: 0 0 0 3px var(--color-primary-soft);
+    --blur-glass: blur(12px);
+
+    /* 5. Motion & Transitions */
+    --duration-fast: 140ms;
+    --duration-normal: 220ms;
+    --duration-slow: 360ms;
+    --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* 6. Strict Z-Index Hierarchy */
+    --z-base: 0;
+    --z-sticky: 100;
+    --z-dropdown: 200;
+    --z-modal: 500;
+    --z-toast: 700;
+    --z-tooltip: 900;
+
+    /* 7. Legacy Token Alias Bridge (non-destructive sync for existing CSS) */
+    --universal-ready: 1;
+  }
+
+  [data-theme="light"] {
+    --color-primary: #1d4ed8;
+    --color-primary-hover: #1e40af;
+    --color-primary-soft: rgba(29, 78, 216, 0.12);
+    --color-secondary: #7c3aed;
+    --color-accent: #0f766e;
+
+    --bg-canvas: #f3f6fb;
+    --bg-surface: #ffffff;
+    --bg-elevated: #ffffff;
+    --bg-glass: rgba(255, 255, 255, 0.88);
+
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    --text-inverse: #ffffff;
+
+    --border-subtle: #e2e8f0;
+    --border-strong: #cbd5e1;
+
+    --shadow-low: 0 2px 8px rgba(15, 23, 42, 0.06);
+    --shadow-mid: 0 8px 24px rgba(15, 23, 42, 0.1);
+    --shadow-high: 0 18px 46px rgba(15, 23, 42, 0.16);
+  }
+
+  [data-brand="custom"] {
+    --color-primary: var(--custom-brand-primary, #0f766e);
+    --color-accent: var(--custom-brand-accent, #ea580c);
+    --color-primary-soft: color-mix(in srgb, var(--color-primary) 16%, transparent);
+  }
+}
