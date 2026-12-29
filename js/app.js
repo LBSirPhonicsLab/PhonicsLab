@@ -2104,66 +2104,12 @@ function toggleStudioAutoNext() {
   }
 }
 
-function toggleStudioLoop() {
-  playSfx('click');
-  isStudioLooping = !isStudioLooping;
-  const btn = document.getElementById('videoLoopBtn');
-  if (btn) {
-    btn.innerHTML = isStudioLooping ? '🔁 लूप: <strong>चालू</strong>' : '🔁 लूप: बंद';
-    btn.classList.toggle('active', isStudioLooping);
-  }
-}
+/* [Removed shadowed duplicate definition — active version kept below] */
 
 // ----------------------------------------------------
 // PLAY AUDIO & SYNCHRONIZE VIDEO TRACT ANIMATION
 // ----------------------------------------------------
-function playStudioSound(slow = false) {
-  initAudioContext();
-  playSfx('whoosh');
-
-  const p = PHONEMES_DATA[currentStudioIndex];
-  if (!p) return;
-
-  const rate = slow ? 0.6 : 0.88;
-  const textToSpeak = `${p.word}. Sound: ${p.sound}`;
-  
-  // Trigger speech synthesis
-  speak(textToSpeak, rate);
-
-  // Activate audio-reactive visualization for 1.6s
-  isVocalAudioActive = true;
-  vocalAudioEndTime = Date.now() + (slow ? 2200 : 1500);
-
-  const statusInd = document.getElementById('videoStatusIndicator');
-  if (statusInd) {
-    statusInd.innerHTML = '<span class="status-pulse-dot playing"></span> ध्वनि प्रवाह सक्रिय...';
-  }
-
-  // Clear previous timer if any
-  clearTimeout(studioAutoNextTimer);
-
-  setTimeout(() => {
-    isVocalAudioActive = false;
-    if (statusInd) {
-      statusInd.innerHTML = '<span class="status-pulse-dot"></span> तैयार (Ready)';
-    }
-
-    // Handle Loop
-    if (isStudioLooping) {
-      setTimeout(() => {
-        if (isStudioLooping) playStudioSound(slow);
-      }, 1000);
-    } 
-    // Handle Auto-Next
-    else if (isStudioAutoNext) {
-      studioAutoNextTimer = setTimeout(() => {
-        if (isStudioAutoNext) {
-          nextStudioSound();
-        }
-      }, 1200);
-    }
-  }, slow ? 2200 : 1500);
-}
+/* [Removed shadowed duplicate definition — active version kept below] */
 
 // ----------------------------------------------------
 // HINDI ARTICULATION GUIDE INLINE EDITOR
@@ -2413,17 +2359,7 @@ function updateVideoControlsUI() {
   }
 }
 
-function onTimelineTrackClick(e) {
-  const track = document.getElementById('videoProgressTrack');
-  if (!track) return;
-  const rect = track.getBoundingClientRect();
-  const clickX = e.clientX - rect.left;
-  const pct = Math.max(0, Math.min(1, clickX / rect.width));
-  vocalVideoState.progress = pct;
-  vocalVideoState.currentTime = pct * vocalVideoState.duration;
-  vocalVideoState.startTime = Date.now() - vocalVideoState.currentTime;
-  updateTimelineBarUI(pct, vocalVideoState.currentTime, vocalVideoState.duration);
-}
+/* [Removed shadowed duplicate definition — active version kept below] */
 
 function updateTimelineBarUI(prog, curr, total) {
   const bar = document.getElementById('videoProgressBar');
@@ -3618,14 +3554,7 @@ const PHONICS_BREAKDOWNS = {
   ]
 };
 
-function getWordPhonicsBreakdown(p) {
-  if (PHONICS_BREAKDOWNS[p.word]) return PHONICS_BREAKDOWNS[p.word];
-  // Dynamic fallback for any word: breaks into onset, nucleus, coda
-  return [
-    { sound: p.ipa, char: p.word[0] || 'A', viseme: 'half_open', title: "1. ध्वनि: " + p.ipa, desc: p.hindiGuide.split('\n')[0] || 'मुख मुद्रा बनाएं' },
-    { sound: p.ipa, char: p.word.slice(1) || p.word, viseme: 'open_spread', title: "2. पूरा शब्द: " + p.word, desc: 'ध्वनियों को जोड़कर धाराप्रवाह उच्चारण करें।' }
-  ];
-}
+/* [Removed shadowed duplicate definition — active version kept below] */
 
 
 let activeTutorialStep = 0; // 0, 1, 2, ... or -1 for full word
@@ -4658,21 +4587,7 @@ function savePhonicsWordNotes() {
   showWordDocToast('✅ नोट्स सफलतापूर्वक डैशबोर्ड पर सुरक्षित किए गए! (Changes Saved)');
 }
 
-function resetPhonicsWordNotes() {
-  if (!confirm("क्या आप नोट्स को वापस डिफ़ॉल्ट (मूल रूप) में रीसेट करना चाहते हैं? आपकी कस्टम एडिटिंग हट जाएगी।")) {
-    return;
-  }
-
-  if (typeof playSfx === 'function') playSfx('whoosh');
-
-  localStorage.removeItem('lb_phonics_word_notes');
-  const container = document.getElementById('phonicsWordDocContent');
-  if (container && typeof window.ensurePhonicsNotesLoaded === 'function') {
-    window.ensurePhonicsNotesLoaded(container);
-  }
-
-  showWordDocToast('🔄 नोट्स डिफ़ॉल्ट अवस्था में रीसेट कर दिए गए!');
-}
+/* [Removed shadowed duplicate definition — active version kept below] */
 
 function formatWordDoc(command, value = null) {
   document.execCommand(command, false, value);

@@ -251,6 +251,66 @@
       if (name && typeof fn === 'function') ACTION_HANDLERS[name] = fn;
     },
 
+    /* 4b. Live Health & Duplicate Detector (Admin-Friendly, No Console Needed) */
+    checkHealth() {
+      const idCounts = new Map();
+      document.querySelectorAll('[id]').forEach((el) => {
+        const id = el.id;
+        if (!id) return;
+        idCounts.set(id, (idCounts.get(id) || 0) + 1);
+      });
+      const duplicateIds = [...idCounts.entries()].filter(([, c]) => c > 1).map(([id, count]) => ({ id, count }));
+
+      const seenLinks = new Map();
+      document.querySelectorAll('link[rel="stylesheet"][href], script[src]').forEach((el) => {
+        const key = (el.getAttribute('href') || el.getAttribute('src') || '').split('?')[0];
+        if (!key) return;
+        seenLinks.set(key, (seenLinks.get(key) || 0) + 1);
+      });
+      const duplicateAssets = [...seenLinks.entries()].filter(([, c]) => c > 1).map(([asset, count]) => ({ asset, count }));
+
+      const missingAltImgs = [...document.querySelectorAll('img')].filter((img) => !img.hasAttribute('alt'));
+      const hasViewport = Boolean(document.querySelector('meta[name="viewport"]'));
+
+      return {
+        duplicateIds,
+        duplicateAssets,
+        missingAltCount: missingAltImgs.length,
+        hasViewport,
+        totalIssues: duplicateIds.length + duplicateAssets.length + (hasViewport ? 0 : 1) + (missingAltImgs.length > 0 ? 1 : 0)
+      };
+    },
+
+    autoFixSafeIssues() {
+      const fixed = { ids: 0, alts: 0, viewport: 0 };
+      const seen = new Map();
+      document.querySelectorAll('[id]').forEach((el) => {
+        const orig = el.id;
+        if (!orig) return;
+        const n = (seen.get(orig) || 0) + 1;
+        seen.set(orig, n);
+        if (n > 1) {
+          el.setAttribute('data-orig-id', orig);
+          el.id = `${orig}__dup_${n}`;
+          fixed.ids++;
+        }
+      });
+      document.querySelectorAll('img').forEach((img) => {
+        if (!img.hasAttribute('alt')) {
+          img.setAttribute('alt', img.getAttribute('title') || 'SCERT UP Portal Image');
+          fixed.alts++;
+        }
+      });
+      if (!document.querySelector('meta[name="viewport"]')) {
+        const meta = document.createElement('meta');
+        meta.name = 'viewport';
+        meta.content = 'width=device-width, initial-scale=1.0';
+        document.head.appendChild(meta);
+        fixed.viewport = 1;
+      }
+      return fixed;
+    },
+
     autoTag,
 
     getInventory() {
@@ -357,6 +417,14 @@
         <div>${togglesHtml}</div>
       </div>
       <div class="scert-uc-sec">
+        <span class="scert-uc-label">🛡️ Live Health &amp; Duplicate Guard</span>
+        <div id="scertUcHealthSummary" style="font-size:11.5px;line-height:1.5;background:var(--bg-elevated,#17233b);padding:8px 10px;border-radius:8px;margin-bottom:6px;color:var(--text-secondary,#cbd5e1);">Click "Run Health Check" to scan this page.</div>
+        <div class="scert-uc-row">
+          <button type="button" class="scert-uc-btn" id="scertUcHealthBtn">🩺 Scan Health</button>
+          <button type="button" class="scert-uc-btn" id="scertUcFixBtn">⚡ Fix Safe Issues</button>
+        </div>
+      </div>
+      <div class="scert-uc-sec">
         <div class="scert-uc-row">
           <button type="button" class="scert-uc-btn" id="scertUcInvBtn">📊 Inspect Elements</button>
           <button type="button" class="scert-uc-btn" id="scertUcReset">↺ Reset</button>
@@ -401,6 +469,41 @@
       chk.addEventListener('change', (e) => {
         SiteControl.toggleFeature(e.target.getAttribute('data-uc-mod'), e.target.checked);
       });
+    });
+    function renderHealthReport(box) {
+      const h = SiteControl.checkHealth();
+      const badgeColor = h.totalIssues === 0 ? '#10b981' : '#f59e0b';
+      const lines = [
+        `<div style="font-weight:700;color:${badgeColor};margin-bottom:4px;">${h.totalIssues === 0 ? '✅ This page is clean' : '⚠️ ' + h.totalIssues + ' issue group(s) detected'}</div>`,
+        `<div>• Duplicate IDs: <b>${h.duplicateIds.length}</b>${h.duplicateIds.length ? ' (' + h.duplicateIds.slice(0, 3).map((d) => d.id + '×' + d.count).join(', ') + ')' : ''}</div>`,
+        `<div>• Duplicate CSS/JS: <b>${h.duplicateAssets.length}</b></div>`,
+        `<div>• Images missing alt: <b>${h.missingAltCount}</b></div>`,
+        `<div>• Mobile viewport tag: <b>${h.hasViewport ? 'OK' : 'Missing'}</b></div>`
+      ];
+      box.innerHTML = lines.join('');
+      fetch('/data/health-report.json?t=' + Date.now(), { cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((rep) => {
+          if (!rep) return;
+          const extra = document.createElement('div');
+          extra.style.cssText = 'margin-top:6px;padding-top:6px;border-top:1px dashed var(--border-subtle,rgba(148,163,184,.2));font-size:10.5px;color:var(--text-muted,#94a3b8);';
+          extra.innerHTML = `Site snapshot: <b>${rep.universalWiredPages}/${rep.totalActivePages}</b> wired • <b>${rep.evalCalls}</b> eval() • <b>${rep.jsSyntaxErrors}</b> JS errors • <b>${rep.openFindings ? rep.openFindings.length : 0}</b> open notes`;
+          box.appendChild(extra);
+        })
+        .catch(() => {});
+    }
+
+    panel.querySelector('#scertUcHealthBtn').addEventListener('click', () => {
+      renderHealthReport(panel.querySelector('#scertUcHealthSummary'));
+    });
+    panel.querySelector('#scertUcFixBtn').addEventListener('click', () => {
+      const f = SiteControl.autoFixSafeIssues();
+      const box = panel.querySelector('#scertUcHealthSummary');
+      renderHealthReport(box);
+      const note = document.createElement('div');
+      note.style.cssText = 'margin-top:5px;color:#10b981;font-weight:600;font-size:11px;';
+      note.textContent = `Fixed: ${f.ids} dup IDs, ${f.alts} alt tags, ${f.viewport} viewport.`;
+      box.appendChild(note);
     });
     panel.querySelector('#scertUcInvBtn').addEventListener('click', () => {
       const inv = SiteControl.getInventory();
