@@ -819,12 +819,29 @@ body[data-udgam-active-view="tools"] .middle-row-grid {
   }
   .udgam-v2-tabbar {
     top: 4px !important;
-    padding: 5px !important;
+    padding: 6px !important;
     margin-bottom: 10px !important;
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+    overflow-x: visible !important;
   }
-  .udgam-v2-tab {
-    padding: 7px 11px !important;
-    font-size: 0.78rem !important;
+  .udgam-v2-tab,
+  .udgam-mob-menu-btn {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 7px 4px !important;
+    font-size: 0.68rem !important;
+    line-height: 1.2 !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 2px !important;
+    white-space: normal !important;
+  }
+  .udgam-v2-tab .udgam-v2-ico {
+    font-size: 0.95rem !important;
   }
 }
 
