@@ -111,13 +111,12 @@
     // Trigger resize so Leaflet UP Map & Chart.js recalculate full width cleanly!
     setTimeout(() => {
       window.dispatchEvent(new Event('resize'));
-      if (window.leafletMap && typeof window.leafletMap.invalidateSize === 'function') {
-        window.leafletMap.invalidateSize();
-      }
-      if (window.upMap && typeof window.upMap.invalidateSize === 'function') {
-        window.upMap.invalidateSize();
-      }
-    }, 120);
+      ['leafletMap', 'upMap', 'dashboardMap', 'googleMapInstance'].forEach((k) => {
+        if (window[k] && typeof window[k].invalidateSize === 'function') {
+          window[k].invalidateSize();
+        }
+      });
+    }, 150);
   }
 
   window.UdgamShell = { setView };

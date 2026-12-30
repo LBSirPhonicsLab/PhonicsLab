@@ -450,10 +450,98 @@ body[data-udgam-active-view="teachers"] .teacher-table-box .dash-box-body {
   }
 }
 
-body[data-udgam-active-view="map"] .mandals-map-box #up-districts-map,
+body[data-udgam-active-view="map"] .mandals-map-box,
+.mandals-map-box {
+  height: auto !important;
+  max-height: none !important;
+  overflow: hidden !important;
+}
+
+body[data-udgam-active-view="map"] .mandals-map-box .dash-box-header {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  padding: 12px 16px !important;
+}
+
+/* Balanced Map + Single-Line Right Legend Panel (fix cramped 135px column!) */
+.mandals-map-layout {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 245px !important;
+  gap: 0 !important;
+  align-items: stretch !important;
+  height: auto !important;
+}
+
+#up-map-svg-wrap,
+#dashboard-google-map,
 body[data-udgam-active-view="map"] .mandals-map-box .leaflet-container {
-  min-height: 520px !important;
-  height: 62vh !important;
+  width: 100% !important;
+  min-height: 500px !important;
+  height: 500px !important;
+}
+
+/* Clean, single-line district rows (zero 2-line wrapping!) */
+#mandals-legend-ul {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 8px !important;
+  background: #f8fafc !important;
+  border-left: 1px solid var(--up-border) !important;
+  max-height: 500px !important;
+  overflow-y: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+
+#mandals-legend-ul li {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  padding: 6px 10px !important;
+  border-radius: 7px !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  cursor: pointer !important;
+  transition: background 0.14s ease, border-color 0.14s ease !important;
+}
+#mandals-legend-ul li:hover {
+  background: #eff6ff !important;
+  border-color: #93c5fd !important;
+}
+
+@media (max-width: 820px) {
+  .mandals-map-layout {
+    grid-template-columns: 1fr !important;
+  }
+  #up-map-svg-wrap,
+  #dashboard-google-map,
+  body[data-udgam-active-view="map"] .mandals-map-box .leaflet-container {
+    min-height: 360px !important;
+    height: 360px !important;
+  }
+  #mandals-legend-ul {
+    border-left: none !important;
+    border-top: 1px solid var(--up-border) !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+    max-height: 260px !important;
+  }
+  #mandals-legend-ul li {
+    font-size: 0.72rem !important;
+    padding: 5px 8px !important;
+  }
 }
 
 body[data-udgam-active-view="overview"] #chart-card-box .chart-canvas-wrap {
