@@ -312,8 +312,32 @@ body[data-udgam-active-view="tools"] [data-udgam-view]:not([data-udgam-view="too
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Give active views full spacious width (eliminate cramped 3-4 column squeezing!) */
-body[data-udgam-active-view]:not([data-udgam-active-view="all"]) .middle-row-grid,
+/* Give active views full spacious width on narrow tabs, balanced 2-col on Desktop Overview */
+@media (min-width: 1025px) {
+  body[data-udgam-active-view="overview"] .middle-row-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    max-width: 100% !important;
+  }
+  body[data-udgam-active-view="overview"] #chart-card-box {
+    max-width: 980px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+  }
+  body[data-udgam-active-view="overview"] #chart-card-box .chart-canvas-wrap {
+    height: 410px !important;
+    padding: 24px 32px !important;
+  }
+  body[data-udgam-active-view="overview"] .kpi-row-grid,
+  body[data-udgam-active-view="overview"] .kpi-cards-grid {
+    gap: 14px !important;
+  }
+  body[data-udgam-active-view="overview"] .kpi-card {
+    padding: 16px 18px !important;
+  }
+}
+
+body[data-udgam-active-view]:not([data-udgam-active-view="all"]):not([data-udgam-active-view="overview"]) .middle-row-grid,
 body[data-udgam-active-view]:not([data-udgam-active-view="all"]) .bottom-row-grid,
 body[data-udgam-active-view]:not([data-udgam-active-view="all"]) .top-stats-grid {
   grid-template-columns: 1fr !important;
@@ -332,6 +356,30 @@ body[data-udgam-active-view="map"] .mandals-map-box .leaflet-container {
 
 body[data-udgam-active-view="overview"] #chart-card-box .chart-canvas-wrap {
   min-height: 360px !important;
+}
+
+/* Fix Pie/Bar/Line Chart bottom clipping on ALL screens with equal top & bottom gap */
+#chart-card-box {
+  display: flex !important;
+  flex-direction: column !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+#chart-card-box .chart-canvas-wrap {
+  position: relative !important;
+  height: 430px !important;
+  min-height: 360px !important;
+  max-height: 540px !important;
+  padding: 24px 20px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+#chart-card-box .chart-canvas-wrap canvas {
+  max-width: 100% !important;
+  max-height: 100% !important;
 }
 
 /* Hide parent wrapper rows when all children inside are inactive */
@@ -687,8 +735,11 @@ body[data-udgam-active-view="tools"] .middle-row-grid {
   .kpi-number {
     font-size: 1.35rem !important;
   }
-  body[data-udgam-active-view="overview"] #chart-card-box .chart-canvas-wrap {
-    min-height: 270px !important;
+  body[data-udgam-active-view="overview"] #chart-card-box .chart-canvas-wrap,
+  #chart-card-box .chart-canvas-wrap {
+    height: 360px !important;
+    min-height: 320px !important;
+    padding: 18px 12px !important;
   }
   body[data-udgam-active-view="map"] .mandals-map-box #up-districts-map,
   body[data-udgam-active-view="map"] .mandals-map-box .leaflet-container {
