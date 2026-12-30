@@ -509,19 +509,43 @@ body[data-udgam-active-view="tools"] .middle-row-grid {
     bottom: 0 !important;
     width: min(310px, 86vw) !important;
     max-width: 86vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
     background: var(--up-canvas) !important;
-    padding: 12px !important;
+    padding: 12px 12px 48px !important;
     overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-y !important;
     z-index: 99995 !important;
     transform: translateX(-105%);
     transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     box-shadow: 8px 0 32px rgba(2, 6, 23, 0.35) !important;
   }
 
-  body.udgam-mob-nav-open .sidebar-col {
-    transform: translateX(0);
+  /* Lock background page completely when mobile menu drawer is open */
+  html:has(body.udgam-mob-nav-open),
+  body.udgam-mob-nav-open {
+    overflow: hidden !important;
+    height: 100dvh !important;
+    touch-action: none !important;
   }
 
+  body.udgam-mob-nav-open .sidebar-col {
+    transform: translateX(0);
+    touch-action: pan-y !important;
+  }
+
+  .udgam-mob-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.52);
+    backdrop-filter: blur(2px);
+    z-index: 99990;
+    touch-action: none;
+  }
   .udgam-mob-close {
     display: block !important;
     width: 100%;
@@ -534,15 +558,11 @@ body[data-udgam-active-view="tools"] .middle-row-grid {
     font-weight: 700;
     font-size: 0.82rem;
     cursor: pointer;
+    position: sticky;
+    top: 0;
+    z-index: 2;
   }
 
-  .udgam-mob-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.52);
-    backdrop-filter: blur(2px);
-    z-index: 99990;
-  }
   body.udgam-mob-nav-open .udgam-mob-backdrop {
     display: block !important;
   }
