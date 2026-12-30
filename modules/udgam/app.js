@@ -711,7 +711,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       `;
 
-      marker.bindPopup(popupHtml, { className: 'up-district-popup-wrapper', maxWidth: 300 });
+      marker.bindPopup(popupHtml, { className: 'up-district-popup-wrapper', maxWidth: 280, autoPan: true, keepInView: true, autoPanPadding: [24, 24] });
 
       marker.on('click', () => {
         marker.openPopup();
@@ -2403,7 +2403,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
         `;
 
-        marker.bindPopup(popupHtml, { maxWidth: 300 });
+        marker.bindPopup(popupHtml, { maxWidth: 280, autoPan: true, keepInView: true, autoPanPadding: [24, 24] });
 
         marker.on('click', () => {
           window.selectDistrict(distName);
