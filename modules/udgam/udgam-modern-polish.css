@@ -468,14 +468,24 @@ body[data-udgam-active-view="teachers"] .teacher-table-box .dash-box-body {
    ===================================================================== */
 .udgam-prof-selectors-row {
   display: grid !important;
-  grid-template-columns: minmax(200px, 1fr) minmax(240px, 1.35fr) auto !important;
-  gap: 10px !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) !important;
+  gap: 10px 14px !important;
   align-items: end !important;
   margin-bottom: 16px !important;
   padding: 12px 14px !important;
   background: #f8fafc !important;
   border: 1px solid #e2e8f0 !important;
   border-radius: 12px !important;
+}
+.udgam-prof-roster-actions {
+  grid-column: 1 / -1 !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  margin: 2px 0 0 0 !important;
+  padding-top: 8px !important;
+  border-top: 1px dashed #cbd5e1 !important;
+  align-items: center !important;
 }
 .udgam-prof-selectors-row > div {
   margin: 0 !important;
@@ -499,17 +509,11 @@ body[data-udgam-active-view="teachers"] .teacher-table-box .dash-box-body {
   color: #0f172a !important;
   width: 100% !important;
 }
-.udgam-prof-roster-actions {
-  display: flex !important;
-  gap: 6px !important;
-  margin: 0 !important;
-  align-items: center !important;
-}
 .udgam-prof-roster-actions button {
-  height: 38px !important;
-  padding: 0 14px !important;
+  height: 36px !important;
+  padding: 0 16px !important;
   border-radius: 8px !important;
-  font-size: 0.8rem !important;
+  font-size: var(--text-label, 0.8rem) !important;
   font-weight: 700 !important;
   white-space: nowrap !important;
   flex: 0 0 auto !important;
