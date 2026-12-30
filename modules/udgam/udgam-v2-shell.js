@@ -122,10 +122,65 @@
 
   window.UdgamShell = { setView };
 
+  function organizeSidebar() {
+    const ul = document.querySelector('.sidebar-menu-list');
+    if (!ul || ul.getAttribute('data-v2-grouped') === 'true') return;
+    ul.setAttribute('data-v2-grouped', 'true');
+
+    const items = [...ul.querySelectorAll(':scope > li.sidebar-menu-item')];
+    if (items.length < 6) return;
+
+    const groups = [
+      { id: 'core', label: 'Core Views', open: true, list: [] },
+      { id: 'teachers', label: 'Teachers & Search', open: false, list: [] },
+      { id: 'media', label: 'Media & Portals', open: false, list: [] },
+      { id: 'reports', label: 'Reports & Audit', open: false, list: [] }
+    ];
+
+    items.forEach((li) => {
+      const txt = (li.textContent || '').toLowerCase();
+      const dv = (li.getAttribute('data-view') || '').toLowerCase();
+      if (['dashboard', 'teacher-profile', 'teacher-list', 'data-check', '75-districts'].includes(dv)) {
+        groups[0].list.push(li);
+      } else if (dv === 'master-data' || dv === 'district-teacher-lists' || txt.includes('खोज') || txt.includes('प्रोफ़ाइल स्टूडियो') || txt.includes('नया शिक्षक')) {
+        groups[1].list.push(li);
+      } else if (txt.includes('youtube') || txt.includes('सामग्री') || txt.includes('लिंक पेस्ट') || txt.includes('live')) {
+        groups[2].list.push(li);
+      } else {
+        groups[3].list.push(li);
+      }
+    });
+
+    const wrap = document.createElement('div');
+    wrap.className = 'udgam-sb-groups';
+
+    groups.forEach((g) => {
+      if (!g.list.length) return;
+      const details = document.createElement('details');
+      details.className = 'udgam-sb-acc';
+      if (g.open) details.open = true;
+
+      const summary = document.createElement('summary');
+      summary.className = 'udgam-sb-acc-head';
+      summary.innerHTML = `<span>${g.label}</span><span class="udgam-sb-count">${g.list.length}</span>`;
+
+      const listEl = document.createElement('ul');
+      listEl.className = 'sidebar-menu-list udgam-sb-acc-list';
+      g.list.forEach((li) => listEl.appendChild(li));
+
+      details.appendChild(summary);
+      details.appendChild(listEl);
+      wrap.appendChild(details);
+    });
+
+    ul.replaceWith(wrap);
+  }
+
   function init() {
     const content = tagContainers();
     if (!content) return;
     buildTabBar(content);
+    organizeSidebar();
 
     // Bridge sidebar menu clicks gently to relevant views without blocking native handlers
     const sidebar = document.querySelector('.sidebar-col');

@@ -342,3 +342,95 @@ body[data-udgam-active-view="media"] .bottom-row-grid,
 body[data-udgam-active-view="tools"] .middle-row-grid {
   display: none !important;
 }
+
+/* =====================================================================
+   Clean Grouped Accordion Sidebar (Replaces 20-Item Rainbow Sprawl!)
+   ===================================================================== */
+.udgam-sb-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.udgam-sb-acc {
+  border: 1px solid var(--up-border);
+  border-radius: 10px;
+  background: var(--up-surface);
+  overflow: hidden;
+}
+
+.udgam-sb-acc-head {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 11px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--up-muted);
+  background: #f8fafc;
+  cursor: pointer;
+  user-select: none;
+}
+.udgam-sb-acc-head::-webkit-details-marker { display: none; }
+.udgam-sb-acc[open] .udgam-sb-acc-head {
+  color: var(--up-navy);
+  border-bottom: 1px solid var(--up-border);
+}
+
+.udgam-sb-count {
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.udgam-sb-acc-list {
+  margin: 0 !important;
+  padding: 4px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+}
+
+/* Normalize ALL 20 rainbow sidebar items into calm, sleek uniform rows */
+.udgam-sb-acc-list > li.sidebar-menu-item {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: var(--up-text) !important;
+  font-weight: 500 !important;
+  font-size: 0.8rem !important;
+  padding: 7px 10px !important;
+  margin-top: 0 !important;
+  border-radius: 7px !important;
+  box-shadow: none !important;
+  transition: background 0.14s ease, color 0.14s ease !important;
+}
+
+.udgam-sb-acc-list > li.sidebar-menu-item i {
+  color: var(--up-muted) !important;
+  font-size: 0.85rem !important;
+  width: 16px;
+  text-align: center;
+}
+
+.udgam-sb-acc-list > li.sidebar-menu-item:hover {
+  background: #eff6ff !important;
+  color: var(--up-primary) !important;
+}
+.udgam-sb-acc-list > li.sidebar-menu-item:hover i {
+  color: var(--up-primary) !important;
+}
+
+.udgam-sb-acc-list > li.sidebar-menu-item.active {
+  background: var(--up-navy) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+.udgam-sb-acc-list > li.sidebar-menu-item.active i {
+  color: #93c5fd !important;
+}
