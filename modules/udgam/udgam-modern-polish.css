@@ -125,10 +125,25 @@ body {
   padding: 2px 7px !important;
 }
 
-/* Main workspace breathing room */
+/* Main workspace breathing room — minmax(0,1fr) permanently stops right-side grid overflow! */
 .poster-body-grid {
   padding: 16px !important;
   gap: 16px !important;
+  grid-template-columns: 280px minmax(0, 1fr) !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+.content-col,
+main.content-col {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  overflow-x: hidden !important;
+  box-sizing: border-box !important;
+}
+.poster-container {
+  overflow-x: hidden !important;
+  max-width: 100vw !important;
 }
 
 /* Soft executive cards everywhere */

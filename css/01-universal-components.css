@@ -171,9 +171,22 @@
   }
 
   /* Universal Responsive Containment (Single Source of Truth for ALL 48+ modules!) */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
   [data-ui-type] {
     box-sizing: border-box;
     min-width: 0;
+  }
+
+  /* Prevent CSS Grid '1fr' children from expanding past viewport (classic right-overflow fix!) */
+  main,
+  [data-ui-type="section"],
+  [data-ui-type="grid"] > *,
+  [data-ui-type="container"] > * {
+    min-width: 0;
+    max-width: 100%;
   }
 
   [data-ui-type="card"],
