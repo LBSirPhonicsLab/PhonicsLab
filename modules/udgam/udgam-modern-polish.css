@@ -533,6 +533,26 @@ body[data-udgam-active-view="map"] .mandals-map-box .leaflet-container {
   border-color: #93c5fd !important;
 }
 
+/* Collapsible UP Map Toggle Button & State */
+.udgam-map-collapse-btn {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+.udgam-map-collapse-btn:hover {
+  background: var(--up-primary);
+}
+.mandals-map-box.is-map-collapsed .mandals-map-layout {
+  display: none !important;
+}
+
 /* Keep Leaflet map popup cards cleanly inside the map area (zero clipping!) */
 .leaflet-popup {
   max-width: min(290px, calc(100vw - 48px)) !important;

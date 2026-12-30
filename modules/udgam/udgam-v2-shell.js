@@ -200,6 +200,46 @@
     try { saved = localStorage.getItem('udgam_v2_active_view') || 'overview'; } catch (e) {}
     setView(saved);
     setupMobileDrawer();
+    setupCollapsibleMap();
+  }
+
+  function setupCollapsibleMap() {
+    const mapBox = document.querySelector('.mandals-map-box');
+    const mapHeader = mapBox ? mapBox.querySelector('.dash-box-header') : null;
+    if (!mapBox || !mapHeader || document.getElementById('udgamMapCollapseBtn')) return;
+
+    const btn = document.createElement('button');
+    btn.id = 'udgamMapCollapseBtn';
+    btn.type = 'button';
+    btn.className = 'udgam-map-collapse-btn';
+
+    function applyState(collapsed) {
+      mapBox.classList.toggle('is-map-collapsed', collapsed);
+      btn.textContent = collapsed ? '▼ मैप दिखाएँ' : '▲ मैप छुपाएँ';
+      btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      try { localStorage.setItem('udgam_map_collapsed', collapsed ? '1' : '0'); } catch (e) {}
+      if (!collapsed) {
+        setTimeout(() => {
+          window.dispatchEvent(new Event('resize'));
+          ['leafletMap', 'upMap', 'dashboardMap', 'googleMapInstance'].forEach((k) => {
+            if (window[k] && typeof window[k].invalidateSize === 'function') {
+              window[k].invalidateSize();
+            }
+          });
+        }, 160);
+      }
+    }
+
+    btn.addEventListener('click', () => {
+      applyState(!mapBox.classList.contains('is-map-collapsed'));
+    });
+
+    const rightControls = mapHeader.children[1] || mapHeader;
+    rightControls.appendChild(btn);
+
+    let savedCollapsed = false;
+    try { savedCollapsed = localStorage.getItem('udgam_map_collapsed') === '1'; } catch (e) {}
+    applyState(savedCollapsed);
   }
 
   function setupMobileDrawer() {
