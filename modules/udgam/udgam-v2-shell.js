@@ -201,6 +201,62 @@
     setView(saved);
     setupMobileDrawer();
     setupCollapsibleMap();
+    setupTeacherToolbar();
+  }
+
+  function setupTeacherToolbar() {
+    const body = document.querySelector('#teacher-profile-card .profile-scroll-body');
+    if (!body || document.getElementById('udgamTeacherSelectorsRow')) return;
+
+    // 1. Group District + Teacher dropdowns + Roster/PDF buttons into ONE clean horizontal bar!
+    const distSel = document.getElementById('profile-district-select');
+    const teacherSel = document.getElementById('profile-teacher-quick-select');
+    const rosterBtn = document.getElementById('btn-toggle-district-roster');
+
+    if (distSel && teacherSel) {
+      const distBox = distSel.parentElement;
+      const teacherBox = teacherSel.parentElement;
+      const row = document.createElement('div');
+      row.id = 'udgamTeacherSelectorsRow';
+      row.className = 'udgam-prof-selectors-row';
+      body.insertBefore(row, body.firstChild);
+      row.appendChild(distBox);
+      row.appendChild(teacherBox);
+      if (rosterBtn && rosterBtn.parentElement) {
+        const actionsWrap = rosterBtn.parentElement;
+        actionsWrap.classList.add('udgam-prof-roster-actions');
+        row.appendChild(actionsWrap);
+      }
+    }
+
+    // 2. Group all bottom profile action buttons into ONE neat compact executive strip!
+    const innerGrid = body.querySelector('.profile-inner-grid');
+    if (innerGrid && !document.getElementById('udgamProfileActionBar')) {
+      const bar = document.createElement('div');
+      bar.id = 'udgamProfileActionBar';
+      bar.className = 'udgam-prof-action-bar';
+
+      const trailing = [];
+      let el = innerGrid.nextElementSibling;
+      while (el) {
+        const next = el.nextElementSibling;
+        if (el.querySelector && el.querySelector('button, a')) {
+          el.querySelectorAll('button, a').forEach((item) => trailing.push(item));
+          el.remove();
+        } else if (el.tagName === 'BUTTON' || el.tagName === 'A') {
+          trailing.push(el);
+        }
+        el = next;
+      }
+
+      if (trailing.length) {
+        trailing.forEach((btn) => {
+          btn.classList.add('udgam-prof-action-pill');
+          bar.appendChild(btn);
+        });
+        innerGrid.after(bar);
+      }
+    }
   }
 
   function setupCollapsibleMap() {

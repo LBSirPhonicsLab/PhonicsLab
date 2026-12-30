@@ -463,10 +463,62 @@ body[data-udgam-active-view="teachers"] .teacher-table-box .dash-box-body {
   }
 }
 
-/* Compact, sleek action buttons inside Teacher Profile card (stop giant full-width bars!) */
+/* =====================================================================
+   Teacher Profile Card — Light, Crisp, Executive Layout (Zero Dark Boxes!)
+   ===================================================================== */
+.udgam-prof-selectors-row {
+  display: grid !important;
+  grid-template-columns: minmax(200px, 1fr) minmax(240px, 1.35fr) auto !important;
+  gap: 10px !important;
+  align-items: end !important;
+  margin-bottom: 16px !important;
+  padding: 12px 14px !important;
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+}
+.udgam-prof-selectors-row > div {
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+.udgam-prof-selectors-row span {
+  font-size: var(--text-label, 0.8rem) !important;
+  font-weight: 700 !important;
+  color: #0f2d4a !important;
+  line-height: var(--leading-bilingual, 1.48) !important;
+}
+.udgam-prof-selectors-row select {
+  height: 38px !important;
+  font-size: var(--text-control, 0.86rem) !important;
+  padding: 6px 10px !important;
+  border-radius: 8px !important;
+  border: 1px solid #cbd5e1 !important;
+  background: #ffffff !important;
+  color: #0f172a !important;
+  width: 100% !important;
+}
+.udgam-prof-roster-actions {
+  display: flex !important;
+  gap: 6px !important;
+  margin: 0 !important;
+  align-items: center !important;
+}
+.udgam-prof-roster-actions button {
+  height: 38px !important;
+  padding: 0 14px !important;
+  border-radius: 8px !important;
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+}
+
 body[data-udgam-active-view="teachers"] .profile-inner-grid {
   display: grid !important;
-  grid-template-columns: minmax(0, 1fr) 240px !important;
+  grid-template-columns: minmax(0, 1fr) 248px !important;
   gap: 20px !important;
   align-items: start !important;
 }
@@ -477,13 +529,26 @@ body[data-udgam-active-view="teachers"] .profile-fields-col {
   gap: 8px 14px !important;
 }
 
+/* Force crisp LIGHT surface (fixes accidental dark --bg-canvas inheritance!) */
 body[data-udgam-active-view="teachers"] .profile-field-row {
-  padding: 7px 10px !important;
-  background: var(--bg-canvas, #f8fafc) !important;
-  border: 1px solid var(--border-subtle, #e2e8f0) !important;
-  border-radius: var(--radius-sm, 8px) !important;
-  font-size: 0.8rem !important;
+  padding: 9px 12px !important;
+  background: #f8fafc !important;
+  color: #0f172a !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 8px !important;
+  font-size: 0.85rem !important;
+  line-height: 1.4 !important;
   align-items: center !important;
+}
+body[data-udgam-active-view="teachers"] .profile-field-row .p-key {
+  color: #475569 !important;
+  font-weight: 700 !important;
+  font-size: 0.8rem !important;
+}
+body[data-udgam-active-view="teachers"] .profile-field-row .p-val {
+  color: #0f172a !important;
+  font-weight: 600 !important;
+  font-size: 0.84rem !important;
 }
 
 body[data-udgam-active-view="teachers"] .profile-photo-col {
@@ -491,17 +556,21 @@ body[data-udgam-active-view="teachers"] .profile-photo-col {
   flex-direction: column !important;
   align-items: center !important;
   gap: 10px !important;
-  padding: 14px !important;
-  background: var(--bg-canvas, #f8fafc) !important;
-  border: 1px solid var(--border-subtle, #e2e8f0) !important;
-  border-radius: var(--radius-md, 12px) !important;
+  padding: 16px !important;
+  background: #f8fafc !important;
+  color: #0f172a !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
 }
 
 body[data-udgam-active-view="teachers"] .profile-photo-placeholder {
-  width: 148px !important;
-  height: 148px !important;
-  border-radius: var(--radius-md, 12px) !important;
-  font-size: 0.82rem !important;
+  width: 152px !important;
+  height: 152px !important;
+  border-radius: 12px !important;
+  font-size: 0.84rem !important;
+  background: #ffffff !important;
+  color: #334155 !important;
+  border: 1.5px dashed #cbd5e1 !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
@@ -516,15 +585,53 @@ body[data-udgam-active-view="teachers"] .profile-upload-checklist {
 }
 
 body[data-udgam-active-view="teachers"] .profile-upload-checklist .chk-item {
-  font-size: 0.72rem !important;
-  padding: 6px 6px !important;
-  border-radius: var(--radius-sm, 6px) !important;
+  font-size: 0.74rem !important;
+  padding: 7px 6px !important;
+  border-radius: 8px !important;
   background: #ffffff !important;
-  border: 1px solid var(--border-subtle, #e2e8f0) !important;
+  color: #0f172a !important;
+  border: 1px solid #e2e8f0 !important;
   text-align: center !important;
   display: flex !important;
   flex-direction: column !important;
   gap: 2px !important;
+}
+
+/* Single neat executive action bar (NO giant full-width bars!) */
+.udgam-prof-action-bar {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin-top: 16px !important;
+  padding-top: 14px !important;
+  border-top: 1px solid #e2e8f0 !important;
+}
+.udgam-prof-action-pill {
+  width: auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 8px 14px !important;
+  border-radius: 8px !important;
+  font-size: var(--text-label, 0.8rem) !important;
+  font-weight: 700 !important;
+  line-height: var(--leading-bilingual, 1.48) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  text-decoration: none !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12) !important;
+  flex: 0 0 auto !important;
+}
+
+@media (max-width: 1024px) {
+  .udgam-prof-selectors-row {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  .udgam-prof-roster-actions {
+    grid-column: 1 / -1 !important;
+  }
 }
 
 @media (max-width: 900px) {
@@ -540,45 +647,31 @@ body[data-udgam-active-view="teachers"] .profile-upload-checklist .chk-item {
     gap: 6px !important;
   }
   body[data-udgam-active-view="teachers"] .profile-photo-placeholder {
-    width: 120px !important;
-    height: 120px !important;
+    width: 124px !important;
+    height: 124px !important;
   }
 }
 
-body[data-udgam-active-view="teachers"] #teacher-profile-card [style*="grid-template-columns: 1fr 1fr"] {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  gap: 6px !important;
-  margin: 6px 0 !important;
-}
-body[data-udgam-active-view="teachers"] #teacher-profile-card .dash-box-body button,
-body[data-udgam-active-view="teachers"] #teacher-profile-card .dash-box-body a[class*="btn"] {
-  width: auto !important;
-  min-width: 118px !important;
-  max-width: 100% !important;
-  padding: 6px 12px !important;
-  font-size: 0.76rem !important;
-  font-weight: 700 !important;
-  border-radius: 8px !important;
-  line-height: 1.25 !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 5px !important;
-  box-shadow: none !important;
-}
 @media (max-width: 640px) {
-  body[data-udgam-active-view="teachers"] #teacher-profile-card [style*="grid-template-columns: 1fr 1fr"] {
+  .udgam-prof-selectors-row {
+    grid-template-columns: 1fr !important;
+    padding: 10px !important;
+  }
+  .udgam-prof-roster-actions {
+    flex-wrap: wrap !important;
+  }
+  .udgam-prof-roster-actions button {
+    flex: 1 1 130px !important;
+  }
+  .udgam-prof-action-bar {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 6px !important;
+    gap: 7px !important;
   }
-  body[data-udgam-active-view="teachers"] #teacher-profile-card .dash-box-body button,
-  body[data-udgam-active-view="teachers"] #teacher-profile-card .dash-box-body a[class*="btn"] {
+  .udgam-prof-action-pill {
     width: 100% !important;
-    min-width: 0 !important;
-    padding: 7px 6px !important;
-    font-size: 0.72rem !important;
+    padding: 8px 6px !important;
+    font-size: 0.75rem !important;
   }
 }
 
