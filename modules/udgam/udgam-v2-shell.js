@@ -243,6 +243,43 @@
         setTimeout(() => setOpen(false), 180);
       }
     });
+
+    // Also add "All Tools" collapsible group inside the left drawer (mirrors top-bar actions cleanly!)
+    const subActions = document.querySelector('.poster-subheader-strip .subheader-actions');
+    const sbGroups = sidebar.querySelector('.udgam-sb-groups');
+    if (subActions && sbGroups && !document.getElementById('udgamDrawerAllTools')) {
+      const details = document.createElement('details');
+      details.id = 'udgamDrawerAllTools';
+      details.className = 'udgam-sb-acc';
+
+      const summary = document.createElement('summary');
+      summary.className = 'udgam-sb-acc-head';
+      const toolBtns = [...subActions.querySelectorAll('a, button')];
+      summary.innerHTML = `<span>⚡ All Tools</span><span class="udgam-sb-count">${toolBtns.length}</span>`;
+
+      const listEl = document.createElement('div');
+      listEl.className = 'udgam-drawer-tools-list';
+
+      toolBtns.forEach((orig) => {
+        const clone = orig.cloneNode(true);
+        clone.removeAttribute('style');
+        clone.className = 'udgam-drawer-tool-item';
+        if (orig.tagName === 'BUTTON') {
+          clone.removeAttribute('onclick');
+          clone.addEventListener('click', () => {
+            setOpen(false);
+            orig.click();
+          });
+        } else {
+          clone.addEventListener('click', () => setTimeout(() => setOpen(false), 120));
+        }
+        listEl.appendChild(clone);
+      });
+
+      details.appendChild(summary);
+      details.appendChild(listEl);
+      sbGroups.appendChild(details);
+    }
   }
 
   if (document.readyState === 'loading') {
