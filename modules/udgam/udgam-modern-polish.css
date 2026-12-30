@@ -1,0 +1,219 @@
+/* =====================================================================
+   udgam-modern-polish.css — Calm, Executive, Non-Crowded UDGAM Layer
+   Preserves 100% of original DOM, IDs, JS handlers, charts, map, &
+   connected features while removing visual clutter & neon crowding.
+   ===================================================================== */
+
+:root {
+  --up-canvas: #f1f5f9;
+  --up-surface: #ffffff;
+  --up-border: #e2e8f0;
+  --up-navy: #0f2d4a;
+  --up-primary: #1d4ed8;
+  --up-text: #0f172a;
+  --up-muted: #64748b;
+  --up-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --up-shadow-hover: 0 8px 22px rgba(15, 23, 42, 0.09);
+  --up-radius: 12px;
+}
+
+body {
+  background: var(--up-canvas) !important;
+  color: var(--up-text) !important;
+  font-family: "Inter", "Noto Sans Devanagari", "Nirmala UI", system-ui, -apple-system, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Master frame: calm spacing, no harsh borders */
+.poster-container {
+  background: var(--up-canvas) !important;
+  max-width: 1520px !important;
+  margin: 0 auto !important;
+  box-shadow: none !important;
+}
+
+/* Clean executive top header */
+.poster-header-top {
+  background: var(--up-surface) !important;
+  border-bottom: 1px solid var(--up-border) !important;
+  padding: 12px 22px !important;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04) !important;
+}
+
+/* De-clutter the crowded 20-button neon action strip! */
+.poster-subheader-strip {
+  background: var(--up-navy) !important;
+  padding: 12px 18px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 10px !important;
+  border-bottom: 3px solid var(--up-primary) !important;
+}
+
+.poster-subheader-strip .subheader-title {
+  font-size: 0.96rem !important;
+  font-weight: 700 !important;
+  color: #f8fafc !important;
+  letter-spacing: 0.01em !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.poster-subheader-strip .subheader-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 7px !important;
+  width: 100% !important;
+}
+
+/* Normalize ALL 20 action buttons into clean, uniform, non-crowded pills */
+.poster-subheader-strip .btn-upload-badge,
+.poster-subheader-strip .btn-excel-badge {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 9999px !important;
+  padding: 5px 11px !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.14s ease !important;
+}
+
+.poster-subheader-strip .btn-upload-badge:hover,
+.poster-subheader-strip .btn-excel-badge:hover {
+  background: var(--up-primary) !important;
+  border-color: #93c5fd !important;
+  color: #ffffff !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Primary anchor button stands out subtly (Master Portal) */
+.poster-subheader-strip a[href="portal.html"] {
+  background: #f59e0b !important;
+  color: #0f172a !important;
+  border-color: #fcd34d !important;
+  font-weight: 700 !important;
+}
+.poster-subheader-strip a[href="portal.html"]:hover {
+  background: #fbbf24 !important;
+  color: #0f172a !important;
+}
+
+/* Clean voice wrapper pill */
+.poster-subheader-strip .voice-header-wrapper {
+  background: rgba(14, 165, 233, 0.2) !important;
+  border: 1px solid rgba(125, 211, 252, 0.45) !important;
+  border-radius: 9999px !important;
+  box-shadow: none !important;
+  padding: 2px 4px !important;
+}
+.poster-subheader-strip .voice-header-wrapper #btn-voice-header {
+  background: transparent !important;
+  border: none !important;
+  padding: 3px 8px !important;
+}
+.poster-subheader-strip #btn-voice-power {
+  border-radius: 9999px !important;
+  font-size: 0.68rem !important;
+  padding: 2px 7px !important;
+}
+
+/* Main workspace breathing room */
+.poster-body-grid {
+  padding: 16px !important;
+  gap: 16px !important;
+}
+
+/* Soft executive cards everywhere */
+.dash-box,
+.kpi-card,
+.metric-card,
+.chart-box,
+.map-box,
+.teacher-box,
+.leaderboard-box {
+  border-radius: var(--up-radius) !important;
+  border-color: var(--up-border) !important;
+  box-shadow: var(--up-shadow) !important;
+  transition: box-shadow 0.18s ease, transform 0.16s ease !important;
+}
+
+.dash-box:hover {
+  box-shadow: var(--up-shadow-hover) !important;
+}
+
+.dash-box-header {
+  background: var(--up-navy) !important;
+  color: #f8fafc !important;
+  border-top-left-radius: var(--up-radius) !important;
+  border-top-right-radius: var(--up-radius) !important;
+  padding: 9px 14px !important;
+  font-size: 0.85rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em !important;
+}
+
+/* Crisp tabular numbers for all KPI counters and tables */
+table,
+.kpi-value,
+.kpi-number,
+.stat-num {
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* Form controls clean & spacious */
+.form-select-ctrl,
+input[type="text"],
+input[type="search"] {
+  border-radius: 8px !important;
+  border-color: #cbd5e1 !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+.form-select-ctrl:focus,
+input[type="text"]:focus,
+input[type="search"]:focus {
+  border-color: var(--up-primary) !important;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14) !important;
+  outline: none !important;
+}
+
+/* Clean scrollbars */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.6); }
+
+/* Responsive tablet & mobile hygiene */
+@media (max-width: 1024px) {
+  .poster-header-top {
+    flex-direction: column !important;
+    text-align: center !important;
+    gap: 10px !important;
+  }
+  .header-right-udgam {
+    justify-content: center !important;
+  }
+  .header-udgam-text {
+    text-align: center !important;
+  }
+  .poster-body-grid {
+    grid-template-columns: 1fr !important;
+    padding: 12px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .poster-subheader-strip .subheader-actions {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    padding-bottom: 4px !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+}
