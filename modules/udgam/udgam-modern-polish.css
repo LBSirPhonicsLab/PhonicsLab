@@ -367,13 +367,17 @@ body[data-udgam-active-view="teachers"] .bottom-row-grid {
 
 /* Balanced, overflow-free Teachers View (Desktop & Mobile) */
 body[data-udgam-active-view="teachers"] #teacher-profile-card,
-body[data-udgam-active-view="teachers"] #innovations-table-container {
+body[data-udgam-active-view="teachers"] .teacher-profile-box,
+body[data-udgam-active-view="teachers"] #innovations-table-container,
+body[data-udgam-active-view="teachers"] .teacher-table-box {
   width: 100% !important;
   max-width: 100% !important;
   min-width: 0 !important;
+  height: auto !important;
+  max-height: none !important;
   box-sizing: border-box !important;
-  margin-bottom: 16px !important;
-  overflow: hidden !important;
+  margin-bottom: 18px !important;
+  overflow: visible !important;
 }
 
 body[data-udgam-active-view="teachers"] #teacher-profile-card .dash-box-header,
@@ -382,22 +386,50 @@ body[data-udgam-active-view="teachers"] #innovations-table-container .dash-box-h
   flex-wrap: wrap !important;
   align-items: center !important;
   justify-content: space-between !important;
-  gap: 8px !important;
+  gap: 10px !important;
+  padding: 12px 18px !important;
 }
 
 body[data-udgam-active-view="teachers"] #teacher-profile-card .dash-box-body,
-body[data-udgam-active-view="teachers"] #innovations-table-container .dash-box-body {
-  width: 100% !important;
-  max-width: 100% !important;
-  overflow-x: auto !important;
-  -webkit-overflow-scrolling: touch !important;
-  box-sizing: border-box !important;
-}
-
+body[data-udgam-active-view="teachers"] .teacher-profile-box .dash-box-body,
 body[data-udgam-active-view="teachers"] #teacher-profile-card .profile-scroll-body {
   max-height: none !important;
   height: auto !important;
   overflow-y: visible !important;
+  overflow-x: auto !important;
+  padding: 18px 20px !important;
+  box-sizing: border-box !important;
+}
+
+body[data-udgam-active-view="teachers"] #innovations-table-container .dash-box-body,
+body[data-udgam-active-view="teachers"] .teacher-table-box .dash-box-body {
+  width: 100% !important;
+  max-width: 100% !important;
+  max-height: none !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  box-sizing: border-box !important;
+  padding: 14px 16px !important;
+}
+
+@media (min-width: 1025px) {
+  body[data-udgam-active-view="teachers"] #innovations-table-container table {
+    width: 100% !important;
+    font-size: 0.86rem !important;
+  }
+  body[data-udgam-active-view="teachers"] #innovations-table-container th,
+  body[data-udgam-active-view="teachers"] #innovations-table-container td {
+    padding: 10px 12px !important;
+  }
+  body[data-udgam-active-view="teachers"] .table-search-bar {
+    padding: 10px 14px !important;
+    border-radius: 10px !important;
+    margin-bottom: 10px !important;
+  }
+  body[data-udgam-active-view="teachers"] .table-search-input {
+    padding: 8px 12px !important;
+    font-size: 0.88rem !important;
+  }
 }
 
 @media (max-width: 768px) {
