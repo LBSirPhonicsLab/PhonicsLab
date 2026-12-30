@@ -361,6 +361,61 @@ body[data-udgam-active-view]:not([data-udgam-active-view="all"]) .top-stats-grid
 body[data-udgam-active-view="teachers"] .middle-row-grid,
 body[data-udgam-active-view="teachers"] .bottom-row-grid {
   display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Balanced, overflow-free Teachers View (Desktop & Mobile) */
+body[data-udgam-active-view="teachers"] #teacher-profile-card,
+body[data-udgam-active-view="teachers"] #innovations-table-container {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  margin-bottom: 16px !important;
+  overflow: hidden !important;
+}
+
+body[data-udgam-active-view="teachers"] #teacher-profile-card .dash-box-header,
+body[data-udgam-active-view="teachers"] #innovations-table-container .dash-box-header {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+
+body[data-udgam-active-view="teachers"] #teacher-profile-card .dash-box-body,
+body[data-udgam-active-view="teachers"] #innovations-table-container .dash-box-body {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  box-sizing: border-box !important;
+}
+
+body[data-udgam-active-view="teachers"] #teacher-profile-card .profile-scroll-body {
+  max-height: none !important;
+  height: auto !important;
+  overflow-y: visible !important;
+}
+
+@media (max-width: 768px) {
+  body[data-udgam-active-view="teachers"] #teacher-profile-card [style*="grid-template-columns"],
+  body[data-udgam-active-view="teachers"] #teacher-profile-card [style*="display: flex"] {
+    flex-wrap: wrap !important;
+  }
+  body[data-udgam-active-view="teachers"] #teacher-profile-card .profile-details-grid,
+  body[data-udgam-active-view="teachers"] #teacher-profile-card .profile-body-grid {
+    grid-template-columns: 1fr !important;
+  }
+  body[data-udgam-active-view="teachers"] #teacher-profile-card img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+  body[data-udgam-active-view="teachers"] #innovations-table-container table {
+    min-width: 620px;
+  }
 }
 
 body[data-udgam-active-view="map"] .mandals-map-box #up-districts-map,
