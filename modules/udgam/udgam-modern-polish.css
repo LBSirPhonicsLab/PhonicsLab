@@ -377,7 +377,8 @@ body[data-udgam-active-view="teachers"] .teacher-table-box {
   max-height: none !important;
   box-sizing: border-box !important;
   margin-bottom: 18px !important;
-  overflow: visible !important;
+  overflow-x: hidden !important;
+  overflow-y: visible !important;
 }
 
 body[data-udgam-active-view="teachers"] #teacher-profile-card .dash-box-header,
@@ -433,13 +434,25 @@ body[data-udgam-active-view="teachers"] .teacher-table-box .dash-box-body {
 }
 
 @media (max-width: 768px) {
-  body[data-udgam-active-view="teachers"] #teacher-profile-card [style*="grid-template-columns"],
+  body[data-udgam-active-view="teachers"] #teacher-profile-card [style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+  }
   body[data-udgam-active-view="teachers"] #teacher-profile-card [style*="display: flex"] {
     flex-wrap: wrap !important;
   }
-  body[data-udgam-active-view="teachers"] #teacher-profile-card .profile-details-grid,
-  body[data-udgam-active-view="teachers"] #teacher-profile-card .profile-body-grid {
-    grid-template-columns: 1fr !important;
+  body[data-udgam-active-view="teachers"] #teacher-profile-card span,
+  body[data-udgam-active-view="teachers"] #teacher-profile-card button,
+  body[data-udgam-active-view="teachers"] #teacher-profile-card a {
+    white-space: normal !important;
+    word-break: break-word !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  body[data-udgam-active-view="teachers"] #teacher-profile-card .dash-box-body,
+  body[data-udgam-active-view="teachers"] .teacher-profile-box .dash-box-body,
+  body[data-udgam-active-view="teachers"] #teacher-profile-card .profile-scroll-body {
+    padding: 12px !important;
+    overflow-x: hidden !important;
   }
   body[data-udgam-active-view="teachers"] #teacher-profile-card img {
     max-width: 100% !important;
