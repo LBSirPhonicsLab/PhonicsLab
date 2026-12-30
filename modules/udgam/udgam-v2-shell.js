@@ -200,6 +200,49 @@
     let saved = 'overview';
     try { saved = localStorage.getItem('udgam_v2_active_view') || 'overview'; } catch (e) {}
     setView(saved);
+    setupMobileDrawer();
+  }
+
+  function setupMobileDrawer() {
+    const sidebar = document.querySelector('.sidebar-col');
+    const tabBar = document.getElementById('udgamV2TabBar');
+    if (!sidebar || !tabBar || document.getElementById('udgamMobileMenuBtn')) return;
+
+    // Backdrop for mobile drawer
+    const backdrop = document.createElement('div');
+    backdrop.id = 'udgamMobileBackdrop';
+    backdrop.className = 'udgam-mob-backdrop';
+    document.body.appendChild(backdrop);
+
+    // Compact close button inside sidebar (visible only on mobile)
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'udgam-mob-close';
+    closeBtn.innerHTML = '✕ Close Menu &amp; Filters';
+    sidebar.insertBefore(closeBtn, sidebar.firstChild);
+
+    // Trigger button placed right at the front of the tab bar (visible only on mobile)
+    const menuBtn = document.createElement('button');
+    menuBtn.type = 'button';
+    menuBtn.id = 'udgamMobileMenuBtn';
+    menuBtn.className = 'udgam-mob-menu-btn';
+    menuBtn.innerHTML = '☰ Menu';
+    tabBar.insertBefore(menuBtn, tabBar.firstChild);
+
+    function setOpen(open) {
+      document.body.classList.toggle('udgam-mob-nav-open', open);
+    }
+
+    menuBtn.addEventListener('click', () => setOpen(true));
+    closeBtn.addEventListener('click', () => setOpen(false));
+    backdrop.addEventListener('click', () => setOpen(false));
+
+    // Auto-close mobile drawer when user clicks a menu item link
+    sidebar.addEventListener('click', (e) => {
+      if (window.innerWidth <= 900 && e.target.closest('li.sidebar-menu-item')) {
+        setTimeout(() => setOpen(false), 180);
+      }
+    });
   }
 
   if (document.readyState === 'loading') {

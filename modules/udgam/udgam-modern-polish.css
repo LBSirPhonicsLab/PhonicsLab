@@ -434,3 +434,170 @@ body[data-udgam-active-view="tools"] .middle-row-grid {
 .udgam-sb-acc-list > li.sidebar-menu-item.active i {
   color: #93c5fd !important;
 }
+
+/* =====================================================================
+   Mobile App-Grade Optimization (≤ 900px) — Zero Wall-of-Menus Scroll!
+   ===================================================================== */
+.udgam-mob-menu-btn,
+.udgam-mob-close,
+.udgam-mob-backdrop {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  /* Hide bulky top header slogan on narrow phones so dashboard starts immediately */
+  .poster-header-top {
+    padding: 8px 12px !important;
+    gap: 6px !important;
+  }
+  .header-center-slogan,
+  .header-scert-text p,
+  .header-udgam-text p {
+    display: none !important;
+  }
+  .poster-header-top {
+    flex-direction: row !important;
+    justify-content: space-between !important;
+  }
+  .header-scert-logo-img,
+  .header-udgam-logo-img {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    max-width: 36px !important;
+    min-height: 36px !important;
+    max-height: 36px !important;
+  }
+  .header-scert-text h2,
+  .header-udgam-text h2 {
+    font-size: 0.95rem !important;
+  }
+
+  /* Compact sub-header */
+  .poster-subheader-strip {
+    padding: 8px 12px !important;
+  }
+  .poster-subheader-strip .subheader-title span {
+    font-size: 0.8rem !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 62vw !important;
+  }
+
+  /* Turn Left Sidebar into a sleek slide-over mobile drawer! */
+  .udgam-mob-menu-btn {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 5px;
+    background: var(--up-primary);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .sidebar-col {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: min(310px, 86vw) !important;
+    max-width: 86vw !important;
+    background: var(--up-canvas) !important;
+    padding: 12px !important;
+    overflow-y: auto !important;
+    z-index: 99995 !important;
+    transform: translateX(-105%);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 8px 0 32px rgba(2, 6, 23, 0.35) !important;
+  }
+
+  body.udgam-mob-nav-open .sidebar-col {
+    transform: translateX(0);
+  }
+
+  .udgam-mob-close {
+    display: block !important;
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    border: none;
+    border-radius: 10px;
+    background: var(--up-navy);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+
+  .udgam-mob-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.52);
+    backdrop-filter: blur(2px);
+    z-index: 99990;
+  }
+  body.udgam-mob-nav-open .udgam-mob-backdrop {
+    display: block !important;
+  }
+
+  /* Prevent horizontal page overflow on mobile */
+  .poster-body-grid {
+    grid-template-columns: 1fr !important;
+    padding: 10px !important;
+    gap: 10px !important;
+  }
+  .content-col {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  .teacher-table-box,
+  .table-responsive,
+  table {
+    max-width: 100% !important;
+  }
+  #innovations-table-container .dash-box-body {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+  .udgam-v2-tabbar {
+    top: 4px !important;
+    padding: 5px !important;
+    margin-bottom: 10px !important;
+  }
+  .udgam-v2-tab {
+    padding: 7px 11px !important;
+    font-size: 0.78rem !important;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Balanced 2x3 KPI grid on phones */
+  .kpi-cards-grid,
+  .kpi-row-grid,
+  [data-udgam-view="overview"] .kpi-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+  }
+  .kpi-card {
+    padding: 11px 10px !important;
+  }
+  .kpi-value,
+  .kpi-number {
+    font-size: 1.35rem !important;
+  }
+  body[data-udgam-active-view="overview"] #chart-card-box .chart-canvas-wrap {
+    min-height: 270px !important;
+  }
+  body[data-udgam-active-view="map"] .mandals-map-box #up-districts-map,
+  body[data-udgam-active-view="map"] .mandals-map-box .leaflet-container {
+    min-height: 360px !important;
+    height: 55vh !important;
+  }
+}
