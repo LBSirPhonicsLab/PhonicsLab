@@ -278,7 +278,8 @@
 
       details.appendChild(summary);
       details.appendChild(listEl);
-      sbGroups.appendChild(details);
+      // Place All Tools prominently right after Core Views so it's immediately visible!
+      sbGroups.insertBefore(details, sbGroups.children[1] || null);
     }
   }
 
