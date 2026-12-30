@@ -661,8 +661,10 @@ body[data-udgam-active-view="tools"] .middle-row-grid {
     height: 100dvh !important;
     max-height: 100dvh !important;
     background: var(--up-canvas) !important;
-    padding: 12px 12px 48px !important;
-    overflow-y: auto !important;
+    padding: 12px 12px 80px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow-y: scroll !important;
     overflow-x: hidden !important;
     overscroll-behavior: contain !important;
     -webkit-overflow-scrolling: touch !important;
@@ -673,17 +675,23 @@ body[data-udgam-active-view="tools"] .middle-row-grid {
     box-shadow: 8px 0 32px rgba(2, 6, 23, 0.35) !important;
   }
 
-  /* Lock background page completely when mobile menu drawer is open */
+  /* Ensure boxes inside the drawer expand naturally so outer drawer scrolls smoothly */
+  .sidebar-col .dash-box {
+    flex: none !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  /* Lock background page WITHOUT blocking touch-scroll inside .sidebar-col! */
   html:has(body.udgam-mob-nav-open),
   body.udgam-mob-nav-open {
     overflow: hidden !important;
-    height: 100dvh !important;
-    touch-action: none !important;
+    height: 100% !important;
   }
 
   body.udgam-mob-nav-open .sidebar-col {
     transform: translateX(0);
-    touch-action: pan-y !important;
+    pointer-events: auto !important;
   }
 
   .udgam-mob-backdrop {
