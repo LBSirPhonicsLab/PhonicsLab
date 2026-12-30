@@ -312,28 +312,43 @@ body[data-udgam-active-view="tools"] [data-udgam-view]:not([data-udgam-view="too
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Give active views full spacious width on narrow tabs, balanced 2-col on Desktop Overview */
+/* Give active views full spacious width on Desktop & balanced edge-to-edge alignment */
 @media (min-width: 1025px) {
+  /* Stretch top KPI wrapper to 100% full width when Content & Media box is hidden on Overview */
+  body[data-udgam-active-view="overview"] .content-col > div:nth-child(2) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+  }
+  body[data-udgam-active-view="overview"] .content-col > div:nth-child(2) > [data-udgam-view="overview"] {
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
   body[data-udgam-active-view="overview"] .middle-row-grid {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) !important;
     max-width: 100% !important;
+    width: 100% !important;
   }
   body[data-udgam-active-view="overview"] #chart-card-box {
-    max-width: 980px !important;
     width: 100% !important;
-    margin: 0 auto !important;
+    max-width: 100% !important;
+    margin: 0 !important;
   }
   body[data-udgam-active-view="overview"] #chart-card-box .chart-canvas-wrap {
-    height: 410px !important;
+    height: 420px !important;
     padding: 24px 32px !important;
   }
   body[data-udgam-active-view="overview"] .kpi-row-grid,
   body[data-udgam-active-view="overview"] .kpi-cards-grid {
-    gap: 14px !important;
+    gap: 12px !important;
   }
   body[data-udgam-active-view="overview"] .kpi-card {
-    padding: 16px 18px !important;
+    padding: 16px 14px !important;
+    width: 100% !important;
   }
 }
 
@@ -380,6 +395,91 @@ body[data-udgam-active-view="overview"] #chart-card-box .chart-canvas-wrap {
 #chart-card-box .chart-canvas-wrap canvas {
   max-width: 100% !important;
   max-height: 100% !important;
+}
+
+/* Balanced edge-to-edge button rows inside #chart-card-box header */
+#chart-card-box .dash-box-header {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  padding: 12px 14px !important;
+}
+#chart-card-box .dash-box-header > div:first-child {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+}
+#chart-card-box .dash-box-header > div:last-child {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: stretch !important;
+  gap: 6px !important;
+  width: 100% !important;
+}
+#chart-card-box .chart-scope-pill-group {
+  display: flex !important;
+  gap: 4px !important;
+  flex: 1 1 180px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  padding: 3px !important;
+  border-radius: 8px !important;
+}
+#chart-card-box .btn-chart-scope {
+  flex: 1 1 50% !important;
+  justify-content: center !important;
+  text-align: center !important;
+  border-radius: 6px !important;
+  padding: 6px 10px !important;
+  font-size: 0.76rem !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+}
+#chart-card-box .btn-chart-switch {
+  flex: 1 1 82px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  padding: 7px 10px !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  border-radius: 7px !important;
+  white-space: nowrap !important;
+  text-align: center !important;
+}
+#chart-card-box a.btn-chart-switch {
+  flex: 1.5 1 150px !important;
+}
+
+@media (max-width: 640px) {
+  #chart-card-box .dash-box-header {
+    padding: 10px !important;
+    gap: 7px !important;
+  }
+  #chart-card-box .dash-box-header > div:last-child {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+  }
+  #chart-card-box .chart-scope-pill-group {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+  }
+  #chart-card-box .btn-chart-switch {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 7px 4px !important;
+    font-size: 0.71rem !important;
+    gap: 3px !important;
+  }
+  #chart-card-box .btn-chart-panel-open {
+    grid-column: 1 / 3 !important;
+  }
+  #chart-card-box a.btn-chart-switch {
+    grid-column: 3 / 5 !important;
+  }
 }
 
 /* Hide parent wrapper rows when all children inside are inactive */
