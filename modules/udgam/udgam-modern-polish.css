@@ -449,6 +449,87 @@ body[data-udgam-active-view="teachers"] .teacher-table-box .dash-box-body {
 }
 
 /* Compact, sleek action buttons inside Teacher Profile card (stop giant full-width bars!) */
+body[data-udgam-active-view="teachers"] .profile-inner-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 240px !important;
+  gap: 20px !important;
+  align-items: start !important;
+}
+
+body[data-udgam-active-view="teachers"] .profile-fields-col {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px 14px !important;
+}
+
+body[data-udgam-active-view="teachers"] .profile-field-row {
+  padding: 7px 10px !important;
+  background: var(--bg-canvas, #f8fafc) !important;
+  border: 1px solid var(--border-subtle, #e2e8f0) !important;
+  border-radius: var(--radius-sm, 8px) !important;
+  font-size: 0.8rem !important;
+  align-items: center !important;
+}
+
+body[data-udgam-active-view="teachers"] .profile-photo-col {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 14px !important;
+  background: var(--bg-canvas, #f8fafc) !important;
+  border: 1px solid var(--border-subtle, #e2e8f0) !important;
+  border-radius: var(--radius-md, 12px) !important;
+}
+
+body[data-udgam-active-view="teachers"] .profile-photo-placeholder {
+  width: 148px !important;
+  height: 148px !important;
+  border-radius: var(--radius-md, 12px) !important;
+  font-size: 0.82rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+body[data-udgam-active-view="teachers"] .profile-upload-checklist {
+  width: 100% !important;
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 6px !important;
+}
+
+body[data-udgam-active-view="teachers"] .profile-upload-checklist .chk-item {
+  font-size: 0.72rem !important;
+  padding: 6px 6px !important;
+  border-radius: var(--radius-sm, 6px) !important;
+  background: #ffffff !important;
+  border: 1px solid var(--border-subtle, #e2e8f0) !important;
+  text-align: center !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+}
+
+@media (max-width: 900px) {
+  body[data-udgam-active-view="teachers"] .profile-inner-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+  body[data-udgam-active-view="teachers"] .profile-photo-col {
+    order: -1 !important;
+  }
+  body[data-udgam-active-view="teachers"] .profile-fields-col {
+    grid-template-columns: 1fr !important;
+    gap: 6px !important;
+  }
+  body[data-udgam-active-view="teachers"] .profile-photo-placeholder {
+    width: 120px !important;
+    height: 120px !important;
+  }
+}
+
 body[data-udgam-active-view="teachers"] #teacher-profile-card [style*="grid-template-columns: 1fr 1fr"] {
   display: flex !important;
   flex-wrap: wrap !important;
